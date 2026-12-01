@@ -384,6 +384,8 @@ export type XUi = {
   missionsNote: (date: string) => string; statsNote: string;
   price: (lei: string, local: string | null) => string;
   whatsapp: string; whatsappText: (url: string) => string;
+  /** Darul de Crăciun pentru cei din țară (doar în sezon). */
+  gift?: { title: string; text: string; link: string };
 };
 const xro: XUi = {
   guide: (w) => `Cum îți găsești strămoșii din România când locuiești ${w}`, specifics: "De știut", missions: "Ambasada și consulatele României", faq: "Întrebări frecvente",
@@ -393,6 +395,7 @@ const xro: XUi = {
   price: (lei, local) => `După cele 7 zile gratuite, planul Basic costă ${lei} pe an${local ? ` (cam ${local})` : ""}.`,
   whatsapp: "Trimite-l bunicilor din România pe WhatsApp",
   whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+  gift: { title: "Un dar pentru cei de acasă de Crăciun.", text: "Dacă nu ajungi acasă de sărbători, dăruiește-le părinților sau bunicilor un an de Cartea Neamului: le trimiți darul printr-o legătură pe WhatsApp sau pe email și scriu ei amintirile familiei.", link: "Vezi darul" },
 };
 const xen: XUi = {
   guide: (w) => `How to trace your Romanian ancestors when you live ${w}`, specifics: "Good to know", missions: "Romanian embassy and consulates", faq: "Frequently asked questions",
@@ -402,6 +405,7 @@ const xen: XUi = {
   price: (lei, local) => `After the 7 free days, the Basic plan costs ${local ?? lei} a year${local ? ` (${lei})` : ""}.`,
   whatsapp: "Send it to your grandparents in Romania on WhatsApp",
   whatsappText: (u) => `I'm building our family tree and need your help: what were your parents' and grandparents' names, and which village were they from? Let's fill it in together here: ${u}`,
+  gift: { title: "A Christmas gift for the family back home.", text: "If you can't make it home for the holidays, give your parents or grandparents a year of Cartea Neamului: you send them the gift as a link on WhatsApp or by email, and they write down the family's memories themselves.", link: "See the gift" },
 };
 const xit: XUi = {
   guide: (w) => `Come ritrovare gli antenati romeni quando vivi ${w}`, specifics: "Da sapere", missions: "Ambasciata e consolati di Romania", faq: "Domande frequenti",
@@ -411,6 +415,7 @@ const xit: XUi = {
   price: (lei, local) => `Dopo i 7 giorni gratuiti, il piano Basic costa ${local ?? lei} all'anno${local ? ` (${lei})` : ""}.`,
   whatsapp: "Mandalo ai nonni in Romania su WhatsApp",
   whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+  gift: { title: "Un regalo di Natale per chi è rimasto a casa.", text: "Se non riesci a tornare per le feste, regala ai genitori o ai nonni un anno di Cartea Neamului: gli mandi il regalo con un link su WhatsApp o via email e scrivono loro i ricordi di famiglia.", link: "Vedi il regalo" },
 };
 const xes: XUi = {
   guide: (w) => `Cómo encontrar a tus antepasados rumanos cuando vives ${w}`, specifics: "Bueno saber", missions: "Embajada y consulados de Rumanía", faq: "Preguntas frecuentes",
@@ -420,6 +425,7 @@ const xes: XUi = {
   price: (lei, local) => `Después de los 7 días gratis, el plan Basic cuesta ${local ?? lei} al año${local ? ` (${lei})` : ""}.`,
   whatsapp: "Envíaselo a los abuelos en Rumanía por WhatsApp",
   whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+  gift: { title: "Un regalo de Navidad para los de casa.", text: "Si no puedes volver por las fiestas, regala a tus padres o abuelos un año de Cartea Neamului: les envías el regalo con un enlace por WhatsApp o por email y escriben ellos los recuerdos de la familia.", link: "Ver el regalo" },
 };
 const xde: XUi = {
   guide: (w) => `So finden Sie Ihre rumänischen Vorfahren, wenn Sie ${w} leben`, specifics: "Gut zu wissen", missions: "Rumänische Botschaft und Konsulate", faq: "Häufige Fragen",
@@ -429,6 +435,7 @@ const xde: XUi = {
   price: (lei, local) => `Nach den 7 kostenlosen Tagen kostet der Basic-Plan ${local ?? lei} pro Jahr${local ? ` (${lei})` : ""}.`,
   whatsapp: "Per WhatsApp an die Großeltern in Rumänien schicken",
   whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+  gift: { title: "Ein Weihnachtsgeschenk für die Familie zu Hause.", text: "Wenn Sie über die Feiertage nicht nach Hause fahren können, schenken Sie Eltern oder Großeltern ein Jahr Cartea Neamului: Sie schicken das Geschenk als Link per WhatsApp oder E-Mail, und sie schreiben die Familienerinnerungen selbst auf.", link: "Zum Geschenk" },
 };
 const xfr: XUi = {
   guide: (w) => `Retrouver ses ancêtres roumains quand on vit ${w}`, specifics: "Bon à savoir", missions: "Ambassade et consulats de Roumanie", faq: "Questions fréquentes",
@@ -438,5 +445,6 @@ const xfr: XUi = {
   price: (lei, local) => `Après les 7 jours gratuits, le plan Basic coûte ${local ?? lei} par an${local ? ` (${lei})` : ""}.`,
   whatsapp: "L'envoyer aux grands-parents en Roumanie sur WhatsApp",
   whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+  gift: { title: "Un cadeau de Noël pour la famille restée au pays.", text: "Si vous ne pouvez pas rentrer pour les fêtes, offrez à vos parents ou grands-parents une année de Cartea Neamului : vous leur envoyez le cadeau par un lien sur WhatsApp ou par e-mail, et ils écrivent eux-mêmes les souvenirs de la famille.", link: "Voir le cadeau" },
 };
 export const XUI: Partial<Record<Lang, XUi>> = { ro: xro, en: xen, it: xit, es: xes, de: xde, fr: xfr, ...NEW_XUI };
