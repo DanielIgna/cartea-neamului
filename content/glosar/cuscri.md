@@ -1,6 +1,6 @@
 ---
 title: Cuscri
-seo: Cuscri: ce înseamnă și cine sunt cuscrii (cuscru, cuscră)
+seo: Cuscri sau cuscrii? Ce înseamnă și cine sunt cuscrii
 description: Cuscrii sunt părinții mirelui și ai miresei, unii față de alții. Ce înseamnă cuscru și cuscră, ce rudenie e cuscria și cum o vezi în actele vechi.
 updated: 2026-11-26
 alt: cuscru, cuscră, cuscrie

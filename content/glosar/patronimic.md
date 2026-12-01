@@ -1,6 +1,6 @@
 ---
 title: Patronimic
-seo: Patronimic: ce înseamnă, cu exemple de nume românești
+seo: Patronimic: ce înseamnă? Exemple: Ionescu, Petrescu
 description: Patronimicul e numele format din numele tatălui: Ionescu (al lui Ion), Petrescu, Toader al lui Ion. Ce înseamnă și cum s-au născut așa numele de familie.
 updated: 2026-11-25
 published: 2026-11-18

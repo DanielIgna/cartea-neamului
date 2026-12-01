@@ -52,7 +52,7 @@ export const KIN_PAGES: KinPage[] = [
   },
   {
     slug: "var-de-al-doilea", name: "Văr de-al doilea",
-    title: "Văr de-al doilea: ce înseamnă și ce grad de rudenie are",
+    title: "Văr de-al doilea: ce înseamnă? Rudă de gradul VI",
     description: "Vărul de-al doilea e copilul vărului primar al părintelui tău. Aveți aceiași străbunici și sunteți rude de gradul VI. Cu exemplu și diferențe.",
     h1: "Vărul de-al doilea: cine e și ce grad are",
     lead: "Vărul de-al doilea e copilul unui văr primar al mamei sau al tatălui tău. Strămoșii comuni sunt străbunicii, iar gradul de rudenie e al șaselea.",
@@ -134,7 +134,7 @@ export const KIN_PAGES: KinPage[] = [
   },
   {
     slug: "cumnat", name: "Cumnat",
-    title: "Cumnat: ce înseamnă și ce rudă îți este cumnatul",
+    title: "Cumnat, cumnată: ce înseamnă și ce rudă îți sunt",
     description: "Cumnatul e fratele soțului sau al soției tale, ori soțul surorii tale. Nu e rudă de sânge, ci afin de gradul II. Explicat simplu, cu exemple.",
     h1: "Cumnatul: cine e și ce fel de rudenie e",
     lead: "Cumnat îi spui fratelui soțului sau al soției tale, dar și soțului surorii tale. Nu e rudă de sânge, ci rudă prin alianță, de gradul al doilea.",

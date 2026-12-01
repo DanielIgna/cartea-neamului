@@ -115,6 +115,15 @@ export const LOCALES_ALL = LOCALES;
 /** Textul într-o limbă, cu engleza și apoi româna ca rezervă. */
 export const tx = (t: T | undefined, l: Lang) => t?.[l] ?? t?.en ?? t?.ro ?? "";
 
+/** „Over 800,000” / „Peste 800.000” din `size` (prima parte, fără „Romanian citizens…”), cu majusculă; null dacă nu e. */
+function countPhrase(size: string | undefined, tail: RegExp): string | null {
+  const first = size?.split(/;|, /)[0].trim();
+  if (!first) return null;
+  const n = first.replace(tail, "").trim();
+  if (!n || n === first || n.length > 28) return null;
+  return n.charAt(0).toUpperCase() + n.slice(1);
+}
+
 /** Descrierea în engleză care răspunde la „how many Romanians in …”, din `size`; null dacă nu e cifra sau nu încape în 160. */
 function howManyEn(c: Country): string | null {
   const size = c.size?.en;
@@ -147,6 +156,10 @@ export function titleOf(e: Entry, l: Lang) {
     case "country": {
       // În engleză, căutarea reală e „how many Romanians in Germany” (26.11.2026): titlul spune că pagina răspunde.
       const w = tx(e.country.where, l);
+      // 01.12.2026: titlul dă și cifra („How many Romanians live in Germany? Over 800,000”), ca să merite clicul.
+      const n = l === "en" && howManyEn(e.country) ? countPhrase(e.country.size?.en, /\s+(of\s+)?Romanian.*$/i) : l === "ro" && howManyRo(e.country) ? countPhrase(e.country.size?.ro, /\s+(de\s+)?(cetățeni\s+)?român.*$/i) : null;
+      if (n && l === "en") { const t = `How many Romanians live ${w}? ${n}`; if (t.length <= 60) return `${t} | Cartea Neamului`; }
+      if (n && l === "ro") { const t = `Câți români sunt ${w}? ${n}`; if (t.length <= 60) return `${t} | Cartea Neamului`; }
       if (l === "en" && howManyEn(e.country)) return `Romanians ${w}: how many, history and roots | Cartea Neamului`;
       if (l === "ro" && howManyRo(e.country)) return `Câți români sunt ${w}: istorie și rădăcini | Cartea Neamului`;
       return u.titleCountry(w);
