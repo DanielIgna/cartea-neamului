@@ -961,7 +961,7 @@ body:has(.lp){--bg:#f6efe4;overflow-x:clip}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) body:has(.lp){--bg:#16100d}}
 :root[data-theme="dark"] body:has(.lp){--bg:#16100d}
 .lp{--brown:#231713;--cream:#f5ecdd;--cream-muted:#d2c4ae;--gold:#d39b4f;--gold-2:#ecc078;--gold-ink:#1f1408;
-  --paper:#fbf6ec;--light:#f6efe4;--l-ink:#2a1d17;--l-muted:#6c5a4d;--l-line:#e3d5c2;--l-card:#fffdf8;--l-gold:#a8722f;
+  --paper:#fbf6ec;--light:#f6efe4;--l-ink:#2a1d17;--l-muted:#6c5a4d;--l-line:#e3d5c2;--l-card:#fffdf8;--l-gold:#8d5e24;
   --lp-shadow:0 1px 2px #2a1d1714,0 22px 44px -22px #2a1d1755;
   display:grid;margin-top:-4px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .lp{--paper:#1d1511;--light:#16100d;--l-ink:#f2e8d9;--l-muted:#c3b29c;--l-line:#3a2b22;--l-card:#211814;--l-gold:#e0b469;--lp-shadow:0 1px 2px #0008,0 22px 44px -22px #000d}}

@@ -187,6 +187,10 @@ export async function checkIndexing(db: Db, now = new Date(), n = 25) {
   return { checked: due.length, rate: total ? Math.round((yes / total) * 100) : null, sample: total, note: `${due.length} pagini verificate la Google` };
 }
 
+/** Pragul sub care motorul nu mai publică localități noi (rata de indexare a celor verificate, în procente). */
+export const PAUSE_BELOW = 35;
+export const enginePaused = (s: Pick<EngineSettings, "lastRate">) => s.lastRate != null && s.lastRate < PAUSE_BELOW;
+
 /** Noul ritm după rata de indexare (funcție pură, testată). */
 export function nextPace(s: EngineSettings, rate: number | null, sample: number): { perDay: number; why: string | null } {
   if (!s.autoRamp || rate == null || sample < 20) return { perDay: s.perDay, why: null };
@@ -199,7 +203,10 @@ export function nextPace(s: EngineSettings, rate: number | null, sample: number)
 export async function runDaily(db: Db, now = new Date()) {
   const s = await engineSettings(db);
   const added = await syncQueue(db, now);
-  const items = await runBatch(db, { limit: s.perDay, now });
+  // Pauză (01.12.2026): cât timp Google indexează sub 35% din comunele verificate, nu mai publicăm altele noi; paginile multe
+  // și neindexate trag în jos tot site-ul. Verificarea continuă zilnic și motorul pornește singur când rata urcă.
+  const paused = enginePaused(s);
+  const items = paused ? [] : await runBatch(db, { limit: s.perDay, now });
   const published = items.filter((i) => i.status === "publicat" && i.kind === "c").length;
   const held = items.filter((i) => i.status === "noindex").length;
   const waiting = items.filter((i) => i.status === "asteptare").length;
@@ -216,7 +223,7 @@ export async function runDaily(db: Db, now = new Date()) {
   const idx = await checkIndexing(db, now).catch((e) => ({ checked: 0, rate: null as number | null, sample: 0, note: e instanceof Error ? e.message : String(e) }));
   const pace = nextPace(s, idx.rate, (idx as { sample?: number }).sample ?? 0);
   if (pace.perDay !== s.perDay || idx.rate != null) await saveEngineSettings(db, { ...s, perDay: pace.perDay, lastRate: idx.rate, lastRamp: pace.why ?? s.lastRamp }, null, now);
-  return { added, published, held, waiting, enriched: items.filter((i) => i.kind !== "c").length, rate: idx.rate, pace, note: `${published} comune publicate, ${held} ținute noindex${waiting ? `, ${waiting} amânate (Wikipedia)` : ""}${sitemapNote} · ${idx.note}` };
+  return { added, published, held, waiting, enriched: items.filter((i) => i.kind !== "c").length, rate: idx.rate, pace, note: `${paused ? `pauză: doar ${s.lastRate}% indexate (sub ${PAUSE_BELOW}%) · ` : ""}${published} comune publicate, ${held} ținute noindex${waiting ? `, ${waiting} amânate (Wikipedia)` : ""}${sitemapNote} · ${idx.note}` };
 }
 
 /* ------------------------------ Pentru Admin ------------------------------ */

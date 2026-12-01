@@ -195,7 +195,7 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
           <div className="lp-gens">
             {GENS.map(([k, pos]) => (
               <figure key={k} className="lp-gen">
-                <div className="lp-photo"><div className="lp-photo-in" style={{ ["--pos" as string]: pos }}><Photo img={imgs[k][0]} alt={t(`alt.${k}`)} sizes="(max-width:640px) 90vw, (max-width:1000px) 45vw, 280px" /></div></div>
+                <div className="lp-photo"><div className="lp-photo-in" style={{ ["--pos" as string]: pos }}><Photo img={imgs[k][0]} alt={t(`alt.${k}`)} sizes="(max-width:1000px) 45vw, 280px" /></div></div>
                 <figcaption><h3>{t(`${k}Title`)}</h3><p>{t(`${k}Text`)}</p></figcaption>
               </figure>
             ))}

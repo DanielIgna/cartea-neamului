@@ -1,4 +1,4 @@
-import { LOCALES, localizedPath, withRegionalHreflang } from "@/i18n/locales";
+import { LOCALES, isUsEnglishPath, localizedPath, withRegionalHreflang } from "@/i18n/locales";
 import { PUBLIC_PAGES, TRANSLATED_PAGES, pageLocales } from "@/lib/public-pages";
 import { PRIVACY_DATE, TERMS_DATE } from "@/lib/legal";
 import { SITE_URL } from "@/lib/site-url";
@@ -174,7 +174,9 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 /** Data ultimei schimbări, niciodată în viitor (o dată din viitor îl face pe Google să nu mai creadă datele din sitemap). */
 const iso = (d: Date) => new Date(Math.min(d.getTime(), Date.now())).toISOString();
 
-export function urlsetXml(urls: SitemapUrl[]): string {
+export function urlsetXml(all: SitemapUrl[]): string {
+  // /en-us are canonica spre /en (01.12.2026): nu o mai trimitem separat lui Google.
+  const urls = all.filter((u) => !isUsEnglishPath(u.path));
   const xhtml = urls.some((u) => u.alternates) ? ` xmlns:xhtml="http://www.w3.org/1999/xhtml"` : "";
   const image = urls.some((u) => u.images?.length) ? ` xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"` : "";
   const links = (u: SitemapUrl) => Object.entries(u.alternates ?? {}).map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(abs(p))}"/>\n`).join("");

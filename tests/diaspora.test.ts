@@ -84,11 +84,11 @@ describe("diaspora: adrese și limbi", () => {
     expect(pickLang(it_.langs, "en-US")).toEqual({ lang: "en", native: true });
   });
 
-  it("hreflang: doar limbile paginii, ambele engleze și româna ca x-default", () => {
+  it("hreflang: doar limbile paginii, o singură engleză (/en) și româna ca x-default", () => {
     const a = alternatesFor("/diaspora/italia", ["it", "ro", "en"]);
-    expect(a).toEqual({ it: "/it/diaspora/italia", ro: "/diaspora/italia", "en-GB": "/en/diaspora/italia", "en-US": "/en-us/diaspora/italia", "x-default": "/diaspora/italia",
-      // Etichetele regionale (America de Nord, Irlanda, Moldova) trimit la paginile existente, fără adrese noi.
-      "en-CA": "/en-us/diaspora/italia", "ro-US": "/diaspora/italia", "ro-CA": "/diaspora/italia", "en-IE": "/en/diaspora/italia", "ro-MD": "/diaspora/italia" });
+    // 01.12.2026: /en și /en-us aveau același text și Google le vedea dubluri; rămâne „en” → /en pentru toți vorbitorii de engleză.
+    expect(a).toEqual({ it: "/it/diaspora/italia", ro: "/diaspora/italia", en: "/en/diaspora/italia", "x-default": "/diaspora/italia",
+      "ro-US": "/diaspora/italia", "ro-CA": "/diaspora/italia", "ro-MD": "/diaspora/italia" });
     expect(alternatesFor("/diaspora/austria", ["de", "ro", "en"])["de-AT"]).toBe("/de/diaspora/austria");
     expect(alternatesFor("/diaspora/radacini-evreiesti", ["en", "he", "ro"]).he).toBe("/he/diaspora/radacini-evreiesti");
   });

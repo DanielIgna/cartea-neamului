@@ -172,14 +172,16 @@ describe("adresele pe limbă", () => {
     expect(langs["x-default"]).toBe("https://carteaneamului.ro/contact");
     expect(langs.ro).toBe("https://carteaneamului.ro/contact");
     expect(langs.he).toBe("https://carteaneamului.ro/he/contact");
-    expect(langs["en-US"]).toBe("https://carteaneamului.ro/en-us/contact");
-    // Limbile site-ului, x-default și etichetele regionale (en-CA, ro-US, ro-CA și cele europene), care nu au adresă proprie.
-    expect(Object.keys(langs)).toHaveLength(LOCALES.length + 1 + Object.keys(REGIONAL_HREFLANG).length);
+    // O singură engleză (01.12.2026): „en” → /en; /en-us are canonica spre /en și nu apare în hreflang.
+    expect(langs.en).toBe("https://carteaneamului.ro/en/contact");
+    expect(langs["en-US"]).toBeUndefined();
+    expect(langs["en-GB"]).toBeUndefined();
+    const english = Object.values(REGIONAL_HREFLANG).filter((b) => b === "en-GB" || b === "en-US").length;
+    expect(Object.keys(langs)).toHaveLength(LOCALES.length - 1 + 1 + Object.keys(REGIONAL_HREFLANG).length - english);
     expect(langs["de-AT"]).toBe(langs.de);
     expect(langs["fr-BE"]).toBe(langs.fr);
-    expect(langs["en-IE"]).toBe(langs["en-GB"]);
     expect(langs["ro-MD"]).toBe(langs.ro);
-    expect(langs["en-CA"]).toBe(langs["en-US"]);
+    expect(languageAlternates("/contact", "en-US").alternates?.canonical).toBe("https://carteaneamului.ro/en/contact");
     expect(langs["ro-US"]).toBe(langs.ro);
     expect(langs["ro-CA"]).toBe(langs.ro);
     expect(languageAlternates("/", "ro").alternates?.canonical).toBe("https://carteaneamului.ro/");
