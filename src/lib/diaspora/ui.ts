@@ -403,4 +403,40 @@ const xen: XUi = {
   whatsapp: "Send it to your grandparents in Romania on WhatsApp",
   whatsappText: (u) => `I'm building our family tree and need your help: what were your parents' and grandparents' names, and which village were they from? Let's fill it in together here: ${u}`,
 };
-export const XUI: Partial<Record<Lang, XUi>> = { ro: xro, en: xen, ...NEW_XUI };
+const xit: XUi = {
+  guide: (w) => `Come ritrovare gli antenati romeni quando vivi ${w}`, specifics: "Da sapere", missions: "Ambasciata e consolati di Romania", faq: "Domande frequenti",
+  kind: { embassy: "Ambasciata", consular: "Sezione consolare", cg: "Consolato generale", consulate: "Consolato" },
+  missionsNote: (d) => `Verificati su fonti ufficiali il ${d}. La zona di competenza di ogni consolato e gli orari sono sulla pagina ufficiale:`,
+  statsNote: "Le cifre sulla comunità sono arrotondate; i dati esatti sono pubblicati da",
+  price: (lei, local) => `Dopo i 7 giorni gratuiti, il piano Basic costa ${local ?? lei} all'anno${local ? ` (${lei})` : ""}.`,
+  whatsapp: "Mandalo ai nonni in Romania su WhatsApp",
+  whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+};
+const xes: XUi = {
+  guide: (w) => `Cómo encontrar a tus antepasados rumanos cuando vives ${w}`, specifics: "Bueno saber", missions: "Embajada y consulados de Rumanía", faq: "Preguntas frecuentes",
+  kind: { embassy: "Embajada", consular: "Sección consular", cg: "Consulado general", consulate: "Consulado" },
+  missionsNote: (d) => `Comprobados en fuentes oficiales el ${d}. La zona de cada consulado y su horario están en la página oficial:`,
+  statsNote: "Las cifras de la comunidad están redondeadas; los datos exactos los publica",
+  price: (lei, local) => `Después de los 7 días gratis, el plan Basic cuesta ${local ?? lei} al año${local ? ` (${lei})` : ""}.`,
+  whatsapp: "Envíaselo a los abuelos en Rumanía por WhatsApp",
+  whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+};
+const xde: XUi = {
+  guide: (w) => `So finden Sie Ihre rumänischen Vorfahren, wenn Sie ${w} leben`, specifics: "Gut zu wissen", missions: "Rumänische Botschaft und Konsulate", faq: "Häufige Fragen",
+  kind: { embassy: "Botschaft", consular: "Konsularabteilung", cg: "Generalkonsulat", consulate: "Konsulat" },
+  missionsNote: (d) => `Am ${d} anhand amtlicher Quellen geprüft. Zuständigkeitsbereich und Öffnungszeiten jedes Konsulats stehen auf der offiziellen Seite:`,
+  statsNote: "Die Zahlen zur Gemeinschaft sind gerundet; genaue Daten veröffentlicht",
+  price: (lei, local) => `Nach den 7 kostenlosen Tagen kostet der Basic-Plan ${local ?? lei} pro Jahr${local ? ` (${lei})` : ""}.`,
+  whatsapp: "Per WhatsApp an die Großeltern in Rumänien schicken",
+  whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+};
+const xfr: XUi = {
+  guide: (w) => `Retrouver ses ancêtres roumains quand on vit ${w}`, specifics: "Bon à savoir", missions: "Ambassade et consulats de Roumanie", faq: "Questions fréquentes",
+  kind: { embassy: "Ambassade", consular: "Section consulaire", cg: "Consulat général", consulate: "Consulat" },
+  missionsNote: (d) => `Vérifiés dans des sources officielles le ${d}. La zone couverte par chaque consulat et ses horaires sont sur la page officielle :`,
+  statsNote: "Les chiffres sur la communauté sont arrondis ; les données exactes sont publiées par",
+  price: (lei, local) => `Après les 7 jours gratuits, le plan Basic coûte ${local ?? lei} par an${local ? ` (${lei})` : ""}.`,
+  whatsapp: "L'envoyer aux grands-parents en Roumanie sur WhatsApp",
+  whatsappText: (u) => `Fac arborele familiei noastre și am nevoie de voi: cum îi chema pe părinții și pe bunicii voștri și din ce sat erau? Îl completăm împreună aici: ${u}`,
+};
+export const XUI: Partial<Record<Lang, XUi>> = { ro: xro, en: xen, it: xit, es: xes, de: xde, fr: xfr, ...NEW_XUI };
