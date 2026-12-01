@@ -105,7 +105,7 @@ export async function DiasporaPage({ a, b, preview }: { a?: string; b?: string; 
       {e.kind === "region" && <RegionBody r={e.region} c={e.country} l={lang} href={href} />}
       {e.kind === "theme" && <ThemeBody t={e.theme} l={lang} href={href} />}
       {e.kind !== "hub" && <Steps l={lang} />}
-      <Cta e={e} l={lang} plans={await cachedPlans().catch(() => DEFAULT_SETTINGS)} />
+      <Cta e={e} l={lang} locale={locale} plans={await cachedPlans().catch(() => DEFAULT_SETTINGS)} />
       {otherLangs.length > 0 && (
         <p className="muted" style={{ fontSize: 14 }}>
           {u.otherLangs}: {otherLangs.map(([loc, p], i) => <span key={loc}>{i > 0 && " · "}<Link href={p} hrefLang={loc} lang={loc}>{LANGUAGE_NAMES[loc as Locale] ?? loc}</Link></span>)}
@@ -117,7 +117,15 @@ export async function DiasporaPage({ a, b, preview }: { a?: string; b?: string; 
 
 type Href = (e: Entry) => string;
 
-function Cta({ e, l, plans }: { e: Entry; l: Lang; plans: PlanSettings }) {
+/** Sezonul darurilor de Crăciun pentru cei de acasă: 1 decembrie – 7 ianuarie (ora României). */
+function giftSeason(now = new Date()): boolean {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Bucharest", month: "numeric", day: "numeric" }).formatToParts(now);
+  const n = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
+  const m = n("month"), d = n("day");
+  return m === 12 || (m === 1 && d <= 7);
+}
+
+function Cta({ e, l, locale, plans }: { e: Entry; l: Lang; locale: Locale; plans: PlanSettings }) {
   const u = UI[l], x = XUI[l];
   const src = diasporaSrc(e);
   const c = countryOfEntry(e);
@@ -139,6 +147,13 @@ function Cta({ e, l, plans }: { e: Entry; l: Lang; plans: PlanSettings }) {
         <Link className="btn primary" href={`/intrare?mod=cont-nou&src=${src}`}>{u.ctaButton}</Link>
         {x && <a className="btn" href={`https://wa.me/?text=${encodeURIComponent(x.whatsappText(share))}`} target="_blank" rel="noopener">{x.whatsapp}</a>}
       </p>
+      {/* Cadoul pentru părinții și bunicii din țară (Daniel, 01.12.2026: clicuri și vânzări din diaspora). */}
+      {x?.gift && giftSeason() && (
+        <p style={{ marginBottom: 0, marginTop: 12 }}>
+          <strong>{x.gift.title}</strong> {x.gift.text}{" "}
+          <Link href={`${localizedPath("/cadou-de-sarbatori", locale)}?src=${src}-cadou`}>{x.gift.link}<span aria-hidden="true"> →</span></Link>
+        </p>
+      )}
     </div>
   );
 }
