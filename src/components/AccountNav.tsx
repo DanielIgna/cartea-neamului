@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "use-intl";
-import { authClient } from "@/lib/auth-client";
 
 /**
  * Meniul contului (Daniel, 24.11.2026, direcția „Panou cald”): pe paginile contului, pe calculator, un meniu lateral închis la
@@ -31,7 +30,8 @@ export default function AccountNav({ name, image, unread = 0, replies = 0, admin
     && !(href === "/arbore" && !!profile && path === profile));
   const report = path?.startsWith("/problema") ? "/problema" : `/problema?de=${encodeURIComponent(path || "/")}`;
   const initials = name.replace(/\s*\(.*\)\s*$/, "").split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-  const signOut = async () => { await authClient.signOut(); router.push("/"); router.refresh(); };
+  // Clientul de conectare (cu zod) se încarcă doar la ieșire, ca să nu îngreuneze fiecare pagină.
+  const signOut = async () => { const { authClient } = await import("@/lib/auth-client"); await authClient.signOut(); router.push("/"); router.refresh(); };
   const item = (href: string, icon: ReactNode, label: string, badge = 0, match = href) => (
     <Link href={href} aria-current={on(match) ? "page" : undefined}>
       {icon}<span>{label}</span>{badge ? <span className="acc-n">{badge}</span> : null}
