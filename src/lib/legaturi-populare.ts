@@ -10,8 +10,10 @@ export const POPULAR_LINKS: { href: string; label: string }[] = [
   { href: "/unelte/rudenie/cumnat", label: "Cine e cumnatul" },
   { href: "/ghid/grade-de-rudenie", label: "Gradele de rudenie" },
   { href: "/ghid/transcrierea-actelor-din-strainatate", label: "Transcrierea actelor din străinătate" },
-  { href: "/diaspora/sasi-si-svabi", label: "Sași și șvabi" },
-  { href: "/diaspora/canada/toronto", label: "Românii din Toronto" },
+  // 01.12.2026: diaspora are acum rândul ei („Românii din:”); aici, termenii cu afișări și fără clicuri.
+  { href: "/glosar/prenume", label: "Ce este prenumele" },
+  { href: "/glosar/patronimic", label: "Patronimicul" },
+  { href: "/glosar/clacas", label: "Clăcașii" },
   { href: "/ghid/carte-cu-arborele-genealogic", label: "Cartea familiei" },
   { href: "/ghid/nasterea-lui-isus-in-evanghelii", label: "Povestea Nașterii" },
 ];

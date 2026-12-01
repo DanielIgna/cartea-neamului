@@ -1,6 +1,6 @@
 ---
 title: Clăcaș
-seo: Clăcaș: ce înseamnă, ce era claca și cum îl găsești în acte
+seo: Clăcaș (clăcași): ce înseamnă și ce era claca
 description: Clăcaș înseamnă țăranul care trăia pe moșia altuia și îi datora claca, zile de muncă pe an. Cum apare în catagrafii și ce a schimbat reforma din 1864.
 updated: 2026-11-25
 published: 2026-11-18
