@@ -3,7 +3,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "use-intl";
-import { authClient } from "@/lib/auth-client";
 import { Ico } from "@/components/AccountNav";
 
 /**
@@ -24,7 +23,8 @@ export default function UserMenu({ name, unread = 0, replies = 0, image, admin =
   const inTree = !!path && /^\/arbore(\/|$)/.test(path);
   const report = path?.startsWith("/problema") ? "/problema" : `/problema?de=${encodeURIComponent(path || "/")}`;
   const replyBadge = replies ? <span className="badge">{replies}</span> : null;
-  const signOut = async () => { await authClient.signOut(); router.push("/"); router.refresh(); };
+  // Clientul de conectare (cu zod) se încarcă doar la ieșire, ca să nu îngreuneze fiecare pagină.
+  const signOut = async () => { const { authClient } = await import("@/lib/auth-client"); await authClient.signOut(); router.push("/"); router.refresh(); };
   const avatar = (size: number) => image && broken !== image
     ? <img src={image} alt="" className="avatar" style={{ width: size, height: size }} referrerPolicy="no-referrer" onError={() => setBroken(image)} />
     : <span className="avatar avatar-empty" style={{ width: size, height: size, fontSize: size * 0.42 }} aria-hidden>{initials || "?"}</span>;
