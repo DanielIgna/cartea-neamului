@@ -245,7 +245,7 @@ export const fr: Catalog = {
     openInChrome: "Ouvrir dans Chrome",
     copyLink: "Copier le lien",
     linkCopied: "Lien copié. Collez-le dans Chrome ou Safari.",
-    iosOpenHint: "Sur iPhone : touchez ⋯ ou ↗ en haut et choisissez « Ouvrir dans le navigateur ».",
+    iosOpenHint: "Sur iPhone : touchez ⋯ ou ↗ en haut et choisissez « Ouvrir dans le navigateur ».",
     wrongPassword: "L’e-mail et le mot de passe ne correspondent pas.",
     exists: "Un compte existe déjà avec cet e-mail. Connectez-vous.",
     shortPassword: "Le mot de passe doit contenir au moins 8 caractères.",
