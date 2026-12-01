@@ -1,4 +1,5 @@
 import { sql, type SQL } from "drizzle-orm";
+import { eurSql } from "./moneda-locala";
 import type { Db } from "@/db";
 import { conversion } from "@/db/schema";
 import { clientIp } from "./securitate";
@@ -120,7 +121,7 @@ const empty = (): ConvCounts => ({ cta: 0, cont: 0, arbore: 0, "plata-start": 0,
 export async function conversionsBy(db: Db, r: Range, by: "source" | "landing" | "campaign" | "page" | "label" | "medium") {
   const col = sql.raw(`coalesce(${by}, '—')`);
   const list = await rows(db, sql`select ${col} as k, kind, count(*) as c,
-      coalesce(sum(amount) filter (where currency = 'ron'), 0) as ron, coalesce(sum(amount) filter (where currency = 'eur'), 0) as eur
+      coalesce(sum(amount) filter (where currency = 'ron'), 0) as ron, coalesce(round(sum(${sql.raw(eurSql("amount", "currency"))})), 0) as eur
     from conversion where day between ${r.from} and ${r.to} and kind <> 'imagine' group by 1, 2`);
   const out = new Map<string, ConvCounts>();
   for (const x of list) {

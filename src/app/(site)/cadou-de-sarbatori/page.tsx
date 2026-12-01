@@ -7,6 +7,22 @@ import { publicPageMetadata } from "@/lib/page-metadata";
 import { publicPlanSettings } from "@/lib/plan-cache";
 import { tierLimits, tierPrice, type PlanSettings } from "@/lib/plans";
 import { money } from "@/lib/plati";
+import { localizedPath, type Locale } from "@/i18n/locales";
+import { COUNTRIES, LANG_OF, LOCALES_OF, THEMES, pickLang, themePath, tx } from "@/lib/diaspora";
+
+/** Titlul legăturilor spre darul trimis din SUA, Canada, Marea Britanie și Elveția, în limba paginii (altfel în engleză). */
+const ABROAD: Record<string, string> = {
+  ro: "Trimiți darul din străinătate?", en: "Sending the gift from abroad?", fr: "Vous offrez depuis l'étranger ?",
+  de: "Sie schenken aus dem Ausland?", it: "Regali dall'estero?", es: "¿Regalas desde el extranjero?",
+};
+/** Paginile darului pe țări, cu adresa în limba omului (sau în cea în care sunt scrise). */
+function abroadLinks(locale: Locale) {
+  return THEMES.filter((t) => t.gift).map((t) => {
+    const { lang, native } = pickLang(t.langs, locale);
+    const c = COUNTRIES.find((x) => x.slug === t.gift!.country);
+    return { key: t.slug, flag: c?.flag ?? "", name: tx(t.name, lang), href: localizedPath(themePath(t), native ? locale : LOCALES_OF[lang][0]) };
+  });
+}
 
 export const dynamic = "force-dynamic";
 
@@ -50,7 +66,7 @@ export default async function GiftSeasonPage() {
   const tierLabel = (x: "familie" | "premium") => money(locale === "ro" ? tierPrice(x, true, s).lei : tierPrice(x, true, s).eur, locale).label;
   const note = t("ctaNote", { familie: tierLabel("familie"), premium: tierLabel("premium") });
   return (
-    <section className="stack gift-season" style={{ maxWidth: 860, margin: "0 auto" }}>
+    <section data-preturi className="stack gift-season" style={{ maxWidth: 860, margin: "0 auto" }}>
       <JsonLd data={giftJsonLd({ title, description, home: t("home"), crumb: t("label"), faq, lang: locale })} />
       <nav aria-label="breadcrumb" className="crumbs"><Link href="/">{t("home")}</Link> <span aria-hidden="true">›</span> <span aria-current="page">{t("label")}</span></nav>
       {/* Sus, dintr-o privire (19.11.2026: pagina pierdea pe toți cei care intrau): cum arată darul, prețul, butonul și ce urmează. */}
@@ -91,6 +107,11 @@ export default async function GiftSeasonPage() {
         </ol>
         <GiftCta on={s.on} cta={t("cta")} note={null} soon={null} soonLink={t("soonLink")} />
       </div>
+      {/* Darul trimis din SUA, Canada, Marea Britanie și Elveția, cu prețul în moneda țării (Daniel, 01.12.2026). */}
+      <nav className="card" aria-label={ABROAD[LANG_OF[locale] ?? "en"] ?? ABROAD.en}>
+        <h2 style={{ marginTop: 0 }}>{ABROAD[LANG_OF[locale] ?? "en"] ?? ABROAD.en}</h2>
+        <ul>{abroadLinks(locale).map((x) => <li key={x.key}><span aria-hidden="true">{x.flag} </span><Link href={x.href}>{x.name}</Link></li>)}</ul>
+      </nav>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{t("faqTitle")}</h2>
         {faq.map((f) => <details key={f.q} className="gift-faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}

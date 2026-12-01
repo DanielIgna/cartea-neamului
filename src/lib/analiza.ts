@@ -1,4 +1,5 @@
 import { SALES, SALE_KIND, testPaymentSql } from "./plati-test";
+import { eurOf } from "./moneda-locala";
 import { sql, type SQL } from "drizzle-orm";
 import { realAccountSql } from "./conturi-test";
 import type { Db } from "@/db";
@@ -195,7 +196,7 @@ export async function business(db: Db, r: Range) {
     tests: pay.filter((x) => isTrue(x.test)).reduce((a, x) => a + n(x.c), 0),
     byKind: [...kinds].map(([kind, count]) => ({ kind, label: SALE_KIND[kind] ?? kind, count })),
     lei: real.filter((x) => x.currency === "ron").reduce((a, x) => a + n(x.s) / 100, 0),
-    eur: real.filter((x) => x.currency === "eur").reduce((a, x) => a + n(x.s) / 100, 0),
+    eur: real.reduce((a, x) => a + eurOf(n(x.s), String(x.currency)) / 100, 0),
   };
 }
 

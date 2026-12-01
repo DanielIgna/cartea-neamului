@@ -7,6 +7,7 @@
  * - prin codul unei clase din Admin → Școli, dacă școala e legată de organizație pe fișa ei.
  * Plățile conturilor aduse se trec ca activitate „plată” pe organizație; prima o trece în „client”. Conturile de test nu contează.
  */
+import { eurSql } from "./moneda-locala";
 import { randomInt } from "node:crypto";
 import { eq, sql, type SQL } from "drizzle-orm";
 import type { Db } from "@/db";
@@ -188,7 +189,7 @@ export async function moneyByOrg(db: Db, orgId?: string): Promise<Map<string, Or
   const r = await rows<Row>(db, sql`
     select a.organization_id as org, count(distinct a.user_id) as accounts,
       count(distinct p.user_id) filter (where p.amount > 0) as paid_accounts,
-      coalesce(sum(p.amount) filter (where p.currency = 'ron'), 0) as ron, coalesce(sum(p.amount) filter (where p.currency = 'eur'), 0) as eur,
+      coalesce(sum(p.amount) filter (where p.currency = 'ron'), 0) as ron, coalesce(round(sum(${sql.raw(eurSql("p.amount", "p.currency"))})), 0) as eur,
       min(p.created_at) filter (where p.amount > 0) as first_paid
     from crm_org_accounts a join "user" u on u.id = a.user_id left join payment p on p.user_id = a.user_id
     where ${realAccountSql("u")} ${orgId ? sql`and a.organization_id = ${orgId}` : sql``}

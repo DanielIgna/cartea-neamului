@@ -72,6 +72,10 @@ export type Theme = {
   related: string[];
   /** Ghidurile din /ghid legate de temă (slug). */
   guides?: string[];
+  /** Pagina darului de Crăciun trimis din țara cu acest slug (src/lib/diaspora/teme-cadou.ts): prețul în moneda țării. */
+  gift?: { country: string };
+  /** Întrebările frecvente ale paginii (se văd și intră în FAQPage). */
+  faq?: Partial<Record<Lang, Faq[]>>;
 };
 
 /** O misiune a României: ambasadă, secția ei consulară, consulat general sau consulat (doar din surse oficiale). */

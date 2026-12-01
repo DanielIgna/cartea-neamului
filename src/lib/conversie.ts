@@ -16,6 +16,7 @@
  * După zilele gratuite nu se șterge nimic: arborele se vede, doar adăugarea, schimbarea, invitațiile și descărcarea lui se
  * deschid din nou cu un plan (src/lib/plans.ts, src/lib/plata.ts).
  */
+import { eurSql } from "./moneda-locala";
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { and, desc, eq, isNull, sql, type SQL } from "drizzle-orm";
 import { realAccountSql } from "./conturi-test";
@@ -293,11 +294,11 @@ export async function conversionStats(db: Db, range: { from: string; to: string 
       count(*) filter (where exists (select 1 from conversion_mail m where m.user_id = c.id)) as mailed
     from c`).catch(() => [{} as Row]);
   const perStep = await rows(db, sql`select step, count(*) as sent, count(opened_at) as opened, count(clicked_at) as clicked, count(paid_at) as paid,
-      coalesce(sum(amount) filter (where currency = 'ron'), 0) as ron, coalesce(sum(amount) filter (where currency = 'eur'), 0) as eur
+      coalesce(sum(amount) filter (where currency = 'ron'), 0) as ron, coalesce(round(sum(${sql.raw(eurSql("amount", "currency"))})), 0) as eur
     from conversion_mail where sent_at::date between ${range.from}::date and ${range.to}::date group by step`).catch(() => []);
   const [offers] = await rows(db, sql`select count(*) as made, count(used_at) as used,
       count(*) filter (where used_at is null and expires_at < now()) as expired,
-      coalesce(sum(amount) filter (where currency = 'ron'), 0) as ron, coalesce(sum(amount) filter (where currency = 'eur'), 0) as eur
+      coalesce(sum(amount) filter (where currency = 'ron'), 0) as ron, coalesce(round(sum(${sql.raw(eurSql("amount", "currency"))})), 0) as eur
     from conversion_offer where created_at::date between ${range.from}::date and ${range.to}::date`).catch(() => [{} as Row]);
   const [optOuts] = await rows(db, sql`select count(*) as c from (select distinct on (user_id) granted from consent where purpose = 'conversie' order by user_id, created_at desc) x where not granted`)
     .catch(() => [{} as Row]);

@@ -24,6 +24,7 @@ import SignInLink from "@/components/SignInLink";
 import SiteFooter from "@/components/SiteFooter";
 import VisitBeacon from "@/components/VisitBeacon";
 import SourceTracker from "@/components/SourceTracker";
+import PreturiLocale from "@/components/PreturiLocale";
 import IntlClient from "@/i18n/IntlClient";
 import { clientMessages } from "@/i18n/messages";
 import { getAppName, getMessages, getT } from "@/i18n/server";
@@ -72,6 +73,7 @@ export default async function PublicLayout({ children, params }: { children: Rea
             <main id="continut">{children}</main>
             <VisitBeacon />
             <SourceTracker />
+            <PreturiLocale />
             <SiteFooter signedIn={false} />
           </div>
         </IntlClient>

@@ -52,6 +52,7 @@ import IntlClient from "@/i18n/IntlClient";
 import SiteFooter from "@/components/SiteFooter";
 import VisitBeacon from "@/components/VisitBeacon";
 import SourceTracker from "@/components/SourceTracker";
+import PreturiLocale from "@/components/PreturiLocale";
 import { clientMessages } from "@/i18n/messages";
 import { getLocaleInfo, getMessages, getT, suggestedLocale } from "@/i18n/server";
 
@@ -131,6 +132,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {me && usage?.granted && <UsageBeat userId={me.id} />}
             <VisitBeacon />
             <SourceTracker />
+            <PreturiLocale />
             <SiteFooter signedIn={!!me} />
           </div>
         </IntlClient>

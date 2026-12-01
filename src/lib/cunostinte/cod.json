@@ -345,6 +345,7 @@
   "src/app/api/magazin/descarca/[token]/route.ts",
   "src/app/api/magazin/retrimite/route.ts",
   "src/app/api/magazin/start/route.ts",
+  "src/app/api/moneda/route.ts",
   "src/app/api/parteneri/[partner]/export/route.ts",
   "src/app/api/parteneri/dezabonare/route.ts",
   "src/app/api/ping/route.ts",
@@ -486,6 +487,7 @@
   "src/components/PersonTools.tsx",
   "src/components/PhotoPick.tsx",
   "src/components/PozeMari.tsx",
+  "src/components/PreturiLocale.tsx",
   "src/components/PrintButton.tsx",
   "src/components/ProblemForm.tsx",
   "src/components/Produse.tsx",
@@ -1011,6 +1013,7 @@
   "src/lib/diaspora/extins-ucraina.ts",
   "src/lib/diaspora/extins-vecini.ts",
   "src/lib/diaspora/extins.ts",
+  "src/lib/diaspora/faq-auto.ts",
   "src/lib/diaspora/index.ts",
   "src/lib/diaspora/istorie-locala.ts",
   "src/lib/diaspora/limbi-generat.ts",
@@ -1030,6 +1033,7 @@
   "src/lib/diaspora/orase-mai-mult.ts",
   "src/lib/diaspora/orase.ts",
   "src/lib/diaspora/tari.ts",
+  "src/lib/diaspora/teme-cadou.ts",
   "src/lib/diaspora/teme.ts",
   "src/lib/diaspora/tipuri.ts",
   "src/lib/diaspora/ui.ts",
@@ -1046,6 +1050,7 @@
   "src/lib/fan-geometry.ts",
   "src/lib/file-type.ts",
   "src/lib/firul-vremii.ts",
+  "src/lib/fonturi.ts",
   "src/lib/gedcom-db.ts",
   "src/lib/gedcom.ts",
   "src/lib/genealogie-orase.ts",
@@ -1090,6 +1095,7 @@
   "src/lib/map-data.ts",
   "src/lib/merge.ts",
   "src/lib/mesaje-activitate.ts",
+  "src/lib/moneda-locala.ts",
   "src/lib/motor-seo/calitate.ts",
   "src/lib/motor-seo/motor.ts",
   "src/lib/motor-seo/wikipedia.ts",
@@ -1714,6 +1720,10 @@
   },
   {
    "path": "/api/magazin/start",
+   "kind": "api"
+  },
+  {
+   "path": "/api/moneda",
    "kind": "api"
   },
   {

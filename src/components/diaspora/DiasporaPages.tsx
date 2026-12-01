@@ -19,8 +19,9 @@ import { autoFaq } from "@/lib/diaspora/faq-auto";
 import { EXTRA, VERIFIED_ON } from "@/lib/diaspora/extins";
 import { unstable_cache } from "next/cache";
 import { db } from "@/db";
-import { DEFAULT_SETTINGS, PLANS_TAG, planSettings, yearPrice, type PlanSettings } from "@/lib/plans";
-import { money, type Currency } from "@/lib/plati";
+import { DEFAULT_SETTINGS, PLANS_TAG, planSettings, tierPrice, yearPrice, type PlanSettings } from "@/lib/plans";
+import { giftThemeOf } from "@/lib/diaspora/teme-cadou";
+import { COUNTRY_CURRENCY, money } from "@/lib/plati";
 import { getEntry as getGuide } from "@/lib/continut/colectii";
 
 /** Paginile /diaspora, /diaspora/<țară sau temă> și /diaspora/<statele-unite|canada>/<stat, provincie sau oraș>. */
@@ -38,8 +39,6 @@ const entryOf = (path: string) => entries().find((e) => e.path === path) ?? draf
 
 /** Prețurile din Admin → Manager control: în cache 10 minute, golit la salvare (ca pe prima pagină). */
 const cachedPlans = unstable_cache(() => planSettings(db), ["plan-settings"], { tags: [PLANS_TAG], revalidate: 600 });
-/** Moneda țării, pentru echivalentul aproximativ al prețului (plata rămâne cum e setată în Admin). */
-const LOCAL_CURRENCY: Record<string, Currency> = { US: "usd", CA: "cad", GB: "gbp", IL: "ils" };
 
 /** Eticheta de sursă a paginii (?src=diaspora-<țară sau oraș>), ca să se vadă în Admin de unde vin conturile. */
 export function diasporaSrc(e: Entry): string {
@@ -79,6 +78,8 @@ export async function DiasporaPage({ a, b, preview }: { a?: string; b?: string; 
   if (e.kind === "region") crumbs.push({ name: tx(e.country.name, lang), path: href(entryOf(countryPath(e.country))) });
   if (e.kind !== "hub") crumbs.push({ name: nameOf(e, lang), path: href(e) });
 
+  const plans = await cachedPlans().catch(() => DEFAULT_SETTINGS);
+  const themeFaq = e.kind === "theme" ? e.theme.faq?.[lang] ?? [] : [];
   const otherLangs = Object.entries(alternatesFor(e.path, e.langs)).filter(([k]) => k !== "x-default" && k !== locale && !(k in REGIONAL_HREFLANG));
   return (
     <section className="stack content-page diaspora-page" lang={lang} dir={isRtl(lang) ? "rtl" : "ltr"}>
@@ -89,6 +90,12 @@ export async function DiasporaPage({ a, b, preview }: { a?: string; b?: string; 
         <JsonLd data={{
           "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang,
           mainEntity: faqOf(e.country, lang).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        }} />
+      )}
+      {themeFaq.length > 0 && (
+        <JsonLd data={{
+          "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang,
+          mainEntity: themeFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
         }} />
       )}
       <JsonLd data={{
@@ -103,9 +110,9 @@ export async function DiasporaPage({ a, b, preview }: { a?: string; b?: string; 
       {e.kind === "hub" && <Hub l={lang} href={href} />}
       {e.kind === "country" && <CountryBody c={e.country} l={lang} href={href} />}
       {e.kind === "region" && <RegionBody r={e.region} c={e.country} l={lang} href={href} />}
-      {e.kind === "theme" && <ThemeBody t={e.theme} l={lang} href={href} />}
+      {e.kind === "theme" && <ThemeBody t={e.theme} l={lang} href={href} locale={locale} plans={plans} />}
       {e.kind !== "hub" && <Steps l={lang} />}
-      <Cta e={e} l={lang} locale={locale} plans={await cachedPlans().catch(() => DEFAULT_SETTINGS)} />
+      <Cta e={e} l={lang} locale={locale} plans={plans} href={href} />
       {otherLangs.length > 0 && (
         <p className="muted" style={{ fontSize: 14 }}>
           {u.otherLangs}: {otherLangs.map(([loc, p], i) => <span key={loc}>{i > 0 && " · "}<Link href={p} hrefLang={loc} lang={loc}>{LANGUAGE_NAMES[loc as Locale] ?? loc}</Link></span>)}
@@ -125,7 +132,7 @@ function giftSeason(now = new Date()): boolean {
   return m === 12 || (m === 1 && d <= 7);
 }
 
-function Cta({ e, l, locale, plans }: { e: Entry; l: Lang; locale: Locale; plans: PlanSettings }) {
+function Cta({ e, l, locale, plans, href }: { e: Entry; l: Lang; locale: Locale; plans: PlanSettings; href: Href }) {
   const u = UI[l], x = XUI[l];
   const src = diasporaSrc(e);
   const c = countryOfEntry(e);
@@ -134,12 +141,15 @@ function Cta({ e, l, locale, plans }: { e: Entry; l: Lang; locale: Locale; plans
   if (x && plans.on) {
     const p = yearPrice(true, plans);
     const lei = money(p.lei, "ro").label;
-    const cur = c ? LOCAL_CURRENCY[c.code] ?? "eur" : null;
+    const cur = c ? COUNTRY_CURRENCY[c.code] ?? "eur" : null;
     price = x.price(lei, cur ? money(p.eur, "en-GB", cur, plans).label : null);
   }
   const share = `${SITE_URL}/?src=${src}-wa`;
+  // Din SUA, Canada, Marea Britanie și Elveția, darul duce la pagina lui, cu prețul în moneda țării (01.12.2026).
+  const own = c ? giftThemeOf(c.slug) : null;
+  const giftHref = own && e.kind !== "theme" ? href(entryOf(themePath(own))) : localizedPath("/cadou-de-sarbatori", locale);
   return (
-    <div className="card cta-card">
+    <div className="card cta-card" data-preturi>
       <h2 style={{ marginTop: 0 }}>{u.ctaTitle}</h2>
       <p>{u.ctaText}</p>
       {price && <p className="muted">{price}</p>}
@@ -151,7 +161,7 @@ function Cta({ e, l, locale, plans }: { e: Entry; l: Lang; locale: Locale; plans
       {x?.gift && giftSeason() && (
         <p style={{ marginBottom: 0, marginTop: 12 }}>
           <strong>{x.gift.title}</strong> {x.gift.text}{" "}
-          <Link href={`${localizedPath("/cadou-de-sarbatori", locale)}?src=${src}-cadou`}>{x.gift.link}<span aria-hidden="true"> →</span></Link>
+          <Link href={`${giftHref}?src=${src}-cadou`}>{x.gift.link}<span aria-hidden="true"> →</span></Link>
         </p>
       )}
     </div>
@@ -422,9 +432,75 @@ function RegionBody({ r, c, l, href }: { r: Region; c: Country; l: Lang; href: H
   );
 }
 
-function ThemeBody({ t, l, href }: { t: Theme; l: Lang; href: Href }) {
+/** Textele scurte ale paginilor de dar (doar limbile în care sunt scrise: ro, en, fr, de). */
+const GIFT_UI: Partial<Record<Lang, { line: (local: string, lei: string) => string; cta: string; how: string; faq: string; more: string }>> = {
+  ro: { line: (local, lei) => `Un an Basic dăruit: ${lei} (cam ${local}), plătit o singură dată, fără reînnoire.`, cta: "Dăruiește acum", how: "Cum merge darul, pas cu pas", faq: "Întrebări frecvente", more: "Darul trimis din alte țări" },
+  en: { line: (local) => `One gifted Basic year: ${local}, paid once, nothing renews.`, cta: "Give it now", how: "How the gift works, step by step", faq: "Frequently asked questions", more: "The gift from other countries" },
+  fr: { line: (local) => `Une année Basic offerte : ${local}, payée une seule fois, sans renouvellement.`, cta: "Offrir maintenant", how: "Comment fonctionne le cadeau, étape par étape", faq: "Questions fréquentes", more: "Le cadeau depuis d'autres pays" },
+  de: { line: (local) => `Ein geschenktes Basic-Jahr: ${local}, einmal bezahlt, ohne Verlängerung.`, cta: "Jetzt schenken", how: "So funktioniert das Geschenk, Schritt für Schritt", faq: "Häufige Fragen", more: "Das Geschenk aus anderen Ländern" },
+};
+
+/** Sus, pe pagina darului: prețul anului Basic în moneda țării (și în lei, pe română) și butonul spre dar. */
+function GiftHero({ t, l, locale, plans }: { t: Theme; l: Lang; locale: Locale; plans: PlanSettings }) {
+  const g = GIFT_UI[l] ?? GIFT_UI.en!;
+  const c = COUNTRIES.find((x) => x.slug === t.gift!.country);
+  const cur = c ? COUNTRY_CURRENCY[c.code] : undefined;
+  const p = tierPrice("basic", true, plans);
+  const local = money(p.eur, l === "ro" ? "en-GB" : LOCALES_OF[l][0], cur ?? "eur", { ...plans, localCurrency: true }).label;
+  const src = `diaspora-${t.slug}`;
+  return (
+    <div className="card cta-card">
+      {plans.on && <p style={{ marginTop: 0 }}><strong>{g.line(local, money(p.lei, "ro").label)}</strong></p>}
+      <p style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 0 }}>
+        {plans.on && <Link className="btn primary" href={`/plata?dar=basic&src=${src}`}>{g.cta}</Link>}
+        <Link className="btn" href={`${localizedPath("/cadou-de-sarbatori", locale)}?src=${src}`}>{g.how}</Link>
+      </p>
+    </div>
+  );
+}
+
+function ThemeBody({ t, l, href, locale, plans }: { t: Theme; l: Lang; href: Href; locale: Locale; plans: PlanSettings }) {
   const u = UI[l];
   const body = t.body[l] ?? t.body.en ?? [];
+  const faq = t.faq?.[l] ?? [];
+  if (t.gift) {
+    const g = GIFT_UI[l] ?? GIFT_UI.en!;
+    const c = COUNTRIES.find((x) => x.slug === t.gift!.country);
+    const others = THEMES.filter((x) => x.gift && x !== t);
+    return (
+      <>
+        <div className="card">
+          <h1 style={{ marginTop: 0 }}>{c?.flag} {tx(t.name, l)}</h1>
+          <p style={{ marginBottom: 0 }}>{tx(t.description, l)}</p>
+        </div>
+        <GiftHero t={t} l={l} locale={locale} plans={plans} />
+        {body.map((s) => (
+          <div className="card" key={s.h}>
+            <h2 style={{ marginTop: 0 }}>{s.h}</h2>
+            {s.p.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
+          </div>
+        ))}
+        {faq.length > 0 && (
+          <div className="card">
+            <h2 style={{ marginTop: 0 }}>{g.faq}</h2>
+            {faq.map((f) => <details key={f.q}><summary><strong>{f.q}</strong></summary><p>{f.a}</p></details>)}
+          </div>
+        )}
+        <GiftHero t={t} l={l} locale={locale} plans={plans} />
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}>{u.related}</h2>
+          <ul className="hub-list">
+            {c && <li><Link href={href(entryOf(countryPath(c)))}>{c.flag} {tx(c.name, l)}</Link></li>}
+            <li><Link href={localizedPath("/cadou-de-sarbatori", locale)}>{g.how}</Link></li>
+          </ul>
+          <h3>{g.more}</h3>
+          <ul className="hub-list">
+            {others.map((x) => <li key={x.slug}><Link href={href(entryOf(themePath(x)))}>{tx(x.name, l)}</Link></li>)}
+          </ul>
+        </div>
+      </>
+    );
+  }
   return (
     <>
       <div className="card">
@@ -443,7 +519,7 @@ function ThemeBody({ t, l, href }: { t: Theme; l: Lang; href: Href }) {
         <h2 style={{ marginTop: 0 }}>{u.related}</h2>
         <ul className="hub-list">
           {t.related.map((slug) => COUNTRIES.find((c) => c.slug === slug)).filter(Boolean).map((c) => <li key={c!.slug}><Link href={href(entryOf(countryPath(c!)))}>{c!.flag} {tx(c!.name, l)}</Link></li>)}
-          {THEMES.filter((x) => x !== t).map((x) => <li key={x.slug}><Link href={href(entryOf(themePath(x)))}>{tx(x.name, l)}</Link></li>)}
+          {THEMES.filter((x) => x !== t && !x.gift).map((x) => <li key={x.slug}><Link href={href(entryOf(themePath(x)))}>{tx(x.name, l)}</Link></li>)}
         </ul>
       </div>
     </>

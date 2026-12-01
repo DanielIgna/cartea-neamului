@@ -89,11 +89,13 @@ export const PlanSettings = z.object({
   keepBookLei: num(0, 5000, ""),
   keepBookEur: num(0, 1000, ""),
   // Prețurile în moneda locală (Daniel, 2026-11-14): oprit = euro pentru toți cei care nu folosesc româna. Pornit = dolari
-  // (SUA), dolari canadieni, lire (Marea Britanie), șecheli (Israel), socotiți din euro cu aceste cursuri, rotunjiți în sus.
+  // (SUA), dolari canadieni, lire (Marea Britanie), franci (Elveția, din 01.12.2026), șecheli (Israel), socotiți din euro cu
+  // aceste cursuri, rotunjiți în sus.
   localCurrency: flag,
   rateUsd: num(0.1, 100, ""),
   rateCad: num(0.1, 100, ""),
   rateGbp: num(0.1, 100, ""),
+  rateChf: num(0.1, 100, ""),
   rateIls: num(0.1, 100, ""),
   // Abonamentele (Daniel, 25.11.2026): planul se reînnoiește singur, lunar, trimestrial sau anual, până omul oprește reînnoirea
   // dintr-un clic. Anul e cel mai ieftin (20% sub lunar, Daniel 25.11.2026). 0 = perioada nu se oferă la acel plan (Basic: doar anual, fiindcă
@@ -122,7 +124,8 @@ export const DEFAULT_SETTINGS: PlanSettings = {
   premiumPersons: 0, premiumPhotos: 3000, premiumAudio: 250, premiumDocs: 500, premiumWriters: 20, premiumTrees: 5, premiumBook: "separat", premiumPrint: 0,
   bundleLei: 99, bundleEur: 20, printFromLei: 0, printFromEur: 0, referralDays: 30, reminderDays: 14,
   keepLei: 25, keepEur: 5, keepBookLei: 59, keepBookEur: 12,
-  localCurrency: false, rateUsd: 1.1, rateCad: 1.55, rateGbp: 0.86, rateIls: 4,
+  // Cursurile BCE din 17.11.2026 (USD 1,0989, CAD 1,5704, GBP 0,8331, CHF 0,9233), puțin în sus pentru comisionul de schimb.
+  localCurrency: true, rateUsd: 1.1, rateCad: 1.58, rateGbp: 0.86, rateChf: 0.94, rateIls: 4,
   subs: true,
   basicMonthLei: 0, basicMonthEur: 0, basicQuarterLei: 0, basicQuarterEur: 0,
   familieMonthLei: 15.49, familieMonthEur: 3.12, familieQuarterLei: 41.99, familieQuarterEur: 8.49,
@@ -175,6 +178,26 @@ export async function startSalesOnce(db: Pick<Db, "insert" | "select">, now = ne
   const value: PlanSettings = { ...before, on: true, startedAt: before.on && before.startedAt ? before.startedAt : now.toISOString() };
   await db.insert(appSetting).values({ key: KEY, value, updatedAt: now }).onConflictDoUpdate({ target: appSetting.key, set: { value, updatedAt: now } });
   await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString() }, updatedAt: now }).onConflictDoNothing();
+  return "pornit";
+}
+
+/**
+ * Prețurile în moneda locală pornite (Daniel, 01.12.2026: „pornește lucrul”, pentru SUA, Canada, Marea Britanie și Elveția):
+ * o singură dată, la publicare. Cursul francului vine din valorile de pornire; cursul dolarului canadian, dacă era încă cel
+ * vechi (1,55), se aduce la 1,58. O oprire ulterioară din Admin rămâne oprire.
+ */
+export async function localCurrencyOnce(db: Pick<Db, "insert" | "select">, now = new Date()): Promise<"pornit" | "deja"> {
+  const MARK = "moneda_locala_2026_12_01";
+  const [seen] = await db.select({ key: appSetting.key }).from(appSetting).where(eq(appSetting.key, MARK));
+  if (seen) return "deja";
+  const [row] = await db.select({ value: appSetting.value }).from(appSetting).where(eq(appSetting.key, KEY));
+  if (row) {
+    const before = await planSettings(db);
+    const value: PlanSettings = { ...before, localCurrency: true, rateCad: before.rateCad === 1.55 ? 1.58 : before.rateCad };
+    await db.insert(appSetting).values({ key: KEY, value, updatedAt: now }).onConflictDoUpdate({ target: appSetting.key, set: { value, updatedAt: now } });
+  }
+  await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString() }, updatedAt: now }).onConflictDoNothing();
+  try { revalidateTag(PLANS_TAG); } catch { /* în afara unei cereri Next nu e cache de golit */ }
   return "pornit";
 }
 

@@ -9,6 +9,7 @@
  *   plăți, venituri pe sursă) și Admin → Linkuri cu sursă (generatorul, cu click-uri și conturi pe fiecare link).
  * Fluxul de plată (Stripe) nu e atins: veniturile se citesc doar din tabelul `payment`.
  */
+import { eurSql } from "./moneda-locala";
 import { desc, eq, sql, type SQL } from "drizzle-orm";
 import { realAccountSql } from "./conturi-test";
 import type { Db } from "@/db";
@@ -126,7 +127,7 @@ export async function sourcesReport(db: Db, r: Range): Promise<SourceStat[]> {
         count(*) filter (where exists (select 1 from tree t where t.owner_id = u.id) or exists (select 1 from tree_member m where m.user_id = u.id)) as trees,
         count(*) filter (where exists (select 1 from payment p where p.user_id = u.id)) as paid,
         coalesce(sum((select sum(p.amount) from payment p where p.user_id = u.id and p.currency = 'ron')), 0) as ron,
-        coalesce(sum((select sum(p.amount) from payment p where p.user_id = u.id and p.currency = 'eur')), 0) as eur
+        coalesce(round(sum((select sum(${sql.raw(eurSql("p.amount", "p.currency"))}) from payment p where p.user_id = u.id))), 0) as eur
       from u group by k`),
   ]);
   const map = new Map<string, SourceStat>();
