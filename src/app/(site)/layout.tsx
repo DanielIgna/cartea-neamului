@@ -13,6 +13,7 @@ import "@fontsource/frank-ruhl-libre/hebrew-700.css";
 import "@fontsource/assistant/hebrew-400.css";
 import "@fontsource/assistant/hebrew-500.css";
 import "@fontsource/assistant/hebrew-700.css";
+import { preloadCriticalFonts } from "@/lib/fonturi";
 import "../globals.css";
 import { currentUser } from "@/lib/access";
 import UserMenu from "@/components/UserMenu";
@@ -58,6 +59,7 @@ import { getLocaleInfo, getMessages, getT, suggestedLocale } from "@/i18n/server
 export { rootMetadata as generateMetadata, viewport } from "@/lib/root-metadata";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  preloadCriticalFonts();
   const me = await currentUser();
   // Pe „Mesaje”: mesajele necitite plus cererile care îmi așteaptă răspunsul („Din aceleași locuri” și intrări în arbore).
   // Totul deodată, nu pe rând: fiecare întrebare la baza de date costă un drum dus-întors.

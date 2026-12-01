@@ -96,7 +96,11 @@ const config: NextConfig = {
   },
   async headers() {
     // Fișa „Arborele meu” (/widget/arbore/…) e făcută să stea pe alte site-uri: își pune singură regulile (fără scripturi).
-    return [{ source: "/:path((?!widget/arbore/).*)", headers: securityHeaders }];
+    return [
+      { source: "/:path((?!widget/arbore/).*)", headers: securityHeaders },
+      // Fonturile din public/fonts (src/lib/fonturi.ts) nu se schimbă niciodată sub același nume: păstrate un an în browser.
+      { source: "/fonts/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
   },
 };
 export default config;
