@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { LOCALES, localizedPath, withRegionalHreflang, type Locale } from "@/i18n/locales";
+import { LOCALES, canonicalEnglishPath, localizedPath, withRegionalHreflang, type Locale } from "@/i18n/locales";
 import { staticLocaleNow } from "@/i18n/static-locale";
 import { TRANSLATED_PAGES, pageLocales } from "@/lib/public-pages";
 import { SITE_URL } from "@/lib/site-url";
 import { pageCardUrl } from "@/lib/seo/organizatie";
 
 /** Adresa canonică a unei pagini publice, cu domeniul principal (fără www): `/` → https://carteaneamului.ro/. */
-export const canonicalUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : path}`;
+export const canonicalUrl = (path: string) => `${SITE_URL}${path === "/" ? "/" : canonicalEnglishPath(path)}`;
 
 /**
  * Titlul, descrierea, adresa canonică și previzualizarea linkului (Open Graph și Twitter) pentru o pagină publică, toate

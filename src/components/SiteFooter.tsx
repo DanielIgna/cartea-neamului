@@ -3,7 +3,7 @@ import { getT, getAppName, getLocale } from "@/i18n/server";
 import { operator } from "@/lib/legal";
 import { FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/contact";
 import { GIFT_PATH, giftSeason } from "@/lib/cadou-sarbatori";
-import { POPULAR_LINKS } from "@/lib/legaturi-populare";
+import { DIASPORA_FOOTER, POPULAR_LINKS } from "@/lib/legaturi-populare";
 import { SHOP_PATH, shopText } from "@/lib/invitatii-nunta";
 import { localizedPath } from "@/i18n/locales";
 import { DESIGN_PATH } from "@/components/DesignBy";
@@ -21,6 +21,14 @@ export default async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       {ro && (
         <nav className="foot-popular" aria-label="Citite des">
           <b>Citite des:</b> {POPULAR_LINKS.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}
+        </nav>
+      )}
+      {/* Românii din străinătate (01.12.2026): legături spre țările cu cele mai mari comunități, pe toate paginile. */}
+      {(ro || locale === "en-GB" || locale === "en-US") && (
+        <nav className="foot-popular" aria-label={ro ? "Românii din străinătate" : "Romanians abroad"}>
+          <b>{ro ? "Românii din:" : "Romanians in:"}</b> {DIASPORA_FOOTER.map((c) => (
+            <Link key={c.slug} href={ro ? `/diaspora/${c.slug}` : `/en/diaspora/${c.slug}`}>{ro ? c.ro : c.en}</Link>
+          ))}
         </nav>
       )}
       <span>© {new Date().getFullYear()} {appName}</span>

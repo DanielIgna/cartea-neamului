@@ -116,9 +116,25 @@ export const REGIONAL_HREFLANG: Record<string, Locale> = {
 /** Adaugă etichetele regionale la o listă hreflang → adresă, doar unde există limba de bază (fără ea nu adaugă nimic). */
 export function withRegionalHreflang<T>(langs: Record<string, T>): Record<string, T> {
   const out: Record<string, T> = { ...langs };
-  for (const [tag, base] of Object.entries(REGIONAL_HREFLANG)) if (base in langs && !(tag in out)) out[tag] = langs[base];
+  // O singură engleză pentru Google (01.12.2026): /en și /en-us au același text, iar Search Console le-a raportat ca dubluri
+  // („Google a ales altă pagină canonică”). Adresa /en e cea canonică pentru toți vorbitorii de engleză (hreflang „en”);
+  // /en-us rămâne pentru cine o alege din meniu, cu canonica spre /en (vezi canonicalUrl).
+  if ("en-GB" in out || "en-US" in out) {
+    const en = (out["en-GB"] ?? out["en-US"]) as T;
+    delete out["en-GB"]; delete out["en-US"];
+    out.en = en;
+  }
+  for (const [tag, base] of Object.entries(REGIONAL_HREFLANG)) {
+    if (base === "en-GB" || base === "en-US") continue;
+    if (base in langs && !(tag in out)) out[tag] = langs[base];
+  }
   return out;
 }
+
+/** /en-us/… → /en/… (aceeași pagină în engleză; adresa canonică e cea fără „-us”). Restul adreselor rămân la fel. */
+export const canonicalEnglishPath = (path: string) => path.replace(/^\/en-us(?=\/|$)/, "/en");
+/** Adresa e varianta americană (/en-us), care nu intră separat în sitemap și în Google. */
+export const isUsEnglishPath = (path: string) => /^\/en-us(\/|$)/.test(path);
 
 /** Steagul de lângă numele limbii (în selectorul din antet și în întrebarea despre limbă). */
 export const LANGUAGE_FLAGS: Record<Locale, string> = {

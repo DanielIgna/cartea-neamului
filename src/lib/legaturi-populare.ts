@@ -15,3 +15,23 @@ export const POPULAR_LINKS: { href: string; label: string }[] = [
   { href: "/ghid/carte-cu-arborele-genealogic", label: "Cartea familiei" },
   { href: "/ghid/nasterea-lui-isus-in-evanghelii", label: "Povestea Nașterii" },
 ];
+
+/**
+ * Țările cu cei mai mulți români (01.12.2026), legate din subsolul fiecărei pagini în română și engleză: paginile de diaspora
+ * primeau puține legături interne, iar Google le lăsa „descoperite, neindexate”. Câte o legătură de pe toate paginile site-ului
+ * îi arată lui Google că sunt pagini importante.
+ */
+export const DIASPORA_FOOTER: { slug: string; ro: string; en: string }[] = [
+  { slug: "italia", ro: "Italia", en: "Italy" },
+  { slug: "spania", ro: "Spania", en: "Spain" },
+  { slug: "germania", ro: "Germania", en: "Germany" },
+  { slug: "marea-britanie", ro: "Marea Britanie", en: "UK" },
+  { slug: "franta", ro: "Franța", en: "France" },
+  { slug: "austria", ro: "Austria", en: "Austria" },
+  { slug: "belgia", ro: "Belgia", en: "Belgium" },
+  { slug: "irlanda", ro: "Irlanda", en: "Ireland" },
+  { slug: "portugalia", ro: "Portugalia", en: "Portugal" },
+  { slug: "statele-unite", ro: "SUA", en: "USA" },
+  { slug: "canada", ro: "Canada", en: "Canada" },
+  { slug: "republica-moldova", ro: "Republica Moldova", en: "Moldova" },
+];
