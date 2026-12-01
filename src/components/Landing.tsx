@@ -144,7 +144,7 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
           <Link href={GIFT_PATH}>{tg("bandLink")}<span aria-hidden="true"> →</span></Link>
         </p>
       )}
-      {/* Marea Unire (26.11–3.12 în fiecare an, doar pe română): legătura spre seria despre 1918 și strămoșii care puteau fi la Alba Iulia. */}
+      {/* Marea Unire (26.11 – 1.12 ora 20 în fiecare an, doar pe română): legătura spre seria despre 1918 și strămoșii care puteau fi la Alba Iulia. */}
       {unire && (
         <p className="lp-gift-band">
           <span>1 Decembrie: au fost strămoșii tăi la Alba Iulia în 1918?</span>{" "}

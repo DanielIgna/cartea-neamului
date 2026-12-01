@@ -1,23 +1,23 @@
 /**
  * Marea Unire pe prima pagină (Daniel, 26.11.2026): în zilele dinaintea lui 1 Decembrie, bannerul arată întâi două desene
  * despre Unire (mulțimea cu drapele la Alba Iulia, trenul cu drapele), apoi pozele obișnuite, iar sub banner apare legătura
- * spre seria de articole. În fiecare an, de la 26 noiembrie până la 3 decembrie inclusiv (ora României); după aceea pagina
+ * spre seria de articole. În fiecare an, de la 26 noiembrie până pe 1 decembrie la ora 20 (ora României; Daniel, 01.12.2026: după ziua națională bannerul se dă jos); după aceea pagina
  * revine singură la pozele alese în Admin → Poze prima pagină. Doar pe română.
  */
 export const UNIRE_START = { month: 11, day: 26 };
-export const UNIRE_END = { month: 12, day: 3 };
+export const UNIRE_END = { month: 12, day: 1, hour: 20 };
 
 /** Luna și ziua de azi la București. */
-function bucharestMonthDay(now: Date): { month: number; day: number } {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Bucharest", month: "numeric", day: "numeric" }).formatToParts(now);
+function bucharestMonthDay(now: Date): { month: number; day: number; hour: number } {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Bucharest", month: "numeric", day: "numeric", hour: "numeric", hourCycle: "h23" }).formatToParts(now);
   const n = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
-  return { month: n("month"), day: n("day") };
+  return { month: n("month"), day: n("day"), hour: n("hour") };
 }
 
 export function inUnireSeason(now = new Date()): boolean {
-  const { month, day } = bucharestMonthDay(now);
-  const v = month * 100 + day;
-  return v >= UNIRE_START.month * 100 + UNIRE_START.day && v <= UNIRE_END.month * 100 + UNIRE_END.day;
+  const { month, day, hour } = bucharestMonthDay(now);
+  const v = (month * 100 + day) * 100 + hour;
+  return v >= (UNIRE_START.month * 100 + UNIRE_START.day) * 100 && v < (UNIRE_END.month * 100 + UNIRE_END.day) * 100 + UNIRE_END.hour;
 }
 
 /** Desenele bannerului (făcute de noi, fără drepturi de autor ale altcuiva). */
