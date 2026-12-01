@@ -1,5 +1,6 @@
 import type { Theme } from "./tipuri";
 import { APPROVED_THEMES } from "./ciorne";
+import { GIFT_THEMES } from "./teme-cadou";
 
 /**
  * Paginile speciale ale diasporei (Daniel, 15.11.2026): rădăcini evreiești (en + he), moldovenii din Italia și Israel,
@@ -296,6 +297,6 @@ const BASE: Theme[] = [
 ];
 
 /** Paginile speciale publicate: cele de bază și ciornele aprobate. */
-export const THEMES: Theme[] = [...BASE, ...APPROVED_THEMES];
+export const THEMES: Theme[] = [...BASE, ...APPROVED_THEMES, ...GIFT_THEMES];
 
 export const getTheme = (slug: string) => THEMES.find((t) => t.slug === slug) ?? null;

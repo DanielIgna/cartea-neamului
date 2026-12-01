@@ -208,13 +208,15 @@ describe("prețurile în moneda locală", () => {
   const on = { ...DEFAULT_SETTINGS, localCurrency: true };
   it("româna plătește în lei; cu moneda locală oprită, ceilalți în euro", () => {
     expect(currencyFor("ro", "US", on)).toBe("ron");
-    expect(currencyFor("en-US", "US", DEFAULT_SETTINGS)).toBe("eur");
+    expect(currencyFor("en-US", "US", { ...DEFAULT_SETTINGS, localCurrency: false })).toBe("eur");
   });
   it("după țară, apoi după limbă", () => {
     expect(currencyFor("en-US", "US", on)).toBe("usd");
     expect(currencyFor("en-US", "CA", on)).toBe("cad");
     expect(currencyFor("en-GB", "GB", on)).toBe("gbp");
     expect(currencyFor("he", "IL", on)).toBe("ils");
+    expect(currencyFor("de", "CH", on)).toBe("chf");
+    expect(currencyFor("fr", "CH", on)).toBe("chf");
     expect(currencyFor("it", "IT", on)).toBe("eur");
     expect(currencyFor("he", "DE", on)).toBe("eur");
     expect(currencyFor("he", null, on)).toBe("ils");
@@ -227,7 +229,25 @@ describe("prețurile în moneda locală", () => {
     expect(p).toMatchObject({ currency: "usd", amount: 1600 });
     expect(p.label).toContain("$");
     expect(money(20, "he", "ils", on)).toMatchObject({ currency: "ils", amount: 8000 });
+    // Elveția (01.12.2026): 14 € × 0,94 = 13,16 → 14 CHF; 3,12 € → 2,93 CHF.
+    expect(money(14, "de", "chf", on)).toMatchObject({ currency: "chf", amount: 1400 });
+    expect(money(3.12, "de", "chf", on)).toMatchObject({ currency: "chf", amount: 293 });
     expect(money(10, "it", "eur", on)).toMatchObject({ currency: "eur", amount: 1000, label: "10 €" });
     expect(money(49, "ro")).toMatchObject({ currency: "ron", label: "49 lei" });
+  });
+});
+
+describe("prețurile din pagină, trecute în moneda vizitatorului", () => {
+  it("rescrie sumele în euro cu aceeași socoteală ca la plată", async () => {
+    const { localize } = await import("@/components/PreturiLocale");
+    expect(localize("Basic · 14 € pe an", "usd", 1.1, "en-US")).toBe("Basic · $16 pe an");
+    expect(localize("3,12 € pro Monat", "chf", 0.94, "de")).toMatch(/^2,93\sCHF pro Monat$/);
+    expect(localize("fără euro", "gbp", 0.86, "en-GB")).toBe("fără euro");
+  });
+  it("rapoartele adună plățile în alte monede la euro", async () => {
+    const { eurOf } = await import("@/lib/moneda-locala");
+    expect(eurOf(1600, "usd")).toBe(1455);
+    expect(eurOf(1400, "eur")).toBe(1400);
+    expect(eurOf(6900, "ron")).toBe(0);
   });
 });

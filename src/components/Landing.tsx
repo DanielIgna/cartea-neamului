@@ -135,7 +135,7 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
     { k: "book", art: <Photo img={imgs.book[0]} alt={t("alt.book")} sizes="(max-width:640px) 100vw, 300px" /> },
   ] as const;
   return (
-    <div className="lp">
+    <div className="lp" data-preturi>
       <JsonLd data={jsonLd} />
       {/* Banda discretă pentru darul de Crăciun (Daniel, 2026-11-13): doar cât vânzarea e pornită, până pe 6 ianuarie. */}
       {sales && giftSeason() && (

@@ -12,6 +12,7 @@
  * Datele vin din tabelele site-ului, din Analiză (page_view), din Autonomie (scorul, automatizările) și din Centrul de
  * cunoștințe (Harta funcțiilor). Istoricul zilnic stă în app_setting `sanatate_istoric` (cele mai noi 90 de zile).
  */
+import { eurSql } from "./moneda-locala";
 import { sql, type SQL } from "drizzle-orm";
 import { realAccountSql } from "./conturi-test";
 import type { Db } from "@/db";
@@ -58,7 +59,7 @@ export async function businessHealth(db: Db, now = new Date()) {
       (select count(*) from account_plan p join "user" u on u.id = p.user_id where p.paid_until > now() and p.tier is not null and ${realAccountSql("u")}) as paid_active,
       (select count(*) from payment where created_at > now() - interval '30 days') as pay30,
       (select coalesce(sum(amount), 0) from payment where currency = 'ron' and created_at > now() - interval '30 days') as lei30,
-      (select coalesce(sum(amount), 0) from payment where currency = 'eur' and created_at > now() - interval '30 days') as eur30,
+      (select coalesce(round(sum(${sql.raw(eurSql("amount", "currency"))})), 0) from payment where created_at > now() - interval '30 days') as eur30,
       (select count(distinct user_id) from payment where created_at > now() - interval '30 days') as payers30,
       (select count(*) from "user" u where ${realAccountSql("u")} and created_at > now() - interval '30 days') as acc30,
       (select count(*) from "user" u where ${realAccountSql("u")} and created_at <= now() - interval '30 days' and created_at > now() - interval '60 days') as acc_prev,

@@ -70,7 +70,7 @@ export default async function Produse({ locale, models, s, more = {} }: {
     ],
   };
   return (
-    <section className="stack prod" style={{ maxWidth: 1000, margin: "0 auto" }}>
+    <section data-preturi className="stack prod" style={{ maxWidth: 1000, margin: "0 auto" }}>
       <JsonLd data={ld} />
       <nav aria-label="breadcrumb" className="crumbs"><Link href="/">{HOME_LABEL[locale]}</Link> <span aria-hidden="true">›</span> <span aria-current="page">{t.title}</span></nav>
       <div className="card">

@@ -8,6 +8,7 @@
  * - plățile de test (src/lib/plati-test.ts): modul de test Stripe, codurile TEST… și cărțile fără bani. Până pe 24.11.2026 se
  *   ignorau toate plățile de dinainte de 20.11, așa că plata reală cu NEAM90 din 18.11 nu apărea (Daniel, 24.11.2026).
  */
+import { eurOf } from "./moneda-locala";
 import { sql } from "drizzle-orm";
 import { timingSafeEqual } from "node:crypto";
 import type { Db } from "@/db";
@@ -71,7 +72,7 @@ async function payments(db: Db, r: Range) {
   return {
     count,
     lei: list.filter((x) => x.currency === "ron").reduce((a, x) => a + num(x.s) / 100, 0),
-    eur: list.filter((x) => x.currency === "eur").reduce((a, x) => a + num(x.s) / 100, 0),
+    eur: list.reduce((a, x) => a + eurOf(num(x.s), String(x.currency)) / 100, 0),
     byKind: list.map((x) => ({ kind: String(x.kind), tier: String(x.tier) || null, currency: String(x.currency), count: num(x.c), amount: num(x.s) / 100 })),
     excluded: num(ex?.c) - count,
   };

@@ -1,4 +1,5 @@
 import { SALES, testPaymentSql } from "./plati-test";
+import { eurOf } from "./moneda-locala";
 import { sql, type SQL } from "drizzle-orm";
 import type { Db } from "@/db";
 import { ENV_KEYS, envSet } from "./admin";
@@ -62,7 +63,8 @@ export async function adminBriefing(db: Db) {
   const pay7 = { count: 0, lei: 0, eur: 0 };
   for (const p of payRows) {
     pay7.count += n(p.c);
-    if (String(p.currency).toLowerCase() === "eur") pay7.eur += n(p.amount) / 100; else pay7.lei += n(p.amount) / 100;
+    const c = String(p.currency).toLowerCase();
+    if (c === "ron") pay7.lei += n(p.amount) / 100; else pay7.eur += eurOf(n(p.amount), c) / 100;
   }
   const missing = ENV_KEYS.filter((k) => k.needed && !envSet(k.key)).map((k) => k.key);
   const applied = mig ? n(mig[0]?.c) : null;

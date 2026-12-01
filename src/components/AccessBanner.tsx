@@ -60,7 +60,7 @@ export default async function AccessBanner({ userId, locale }: { userId: string;
   }
   const lastDay = info.access.kind === "proba" && info.access.daysLeft <= 1 && (await convSettings(db)).popup;
   return (
-    <div className={`access-banner${ended ? " ended" : ""}`} role="status">
+    <div className={`access-banner${ended ? " ended" : ""}`} role="status" data-preturi>
       <p>{ended
         ? endedLine ?? t.rich("ended", { price, b: (c) => <b>{c}</b> })
         : trialLine ?? t("trial", { days: info.access.kind === "proba" ? info.access.daysLeft : 0, price })}

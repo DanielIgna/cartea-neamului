@@ -12,6 +12,7 @@
  * (sk_live_… / sk_test_…) sau, mai sigur, una restricționată (rk_live_… / rk_test_…) cu drept de scriere pe Checkout Sessions:
  * site-ul doar deschide pagini de plată, restul vine prin webhook. Cheile nu se scriu niciodată în cod.
  */
+import { COUNTRY_CURRENCY, LOCALE_CURRENCY, convertEur, formatLocal, rateOf, type Currency } from "./moneda-locala";
 import { attributionFromMetadata, type Attribution } from "./conversii";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { and, asc, eq, gt, gte, isNotNull, isNull, ne, sql } from "drizzle-orm";
@@ -32,12 +33,10 @@ export const stripeReady = () => !!process.env.STRIPE_SECRET_KEY?.trim();
 
 /**
  * Moneda plății (Daniel, 2026-11-14): lei pentru cine folosește site-ul în română; altfel euro sau, cu „Prețuri în moneda
- * locală” pornit în Admin → Planuri, dolari americani sau canadieni, lire sterline ori șecheli, după țara de unde plătește omul
+ * locală” pornit în Admin → Planuri, dolari americani sau canadieni, lire sterline, franci elvețieni ori șecheli, după țara de unde plătește omul
  * (apoi după limbă). Prețurile se scriu în Admin în lei și euro; celelalte se socotesc din euro cu cursul din Admin, rotunjit în sus.
  */
-export type Currency = "ron" | "eur" | "usd" | "cad" | "gbp" | "ils";
-const COUNTRY_CURRENCY: Record<string, Currency> = { US: "usd", CA: "cad", GB: "gbp", IL: "ils" };
-const LOCALE_CURRENCY: Record<string, Currency> = { "en-US": "usd", "en-GB": "gbp", he: "ils" };
+export { COUNTRY_CURRENCY, convertEur, rateOf, type Currency };
 export function currencyFor(locale: string, country: string | null | undefined, s: Pick<PlanSettings, "localCurrency">): Currency {
   if (locale === "ro") return "ron";
   if (!s.localCurrency) return "eur";
@@ -45,16 +44,6 @@ export function currencyFor(locale: string, country: string | null | undefined, 
   // Din zona euro (sau de oriunde altundeva cu o țară știută) rămâne euro, oricare ar fi limba.
   if (/^[A-Z]{2}$/.test(c)) return COUNTRY_CURRENCY[c] ?? "eur";
   return LOCALE_CURRENCY[locale] ?? "eur";
-}
-/** Cursul din euro al fiecărei monede (din Admin); leul și euro nu se convertesc. */
-export function rateOf(cur: Currency, s: Partial<Pick<PlanSettings, "rateUsd" | "rateCad" | "rateGbp" | "rateIls">>): number {
-  return cur === "usd" ? s.rateUsd ?? 1 : cur === "cad" ? s.rateCad ?? 1 : cur === "gbp" ? s.rateGbp ?? 1 : cur === "ils" ? s.rateIls ?? 1 : 1;
-}
-/** Suma în euro trecută în altă monedă: prețurile întregi rămân întregi (rotunjite în sus), restul la cenți. */
-export function convertEur(v: number, rate: number): number {
-  if (rate === 1) return v;
-  const x = v * rate;
-  return Number.isInteger(v) ? Math.ceil(x - 1e-9) : Math.round(x * 100) / 100;
 }
 
 /**
@@ -65,9 +54,7 @@ export function money(v: number, locale: string, cur?: Currency, s?: Partial<Pla
   const lei = locale === "ro";
   if (!lei && cur && cur !== "eur" && cur !== "ron") {
     const x = convertEur(v, rateOf(cur, s ?? {}));
-    const d = Number.isInteger(x) ? 0 : 2;
-    const label = new Intl.NumberFormat(locale, { style: "currency", currency: cur.toUpperCase(), minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
-    return { amount: Math.round(x * 100), currency: cur, label };
+    return { amount: Math.round(x * 100), currency: cur, label: formatLocal(x, cur, locale) };
   }
   // Bani întregi fără zecimale („69 lei”), restul mereu cu două („25,90 lei”, nu „25,9 lei”).
   const d = Number.isInteger(Math.round(v * 100) / 100) ? 0 : 2;

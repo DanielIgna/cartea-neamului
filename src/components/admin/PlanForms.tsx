@@ -109,13 +109,14 @@ export function LimitsForm({ value }: { value: PlanSettings }) {
         <label className="check">
           <input type="checkbox" name="localCurrency" defaultChecked={value.localCurrency} />{" "}
           <b>Prețuri în moneda locală.</b> Oprit: toți plătesc în euro. Pornit: din SUA în dolari, din Canada în dolari canadieni, din
-          Marea Britanie în lire, din Israel în șecheli (după țara de unde plătesc), socotite din prețul în € cu cursurile de mai jos,
+          Marea Britanie în lire, din Elveția în franci, din Israel în șecheli (după țara de unde plătesc), socotite din prețul în € cu cursurile de mai jos,
           rotunjite în sus. În română se plătește mereu în lei.
         </label>
         <div className="limits-row">
           {field("rateUsd", "1 € = … $ (USD)", "", 0.01, 0.1)}
           {field("rateCad", "1 € = … CA$ (CAD)", "", 0.01, 0.1)}
           {field("rateGbp", "1 € = … £ (GBP)", "", 0.01, 0.1)}
+          {field("rateChf", "1 € = … CHF", "", 0.01, 0.1)}
           {field("rateIls", "1 € = … ₪ (ILS)", "", 0.01, 0.1)}
         </div>
       </fieldset>
