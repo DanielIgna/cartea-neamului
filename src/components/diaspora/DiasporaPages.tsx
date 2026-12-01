@@ -15,6 +15,7 @@ import {
 import { ROMANIA_LINKS } from "@/lib/diaspora/tari";
 import { regionsOf, regionIndexable } from "@/lib/diaspora/america";
 import { UI, XUI } from "@/lib/diaspora/ui";
+import { autoFaqEn } from "@/lib/diaspora/faq-auto";
 import { EXTRA, VERIFIED_ON } from "@/lib/diaspora/extins";
 import { unstable_cache } from "next/cache";
 import { db } from "@/db";
@@ -143,7 +144,12 @@ function Cta({ e, l, plans }: { e: Entry; l: Lang; plans: PlanSettings }) {
 }
 
 /** Întrebările frecvente ale unei țări, în limba paginii (și pentru FAQPage). */
-export const faqOf = (c: Country, l: Lang) => EXTRA[c.slug]?.faq[l] ?? [];
+export const faqOf = (c: Country, l: Lang) => {
+  const ex = EXTRA[c.slug];
+  if (!ex) return [];
+  // Engleza fără întrebări scrise de mână primește întrebările făcute din datele verificate ale paginii (01.12.2026).
+  return ex.faq[l] ?? (l === "en" ? autoFaqEn(c, ex) : []);
+};
 
 function Extra({ c, l, where, part }: { c: Country; l: Lang; where: string; part: "guide" | "after" }) {
   const ex = EXTRA[c.slug], x = XUI[l];
