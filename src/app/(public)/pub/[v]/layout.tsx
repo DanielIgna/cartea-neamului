@@ -13,6 +13,7 @@ import "@fontsource/frank-ruhl-libre/hebrew-700.css";
 import "@fontsource/assistant/hebrew-400.css";
 import "@fontsource/assistant/hebrew-500.css";
 import "@fontsource/assistant/hebrew-700.css";
+import { preloadCriticalFonts } from "@/lib/fonturi";
 import "../../../globals.css";
 import { Logo } from "@/components/Logo";
 import ThemeSwitch from "@/components/ThemeSwitch";
@@ -49,6 +50,7 @@ export async function generateMetadata(props: VariantParams) {
  * vin din adresa internă („ro.auto.0”), nu din cookie-uri, ca pagina să fie aceeași pentru toți cei cu aceleași alegeri.
  */
 export default async function PublicLayout({ children, params }: { children: React.ReactNode } & VariantParams) {
+  preloadCriticalFonts();
   const v = await readVariant({ params });
   const [messages, t, appName] = await Promise.all([getMessages(v.locale), getT("Layout"), getAppName()]);
   return (
