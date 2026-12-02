@@ -9,6 +9,7 @@
  *   (magazin/invitatii-nunta/<slug>.zip), chiar dacă între timp modelul a fost retras sau arhivat.
  * Rubrica se poate opri din Admin → Invitații de nuntă (app_setting „invitatii_nunta”), fără deploy.
  */
+import { recordPurchase } from "@/lib/catalog/evenimente";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { desc, eq, sql } from "drizzle-orm";
 import type { Db } from "@/db";
@@ -246,6 +247,8 @@ export async function fulfilShopOrder(db: Db, paid: ShopPaid, origin: string, no
   }).onConflictDoNothing().returning();
   const order = inserted[0] ?? (await orderBySession(db, paid.id));
   if (inserted[0]) {
+    // Cumpărarea, pentru Admin → Analiză → Catalog (02.12.2026): o singură dată pe comandă, fără date despre cumpărător.
+    await recordPurchase(db, { ref: `${paid.category ?? "invitatie"}:${paid.slug}`, amount: paid.amount, currency: paid.currency, locale: paid.locale });
     const sent = await mailer(inserted[0], token, origin, await findModel(db, paid.slug, paid.category)).catch((e) => { console.error("invitatii-nunta email", e instanceof Error ? e.name : "Error"); return { ok: false } as const; });
     if ("ok" in sent && sent.ok) await db.update(shopOrder).set({ emailsSent: 1, lastEmailAt: now }).where(eq(shopOrder.id, paid.id));
     // La un dar, cel care a plătit primește și el un rând: unde a plecat linkul, cu linkul, dacă vrea să-l trimită și el.
