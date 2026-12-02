@@ -17,14 +17,14 @@ process.env.SHOP_TOKEN_SECRET ||= "test-secret-pachet-nunta";
 const NOW = new Date("2026-12-02T12:00:00Z");
 
 describe("pachetul de nuntă: reguli", () => {
-  it("prețurile implicite sunt cele alese de Daniel (169/329/629 lei, 35/69/129 €), cu prețul pe cod", () => {
-    expect(DEFAULT_PRICES).toEqual({ 25: { lei: 169, eur: 35 }, 50: { lei: 329, eur: 69 }, 100: { lei: 629, eur: 129 } });
+  it("prețurile implicite sunt cele alese de Daniel (449 / 749 / 1.089 lei, sume rotunde), cu prețul pe cod", () => {
+    expect(DEFAULT_PRICES).toEqual({ 25: { lei: 449, eur: 90 }, 50: { lei: 749, eur: 150 }, 100: { lei: 1089, eur: 220 } });
     const s = parseSettings(null);
     expect(s.on).toBe(true);
-    expect(bundlePrice(s, 25, "ro")).toMatchObject({ amount: 16900, currency: "ron", label: "169 lei", perCode: "6,76 lei" });
-    expect(bundlePrice(s, 100, "en-GB")).toMatchObject({ amount: 12900, currency: "eur", label: "129 €" });
-    // Nimic sub 90% reducere din Basic (6,90 lei) nu e o greșeală de tastare în setări: pachetul mare are ușor sub 6,90.
-    expect(bundlePrice(s, 25, "ro").value / 25).toBeLessThanOrEqual(6.9);
+    expect(bundlePrice(s, 25, "ro")).toMatchObject({ amount: 44900, currency: "ron", label: "449 lei", perCode: "18 lei" });
+    expect(bundlePrice(s, 50, "ro").perCode).toBe("15 lei");
+    expect(bundlePrice(s, 100, "ro")).toMatchObject({ amount: 108900, label: "1.089 lei", perCode: "11 lei" });
+    expect(bundlePrice(s, 100, "en-GB")).toMatchObject({ amount: 22000, currency: "eur", label: "220 €", perCode: "2 €" });
   });
   it("setările greșite din Admin nu strică prețurile", () => {
     const s = parseSettings({ on: false, prices: { 25: { lei: -1, eur: 5 }, 50: { lei: "299", eur: "59" } } });
