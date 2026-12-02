@@ -141,10 +141,12 @@ export const HUB_TEXT = {
 /**
  * Legătura fixă din QR-ul pus în studio (carteaneamului.ro/studio/<slug>): la prima scanare se face singură organizația din
  * Admin → CRM și codul ei NEAM-XXXX (90% la Basic, primul an, același cupon ca NEAM90); apoi trimite la /cod/<COD>.
+ * Studioul e trecut și în City Partners (Admin → Parteneri, categoria „Studiouri și laboratoare foto”), cu legătura lui de
+ * recomandare: cine scanează primește cookie-ul de recomandare, deci conturile aduse se văd la partener, ca la magazine.
  * QR-ul tipărit rămâne bun chiar dacă codul se schimbă în CRM.
  */
-export const STUDIO_QR: Record<string, { nume: string; localitate: string; judet: string; site: string; telefon: string; page: string }> = {
-  "sector-5": { nume: SECTOR5.name, localitate: SECTOR5.city, judet: SECTOR5.county, site: SECTOR5.site, telefon: SECTOR5.phone, page: SECTOR5_PATH },
+export const STUDIO_QR: Record<string, { nume: string; localitate: string; judet: string; judetCod: string; adresa: string; site: string; telefon: string; page: string }> = {
+  "sector-5": { nume: SECTOR5.name, localitate: SECTOR5.city, judet: SECTOR5.county, judetCod: "TM", adresa: SECTOR5.street, site: SECTOR5.site, telefon: SECTOR5.phone, page: SECTOR5_PATH },
 };
 export const studioQrPath = (slug: string) => `/studio/${slug}`;
 

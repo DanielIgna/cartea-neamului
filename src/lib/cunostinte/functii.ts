@@ -403,7 +403,7 @@ export const FUNCTIONS: Fn[] = [
     what: "Etapa 1: pagina studioului partener Sector 5 din Sânnicolau Mare (poze și videouri fără sunet, care se încarcă doar la click, SEO local, LocalBusiness + FAQ, legătura „poza de azi rămâne în arborele familiei”). Etapa 2: /studiouri-partenere, rețeaua studiourilor din țară și serviciul de design tematic și implementare, cu formular care face în Admin → CRM o organizație „Studio / spațiu tematic”, un deal („Studio partener” sau „Design tematic”) și o sarcină în „Azi”. Codul pentru familii se dă pe loc, în studio: QR-ul cu legătura fixă /studio/<slug> face singur, la prima scanare, organizația din CRM și codul ei NEAM-XXXX (90% la Basic, primul an) și trimite la /cod/<COD>. Rezervările și comisionul (Etapa 4) nu sunt făcute.",
     engine: ["src/lib/studiouri.ts", "src/app/studiouri-actions.ts", "src/components/StudiouriPagini.tsx", "src/components/StudioForm.tsx"],
     pages: ["/studiouri-partenere", "/studiouri-partenere/sector-5-sannicolau-mare"], api: ["/studio/[slug]"],
-    tables: ["crm_organizations", "crm_contacts", "crm_deals", "crm_activities"],
+    tables: ["crm_organizations", "crm_contacts", "crm_deals", "crm_activities", "partners"],
     dashboard: "/admin/crm", tests: ["tests/studiouri.test.ts"],
     human: "Daniel pune în studio cartonașul cu QR-ul (carteaneamului.ro/studio/sector-5). Un studio nou = un rând în STUDIO_QR.",
   },
