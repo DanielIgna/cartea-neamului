@@ -43,7 +43,7 @@ Chaque région roumaine a ses coutumes : en Maramureș on danse au violon jusqu'
 
 Le mariage est souvent le seul jour depuis des années où toute la famille, de la tante de Bucarest aux cousins de Lyon, se retrouve dans la même salle. C'est le meilleur moment pour noter qui est parent de qui, avant que cela ne se perde.
 
-Avec le [pack mariage de Cartea Neamului](/en/pachet-nunta), chaque famille invitée reçoit un marque-place avec un code QR : une année entière pour construire son propre arbre généalogique, avec les photos et les histoires des grands-parents. Les cartes s'impriment à la maison, en français, en roumain ou dans les deux langues ; aux invités qui habitent loin, on envoie le code par WhatsApp. Il ne prend pas de place dans la valise et laisse aux enfants des couples mixtes une carte de leurs racines.
+Avec le [pack mariage de Cartea Neamului](/fr/pachet-nunta), chaque famille invitée reçoit un marque-place avec un code QR : une année entière pour construire son propre arbre généalogique, avec les photos et les histoires des grands-parents. Les cartes s'impriment à la maison, en français, en roumain ou dans les deux langues ; aux invités qui habitent loin, on envoie le code par WhatsApp. Il ne prend pas de place dans la valise et laisse aux enfants des couples mixtes une carte de leurs racines.
 
 ## Questions fréquentes
 

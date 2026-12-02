@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/locales";
+import { DE, ES, FR, IT } from "./pachet-nunta-texte-limbi";
 
 /**
  * Textele pachetului de nuntă (02.12.2026): pagina de prezentare, formularul, pagina mirilor, tiparul și emailul. În română și
@@ -7,7 +8,7 @@ import type { Locale } from "@/i18n/locales";
  * Fără limbaj religios. Prețurile nu se scriu de mână aici: vin din setări.
  */
 export type BundleTexts = {
-  metaTitle: string; metaDescription: string; crumb: string; label: string; h1: string; lead: string; heroCta: string; heroNote: string;
+  metaTitle: string; metaDescription: string; crumb: string; label: string; h1: string; lead: string; heroCta: string; heroNote: string; demo: string; trust: string;
   howTitle: string; how: [string, string][];
   guestTitle: string; guestList: string[];
   getTitle: string; getList: string[];
@@ -41,6 +42,8 @@ const RO: BundleTexts = {
   lead: "O mărturie de nuntă care nu se uită într-un sertar. Fiecare familie de la masă primește un cod cu care își face arborele familiei, cu pozele și poveștile ei, gratuit un an. Voi primiți cartonașe elegante de masă, cu numele voastre și un cod QR, de printat, plus trimiterea pe WhatsApp pentru cine n-a putut veni.",
   heroCta: "Alege pachetul",
   heroNote: "Plată o singură dată, fără cont și fără abonament pentru voi.",
+  demo: "Așa arată cartonașul de pe masă (exemplu)",
+  trust: "Plată sigură cu cardul prin Stripe · codurile vin imediat pe email · primiți factură",
   howTitle: "Cum funcționează",
   how: [
     ["Alegeți pachetul", "25, 50 sau 100 de coduri, câte o familie pe cod. Scrieți data nunții și numele voastre (le puteți schimba și după)."],
@@ -192,6 +195,8 @@ const EN: BundleTexts = {
   lead: "A wedding favour that won’t end up in a drawer. Every family at the table gets a code to build their family tree, with photos and stories, free for one year. You get elegant table cards with your names and a QR code, ready to print, plus WhatsApp sharing for anyone who couldn’t come.",
   heroCta: "Choose your package",
   heroNote: "One payment, no account and no subscription for you.",
+  demo: "This is the card on each table (example)",
+  trust: "Secure card payment via Stripe · codes arrive by email straight away · invoice included",
   howTitle: "How it works",
   how: [
     ["Choose the package", "25, 50 or 100 codes, one family per code. Add the wedding date and your names (you can change them later)."],
@@ -331,5 +336,6 @@ const EN: BundleTexts = {
   mailHelp: "Questions? Just reply to this email.",
 };
 
-/** Româna pentru ro, engleza pentru celelalte limbi. */
-export const bundleText = (locale: Locale | string): BundleTexts => (locale === "ro" ? RO : EN);
+/** Româna, italiana, spaniola, germana și franceza au textul lor (02.12.2026); celelalte limbi primesc engleza. */
+const BY_LOCALE: Record<string, BundleTexts> = { ro: RO, it: IT, es: ES, de: DE, fr: FR };
+export const bundleText = (locale: Locale | string): BundleTexts => BY_LOCALE[locale] ?? EN;

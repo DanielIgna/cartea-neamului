@@ -43,7 +43,7 @@ Cada región rumana tiene sus costumbres: en Maramureș se baila hasta el amanec
 
 La boda es muchas veces el único día en que toda la familia, desde la tía de Bucarest hasta los primos de Valencia, está en la misma sala. Es el mejor momento para apuntar quién es pariente de quién, antes de que se pierda.
 
-Con el [paquete de boda de Cartea Neamului](/en/pachet-nunta), cada familia invitada recibe una tarjeta de mesa con un código QR: un año entero para hacer su propio árbol genealógico, con las fotos y las historias de los abuelos. Las tarjetas se imprimen en casa y pueden ir en español, en rumano o en los dos idiomas; a los invitados que están lejos se les manda el código por WhatsApp. No ocupa sitio en la maleta y deja a los hijos de las parejas mixtas un mapa de sus raíces.
+Con el [paquete de boda de Cartea Neamului](/es/pachet-nunta), cada familia invitada recibe una tarjeta de mesa con un código QR: un año entero para hacer su propio árbol genealógico, con las fotos y las historias de los abuelos. Las tarjetas se imprimen en casa y pueden ir en español, en rumano o en los dos idiomas; a los invitados que están lejos se les manda el código por WhatsApp. No ocupa sitio en la maleta y deja a los hijos de las parejas mixtas un mapa de sus raíces.
 
 ## Preguntas frecuentes
 

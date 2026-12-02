@@ -43,7 +43,7 @@ Ogni regione romena ha le sue usanze: in Maramureș si balla fino all'alba con i
 
 Il matrimonio è spesso l'unico giorno in cui tutta la famiglia, dalla zia di Bucarest ai cugini di Milano, si trova nella stessa sala. È il momento migliore per scrivere chi è parente di chi, prima che si perda.
 
-Con il [pacchetto matrimonio di Cartea Neamului](/en/pachet-nunta), ogni famiglia invitata riceve un segnaposto con un codice QR: un anno intero per costruire il proprio albero genealogico, con le foto e le storie dei nonni. I biglietti si stampano a casa e possono essere in italiano, in romeno o in tutte e due le lingue; agli invitati lontani si manda il codice su WhatsApp. Non occupa spazio in valigia e lascia ai figli delle coppie miste una mappa delle loro radici.
+Con il [pacchetto matrimonio di Cartea Neamului](/it/pachet-nunta), ogni famiglia invitata riceve un segnaposto con un codice QR: un anno intero per costruire il proprio albero genealogico, con le foto e le storie dei nonni. I biglietti si stampano a casa e possono essere in italiano, in romeno o in tutte e due le lingue; agli invitati lontani si manda il codice su WhatsApp. Non occupa spazio in valigia e lascia ai figli delle coppie miste una mappa delle loro radici.
 
 ## Domande frequenti
 

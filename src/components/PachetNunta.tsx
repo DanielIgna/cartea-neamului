@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { localizedPath, type Locale } from "@/i18n/locales";
 import { webPageJsonLd, canonicalUrl } from "@/lib/page-metadata";
-import { BUNDLE_PATH, BUNDLE_SIZES, CARD_CHOICES, bundlePrice, cardChoiceLabel, type BundleSettings } from "@/lib/pachet-nunta";
+import { BUNDLE_PATH, BUNDLE_SIZES, CARD_CHOICES, CARD_TEXT, bundlePrice, cardChoiceLabel, type BundleSettings, type CardLang } from "@/lib/pachet-nunta";
+import { Logo } from "@/components/Logo";
 import { bundleText } from "@/lib/pachet-nunta-texte";
 import PachetNuntaOferta from "@/components/PachetNuntaOferta";
 import { FOTOGRAFI_PATH, SALI_PATH, STUDIO_HUB } from "@/lib/studiouri";
@@ -10,8 +11,10 @@ import { FOTOGRAFI_PATH, SALI_PATH, STUDIO_HUB } from "@/lib/studiouri";
  * Pagina „Pachet de nuntă – Darul mirilor pentru invitați” (02.12.2026): pentru miri (cum funcționează, ce primesc invitații,
  * prețuri, comanda fără cont) și pentru săli și fotografi (de ce să-l pună în ofertă, legătura de partener). Română și engleză.
  */
-export default function PachetNunta({ locale, settings, open, error, partner }: {
+export default function PachetNunta({ locale, settings, open, error, partner, demoQr }: {
   locale: Locale; settings: BundleSettings; open: boolean; error?: string | null; partner?: { ref: string; name: string } | null;
+  /** QR-ul cartonașului de exemplu (spre pagina pachetului), făcut pe server. */
+  demoQr?: string;
 }) {
   const t = bundleText(locale);
   const ro = locale === "ro";
@@ -42,6 +45,7 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
           <a className="btn" href="#oferta">{t.offer.title}</a>
           <span className="muted">{t.heroNote}</span>
         </p>
+        <DemoCard locale={locale} couple={t.fCouplePh} caption={t.demo} qr={demoQr} />
       </div>
 
       <div className="card">
@@ -103,7 +107,7 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
             </div>
             <div className="pn-two">
               <label>{t.fLang}
-                <select name="limba" defaultValue={ro ? "ro" : "ro-en"}>
+                <select name="limba" defaultValue={ro ? "ro" : ["it", "es", "de", "fr"].includes(locale) ? `ro-${locale}` : "ro-en"}>
                   {CARD_CHOICES.map((c) => <option key={c} value={c}>{cardChoiceLabel(c)}</option>)}
                 </select>
               </label>
@@ -116,6 +120,7 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
               <span>{t.fConsent} <Link href={own("/termeni")}>↗</Link></span>
             </label>
             <div className="actions"><button className="btn primary">{t.fButton}</button></div>
+            <p className="muted small" style={{ margin: 0 }}>{t.trust}</p>
           </form>
         )}
       </div>
@@ -158,9 +163,34 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
         {ro ? (
           <p style={{ marginBottom: 0 }}>Mai multe idei: <Link href="/ghid/marturii-de-nunta">Mărturii de nuntă: idei de cadouri pentru nuntași</Link> · <Link href="/ghid/calendarul-nuntii">Calendarul nunții</Link> · <Link href="/ghid/lista-de-invitati-pe-familii">Lista de invitați pe familii</Link> · <Link href="/ghid/traditii-de-nunta-pe-regiuni">Tradiții de nuntă pe regiuni</Link> · <Link href="/ghid/nunta-in-romania-cu-invitati-din-diaspora">Nunta în România pentru mirii din diaspora</Link> · <Link href="/ghid/ai-primit-un-cod-la-nunta">Ai primit un cod la nuntă?</Link></p>
         ) : (
-          <p style={{ marginBottom: 0 }}>More: <Link href="/ghid/romanian-wedding-traditions">Romanian wedding traditions</Link> · <Link href="/ghid/matrimonio-rumeno-tradizioni" lang="it">Matrimonio rumeno</Link> · <Link href="/ghid/boda-rumana-tradiciones" lang="es">Boda rumana</Link> · <Link href="/ghid/rumaenische-hochzeit-traditionen" lang="de">Rumänische Hochzeit</Link> · <Link href="/ghid/mariage-roumain-traditions" lang="fr">Mariage roumain</Link></p>
+          <p style={{ marginBottom: 0 }}>{({ it: "Da leggere", es: "Para leer", de: "Zum Lesen", fr: "À lire" } as Record<string, string>)[locale] ?? "More"}: <Link href="/ghid/romanian-wedding-traditions">Romanian wedding traditions</Link> · <Link href="/ghid/matrimonio-rumeno-tradizioni" lang="it">Matrimonio rumeno</Link> · <Link href="/ghid/boda-rumana-tradiciones" lang="es">Boda rumana</Link> · <Link href="/ghid/rumaenische-hochzeit-traditionen" lang="de">Rumänische Hochzeit</Link> · <Link href="/ghid/mariage-roumain-traditions" lang="fr">Mariage roumain</Link></p>
         )}
       </div>
     </section>
+  );
+}
+
+/** Cartonașul de exemplu din antet: la fel ca cel tipărit, ca mirii să vadă ce primesc invitații înainte să plătească. */
+function DemoCard({ locale, couple, caption, qr }: { locale: Locale; couple: string; caption: string; qr?: string }) {
+  const lang: CardLang = locale === "ro" || locale === "it" || locale === "es" || locale === "de" || locale === "fr" ? locale : "en";
+  const tm = CARD_TEXT[lang];
+  return (
+    <figure className="pn-demo" aria-label={caption}>
+      <article className="pn-card">
+        <div className="pn-card-text">
+          <small className="pn-card-kicker">{tm.title}</small>
+          <div className="pn-card-couple">{couple}</div>
+          <p className="pn-card-msg">{tm.message}</p>
+          <p className="pn-card-gift">{tm.gift}</p>
+          <div className="pn-card-code"><span>{tm.code}</span> <code>NEAM-2027</code></div>
+        </div>
+        <div className="pn-card-side">
+          {qr && <div className="pn-card-qr" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />}
+          <small>{tm.scan}</small>
+          <div className="pn-card-brand"><Logo size={14} /><b>Cartea Neamului</b></div>
+        </div>
+      </article>
+      <figcaption className="muted small">{caption}</figcaption>
+    </figure>
   );
 }

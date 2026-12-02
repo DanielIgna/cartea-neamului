@@ -2713,6 +2713,9 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .lang-suggest::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--accent-soft)}
 @media (max-width:640px){.lang-suggest{bottom:max(12px, env(safe-area-inset-bottom, 0px))}}
 /* Pachetul de nuntă (/pachet-nunta, 02.12.2026): pagina, formularul și cartonașele de masă 105×74 mm, 8 pe A4 */
+.pn-demo{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pn-demo .pn-card{outline:0;border-radius:6px;box-shadow:0 6px 24px rgba(42,29,23,.18);transform:rotate(-1.2deg)}
+@media (max-width:460px){.pn-demo .pn-card{zoom:.82}}
 .pn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .pn-steps{display:grid;gap:12px;margin:0;padding-inline-start:1.3em}
 .pn-steps li b{display:block}

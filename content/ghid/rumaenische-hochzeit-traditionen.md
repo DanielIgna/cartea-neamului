@@ -45,7 +45,7 @@ Auch die Siebenbürger Sachsen und die Banater Schwaben hatten eigene Hochzeitsb
 
 Die Hochzeit ist oft der einzige Tag seit Jahren, an dem die ganze Familie, von der Tante in Klausenburg bis zu den Cousins in Nürnberg, im selben Saal ist. Es ist der beste Moment, aufzuschreiben, wer mit wem verwandt ist, bevor es verloren geht.
 
-Mit dem [Hochzeitspaket von Cartea Neamului](/en/pachet-nunta) bekommt jede eingeladene Familie eine Tischkarte mit QR-Code: ein ganzes Jahr, um ihren eigenen Stammbaum anzulegen, mit den Fotos und Geschichten der Großeltern. Die Karten drucken Sie zu Hause, auf Deutsch, Rumänisch oder zweisprachig; Gästen, die weit weg wohnen, schicken Sie den Code per WhatsApp. Es nimmt keinen Platz im Koffer weg und gibt den Kindern binationaler Paare eine Karte ihrer Wurzeln.
+Mit dem [Hochzeitspaket von Cartea Neamului](/de/pachet-nunta) bekommt jede eingeladene Familie eine Tischkarte mit QR-Code: ein ganzes Jahr, um ihren eigenen Stammbaum anzulegen, mit den Fotos und Geschichten der Großeltern. Die Karten drucken Sie zu Hause, auf Deutsch, Rumänisch oder zweisprachig; Gästen, die weit weg wohnen, schicken Sie den Code per WhatsApp. Es nimmt keinen Platz im Koffer weg und gibt den Kindern binationaler Paare eine Karte ihrer Wurzeln.
 
 ## Häufige Fragen
 
