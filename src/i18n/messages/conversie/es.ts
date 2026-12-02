@@ -10,8 +10,8 @@ export const esConversie: ConversieCatalog = {
     popupPay: "Elegir un plan",
     popupLater: "Más tarde",
     unsubAsk: "¿Ya no quieres los correos del periodo gratuito de {app}?",
-    unsubDone: "Listo, ya no recibirás los correos del periodo gratuito. Los correos de la cuenta (contraseña, pagos) siguen llegando.",
-    signupNote: "En los días gratuitos te enviamos algunos correos breves sobre tu cuenta (como mucho 6, en dos semanas). Te das de baja con un clic.",
+    unsubDone: "Listo, ya no recibirás los correos del periodo gratuito. Los correos de la cuenta (contraseña, pagos) siguen llegando. Tampoco recibirás los recordatorios ni las ofertas de temporada de después.",
+    signupNote: "En los días gratuitos te enviamos algunos correos breves sobre tu cuenta (como mucho 6, en dos semanas). Te das de baja con un clic. Después, como mucho dos veces al mes, un recordatorio o una oferta de temporada.",
     offerPlata: "Tu descuento del {percent} % se aplica solo al pagar el año (código {code}), hasta el {until}.",
   },
   ConversionMail: {

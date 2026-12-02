@@ -4,6 +4,7 @@ import { ukGhidArbore } from "./ghid-arbore/altele";
 import { ukAbonament } from "./abonament/altele";
 import { ukPreturi } from "./preturi/altele";
 import { ukCodActivare } from "./cod-activare/altele";
+import { ukOferte } from "./oferte/altele";
 
 /**
  * Українська, для румунів в Україні (Чернівецька, Одеська області) і їхніх дітей. Звертання на „ти”. Те, що ще не
@@ -75,6 +76,7 @@ export const uk: DeepPartial<Catalog> = {
   ...ukAbonament,
   ...ukPreturi,
   ...ukCodActivare,
+  ...ukOferte,
   UsageNotice: {
     label: "Як ти користуєшся сайтом",
     lead: "Одне запитання, лише один раз.",

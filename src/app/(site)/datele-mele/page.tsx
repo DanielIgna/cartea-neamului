@@ -8,6 +8,7 @@ import { consentState } from "@/lib/consent";
 import { isDemo } from "@/lib/demo";
 import { TERMS_DATE, operator } from "@/lib/legal";
 import { AccountDelete, FaithWithdraw, PartnerToggle, UsageToggle } from "@/components/MyDataTools";
+import OffersToggle from "@/components/OffersToggle";
 import { NewsToggle } from "@/components/NewsNotice";
 import { partnerState } from "@/lib/partners";
 import { offerVisible } from "@/lib/propmanage-cont";
@@ -48,6 +49,7 @@ export default async function MyDataPage() {
   const [plan, terms, faith, usage] = await Promise.all([deletionPlan(db, me.id), consentState(db, me.id, "terms"), consentState(db, me.id, "faith"),
     consentState(db, me.id, "usage")]);
   const [partner, news, tn, tg] = await Promise.all([partnerState(db, me.id), consentState(db, me.id, "news"), getT("News", locale), getT("TreeGuide", locale)]);
+  const [offers, to] = await Promise.all([consentState(db, me.id, "oferte"), getT("PartnerOffers", locale)]);
   // Oferta PropManage (cont gratuit), aceeași ca după activarea cardului; PropManage e în România, deci doar în română.
   const pmOffer = locale === "ro" && (await offerVisible(db, me.id).catch(() => false));
   const mine = usage.granted ? await usageOf(db, me.id, 30) : null;
@@ -114,6 +116,11 @@ export default async function MyDataPage() {
         <p id="vesti" style={{ marginTop: 18 }}>{news.granted && news.at ? tn("given", { date: day(news.at) })
           : news.at ? tn("refused", { date: day(news.at) }) : tn("none")}</p>
         <NewsToggle granted={news.granted} demo={isDemo(me.email)} />
+        {/* Ofertele partenerilor trimise de noi (02.12.2026): acord separat, nebifat; partenerul nu primește adresa. */}
+        <p id="oferte-parteneri" style={{ marginTop: 18 }}><b>{to("label")}.</b> {offers.granted && offers.at ? to("given", { date: day(offers.at) })
+          : offers.at ? to("refused", { date: day(offers.at) }) : to("none")} {to("text")}</p>
+        <OffersToggle granted={offers.granted} demo={isDemo(me.email)}
+          t={{ start: to("start"), stop: to("stop"), pending: to("pending"), started: to("started"), stopped: to("stopped"), demo: tn("demo") }} />
       </div>
 
       <div className="card my-danger">

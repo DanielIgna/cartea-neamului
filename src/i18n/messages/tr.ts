@@ -4,6 +4,7 @@ import { trGhidArbore } from "./ghid-arbore/altele";
 import { trAbonament } from "./abonament/altele";
 import { trPreturi } from "./preturi/altele";
 import { trCodActivare } from "./cod-activare/altele";
+import { trOferte } from "./oferte/altele";
 
 /**
  * Türkçe, Türkiye’deki ve Romanya’daki Türk ve Tatar aileleri için. “Sen” diye hitap edilir. Henüz çevrilmeyenler
@@ -75,6 +76,7 @@ export const tr: DeepPartial<Catalog> = {
   ...trAbonament,
   ...trPreturi,
   ...trCodActivare,
+  ...trOferte,
   UsageNotice: {
     label: "Siteyi nasıl kullanıyorsun",
     lead: "Bir soru, sadece bir kez.",

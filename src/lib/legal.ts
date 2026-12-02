@@ -28,19 +28,22 @@ export const USAGE_VERSION = "2026-11-06";
 export const NEWS_VERSION = "2026-11-14";
 /** Emailurile din zilele gratuite (16 noiembrie 2026): fără acord cerut (interes legitim, ca client), doar dezabonarea se ține. */
 export const CONVERSION_VERSION = "2026-11-16";
+/** Ofertele partenerilor trimise de noi (2 decembrie 2026): acord separat, nebifat, retras dintr-un clic; partenerul nu primește adresa. */
+export const OFFERS_VERSION = "2026-12-02";
 
 /**
  * Acordurile păstrate în tabelul `consent`: termenii (la crearea contului), capitolul „Credința” (date ocrotite mai strict) și
  * măsurarea timpului petrecut în site („usage”, cerută o singură dată, cu „Bine” sau „Nu vreau”).
  */
-export type ConsentPurpose = "terms" | "faith" | "usage" | "withdrawal" | "news" | "conversie";
+export type ConsentPurpose = "terms" | "faith" | "usage" | "withdrawal" | "news" | "conversie" | "oferte";
 export const WITHDRAWAL_VERSION = "2026-11-12";
-export const CONSENT_VERSION: Record<ConsentPurpose, string> = { terms: TERMS_VERSION, faith: FAITH_VERSION, usage: USAGE_VERSION, withdrawal: WITHDRAWAL_VERSION, news: NEWS_VERSION, conversie: CONVERSION_VERSION };
+export const CONSENT_VERSION: Record<ConsentPurpose, string> = { terms: TERMS_VERSION, faith: FAITH_VERSION, usage: USAGE_VERSION, withdrawal: WITHDRAWAL_VERSION, news: NEWS_VERSION, conversie: CONVERSION_VERSION, oferte: OFFERS_VERSION };
 export const CONSENT_LABEL: Record<ConsentPurpose, string> = {
   terms: "Termenii și Politica de confidențialitate", faith: "Capitolul „Credința”", usage: "Cât timp folosesc site-ul și ce părți din el",
   withdrawal: "La plată: accesul începe imediat, fără cele 14 zile de retragere (OUG 34/2014, art. 16 lit. m)",
   news: "Sfaturi pe email în primele trei săptămâni (cu dezabonare dintr-un clic)",
-  conversie: "Emailurile din zilele gratuite (cel mult 6, ziua 1–14); se ține doar dezabonarea",
+  conversie: "Emailurile despre cont: zilele gratuite (ziua 1–14), apoi mementouri și campanii de sezon (cel mult unul la 14 zile); se ține doar dezabonarea",
+  oferte: "Oferte de la partenerii Cartea Neamului, trimise de noi (partenerul nu primește adresa)",
 };
 
 /** Ce află cel care ține site-ul dacă omul spune „Bine”, cum îl citește omul în anunț. */

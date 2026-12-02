@@ -26,6 +26,7 @@ import { frGhidArbore } from "./ghid-arbore/altele";
 import { frAbonament } from "./abonament/altele";
 import { frPreturi } from "./preturi/altele";
 import { frCodActivare } from "./cod-activare/altele";
+import { frOferte } from "./oferte/altele";
 
 /** Français, au vouvoiement. Espaces insécables avant : ; ? ! et à l’intérieur des guillemets « ». */
 export const fr: Catalog = {
@@ -96,6 +97,7 @@ export const fr: Catalog = {
   ...frAbonament,
   ...frPreturi,
   ...frCodActivare,
+  ...frOferte,
   UsageNotice: {
     label: "Votre utilisation du site",
     lead: "Une question, une seule fois.",

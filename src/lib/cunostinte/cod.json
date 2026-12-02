@@ -158,6 +158,8 @@
   "src/app/(site)/admin/autonomie/page.tsx",
   "src/app/(site)/admin/business/page.tsx",
   "src/app/(site)/admin/calendar/page.tsx",
+  "src/app/(site)/admin/campanii-email/actions.ts",
+  "src/app/(site)/admin/campanii-email/page.tsx",
   "src/app/(site)/admin/carduri/lot/[id]/csv/route.ts",
   "src/app/(site)/admin/carduri/lot/[id]/page.tsx",
   "src/app/(site)/admin/carduri/lot/[id]/tipar/page.tsx",
@@ -496,6 +498,7 @@
   "src/components/MyDataTools.tsx",
   "src/components/NearbyFamilies.tsx",
   "src/components/NewsNotice.tsx",
+  "src/components/OffersToggle.tsx",
   "src/components/OldHouse.tsx",
   "src/components/ParentChange.tsx",
   "src/components/PartnersView.tsx",
@@ -850,6 +853,8 @@
   "src/i18n/messages/noi/sv.ts",
   "src/i18n/messages/noi/tr.ts",
   "src/i18n/messages/noi/uk.ts",
+  "src/i18n/messages/oferte/altele.ts",
+  "src/i18n/messages/oferte/ro.ts",
   "src/i18n/messages/parteneri/de.ts",
   "src/i18n/messages/parteneri/en-GB.ts",
   "src/i18n/messages/parteneri/en-US.ts",
@@ -960,6 +965,7 @@
   "src/lib/cadouri.ts",
   "src/lib/calatorie.ts",
   "src/lib/calendar-continut.ts",
+  "src/lib/campanii-email.ts",
   "src/lib/carduri-cadou.ts",
   "src/lib/carte-model.ts",
   "src/lib/catalog/evenimente.ts",
@@ -1241,6 +1247,7 @@
   "tests/cadou-sarbatori.test.ts",
   "tests/cadouri.test.ts",
   "tests/calatorie.test.ts",
+  "tests/campanii-email.test.ts",
   "tests/carduri-cadou.test.ts",
   "tests/carte-model.test.ts",
   "tests/catalog-evenimente.test.ts",
@@ -1433,6 +1440,10 @@
   },
   {
    "path": "/admin/calendar",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/campanii-email",
    "kind": "pagina"
   },
   {
@@ -2280,6 +2291,7 @@
   "tests/cadou-sarbatori.test.ts",
   "tests/cadouri.test.ts",
   "tests/calatorie.test.ts",
+  "tests/campanii-email.test.ts",
   "tests/carduri-cadou.test.ts",
   "tests/carte-model.test.ts",
   "tests/catalog-evenimente.test.ts",
