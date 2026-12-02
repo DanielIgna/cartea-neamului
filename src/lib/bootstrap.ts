@@ -233,6 +233,17 @@ const ADDITIVE = [
   sql`DROP INDEX IF EXISTS "shop_product_slug_idx"`,
   sql`CREATE UNIQUE INDEX IF NOT EXISTS "shop_product_cat_slug_idx" ON "shop_product" ("category","slug")`,
   sql`ALTER TABLE "shop_order" ADD COLUMN IF NOT EXISTS "category" text DEFAULT 'invitatie' NOT NULL`,
+  // Catalogul unic: momente de familie, etichete, tipul ofertei, partener, autor (migrația 0054).
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "offer_type" text DEFAULT 'digital' NOT NULL`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "moments" jsonb DEFAULT '[]'::jsonb NOT NULL`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "tags" jsonb DEFAULT '[]'::jsonb NOT NULL`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "bilingual" text`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "partner_org_id" text`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "author" text`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "price_mode" text DEFAULT 'fix' NOT NULL`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "search_plain" text DEFAULT '' NOT NULL`,
+  sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "featured_until" timestamp`,
+  sql`CREATE INDEX IF NOT EXISTS "shop_product_offer_idx" ON "shop_product" ("status","offer_type")`,
 ];
 
 export async function applySchema(target: Db) {

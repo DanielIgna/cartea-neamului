@@ -7,6 +7,7 @@ import { SCHOOL_PAGES } from "@/lib/scoala";
 import { GIFTS_HUB, GIFTS_TITLE, GIFT_PAGES, giftPath } from "@/lib/cadouri";
 import { KIN_PAGES, TOOLS_HUB, kinPagePath } from "@/lib/unelte/rudenie-pagini";
 import { TOOLS, toolPath } from "@/lib/unelte/unelte";
+import { MOMENTS, momentPath } from "@/lib/catalog/momente";
 
 /**
  * Căutarea din site (/cauta?q=…, Daniel, 17.11.2026): numele de familie, județele, orașele și comunele, ghidurile, glosarul și
@@ -43,6 +44,8 @@ function build(): Doc[] {
   out.push({ href: TOOLS_HUB, title: "Unelte gratuite de genealogie", kind: "Unelte", keys: ["unelte", "calculator", "gratuit", "arbore de completat"], boost: 2 });
   for (const t of TOOLS) out.push({ href: toolPath(t), title: t.h1, kind: "Unelte", keys: [t.title, t.name], boost: 2 });
   for (const p of KIN_PAGES) out.push({ href: kinPagePath(p), title: p.h1, kind: "Rudenie", keys: [p.title, p.name, `ce este ${p.name}`], boost: 2 });
+  // Momentele de familie din catalog (02.12.2026); produsele însele vin din baza de date, în pagina /cauta (searchOffers).
+  for (const m of MOMENTS) out.push({ href: momentPath(m), title: m.name, kind: "Produse și servicii", keys: [m.name, ...m.keys], boost: 2 });
   return out.map((d) => ({ ...d, keys: d.keys.map(plain) }));
 }
 

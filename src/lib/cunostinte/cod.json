@@ -53,6 +53,7 @@
   "drizzle/0051_invitatii_nunta_cadou.sql",
   "drizzle/0052_anunt_inchis.sql",
   "drizzle/0053_magazin_categorii.sql",
+  "drizzle/0054_catalog.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -161,6 +162,7 @@
   "src/app/(site)/admin/carduri/lot/[id]/tipar/page.tsx",
   "src/app/(site)/admin/carduri/page.tsx",
   "src/app/(site)/admin/carduri/raport.csv/route.ts",
+  "src/app/(site)/admin/catalog/page.tsx",
   "src/app/(site)/admin/coduri-activare/export.csv/route.ts",
   "src/app/(site)/admin/coduri-activare/page.tsx",
   "src/app/(site)/admin/control/page.tsx",
@@ -299,6 +301,7 @@
   "src/app/(site)/presa/page.tsx",
   "src/app/(site)/primii-pasi/page.tsx",
   "src/app/(site)/problema/page.tsx",
+  "src/app/(site)/produse/[moment]/page.tsx",
   "src/app/(site)/produse/page.tsx",
   "src/app/(site)/resurse-genealogie/page.tsx",
   "src/app/(site)/scoala/[slug]/page.tsx",
@@ -376,6 +379,7 @@
   "src/app/carduri-actions.ts",
   "src/app/carte-actions.ts",
   "src/app/casa-actions.ts",
+  "src/app/catalog-actions.ts",
   "src/app/cod/[cod]/route.ts",
   "src/app/coduri-activare-actions.ts",
   "src/app/cont-actions.ts",
@@ -950,6 +954,8 @@
   "src/lib/calendar-continut.ts",
   "src/lib/carduri-cadou.ts",
   "src/lib/carte-model.ts",
+  "src/lib/catalog/momente.ts",
+  "src/lib/catalog/oferte.ts",
   "src/lib/chat.ts",
   "src/lib/cod-link.ts",
   "src/lib/coduri-activare-email.ts",
@@ -1228,6 +1234,7 @@
   "tests/calatorie.test.ts",
   "tests/carduri-cadou.test.ts",
   "tests/carte-model.test.ts",
+  "tests/catalog.test.ts",
   "tests/chat.test.ts",
   "tests/ciorne.test.ts",
   "tests/coduri-activare-proba.test.ts",
@@ -1437,6 +1444,10 @@
   {
    "path": "/admin/carduri/raport.csv",
    "kind": "api"
+  },
+  {
+   "path": "/admin/catalog",
+   "kind": "pagina"
   },
   {
    "path": "/admin/coduri-activare",
@@ -2143,6 +2154,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/produse/[moment]",
+   "kind": "pagina"
+  },
+  {
    "path": "/r/[cod]",
    "kind": "api"
   },
@@ -2249,6 +2264,7 @@
   "tests/calatorie.test.ts",
   "tests/carduri-cadou.test.ts",
   "tests/carte-model.test.ts",
+  "tests/catalog.test.ts",
   "tests/chat.test.ts",
   "tests/ciorne.test.ts",
   "tests/coduri-activare-proba.test.ts",
@@ -2362,5 +2378,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 53
+ "migrations": 54
 }
