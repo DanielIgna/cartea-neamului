@@ -2613,7 +2613,7 @@ export const svExtra: DeepPartial<Catalog> = {
         },
         controller: {
           h: "Vem som ansvarar för uppgifterna",
-          p1: "Personuppgiftsansvarig för uppgifterna i Släktboken enligt dataskyddsförordningen (EU-förordning 2016/679, ”GDPR”) är <b>{name}</b>, säte {address} (skatte-ID CUI {cui}, handelsregistret nr {regCom}, EUID {euid}). För frågor eller önskemål om dina uppgifter, skriv till oss på <mail>{email}</mail>.",
+          p1: "Personuppgiftsansvarig för uppgifterna i Släktboken enligt dataskyddsförordningen (EU-förordning 2016/679, ”GDPR”) är <b>{name}</b>, säte {address} (skatte-ID CUI {cui}, handelsregistret nr {regCom}, EUID {euid}). För frågor eller önskemål om dina uppgifter, skriv till oss på <mail>{email}</mail>. Samma personuppgiftsansvariga svarar också för förfrågningar från partnersidan om temadesign: Irene’s World Interior Design Studio och Cartea Neamului är två varumärken hos samma ansvariga. Dina uppgifter når Irene’s World bara om du kryssar i det i formuläret, och de specialister som utför inredningen först när ett projekt startar.",
           beta: "Släktboken testas just nu: bara familj och nära vänner använder den, för att berätta för oss vad som fungerar och vad som inte gör det. Även under testet sparas och skyddas dina uppgifter så som beskrivs här.",
         },
         data: {

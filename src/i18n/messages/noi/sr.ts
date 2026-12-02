@@ -2613,7 +2613,7 @@ export const srExtra: DeepPartial<Catalog> = {
         },
         controller: {
           h: "Ko je odgovoran za podatke",
-          p1: "Rukovalac podacima u Knjizi roda prema Opštoj uredbi o zaštiti podataka (Uredba EU 2016/679, „GDPR”) je <b>{name}</b>, sedište {address} (poreski broj CUI {cui}, br. u Trgovinskom registru {regCom}, EUID {euid}). Za svako pitanje ili zahtev u vezi s tvojim podacima piši nam na <mail>{email}</mail>.",
+          p1: "Rukovalac podacima u Knjizi roda prema Opštoj uredbi o zaštiti podataka (Uredba EU 2016/679, „GDPR”) je <b>{name}</b>, sedište {address} (poreski broj CUI {cui}, br. u Trgovinskom registru {regCom}, EUID {euid}). Za svako pitanje ili zahtev u vezi s tvojim podacima piši nam na <mail>{email}</mail>. Isti rukovalac odgovara i za zahteve poslate sa stranice partnera za tematski dizajn: Irene’s World Interior Design Studio i Cartea Neamului su dve marke istog rukovaoca. Vaši podaci stižu do Irene’s World samo ako to označite u obrascu, a do stručnjaka koji izvode uređenje tek kada počne projekat.",
           beta: "Knjiga roda se trenutno testira: koriste je samo porodica i bliski prijatelji, da bi nam rekli šta radi, a šta ne. I tokom testiranja tvoji podaci se čuvaju i štite kako je ovde opisano.",
         },
         data: {

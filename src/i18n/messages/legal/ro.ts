@@ -26,7 +26,7 @@ export const roLegal = {
         },
         controller: {
           h: "Cine răspunde de date",
-          p1: "De datele din Cartea Neamului răspunde, ca operator după Regulamentul general privind protecția datelor (Regulamentul UE 2016/679, „GDPR”), <b>{name}</b>, cu sediul în {address} (CUI {cui}, Nr. Reg. Com. {regCom}, EUID {euid}). Pentru orice întrebare sau cerere despre datele tale ne scrii la <mail>{email}</mail>.",
+          p1: "De datele din Cartea Neamului răspunde, ca operator după Regulamentul general privind protecția datelor (Regulamentul UE 2016/679, „GDPR”), <b>{name}</b>, cu sediul în {address} (CUI {cui}, Nr. Reg. Com. {regCom}, EUID {euid}). Pentru orice întrebare sau cerere despre datele tale ne scrii la <mail>{email}</mail>. Tot el răspunde și de cererile trimise din pagina partenerilor pentru design tematic: Irene’s World Interior Design Studio și Cartea Neamului sunt două mărci ale aceluiași operator. Datele ajung la Irene’s World doar dacă bifezi asta în formular, iar la specialiștii care lucrează la amenajare doar după ce începe un proiect.",
           beta: "Acum, Cartea Neamului e în probă: o folosesc doar familia și prietenii apropiați, ca să ne spună ce merge și ce nu. Și în probă, datele voastre sunt păstrate și păzite cum scrie aici.",
         },
         data: {

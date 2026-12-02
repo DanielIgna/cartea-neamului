@@ -2613,7 +2613,7 @@ export const trExtra: DeepPartial<Catalog> = {
         },
         controller: {
           h: "Verilerden kim sorumlu",
-          p1: "Genel Veri Koruma Tüzüğü (AB Tüzüğü 2016/679, „GDPR”) uyarınca Aile Kitabı’ndaki verilerin sorumlusu <b>{name}</b>’dir; merkez {address} (vergi numarası CUI {cui}, Ticaret Sicili no. {regCom}, EUID {euid}). Verilerinle ilgili her soru veya talep için bize <mail>{email}</mail> adresinden yaz.",
+          p1: "Genel Veri Koruma Tüzüğü (AB Tüzüğü 2016/679, „GDPR”) uyarınca Aile Kitabı’ndaki verilerin sorumlusu <b>{name}</b>’dir; merkez {address} (vergi numarası CUI {cui}, Ticaret Sicili no. {regCom}, EUID {euid}). Verilerinle ilgili her soru veya talep için bize <mail>{email}</mail> adresinden yaz. Aynı veri sorumlusu, tematik tasarım için ortaklar sayfasından gönderilen talepler için de sorumludur: Irene’s World Interior Design Studio ve Cartea Neamului aynı sorumlunun iki markasıdır. Verileriniz Irene’s World’e yalnızca formda bunu işaretlerseniz, düzenlemeyi yapan uzmanlara ise ancak bir proje başladığında ulaşır.",
           beta: "Aile Kitabı şu anda test ediliyor: yalnızca aile ve yakın arkadaşlar kullanıyor, neyin çalışıp neyin çalışmadığını bize söylemeleri için. Test sırasında da verilerin burada anlatıldığı gibi saklanır ve korunur.",
         },
         data: {

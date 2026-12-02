@@ -16,7 +16,7 @@ export const nlLegal: LegalCatalog = {
         },
         controller: {
           h: "Wie verantwoordelijk is voor de gegevens",
-          p1: "Verwerkingsverantwoordelijke voor de gegevens in het Familieboek volgens de Algemene verordening gegevensbescherming (Verordening (EU) 2016/679, ‘AVG’) is <b>{name}</b>, gevestigd te {address} (CUI {cui}, handelsregisternr. {regCom}, EUID {euid}). Voor elke vraag of elk verzoek over je gegevens schrijf je ons op <mail>{email}</mail>.",
+          p1: "Verwerkingsverantwoordelijke voor de gegevens in het Familieboek volgens de Algemene verordening gegevensbescherming (Verordening (EU) 2016/679, ‘AVG’) is <b>{name}</b>, gevestigd te {address} (CUI {cui}, handelsregisternr. {regCom}, EUID {euid}). Voor elke vraag of elk verzoek over je gegevens schrijf je ons op <mail>{email}</mail>. Dezelfde verwerkingsverantwoordelijke is ook verantwoordelijk voor aanvragen via de partnerpagina voor themaontwerp: Irene’s World Interior Design Studio en Cartea Neamului zijn twee merken van dezelfde verantwoordelijke. Je gegevens gaan alleen naar Irene’s World als je dat in het formulier aanvinkt, en naar de vakmensen die de inrichting uitvoeren pas als een project begint.",
           beta: "Het Familieboek wordt nu uitgeprobeerd: alleen familie en goede vrienden gebruiken het, om ons te vertellen wat werkt en wat niet. Ook tijdens deze proef worden jullie gegevens bewaard en beschermd zoals hier staat.",
         },
         data: {

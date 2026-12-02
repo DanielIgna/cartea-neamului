@@ -16,7 +16,7 @@ export const deLegal: LegalCatalog = {
         },
         controller: {
           h: "Wer für die Daten verantwortlich ist",
-          p1: "Verantwortlicher für die Daten im Familienbuch im Sinne der Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, „DSGVO“) ist <b>{name}</b> mit Sitz in {address} (CUI {cui}, Handelsregisternr. {regCom}, EUID {euid}). Bei jeder Frage oder Bitte zu deinen Daten schreibst du uns an <mail>{email}</mail>.",
+          p1: "Verantwortlicher für die Daten im Familienbuch im Sinne der Datenschutz-Grundverordnung (Verordnung (EU) 2016/679, „DSGVO“) ist <b>{name}</b> mit Sitz in {address} (CUI {cui}, Handelsregisternr. {regCom}, EUID {euid}). Bei jeder Frage oder Bitte zu deinen Daten schreibst du uns an <mail>{email}</mail>. Derselbe Verantwortliche ist auch für Anfragen über die Partnerseite zum Themendesign zuständig: Irene’s World Interior Design Studio und Cartea Neamului sind zwei Marken desselben Verantwortlichen. Deine Daten gelangen nur zu Irene’s World, wenn du das im Formular ankreuzt, und zu den ausführenden Fachleuten erst, wenn ein Projekt beginnt.",
           beta: "Das Familienbuch wird gerade erprobt: Nur Familie und enge Freunde nutzen es, um uns zu sagen, was funktioniert und was nicht. Auch in dieser Zeit werden eure Daten so gespeichert und geschützt, wie es hier steht.",
         },
         data: {

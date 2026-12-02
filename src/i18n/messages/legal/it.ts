@@ -16,7 +16,7 @@ export const itLegal: LegalCatalog = {
         },
         controller: {
           h: "Chi è responsabile dei dati",
-          p1: "Il titolare del trattamento dei dati del Libro della Famiglia ai sensi del Regolamento generale sulla protezione dei dati (Regolamento UE 2016/679, «GDPR») è <b>{name}</b>, con sede in {address} (CUI {cui}, n. Registro delle imprese {regCom}, EUID {euid}). Per qualsiasi domanda o richiesta sui tuoi dati scrivici a <mail>{email}</mail>.",
+          p1: "Il titolare del trattamento dei dati del Libro della Famiglia ai sensi del Regolamento generale sulla protezione dei dati (Regolamento UE 2016/679, «GDPR») è <b>{name}</b>, con sede in {address} (CUI {cui}, n. Registro delle imprese {regCom}, EUID {euid}). Per qualsiasi domanda o richiesta sui tuoi dati scrivici a <mail>{email}</mail>. Lo stesso titolare risponde anche delle richieste inviate dalla pagina dei partner per il design tematico: Irene’s World Interior Design Studio e Cartea Neamului sono due marchi dello stesso titolare. I tuoi dati arrivano a Irene’s World solo se lo spunti nel modulo, e agli specialisti che realizzano i lavori solo quando inizia un progetto.",
           beta: "Ora il Libro della Famiglia è in prova: lo usano solo la famiglia e gli amici stretti, per dirci cosa funziona e cosa no. Anche durante la prova, i vostri dati sono conservati e protetti come scritto qui.",
         },
         data: {
