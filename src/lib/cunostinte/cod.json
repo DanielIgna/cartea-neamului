@@ -412,6 +412,7 @@
   "src/app/sitemap-diaspora.xml/route.ts",
   "src/app/sitemap.xml/route.ts",
   "src/app/sitemaps/[file]/route.ts",
+  "src/app/studio/[slug]/route.ts",
   "src/app/studiouri-actions.ts",
   "src/app/surse-actions.ts",
   "src/app/vesti-actions.ts",
@@ -2173,6 +2174,10 @@
   },
   {
    "path": "/sitemaps/[file]",
+   "kind": "api"
+  },
+  {
+   "path": "/studio/[slug]",
    "kind": "api"
   },
   {

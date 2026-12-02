@@ -136,6 +136,18 @@ export const HUB_TEXT = {
   formIntro: "Spune-ne dacă ai deja un studio sau un spațiu tematic și vrei să intri în rețea, sau dacă vrei să facem împreună unul nou. Îți răspundem pe email.",
 };
 
+/* ---------- Codul QR din studio ---------- */
+
+/**
+ * Legătura fixă din QR-ul pus în studio (carteaneamului.ro/studio/<slug>): la prima scanare se face singură organizația din
+ * Admin → CRM și codul ei NEAM-XXXX (90% la Basic, primul an, același cupon ca NEAM90); apoi trimite la /cod/<COD>.
+ * QR-ul tipărit rămâne bun chiar dacă codul se schimbă în CRM.
+ */
+export const STUDIO_QR: Record<string, { nume: string; localitate: string; judet: string; site: string; telefon: string; page: string }> = {
+  "sector-5": { nume: SECTOR5.name, localitate: SECTOR5.city, judet: SECTOR5.county, site: SECTOR5.site, telefon: SECTOR5.phone, page: SECTOR5_PATH },
+};
+export const studioQrPath = (slug: string) => `/studio/${slug}`;
+
 /* ---------- Formularul (Etapa 2) ---------- */
 
 export const STUDIO_KINDS = {

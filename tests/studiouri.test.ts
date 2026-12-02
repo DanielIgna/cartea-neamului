@@ -32,3 +32,14 @@ describe("studiourile partenere", () => {
     expect(checkStudioForm({ ...ok, consent: undefined })).toHaveProperty("error");
   });
 });
+
+describe("QR-ul din studio", () => {
+  it("are legătură fixă, ținută în afara Google", async () => {
+    const { STUDIO_QR, studioQrPath } = await import("@/lib/studiouri");
+    const { PRIVATE_PREFIXES } = await import("@/lib/public-pages");
+    expect(studioQrPath("sector-5")).toBe("/studio/sector-5");
+    expect(STUDIO_QR["sector-5"].page).toBe(SECTOR5_PATH);
+    expect(PRIVATE_PREFIXES).toContain("/studio/");
+    expect(existsSync("src/app/studio/[slug]/route.ts")).toBe(true);
+  });
+});
