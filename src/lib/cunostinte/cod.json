@@ -134,8 +134,10 @@
   "src/app/(public)/pub/[v]/parteneri/page.tsx",
   "src/app/(public)/pub/[v]/produse/page.tsx",
   "src/app/(public)/pub/[v]/resurse-genealogie/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
   "src/app/(public)/pub/[v]/surse-publice/page.tsx",
   "src/app/(public)/pub/[v]/termeni/page.tsx",
   "src/app/(site)/a/[code]/page.tsx",
@@ -303,8 +305,10 @@
   "src/app/(site)/scoala/fisa/[slug]/page.tsx",
   "src/app/(site)/scoala/page.tsx",
   "src/app/(site)/securitate/page.tsx",
+  "src/app/(site)/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
   "src/app/(site)/studiouri-partenere/page.tsx",
   "src/app/(site)/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
+  "src/app/(site)/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
   "src/app/(site)/surse-publice/page.tsx",
   "src/app/(site)/termeni/page.tsx",
   "src/app/(site)/unelte/[slug]/page.tsx",
@@ -496,6 +500,7 @@
   "src/components/PreturiLocale.tsx",
   "src/components/PrintButton.tsx",
   "src/components/ProblemForm.tsx",
+  "src/components/ProdText.tsx",
   "src/components/Produse.tsx",
   "src/components/ProfileAlbum.tsx",
   "src/components/ProfileRelatives.tsx",
@@ -1176,6 +1181,7 @@
   "src/lib/site-url.ts",
   "src/lib/site.ts",
   "src/lib/storage.ts",
+  "src/lib/studiouri-articole.ts",
   "src/lib/studiouri.ts",
   "src/lib/sursa-shared.ts",
   "src/lib/sursa.ts",
@@ -2185,7 +2191,15 @@
    "kind": "pagina"
   },
   {
+   "path": "/studiouri-partenere/design-tematic-spatii-copii",
+   "kind": "pagina"
+  },
+  {
    "path": "/studiouri-partenere/sector-5-sannicolau-mare",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/studio-foto-tematic-timisoara-arad",
    "kind": "pagina"
   },
   {

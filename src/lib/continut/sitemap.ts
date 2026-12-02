@@ -1,4 +1,5 @@
 import { LOCALES, isUsEnglishPath, localizedPath, withRegionalHreflang } from "@/i18n/locales";
+import { studioSitemapMedia } from "@/lib/studiouri-articole";
 import { PUBLIC_PAGES, TRANSLATED_PAGES, pageLocales } from "@/lib/public-pages";
 import { PRIVACY_DATE, TERMS_DATE } from "@/lib/legal";
 import { SITE_URL } from "@/lib/site-url";
@@ -36,6 +37,8 @@ export type SitemapUrl = {
   alternates?: Record<string, string>;
   /** Imaginile paginii (adrese de pe site), pentru Google Imagini. */
   images?: string[];
+  /** Videourile paginii (Google Video): poza de copertă, titlul, descrierea, fișierul și durata. */
+  videos?: { thumb: string; title: string; description: string; content: string; seconds: number }[];
 };
 export type SitemapGroup = { name: string; label: string; urls: SitemapUrl[] };
 
@@ -108,7 +111,7 @@ export function sitemapGroups(published: Map<string, Date> = new Map(), shop: Si
 export function rawGroups(published: Map<string, Date> = new Map(), shop: SitemapUrl[] = []): SitemapGroup[] {
   return [
     // `shop`: modelele de invitații de nuntă publicate din Admin (src/lib/invitatii-nunta-sitemap.ts), citite din bază de rutele sitemap-ului.
-    { name: "pagini", label: "Paginile principale", urls: [...PUBLIC_PAGES.map((p) => ({ path: p.path, lastModified: LAST_MODIFIED[p.path] ?? PAGES_FALLBACK, changeFrequency: p.changeFrequency, priority: p.priority, ...(p.path === "/" ? { images: [LOGO_PNG] } : {}) })), ...shop] },
+    { name: "pagini", label: "Paginile principale", urls: [...PUBLIC_PAGES.map((p) => ({ path: p.path, lastModified: LAST_MODIFIED[p.path] ?? PAGES_FALLBACK, changeFrequency: p.changeFrequency, priority: p.priority, ...(p.path === "/" ? { images: [LOGO_PNG] } : {}), ...studioSitemapMedia(p.path) })), ...shop] },
     collectionGroup("ghid", "Ghiduri"),
     collectionGroup("glosar", "Glosar"),
     {
@@ -180,9 +183,11 @@ export function urlsetXml(all: SitemapUrl[]): string {
   const xhtml = urls.some((u) => u.alternates) ? ` xmlns:xhtml="http://www.w3.org/1999/xhtml"` : "";
   const image = urls.some((u) => u.images?.length) ? ` xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"` : "";
   const links = (u: SitemapUrl) => Object.entries(u.alternates ?? {}).map(([l, p]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(abs(p))}"/>\n`).join("");
+  const video = urls.some((u) => u.videos?.length) ? ` xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"` : "";
+  const vids = (u: SitemapUrl) => (u.videos ?? []).map((v) => `<video:video><video:thumbnail_loc>${esc(abs(v.thumb))}</video:thumbnail_loc><video:title>${esc(v.title)}</video:title><video:description>${esc(v.description)}</video:description><video:content_loc>${esc(abs(v.content))}</video:content_loc><video:duration>${v.seconds}</video:duration><video:family_friendly>yes</video:family_friendly></video:video>\n`).join("");
   const imgs = (u: SitemapUrl) => (u.images ?? []).map((s) => `<image:image><image:loc>${esc(abs(s))}</image:loc></image:image>\n`).join("");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtml}${image}>\n${urls.map((u) =>
-    `<url>\n<loc>${esc(abs(u.path))}</loc>\n${links(u)}${imgs(u)}<lastmod>${iso(u.lastModified)}</lastmod>\n</url>`).join("\n")}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${xhtml}${image}${video}>\n${urls.map((u) =>
+    `<url>\n<loc>${esc(abs(u.path))}</loc>\n${links(u)}${imgs(u)}${vids(u)}<lastmod>${iso(u.lastModified)}</lastmod>\n</url>`).join("\n")}\n</urlset>\n`;
 }
 
 /** Grupele de diaspora (câte una pe limbă) intră în index ca un singur fișier, /sitemap-diaspora.xml (Daniel, 17.11.2026). */

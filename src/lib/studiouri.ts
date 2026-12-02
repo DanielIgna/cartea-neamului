@@ -15,10 +15,13 @@ import { cleanEmail, txt } from "@/lib/crm";
 
 export const STUDIO_HUB = "/studiouri-partenere";
 export const SECTOR5_PATH = "/studiouri-partenere/sector-5-sannicolau-mare";
+/** Paginile SEO (Daniel, 02.12.2026): zona Timișoara–Arad și designul tematic în toată țara (src/lib/studiouri-articole.ts). */
+export const ZONE_PATH = "/studiouri-partenere/studio-foto-tematic-timisoara-arad";
+export const DESIGN_PATH_STUDIO = "/studiouri-partenere/design-tematic-spatii-copii";
 const DIR = "/studiouri-partenere/sector-5";
 
 export type StudioImg = { src: string; width: number; height: number; alt: string; caption: string };
-export type StudioVideo = { src: string; poster: string; width: number; height: number; title: string; caption: string };
+export type StudioVideo = { src: string; poster: string; width: number; height: number; title: string; caption: string; seconds: number; description: string };
 
 export const SECTOR5 = {
   name: "Sector 5",
@@ -28,6 +31,8 @@ export const SECTOR5 = {
   phone: "0773 537 502",
   phoneIntl: "+40773537502",
   site: "https://sector5nava.ro/wp/",
+  /** Cine a făcut designul (Daniel, 02.12.2026): credit discret pe pagina studioului, link nofollow. */
+  designBy: { name: "Irene's World", url: "https://www.facebook.com/profile.php?id=100047348265209" },
   sameAs: ["https://www.facebook.com/profile.php?id=61590441915435", "https://www.instagram.com/sector5nava/", "https://www.tiktok.com/@sector5nava", "https://www.youtube.com/@Sector5nava"],
 };
 
@@ -48,18 +53,19 @@ export const SECTOR5_IMAGES: StudioImg[] = [
 ];
 
 export const SECTOR5_VIDEOS: StudioVideo[] = [
-  { src: `${DIR}/intrarea.mp4`, poster: `${DIR}/intrarea-poster.webp`, width: 478, height: 850, title: "Intrarea în Sector 5", caption: "Fațada și intrarea, de pe stradă (fără sunet)" },
-  { src: `${DIR}/de-la-concept-la-interior.mp4`, poster: `${DIR}/de-la-concept-la-interior-poster.webp`, width: 478, height: 850, title: "De la concept la interior", caption: "Întâi pe ecran, apoi în realitate: interiorul navei (fără sunet)" },
-  { src: `${DIR}/de-la-concept-la-fatada.mp4`, poster: `${DIR}/de-la-concept-la-fatada-poster.webp`, width: 478, height: 850, title: "De la concept la fațadă", caption: "Fațada gândită în 3D și fațada de azi (fără sunet)" },
+  { src: `${DIR}/intrarea.mp4`, poster: `${DIR}/intrarea-poster.webp`, width: 478, height: 850, title: "Intrarea în Sector 5, Sânnicolau Mare", caption: "Fațada și intrarea, de pe stradă (fără sunet)", seconds: 11, description: "Fațada albastră a studioului tematic Sector 5 din Sânnicolau Mare, județul Timiș, cu ușile în formă de uși de navă spațială, filmată de pe stradă." },
+  { src: `${DIR}/de-la-concept-la-interior.mp4`, poster: `${DIR}/de-la-concept-la-interior-poster.webp`, width: 478, height: 850, title: "Sector 5 Sânnicolau Mare: de la designul 3D la interior", caption: "Întâi pe ecran, apoi în realitate: interiorul navei (fără sunet)", seconds: 34, description: "Interiorul studioului tematic Sector 5 din Sânnicolau Mare, întâi în desenul 3D de pe laptop, apoi în realitate: sala cu ușile Misiune, Medicina și Armura, puntea de comandă și peretele de stâncă." },
+  { src: `${DIR}/de-la-concept-la-fatada.mp4`, poster: `${DIR}/de-la-concept-la-fatada-poster.webp`, width: 478, height: 850, title: "Sector 5 Sânnicolau Mare: fațada, de la 3D la realitate", caption: "Fațada gândită în 3D și fațada de azi (fără sunet)", seconds: 28, description: "Fațada studioului tematic Sector 5 din Sânnicolau Mare, județul Timiș, întâi în desenul 3D, apoi așa cum arată azi pe stradă." },
 ];
 
 export const SECTOR5_TEXT = {
-  metaTitle: "Sector 5 Sânnicolau Mare: studio foto tematic de familie",
+  metaTitle: "Sector 5 Sânnicolau Mare (Timiș): studio foto tematic",
   metaDescription: "Sector 5, Sânnicolau Mare (Timiș): decor de navă spațială pentru poze de familie, de absolvire și de grup, păstrate apoi în arborele familiei.",
   label: "Studio partener · Sânnicolau Mare, Timiș",
-  h1: "Sector 5 din Sânnicolau Mare: studio tematic pentru poze de familie, de absolvire și de grup",
+  h1: "Sector 5 Sânnicolau Mare (jud. Timiș): studio tematic pentru poze de familie, de absolvire și de grup",
   intro: [
     "Sector 5 este un spațiu tematic din Sânnicolau Mare, amenajat ca o navă spațială: cer înstelat pe tavan, puntea de comandă cu fereastra spre Pământ, uși de navă și o peșteră cu mușchi și ferigi. Copiii vin aici la activități și jocuri, iar familiile și grupurile vin să-și facă poze împreună.",
+    "Atenție la nume: Sector 5 este numele unui spațiu tematic din orașul Sânnicolau Mare, județul Timiș, aproape de Timișoara și Arad. Nu are legătură cu Sectorul 5 al Bucureștiului.",
     "Pentru noi, o poză de familie e o pagină din povestea neamului. De aceea Sector 5 e studio partener Cartea Neamului: poza făcută azi, cu copiii, părinții și bunicii, rămâne în arborele familiei, lângă cei care au fost înainte. O călătorie din trecut spre viitor.",
   ],
   forWhoTitle: "Pentru cine e Sector 5",
@@ -94,10 +100,13 @@ export const SECTOR5_TEXT = {
   networkTitle: "Ai un spațiu asemănător în alt oraș?",
   networkText: "Sector 5 este primul studio partener. Dacă ai un studio foto sau un spațiu tematic, sau vrei să faci unul, vezi cum intri în rețeaua de studiouri partenere.",
   networkCta: "Studiouri partenere din țară",
+  zoneCta: "Venim din Timișoara sau Arad: cum ajungem",
+  designCta: "Design tematic pentru un spațiu ca acesta",
 };
 
 export const SECTOR5_FAQ: { q: string; a: string }[] = [
   { q: "Unde se află Sector 5?", a: `În Sânnicolau Mare, județul Timiș, pe ${SECTOR5.street}.` },
+  { q: "Sector 5 Sânnicolau Mare e același lucru cu Sectorul 5 din București?", a: "Nu. Sector 5 este numele unui studio tematic din orașul Sânnicolau Mare, județul Timiș, în vestul țării. Nu are nicio legătură cu Sectorul 5 al Bucureștiului." },
   { q: "Ce fel de poze se pot face la Sector 5?", a: "Poze de familie cu mai multe generații, poze de absolvire pentru clasa a IV-a, a VIII-a și a XII-a, poze de grup și poze individuale, într-un decor de navă spațială." },
   { q: "Cum ajung pozele în arborele familiei?", a: "Creezi arborele familiei pe Cartea Neamului (7 zile gratuite, fără card) și pui fiecare poză la persoanele din ea, cu data și locul. Rudele o văd de pe telefonul lor." },
   { q: "Ce reducere primesc la Cartea Neamului dacă vin la Sector 5?", a: "Primești la studio un cod de 90% reducere pentru primul an din planul Basic. Codul se pune singur la plată, prin linkul sau codul QR primit." },
@@ -189,6 +198,10 @@ export function sector5JsonLd(siteUrl: string) {
         "@type": "LocalBusiness",
         "@id": `${siteUrl}${SECTOR5_PATH}#studio`,
         name: `${SECTOR5.name} ${SECTOR5.city}`,
+        alternateName: ["Sector 5 Sânnicolau Mare", "Sector 5 Timiș", "Sector 5 nava"],
+        disambiguatingDescription: "Studio tematic din orașul Sânnicolau Mare, județul Timiș; nu are legătură cu Sectorul 5 din București.",
+        hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SECTOR5.street}, ${SECTOR5.city}, ${SECTOR5.county}`)}`,
+        areaServed: ["Sânnicolau Mare", "Timișoara", "Arad", "Jimbolia", "Cenad", "Lovrin", "Periam", "Pecica", "Nădlac", "județul Timiș", "județul Arad"].map((name) => ({ "@type": "Place", name })),
         description: "Spațiu tematic amenajat ca o navă spațială, pentru activități ale copiilor și poze de familie, de absolvire și de grup.",
         url: SECTOR5.site,
         telephone: SECTOR5.phoneIntl,
@@ -196,6 +209,7 @@ export function sector5JsonLd(siteUrl: string) {
         address: { "@type": "PostalAddress", streetAddress: SECTOR5.street, addressLocality: SECTOR5.city, addressRegion: SECTOR5.county, addressCountry: "RO" },
         sameAs: SECTOR5.sameAs,
       },
+      ...SECTOR5_VIDEOS.map((v) => videoLd(siteUrl, v)),
       {
         "@type": "FAQPage",
         mainEntity: SECTOR5_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -203,3 +217,13 @@ export function sector5JsonLd(siteUrl: string) {
     ],
   };
 }
+
+/** VideoObject pentru Google Video (pagina de vizionare e pagina studioului). */
+export function videoLd(siteUrl: string, v: StudioVideo) {
+  return {
+    "@type": "VideoObject", name: v.title, description: v.description, thumbnailUrl: [`${siteUrl}${v.poster}`], contentUrl: `${siteUrl}${v.src}`,
+    uploadDate: "2026-12-02T12:00:00+02:00", duration: `PT${v.seconds}S`, inLanguage: "ro",
+    contentLocation: { "@type": "Place", name: `${SECTOR5.name}, ${SECTOR5.city}, județul ${SECTOR5.county}` },
+  };
+}
+
