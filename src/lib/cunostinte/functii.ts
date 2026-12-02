@@ -417,6 +417,15 @@ export const FUNCTIONS: Fn[] = [
     human: "Daniel alege în Admin → Catalog momentele și etichetele produselor noi. Un moment nou = un rând în MOMENTS (src/lib/catalog/momente.ts).",
   },
   {
+    key: "catalog-interes", name: "Interesul pentru catalog (anonim)", area: "public", lifecycle: "implementat", risk: "scazut", riskWhy: "Numărare anonimă, fără cookie-uri, ca vizitele; textul căutat e curățat de date personale.",
+    what: "Etapa 2 din arhitectura de marketplace (02.12.2026): vizualizările ofertelor, aparițiile lor în paginile de momente, plățile începute, cumpărările confirmate de Stripe, clicurile spre studioul partener (telefon, site, hartă), cererile din formularul de studiouri și ce se caută în /cauta, cu câte rezultate. Fără cookie-uri, cu amprenta zilei din Analiză; adminii, contul de probă, roboții și „Do Not Track” nu se numără. Noaptea se adună pe zi; rândurile brute se șterg după 90 de zile, totalurile după 13 luni. Se văd în Admin → Analiză → Catalog. Favoritele, căutările salvate și campaniile (PR C și D) nu sunt făcute.",
+    engine: ["src/lib/catalog/evenimente.ts", "src/components/CatalogBeacon.tsx", "src/components/admin/AnalizaCatalog.tsx"],
+    pages: ["/admin/analiza"], api: ["/api/eveniment", "/api/cron/catalog"],
+    tables: ["catalog_event", "catalog_stats_day", "search_stats_day"],
+    dashboard: "/admin/analiza", tests: ["tests/catalog-evenimente.test.ts"],
+    human: "Nimic de făcut: cronul de noapte rulează singur (CRON_SECRET, ca la celelalte).",
+  },
+  {
     key: "parteneri", name: "Parteneri (PropManage)", area: "comunicare", lifecycle: "live", risk: "ridicat", riskWhy: "Date trimise unui terț; doar cu acord separat.",
     what: "Acordul pentru parteneri, exportul emailurilor, dezabonarea, Casa bătrânească.",
     engine: ["src/lib/partners.ts", "src/lib/partners-shared.ts", "src/lib/old-house.ts", "src/components/PartnersView.tsx"],

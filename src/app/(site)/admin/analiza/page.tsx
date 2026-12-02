@@ -13,6 +13,7 @@ import { Donut, TrafficChart, WeekHeat } from "@/components/admin/charts";
 import { CampaignLink, PrintButton } from "@/components/admin/AnalizaTools";
 import { Conversions } from "@/components/admin/AnalizaConversii";
 import { Sources } from "@/components/admin/AnalizaSurse";
+import { CatalogTab } from "@/components/admin/AnalizaCatalog";
 
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Analiză · Admin · Cartea Neamului" };
@@ -21,6 +22,7 @@ const TABS = [
   { key: "prezentare", label: "Prezentare" }, { key: "surse", label: "Surse" }, { key: "conversii", label: "Conversii" }, { key: "palnie", label: "Pâlnie" }, { key: "ore", label: "Zile și ore" },
   { key: "bounce", label: "Bounce" }, { key: "retentie", label: "Retenție" }, { key: "pagini", label: "Pagini" },
   { key: "seo", label: "SEO" }, { key: "campanii", label: "Campanii și site-uri" }, { key: "tari", label: "Țări, zone și limbi" },
+  { key: "catalog", label: "Catalog" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
 
@@ -104,6 +106,7 @@ export default async function Analiza({ searchParams }: { searchParams: Promise<
       {tab === "seo" && <Seo sessions={sessions} prevSessions={prevSessions} />}
       {tab === "campanii" && <Campaigns sessions={sessions} />}
       {tab === "tari" && await Places({ cur, prev, sessions })}
+      {tab === "catalog" && await CatalogTab({ cur, prev })}
 
       <p className="muted" style={{ fontSize: 13 }}>
         Cum numărăm: fiecare pagină deschisă, fără cookie-uri. Vizitatorul e o amprentă care se schimbă zilnic, deci „vizitatori unici” înseamnă
