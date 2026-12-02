@@ -134,6 +134,8 @@
   "src/app/(public)/pub/[v]/parteneri/page.tsx",
   "src/app/(public)/pub/[v]/produse/page.tsx",
   "src/app/(public)/pub/[v]/resurse-genealogie/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
   "src/app/(public)/pub/[v]/surse-publice/page.tsx",
   "src/app/(public)/pub/[v]/termeni/page.tsx",
   "src/app/(site)/a/[code]/page.tsx",
@@ -301,6 +303,8 @@
   "src/app/(site)/scoala/fisa/[slug]/page.tsx",
   "src/app/(site)/scoala/page.tsx",
   "src/app/(site)/securitate/page.tsx",
+  "src/app/(site)/studiouri-partenere/page.tsx",
+  "src/app/(site)/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
   "src/app/(site)/surse-publice/page.tsx",
   "src/app/(site)/termeni/page.tsx",
   "src/app/(site)/unelte/[slug]/page.tsx",
@@ -408,6 +412,7 @@
   "src/app/sitemap-diaspora.xml/route.ts",
   "src/app/sitemap.xml/route.ts",
   "src/app/sitemaps/[file]/route.ts",
+  "src/app/studiouri-actions.ts",
   "src/app/surse-actions.ts",
   "src/app/vesti-actions.ts",
   "src/app/vremuri-actions.ts",
@@ -505,6 +510,8 @@
   "src/components/SourceTracker.tsx",
   "src/components/SpouseChildren.tsx",
   "src/components/StoryViewer.tsx",
+  "src/components/StudioForm.tsx",
+  "src/components/StudiouriPagini.tsx",
   "src/components/ThemeSwitch.tsx",
   "src/components/TimeJourney.tsx",
   "src/components/TimesStory.tsx",
@@ -1168,6 +1175,7 @@
   "src/lib/site-url.ts",
   "src/lib/site.ts",
   "src/lib/storage.ts",
+  "src/lib/studiouri.ts",
   "src/lib/sursa-shared.ts",
   "src/lib/sursa.ts",
   "src/lib/surse-publice-db.ts",
@@ -1312,6 +1320,7 @@
   "tests/sezon-unire.test.ts",
   "tests/shared-places.test.ts",
   "tests/spite.test.ts",
+  "tests/studiouri.test.ts",
   "tests/sursa.test.ts",
   "tests/surse-publice.test.ts",
   "tests/texte.test.ts",
@@ -2167,6 +2176,14 @@
    "kind": "api"
   },
   {
+   "path": "/studiouri-partenere",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/sector-5-sannicolau-mare",
+   "kind": "pagina"
+  },
+  {
    "path": "/surse-publice",
    "kind": "pagina"
   },
@@ -2312,6 +2329,7 @@
   "tests/sezon-unire.test.ts",
   "tests/shared-places.test.ts",
   "tests/spite.test.ts",
+  "tests/studiouri.test.ts",
   "tests/sursa.test.ts",
   "tests/surse-publice.test.ts",
   "tests/texte.test.ts",

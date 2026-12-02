@@ -27,6 +27,7 @@ export default async function Partnerships({ searchParams }: { searchParams: Pro
         <ul style={{ margin: 0 }}>
           <li><b>Școli și clase:</b> coduri pe clasă sau pe școală, după acordul conducerii școlii. Fișele pentru proiectul de la clasă sunt gratuite.</li>
           <li><b>Firme:</b> abonamente pentru angajați, cu reducere de volum (de la 10 conturi −10%, de la 30 −15%, de la 90 −20%, de la 150 −25%, peste 500 ofertă separată).</li>
+          <li><b>Studiouri foto și spații tematice:</b> vezi <Link href="/studiouri-partenere">rețeaua studiourilor partenere</Link> și serviciul de design tematic.</li>
           <li><b>Asociații din diaspora, biblioteci, muzee, primării:</b> scrie-ne ce ați vrea să faceți împreună.</li>
         </ul>
       </div>

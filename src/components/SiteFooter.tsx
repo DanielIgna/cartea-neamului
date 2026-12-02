@@ -55,6 +55,7 @@ export default async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       {ro && <Link href="/cadouri">Cadouri</Link>}
       {ro && <Link href="/unelte">Unelte gratuite</Link>}
       {ro && <Link href="/scoala">Pentru școli</Link>}
+      {ro && <Link href="/studiouri-partenere">Studiouri partenere</Link>}
       {ro && <Link href="/presa">Presă</Link>}
       {ro && <Link href="/arborele-meu">Widget pentru blog</Link>}
       {ro && <Link href="/link-spre-noi">Link spre noi</Link>}

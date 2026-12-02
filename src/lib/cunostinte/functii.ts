@@ -399,6 +399,15 @@ export const FUNCTIONS: Fn[] = [
     dashboard: "/admin/probleme",
   },
   {
+    key: "studiouri-partenere", name: "Studiouri partenere și design tematic", area: "public", lifecycle: "implementat", risk: "scazut", riskWhy: "Pagini publice și un formular care doar scrie în CRM; nimic nu pleacă automat.",
+    what: "Etapa 1: pagina studioului partener Sector 5 din Sânnicolau Mare (poze și videouri fără sunet, care se încarcă doar la click, SEO local, LocalBusiness + FAQ, legătura „poza de azi rămâne în arborele familiei”). Etapa 2: /studiouri-partenere, rețeaua studiourilor din țară și serviciul de design tematic și implementare, cu formular care face în Admin → CRM o organizație „Studio / spațiu tematic”, un deal („Studio partener” sau „Design tematic”) și o sarcină în „Azi”. Codul pentru familii se dă pe loc, în studio (codul NEAM-XXXX al organizației din CRM). Rezervările și comisionul (Etapa 4) nu sunt făcute.",
+    engine: ["src/lib/studiouri.ts", "src/app/studiouri-actions.ts", "src/components/StudiouriPagini.tsx", "src/components/StudioForm.tsx"],
+    pages: ["/studiouri-partenere", "/studiouri-partenere/sector-5-sannicolau-mare"],
+    tables: ["crm_organizations", "crm_contacts", "crm_deals", "crm_activities"],
+    dashboard: "/admin/crm", tests: ["tests/studiouri.test.ts"],
+    human: "Daniel face în Admin → CRM organizația Sector 5 și îi generează codul NEAM-XXXX, pe care îl pune ca QR în studio.",
+  },
+  {
     key: "parteneri", name: "Parteneri (PropManage)", area: "comunicare", lifecycle: "live", risk: "ridicat", riskWhy: "Date trimise unui terț; doar cu acord separat.",
     what: "Acordul pentru parteneri, exportul emailurilor, dezabonarea, Casa bătrânească.",
     engine: ["src/lib/partners.ts", "src/lib/partners-shared.ts", "src/lib/old-house.ts", "src/components/PartnersView.tsx"],

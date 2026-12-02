@@ -29,6 +29,9 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   // „Design by Cartea Neamului” (Daniel, 28.11.2026): pentru cine caută numele după un produs „designed by Cartea Neamului”.
   // Doar în română și engleză (vezi NOT_YET_TRANSLATED mai jos).
   { path: "/design-by-cartea-neamului", label: "Design by Cartea Neamului", priority: 0.6, changeFrequency: "monthly" },
+  // Studiourile partenere (Daniel, 02.12.2026): rețeaua din țară + design tematic, și primul studio, Sector 5 (Sânnicolau Mare).
+  { path: "/studiouri-partenere", label: "Studiouri partenere și design tematic", priority: 0.6, changeFrequency: "monthly", roOnly: true },
+  { path: "/studiouri-partenere/sector-5-sannicolau-mare", label: "Sector 5 Sânnicolau Mare (studio partener)", priority: 0.6, changeFrequency: "monthly", roOnly: true },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/surse-publice", label: "Unde îți cauți strămoșii gratuit (surse publice)", priority: 0.7, changeFrequency: "monthly", roOnly: true },
   { path: "/contact", label: "Contact", priority: 0.4, changeFrequency: "yearly" },
