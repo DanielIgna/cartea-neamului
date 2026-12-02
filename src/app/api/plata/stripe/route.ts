@@ -10,6 +10,7 @@ import { afterCrmPayment } from "@/lib/crm-bani";
 import { fixSubscription, linkSubscription, renewalPaid, subAfterUpgrade, subscriptionChanged } from "@/lib/abonament";
 import { planSettings } from "@/lib/plans";
 import { fulfilShopOrder, shopEvent } from "@/lib/invitatii-nunta-server";
+import { bundleEvent, fulfilBundle } from "@/lib/pachet-nunta-server";
 import { siteOrigin } from "@/lib/site";
 
 /**
@@ -26,6 +27,12 @@ export async function POST(req: Request) {
   }
   let event: unknown;
   try { event = JSON.parse(body); } catch { return new Response("JSON greșit", { status: 400 }); }
+  // Pachetul de nuntă (src/lib/pachet-nunta-server.ts): pachetul și codurile pentru invitați, fără cont.
+  const bundle = bundleEvent(event);
+  if (bundle) {
+    if (bundle.paid) await fulfilBundle(db, bundle.paid, await siteOrigin());
+    return Response.json({ ok: true });
+  }
   // Invitațiile de nuntă (src/lib/invitatii-nunta-server.ts): comenzi fără cont, cu tabelul lor; nu ajung la plățile contului.
   const shop = shopEvent(event);
   if (shop) {

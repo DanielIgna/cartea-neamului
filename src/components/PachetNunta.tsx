@@ -1,0 +1,152 @@
+import Link from "next/link";
+import { localizedPath, type Locale } from "@/i18n/locales";
+import { webPageJsonLd, canonicalUrl } from "@/lib/page-metadata";
+import { BUNDLE_PATH, BUNDLE_SIZES, CARD_CHOICES, bundlePrice, cardChoiceLabel, type BundleSettings } from "@/lib/pachet-nunta";
+import { bundleText } from "@/lib/pachet-nunta-texte";
+import { FOTOGRAFI_PATH, SALI_PATH, STUDIO_HUB } from "@/lib/studiouri";
+
+/**
+ * Pagina „Pachet de nuntă – Darul mirilor pentru invitați” (02.12.2026): pentru miri (cum funcționează, ce primesc invitații,
+ * prețuri, comanda fără cont) și pentru săli și fotografi (de ce să-l pună în ofertă, legătura de partener). Română și engleză.
+ */
+export default function PachetNunta({ locale, settings, open, error, partner }: {
+  locale: Locale; settings: BundleSettings; open: boolean; error?: string | null; partner?: { ref: string; name: string } | null;
+}) {
+  const t = bundleText(locale);
+  const ro = locale === "ro";
+  const own = (p: string) => (ro ? p : localizedPath(p, locale));
+  const err = error && error in t.errors ? t.errors[error as keyof typeof t.errors] : null;
+  const ld = webPageJsonLd({ path: BUNDLE_PATH, title: t.h1, description: t.metaDescription, crumb: t.crumb, locale });
+  const graph = ld["@graph"] as Record<string, unknown>[];
+  graph.push({
+    "@type": "Product", name: t.crumb, description: t.metaDescription, brand: { "@type": "Brand", name: "Cartea Neamului" },
+    offers: BUNDLE_SIZES.map((n) => {
+      const p = bundlePrice(settings, n, locale);
+      return { "@type": "Offer", name: t.codes.replace("{n}", String(n)), price: p.value, priceCurrency: p.currency.toUpperCase(), availability: "https://schema.org/InStock", url: canonicalUrl(own(BUNDLE_PATH)) };
+    }),
+  }, {
+    "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  });
+  // Partenerii: pe română, formularul din pagina rețelei; în engleză, contactul.
+  const partnerHref = (cine: "sala" | "fotograf") => (ro ? `${STUDIO_HUB}?cine=${cine}#formular` : own("/contact"));
+  return (
+    <section className="stack pn" style={{ maxWidth: 960, margin: "0 auto" }} data-cat-view="serviciu:pachet-nunta">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <div className="card pn-hero">
+        <div className="section-label" style={{ marginTop: 0 }}>{t.label}</div>
+        <h1>{t.h1}</h1>
+        <p style={{ fontSize: 18 }}>{t.lead}</p>
+        <p style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
+          <a className="btn primary" href="#cumpara">{t.heroCta} →</a>
+          <span className="muted">{t.heroNote}</span>
+        </p>
+      </div>
+
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>{t.howTitle}</h2>
+        <ol className="pn-steps">
+          {t.how.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}
+        </ol>
+      </div>
+
+      <div className="pn-two">
+        <div className="card" style={{ margin: 0 }}>
+          <h2 style={{ marginTop: 0 }}>{t.guestTitle}</h2>
+          <ul style={{ marginBottom: 0 }}>{t.guestList.map((li) => <li key={li}>{li}</li>)}</ul>
+        </div>
+        <div className="card" style={{ margin: 0 }}>
+          <h2 style={{ marginTop: 0 }}>{t.getTitle}</h2>
+          <ul style={{ marginBottom: 0 }}>{t.getList.map((li) => <li key={li}>{li}</li>)}</ul>
+        </div>
+      </div>
+
+      <div className="card" id="cumpara">
+        <h2 style={{ marginTop: 0 }}>{t.buyTitle}</h2>
+        <p className="muted">{t.buyLead}</p>
+        {partner && <p className="cc-ok">{t.fPartner.replace("{name}", partner.name)}</p>}
+        {err && <p className="err" role="alert">{err}</p>}
+        {!open ? <p>{t.fClosed} <Link href={own("/contact")}>→</Link></p> : (
+          <form action="/api/pachet-nunta/start" method="post" className="form">
+            <input type="hidden" name="locale" value={locale} />
+            {partner && <input type="hidden" name="p" value={partner.ref} />}
+            <fieldset className="pn-sizes">
+              <legend>{t.fSize}</legend>
+              {BUNDLE_SIZES.map((n) => {
+                const p = bundlePrice(settings, n, locale);
+                return (
+                  <label key={n} className="pn-size">
+                    <input type="radio" name="marime" value={n} defaultChecked={n === 50} required />
+                    <span className="pn-size-box">
+                      {n === 50 && <small className="pn-badge">{t.popular}</small>}
+                      <b>{t.codes.replace("{n}", String(n))}</b>
+                      <span className="pn-price">{p.label}</span>
+                      <small className="muted">{t.perCode.replace("{price}", p.perCode)}</small>
+                    </span>
+                  </label>
+                );
+              })}
+            </fieldset>
+            <label>{t.fEmail}
+              <input type="email" name="email" required maxLength={254} autoComplete="email" />
+              <small className="muted">{t.fEmailHint}</small>
+            </label>
+            <div className="pn-two">
+              <label>{t.fCouple}
+                <input name="miri" maxLength={80} placeholder={t.fCouplePh} />
+              </label>
+              <label>{t.fDate}
+                <input type="date" name="data" required />
+                <small className="muted">{t.fDateHint}</small>
+              </label>
+            </div>
+            <div className="pn-two">
+              <label>{t.fLang}
+                <select name="limba" defaultValue={ro ? "ro" : "ro-en"}>
+                  {CARD_CHOICES.map((c) => <option key={c} value={c}>{cardChoiceLabel(c)}</option>)}
+                </select>
+              </label>
+              <label>{t.fMessage}
+                <input name="mesaj" maxLength={160} placeholder={t.fMessagePh} />
+              </label>
+            </div>
+            <label className="check">
+              <input type="checkbox" name="acord" required />
+              <span>{t.fConsent} <Link href={own("/termeni")}>↗</Link></span>
+            </label>
+            <div className="actions"><button className="btn primary">{t.fButton}</button></div>
+          </form>
+        )}
+      </div>
+
+      <div className="card" id="parteneri">
+        <h2 style={{ marginTop: 0 }}>{t.partnersTitle}</h2>
+        <p>{t.partnersLead}</p>
+        <div className="pn-two">
+          <div>
+            <h3 style={{ marginTop: 0 }}>{t.hallsTitle}</h3>
+            <ul>{t.halls.map((li) => <li key={li}>{li}</li>)}</ul>
+            {ro && <p><Link href={SALI_PATH}>Colț foto de familie pentru săli de evenimente →</Link></p>}
+            <Link className="btn" href={partnerHref("sala")}>{t.partnersCta}</Link>
+          </div>
+          <div>
+            <h3 style={{ marginTop: 0 }}>{t.photoTitle}</h3>
+            <ul>{t.photo.map((li) => <li key={li}>{li}</li>)}</ul>
+            {ro && <p><Link href={FOTOGRAFI_PATH}>Fotografi de nunți, botezuri și familie →</Link></p>}
+            <Link className="btn" href={partnerHref("fotograf")}>{t.partnersCta}</Link>
+          </div>
+        </div>
+        <p className="muted" style={{ marginBottom: 0 }}>{t.partnersHow} {ro && <Link href={own("/contact")}>{t.partnersContact}</Link>}</p>
+      </div>
+
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>{t.faqTitle}</h2>
+        {t.faq.map(([q, a]) => (
+          <div key={q}>
+            <h3 style={{ fontSize: 17, marginBottom: 4 }}>{q}</h3>
+            <p style={{ marginTop: 0 }}>{a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

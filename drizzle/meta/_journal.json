@@ -386,6 +386,13 @@
       "when": 1795005000000,
       "tag": "0055_catalog_evenimente",
       "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1795006000000,
+      "tag": "0056_pachet_nunta",
+      "breakpoints": true
     }
   ]
 }

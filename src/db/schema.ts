@@ -821,7 +821,37 @@ export const activationCode = pgTable("activation_code", {
   usedAt: timestamp("used_at"),
   usedByUserId: text("used_by_user_id").references(() => user.id, { onDelete: "set null" }),
   cancelledAt: timestamp("cancelled_at"),
-}, (t) => [uniqueIndex("activation_code_cod_idx").on(t.cod), index("activation_code_status_idx").on(t.status, t.sursa, t.createdAt)]);
+  // Pachetul de nuntă (migrația 0056): până când se poate activa codul (gol = fără termen) și pachetul din care vine.
+  expiresAt: timestamp("expires_at"),
+  bundleId: text("bundle_id"),
+}, (t) => [uniqueIndex("activation_code_cod_idx").on(t.cod), index("activation_code_status_idx").on(t.status, t.sursa, t.createdAt), index("activation_code_bundle_idx").on(t.bundleId)]);
+
+// Pachetul de nuntă (Daniel, 02.12.2026, migrația 0056; src/lib/pachet-nunta*.ts): mirii cumpără fără cont un pachet de coduri
+// Basic pe 1 an pentru familiile invitate. `id` = sesiunea Stripe; linkul privat de administrare are tokenul (hash aici).
+// Codurile sunt în activation_code (sursa „nunta”, bundle_id = id), activabile până la `codes_expire_at` (nunta + 90 de zile).
+// `partner_id` / `commission_pct`: sala sau fotograful care l-a recomandat (City Partners), doar pentru raport; comisionul se
+// plătește din afara site-ului până la Etapa 4.
+export const weddingBundle = pgTable("wedding_bundle", {
+  id: text("id").primaryKey(),
+  tokenHash: text("token_hash").notNull(),
+  email: text("email").notNull(),
+  locale: text("locale").notNull().default("ro"),
+  size: integer("size").notNull(),
+  amount: integer("amount").notNull(),
+  currency: text("currency").notNull(),
+  couple: text("couple").notNull().default(""),
+  eventDate: date("event_date", { mode: "string" }).notNull(),
+  message: text("message").notNull().default(""),
+  cardLang: text("card_lang").notNull().default("ro"),
+  lot: text("lot"),
+  codesExpireAt: timestamp("codes_expire_at").notNull(),
+  partnerId: uuid("partner_id").references(() => partners.id, { onDelete: "set null" }),
+  commissionPct: numeric("commission_pct", { precision: 5, scale: 2, mode: "number" }),
+  emailsSent: integer("emails_sent").notNull().default(0),
+  lastEmailAt: timestamp("last_email_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (t) => [uniqueIndex("wedding_bundle_token_idx").on(t.tokenHash), index("wedding_bundle_created_idx").on(t.createdAt), index("wedding_bundle_partner_idx").on(t.partnerId, t.createdAt)]);
 
 /* ---------- Contul gratuit PropManage, oferit după activarea cardului (Daniel, 2026-11-14) ---------- */
 // Un rând pentru fiecare cerere: omul a bifat acordul și a apăsat „Vreau contul gratuit”. Rândul e și dovada acordului (data,
