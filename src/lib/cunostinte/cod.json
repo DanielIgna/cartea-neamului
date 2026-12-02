@@ -56,6 +56,7 @@
   "drizzle/0054_catalog.sql",
   "drizzle/0055_catalog_evenimente.sql",
   "drizzle/0056_pachet_nunta.sql",
+  "drizzle/0057_pachet_nunta_preturi.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -519,6 +520,7 @@
   "src/components/OffersToggle.tsx",
   "src/components/OldHouse.tsx",
   "src/components/PachetNunta.tsx",
+  "src/components/PachetNuntaOferta.tsx",
   "src/components/ParentChange.tsx",
   "src/components/PartnersView.tsx",
   "src/components/PartnershipForm.tsx",
@@ -2481,5 +2483,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 56
+ "migrations": 57
 }

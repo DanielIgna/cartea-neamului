@@ -56,12 +56,12 @@ export const DEAL_STAGE_LABEL: Record<DealStage, string> = {
   nou: "Nou", contactat: "Contactat", interesat: "Interesat", oferta_trimisa: "Ofertă trimisă", aprobat: "Aprobat de conducere / decident",
   coduri_emise: "Coduri emise", activ: "Activ", reinnoire: "Reînnoire",
 };
-export const DEAL_PRODUCTS = ["coduri_scoala", "coduri_clasa", "abonamente_firma", "carduri_magazin", "studio_retea", "design_tematic"] as const;
+export const DEAL_PRODUCTS = ["coduri_scoala", "coduri_clasa", "abonamente_firma", "carduri_magazin", "studio_retea", "design_tematic", "pachet_nunta"] as const;
 export type DealProduct = (typeof DEAL_PRODUCTS)[number];
 export const isDealProduct = (v: unknown): v is DealProduct => typeof v === "string" && (DEAL_PRODUCTS as readonly string[]).includes(v);
 export const DEAL_PRODUCT_LABEL: Record<DealProduct, string> = {
   coduri_scoala: "Coduri pentru școală", coduri_clasa: "Coduri pentru o clasă", abonamente_firma: "Abonamente pentru firmă", carduri_magazin: "Carduri cadou în magazin",
-  studio_retea: "Studio partener (intrare în rețea)", design_tematic: "Design tematic și implementare",
+  studio_retea: "Studio partener (intrare în rețea)", design_tematic: "Design tematic și implementare", pachet_nunta: "Pachet de nuntă (ofertă personalizată)",
 };
 
 export const RISKS = ["SAFE", "REVERSIBLE", "MEDIUM", "HIGH"] as const;

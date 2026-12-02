@@ -143,3 +143,14 @@ describe("pachetul de nuntă: în baza de date", () => {
     expect(count.eventDate).toBe("2027-07-01");
   });
 });
+
+describe("cererea de ofertă personalizată", () => {
+  it("cere cine, nume, email valid și acordul; restul e opțional", async () => {
+    const { checkOfferForm } = await import("@/lib/pachet-nunta");
+    expect(checkOfferForm({ cine: "sala", nume: "Sala Mare", email: "a@b.ro", acord: "on" })).toEqual({ ok: { cine: "sala", nume: "Sala Mare", localitate: null, email: "a@b.ro", telefon: null, familii: null, data: null, mesaj: null } });
+    expect(checkOfferForm({ cine: "x", nume: "A B", email: "a@b.ro", acord: "on" })).toEqual({ error: "cine" });
+    expect(checkOfferForm({ cine: "miri", nume: "Ana", email: "nu", acord: "on" })).toEqual({ error: "email" });
+    expect(checkOfferForm({ cine: "miri", nume: "Ana", email: "a@b.ro", familii: "-3", acord: "on" })).toEqual({ error: "familii" });
+    expect(checkOfferForm({ cine: "miri", nume: "Ana", email: "a@b.ro" })).toEqual({ error: "acord" });
+  });
+});

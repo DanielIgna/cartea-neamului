@@ -39,7 +39,7 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   { path: "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie", label: "Săli de evenimente", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/fotografi-nunti-botezuri-familie", label: "Fotografi și videografi", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   // Pachetul de nuntă, darul mirilor pentru invitați (Daniel, 02.12.2026): în română și engleză (vezi NOT_YET_TRANSLATED).
-  { path: "/pachet-nunta", label: "Pachet de nuntă pentru invitați", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/pachet-nunta", label: "Mărturii de nuntă: cadou pentru nuntași", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/surse-publice", label: "Unde îți cauți strămoșii gratuit (surse publice)", priority: 0.7, changeFrequency: "monthly", roOnly: true },
   { path: "/contact", label: "Contact", priority: 0.4, changeFrequency: "yearly" },
