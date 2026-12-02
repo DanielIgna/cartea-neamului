@@ -139,6 +139,7 @@
   "src/app/(public)/pub/[v]/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-si-cartea-neamului/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
   "src/app/(public)/pub/[v]/surse-publice/page.tsx",
   "src/app/(public)/pub/[v]/termeni/page.tsx",
@@ -314,6 +315,7 @@
   "src/app/(site)/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
   "src/app/(site)/studiouri-partenere/page.tsx",
   "src/app/(site)/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
+  "src/app/(site)/studiouri-partenere/sector-5-si-cartea-neamului/page.tsx",
   "src/app/(site)/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
   "src/app/(site)/surse-publice/page.tsx",
   "src/app/(site)/termeni/page.tsx",
@@ -2240,6 +2242,10 @@
   },
   {
    "path": "/studiouri-partenere/sector-5-sannicolau-mare",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/sector-5-si-cartea-neamului",
    "kind": "pagina"
   },
   {

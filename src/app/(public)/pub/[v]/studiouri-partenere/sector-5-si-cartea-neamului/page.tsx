@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import Page, { generateMetadata as siteMetadata } from "@/app/(site)/studiouri-partenere/sector-5-si-cartea-neamului/page";
+import { readVariant, type VariantParams } from "@/lib/public-variant-server";
+export const dynamic = "force-static";
+export const revalidate = 600;
+
+export async function generateMetadata(props: VariantParams): Promise<Metadata> {
+  await readVariant(props);
+  return siteMetadata();
+}
+
+/** Varianta gata făcută pentru vizitatori. */
+export default async function PublicStudioStory(props: VariantParams) {
+  await readVariant(props);
+  return <Page />;
+}

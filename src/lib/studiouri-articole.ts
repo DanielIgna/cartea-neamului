@@ -6,7 +6,7 @@
  * Peste tot „Sector 5 Sânnicolau Mare, jud. Timiș”, ca să nu fie confundat cu Sectorul 5 din București. Fără limbaj religios,
  * fără prețuri scrise de mână.
  */
-import { DESIGN_PATH_STUDIO, SECTOR5, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_VIDEOS, STUDIO_HUB, ZONE_PATH, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { STORY_PATH, DESIGN_PATH_STUDIO, SECTOR5, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_VIDEOS, STUDIO_HUB, ZONE_PATH, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 
 export type ArticleSection = { h2: string; paras?: string[]; list?: string[]; links?: { href: string; label: string }[] };
 export type StudioArticle = {
@@ -80,6 +80,7 @@ export const ZONE_ARTICLE: StudioArticle = {
       links: [
         { href: STUDIO_HUB, label: "Studiouri partenere: cum intri în rețea" },
         { href: DESIGN_PATH_STUDIO, label: "Design tematic pentru spații pentru copii și studiouri foto" },
+        { href: STORY_PATH, label: "Sector 5 și Cartea Neamului: cum ajunge poza în arborele familiei" },
       ],
     },
   ],
@@ -168,7 +169,95 @@ export const DESIGN_ARTICLE: StudioArticle = {
   ],
 };
 
-export const STUDIO_ARTICLES = [ZONE_ARTICLE, DESIGN_ARTICLE];
+/**
+ * Povestea colaborării (Daniel, 02.12.2026: „alt seo pentru cartea neamului în care vorbim de colaborarea cu sector 5”). Alt unghi
+ * decât pagina Sector 5 (care descrie locul) și decât Timișoara–Arad (cum ajungi): aici e drumul pozei de familie, din studio în
+ * arbore, și cine ce face (Sector 5 primește familiile, Irene's World a făcut designul, Cartea Neamului păstrează amintirile).
+ */
+export const STORY_ARTICLE: StudioArticle = {
+  path: STORY_PATH,
+  crumb: "Sector 5 și Cartea Neamului",
+  metaTitle: "Sector 5 și Cartea Neamului: poza de familie, în arbore",
+  metaDescription: "Cum ajunge poza făcută la Sector 5 Sânnicolau Mare (Timiș) în arborele familiei pe Cartea Neamului: colaborarea, codul pentru familii și pașii.",
+  label: "Parteneriat · Sânnicolau Mare, jud. Timiș",
+  h1: "Sector 5 și Cartea Neamului: cum ajunge poza de familie din studio în arborele familiei",
+  lead: [
+    "Cele mai multe poze de familie se pierd fără zgomot. Rămân într-un telefon schimbat, într-un cont uitat sau într-un dosar fără nume. Peste 30 de ani, nepoții găsesc o poză frumoasă și nu mai știu cine e omul de lângă bunica.",
+    "De aici a pornit colaborarea dintre Cartea Neamului și Sector 5 din Sânnicolau Mare, județul Timiș: un loc unde familiile își fac poze împreună și o platformă unde aceste poze rămân, cu numele fiecărui om, anul și locul. Nu e vorba de Sectorul 5 din București, ci de un spațiu tematic din Banat, aproape de Timișoara și Arad.",
+  ],
+  hero: img("fatada-copac"),
+  sections: [
+    {
+      h2: "Cine ce face în această colaborare",
+      list: [
+        "Sector 5 primește familiile, copiii, grupele de grădiniță și clasele, într-un decor de navă spațială: punte de comandă, hublouri luminate, o peșteră cu perete de stâncă și o fațadă cu un copac.",
+        "Irene's World Interior Design Studio a gândit locul, de la poveste și desenul 3D până la amenajare.",
+        "Cartea Neamului păstrează ce rămâne după vizită: pozele, numele, datele și poveștile, în arborele familiei, unde le văd toate rudele.",
+      ],
+      paras: ["Fiecare face ce știe mai bine. Familia nu trebuie să aleagă între o zi frumoasă și o amintire păstrată: le are pe amândouă."],
+    },
+    {
+      h2: "De ce un studio partener pentru o platformă de arbore genealogic",
+      paras: [
+        "Un arbore genealogic nu e doar o listă de nume. E făcut din fețe, din locuri și din întâmplări. Pentru bunici și străbunici, de multe ori avem una sau două poze, dacă avem. Pentru copiii de azi avem mii, dar împrăștiate peste tot.",
+        "O zi petrecută împreună, cu copiii, părinții și bunicii în aceeași poză, este exact genul de amintire pe care Cartea Neamului vrea să o păstreze. Sector 5 a fost primul loc care a spus da acestei idei: o călătorie din trecut spre viitor, în care poza de azi devine o pagină din povestea neamului.",
+      ],
+    },
+    {
+      h2: "Drumul pozei, pas cu pas",
+      list: [
+        "Familia vine la Sector 5 și își face pozele, singură sau cu un fotograf.",
+        "La studio primește un cod QR. Scanat cu telefonul, codul deschide Cartea Neamului și aplică reducerea pentru primul an din planul Basic.",
+        "Creează arborele familiei (primele 7 zile sunt gratuite, fără card) și adaugă persoanele din poză: copiii, părinții, bunicii.",
+        "Pune poza la fiecare persoană din ea, cu data și locul: „Sector 5, Sânnicolau Mare”.",
+        "Invită rudele. Bunicii văd poza de pe telefonul lor, iar verii din străinătate o găsesc la persoana potrivită din arbore.",
+        "Dacă vrea, adaugă și o amintire în lada cu amintiri: ce a spus bunicul la ieșire, ce a ales copilul să fie pe navă, cine a condus „misiunea”.",
+      ],
+    },
+    {
+      h2: "Ce primesc familiile",
+      paras: [
+        "Familiile care trec pragul Sector 5 primesc la studio un cod de reducere de 90% pentru primul an din planul Basic al Cartea Neamului. Codul nu e scris pe site: îl primești pe loc, prin cardul cu QR de la recepție.",
+        "Pentru program, prețuri și rezervări la studio vorbești direct cu echipa Sector 5. Cartea Neamului nu face rezervări pentru studio.",
+      ],
+      links: [{ href: SECTOR5_PATH, label: "Pagina Sector 5 Sânnicolau Mare: poze, videouri, adresă" }],
+    },
+    {
+      h2: "Pentru grădinițe, școli și grupuri din Timiș și Arad",
+      paras: [
+        "O grupă de grădiniță sau o clasă care vine la Sector 5 pleacă cu o poză de final de an diferită de cea de pe holul școlii. Iar dacă părinții o pun în Cartea Neamului, poza nu se pierde odată cu grupul de mesagerie al clasei.",
+        "Sânnicolau Mare este la aproximativ o oră de Timișoara și de Arad. Am scris separat cum se ajunge și ce se poate face acolo.",
+      ],
+      links: [{ href: ZONE_PATH, label: "Studio foto tematic în zona Timișoara–Arad" }],
+    },
+    {
+      h2: "Primul dintr-o rețea",
+      paras: [
+        "Sector 5 este primul studio partener Cartea Neamului. Căutăm și alte locuri din țară unde familiile se adună pentru o poză: studiouri foto, locuri de joacă, spații de evenimente. Fiecare primește pagina lui pe carteaneamului.ro și un cod pentru familiile care vin la el.",
+        "Pentru cine vrea un spațiu nou, gândit de la zero, Irene's World Interior Design Studio face tema, designul 3D și amenajarea, cum a făcut la Sector 5.",
+      ],
+      links: [
+        { href: STUDIO_HUB, label: "Studiouri partenere: cum intri în rețea" },
+        { href: DESIGN_PATH_STUDIO, label: "Design tematic și amenajare pentru spații" },
+      ],
+    },
+  ],
+  images: ["mission-control", "hublou-lumina", "fatada-noaptea"].map(img),
+  videos: SECTOR5_VIDEOS.filter((v) => v.src.includes("intrarea")),
+  faq: [
+    { q: "Ce legătură are Cartea Neamului cu Sector 5?", a: "Sector 5 din Sânnicolau Mare (Timiș) este primul studio partener Cartea Neamului. Familiile își fac pozele acolo și le păstrează apoi în arborele familiei pe Cartea Neamului, cu un cod de reducere primit la studio." },
+    { q: "Este Sector 5 din București?", a: "Nu. Sector 5 este numele unui spațiu tematic din orașul Sânnicolau Mare, județul Timiș. Nu are legătură cu Sectorul 5 al Bucureștiului." },
+    { q: "Cine a făcut designul Sector 5?", a: "Irene's World Interior Design Studio, partenerul de design din rețeaua Cartea Neamului: povestea locului, desenul 3D și amenajarea." },
+    { q: "Unde primesc codul pentru Cartea Neamului?", a: "La Sector 5, pe cardul cu cod QR. Codul dă 90% reducere pentru primul an din planul Basic și se aplică singur la plată." },
+    { q: "Trebuie să plătesc ca să încerc arborele?", a: "Nu. Primele 7 zile pe Cartea Neamului sunt gratuite și nu cer card. Codul de la studio contează abia când alegi un plan." },
+  ],
+  cta: [
+    { href: SECTOR5_PATH, label: "Vezi Sector 5 Sânnicolau Mare" },
+    { href: "/intrare?mod=cont-nou", label: "Începe arborele familiei" },
+  ],
+};
+
+export const STUDIO_ARTICLES = [ZONE_ARTICLE, DESIGN_ARTICLE, STORY_ARTICLE];
 
 /** Pozele și videourile paginilor studiourilor, pentru sitemap (image:image și video:video). */
 export function studioSitemapMedia(path: string): { images?: string[]; videos?: { thumb: string; title: string; description: string; content: string; seconds: number }[] } {

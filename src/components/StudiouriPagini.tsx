@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { canonicalUrl, webPageJsonLd } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site-url";
-import { DESIGN_PATH_STUDIO, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { DESIGN_PATH_STUDIO, STORY_PATH, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 import StudioForm from "@/components/StudioForm";
 import type { StudioArticle } from "@/lib/studiouri-articole";
 
@@ -123,6 +123,7 @@ export function Sector5Page() {
           <Link className="btn" href={STUDIO_HUB}>{t.networkCta} →</Link>
           <Link className="btn" href={ZONE_PATH}>{t.zoneCta}</Link>
           <Link className="btn" href={DESIGN_PATH_STUDIO}>{t.designCta}</Link>
+          <Link className="btn" href={STORY_PATH}>{t.storyCta}</Link>
         </p>
       </div>
     </section>
