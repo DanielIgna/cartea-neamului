@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import QRCode from "qrcode";
 import { db } from "@/db";
 import { getLocale } from "@/i18n/server";
 import PachetNunta from "@/components/PachetNunta";
-import { publicPageMetadata } from "@/lib/page-metadata";
+import { canonicalUrl, publicPageMetadata } from "@/lib/page-metadata";
 import { BUNDLE_PATH } from "@/lib/pachet-nunta";
 import { bundleText } from "@/lib/pachet-nunta-texte";
 import { bundleOpen, bundleSettings } from "@/lib/pachet-nunta-server";
@@ -24,5 +25,6 @@ export default async function PachetNuntaPage({ searchParams }: Props) {
   const [locale, settings] = await Promise.all([getLocale(), bundleSettings(db)]);
   const p = q.p ? await partnerByRef(db, q.p).catch(() => null) : null;
   const partner = p && p.etapa !== "respins" ? { ref: q.p!.toUpperCase(), name: p.nume } : null;
-  return <PachetNunta locale={locale} settings={settings} open={bundleOpen(settings)} error={q.eroare ?? null} partner={partner} />;
+  const demoQr = await QRCode.toString(canonicalUrl(BUNDLE_PATH), { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#2a1d17", light: "#ffffff" } }).catch(() => undefined);
+  return <PachetNunta locale={locale} settings={settings} open={bundleOpen(settings)} error={q.eroare ?? null} partner={partner} demoQr={demoQr} />;
 }

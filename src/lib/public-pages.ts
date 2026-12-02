@@ -61,8 +61,8 @@ export const TRANSLATED_PAGES = PUBLIC_PAGES.filter((p) => !p.roOnly);
 const NOT_YET_TRANSLATED: Record<string, readonly Locale[]> = {
   // Scrisă doar în română și engleză (Daniel, 28.11.2026).
   "/design-by-cartea-neamului": LOCALES.filter((l) => l !== "ro" && l !== "en-GB" && l !== "en-US"),
-  // Scris în română și engleză (02.12.2026); cartonașele au limba lor (6 limbi), aleasă de miri.
-  "/pachet-nunta": LOCALES.filter((l) => l !== "ro" && l !== "en-GB" && l !== "en-US"),
+  // Scris în română, engleză, italiană, spaniolă, germană și franceză (02.12.2026); cartonașele au limba lor, aleasă de miri.
+  "/pachet-nunta": LOCALES.filter((l) => !["ro", "en-GB", "en-US", "it", "es", "de", "fr"].includes(l)),
 };
 
 /** Limbile în care o pagină publică are text adevărat (româna mereu). */
