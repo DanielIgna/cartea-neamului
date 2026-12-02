@@ -92,3 +92,12 @@ describe("primii parteneri pentru Sector 5 (emailuri în Aprobări)", () => {
     }
   });
 });
+
+describe("designul Sector 5 e al Irene's World", () => {
+  it("nicio pagină sau ciornă nu spune că l-a făcut echipa Cartea Neamului", async () => {
+    const fs = await import("node:fs");
+    const all = ["src/lib/studiouri.ts", "src/lib/studiouri-articole.ts", "src/data/crm-studiouri-mesaje.json"].map((f) => fs.readFileSync(f, "utf8")).join("\n");
+    expect(all).not.toMatch(/gândit de echipa Cartea Neamului|am gândit designul/);
+    expect(all).toMatch(/gândit de Irene's World Interior Design Studio/);
+  });
+});

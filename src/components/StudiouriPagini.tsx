@@ -104,7 +104,7 @@ export function Sector5Page() {
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>{t.visitNote}</p>
         <p className="muted" style={{ fontSize: 14, marginBottom: 0 }}>
-          Design: Powered by <a href={SECTOR5.designBy.url} target="_blank" rel="nofollow noopener">{SECTOR5.designBy.name}</a>
+          Design: <a href={SECTOR5.designBy.url} target="_blank" rel="nofollow noopener">{SECTOR5.designBy.name}</a>
         </p>
       </div>
       <div className="card">
