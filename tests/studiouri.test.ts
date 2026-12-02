@@ -10,6 +10,11 @@ describe("studiourile partenere", () => {
     for (const path of [STUDIO_HUB, SECTOR5_PATH]) expect(PUBLIC_PAGES.find((p) => p.path === path)?.roOnly).toBe(true);
   });
 
+  it("galeria are rânduri pline (12 poze) și videourile au aceeași mărime", () => {
+    expect(SECTOR5_IMAGES).toHaveLength(12);
+    expect(new Set(SECTOR5_VIDEOS.map((v) => `${v.width}x${v.height}`)).size).toBe(1);
+  });
+
   it("pozele și videourile există; videourile sunt mici (sub 2 MB)", () => {
     for (const i of SECTOR5_IMAGES) expect(existsSync(`public${i.src}`), i.src).toBe(true);
     for (const v of SECTOR5_VIDEOS) {

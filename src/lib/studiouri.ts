@@ -31,6 +31,7 @@ export const SECTOR5 = {
   sameAs: ["https://www.facebook.com/profile.php?id=61590441915435", "https://www.instagram.com/sector5nava/", "https://www.tiktok.com/@sector5nava", "https://www.youtube.com/@Sector5nava"],
 };
 
+/** 12 poze: rânduri pline în galerie la 2, 3 sau 4 coloane (Daniel, 02.12.2026). */
 export const SECTOR5_IMAGES: StudioImg[] = [
   { src: `${DIR}/fatada.webp`, width: 900, height: 1200, alt: "Fațada studioului tematic Sector 5 din Sânnicolau Mare: perete albastru cu literele „Sector 5” și două uși albe în formă de ușă de navă spațială", caption: "Intrarea în Sector 5, Sânnicolau Mare" },
   { src: `${DIR}/sala-usi.webp`, width: 900, height: 1200, alt: "Sala principală a navei: tavan cu cer înstelat, lumini albe și trei uși colorate, albastru, verde și roșu, cu inscripțiile Misiune, Medicină și Armură", caption: "Sala cu cele trei uși: Misiune, Medicină, Armură" },
@@ -40,12 +41,14 @@ export const SECTOR5_IMAGES: StudioImg[] = [
   { src: `${DIR}/panou-de-comanda.webp`, width: 900, height: 1200, alt: "Panou de comandă cu butoane și comutatoare, cu inscripțiile Start și Engine control panel", caption: "Panoul de comandă: pornim călătoria" },
   { src: `${DIR}/mission-control.webp`, width: 900, height: 1200, alt: "Intrarea Mission Control de lângă Sector 5, cu ușă în formă de ușă de navă și firma albastră", caption: "Mission Control, lângă intrarea în navă" },
   { src: `${DIR}/fatada-copac.webp`, width: 900, height: 1200, alt: "Fațada albastră Sector 5 văzută din stradă, cu un copac în față și cerul cu nori", caption: "Sector 5 văzut din stradă" },
-  { src: `${DIR}/poarta-pesterii-2.webp`, width: 900, height: 1200, alt: "A doua vedere a ușii de navă din peretele de stâncă cu plante", caption: "Trecerea spre următoarea încăpere" },
+  { src: `${DIR}/peretele-de-stanca.webp`, width: 900, height: 1200, alt: "Perete de stâncă cu mușchi și ferigi lângă o ușă metalică de navă, sub tavanul cu cer înstelat", caption: "Peretele de stâncă de sub cerul înstelat" },
+  { src: `${DIR}/usile-misiune-medicina-armura.webp`, width: 900, height: 1200, alt: "Cele trei uși ale navei, albastră, verde și roșie, cu inscripțiile Misiune, Medicina și Armura, sub un tavan cu cer înstelat", caption: "Ușile Misiune, Medicina și Armura" },
+  { src: `${DIR}/fatada-noaptea.webp`, width: 900, height: 1200, alt: "Fațada Sector 5 noaptea, cu literele luminate și conturul ușilor de navă în lumină caldă", caption: "Sector 5 noaptea" },
   { src: `${DIR}/hublou-lumina.webp`, width: 675, height: 1200, alt: "Hublou octogonal luminat, cu umbre de frunze, într-un perete alb cu lumini", caption: "Hubloul cu lumină" },
 ];
 
 export const SECTOR5_VIDEOS: StudioVideo[] = [
-  { src: `${DIR}/intrarea.mp4`, poster: `${DIR}/intrarea-poster.webp`, width: 960, height: 540, title: "Intrarea în Sector 5", caption: "Fațada și intrarea, de pe stradă (fără sunet)" },
+  { src: `${DIR}/intrarea.mp4`, poster: `${DIR}/intrarea-poster.webp`, width: 478, height: 850, title: "Intrarea în Sector 5", caption: "Fațada și intrarea, de pe stradă (fără sunet)" },
   { src: `${DIR}/de-la-concept-la-interior.mp4`, poster: `${DIR}/de-la-concept-la-interior-poster.webp`, width: 478, height: 850, title: "De la concept la interior", caption: "Întâi pe ecran, apoi în realitate: interiorul navei (fără sunet)" },
   { src: `${DIR}/de-la-concept-la-fatada.mp4`, poster: `${DIR}/de-la-concept-la-fatada-poster.webp`, width: 478, height: 850, title: "De la concept la fațadă", caption: "Fațada gândită în 3D și fațada de azi (fără sunet)" },
 ];

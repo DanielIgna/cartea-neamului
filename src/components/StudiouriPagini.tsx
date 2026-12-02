@@ -30,7 +30,7 @@ function Videos({ videos }: { videos: StudioVideo[] }) {
       {videos.map((v) => (
         <figure key={v.src} style={{ margin: 0 }}>
           <video controls muted playsInline preload="none" poster={v.poster} width={v.width} height={v.height} title={v.title}
-            style={{ width: "100%", height: "auto", maxHeight: 520, borderRadius: 8, background: "#0b1020", display: "block" }}>
+            style={{ width: "100%", height: "auto", aspectRatio: "9 / 16", objectFit: "cover", borderRadius: 8, background: "#0b1020", display: "block" }}>
             <source src={v.src} type="video/mp4" />
           </video>
           <figcaption className="muted" style={{ fontSize: 14, marginTop: 6 }}>{v.caption}</figcaption>
