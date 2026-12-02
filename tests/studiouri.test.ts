@@ -117,3 +117,37 @@ describe("articolul despre colaborarea cu Sector 5", () => {
     expect(JSON.stringify(ZONE_ARTICLE)).toContain(STORY_ARTICLE.path);
   });
 });
+
+describe("parteneri pe 4 categorii, căile A și B", () => {
+  it("formularul ia categoria (implicit studio) și acordul separat pentru Irene's World", async () => {
+    const { checkStudioForm: check } = await import("@/lib/studiouri");
+    const base = { tip: "retea", nume: "Pensiunea X", localitate: "Arieșeni", email: "a@b.ro", consent: "on" };
+    const a = check({ ...base, categorie: "pensiune" });
+    expect("ok" in a && a.ok.categorie).toBe("pensiune");
+    expect("ok" in a && a.ok.acordDesign).toBe(false);
+    const b = check({ ...base, categorie: "altceva", acordDesign: "on" });
+    expect("ok" in b && b.ok.categorie).toBe("studio");
+    expect("ok" in b && b.ok.acordDesign).toBe(true);
+  });
+  it("paginile pe nișe sunt publice, în română, cu titluri bune, fără prețuri sau cuvinte religioase", async () => {
+    const { PENSIUNI_ARTICLE, SALI_ARTICLE, FOTOGRAFI_ARTICLE } = await import("@/lib/studiouri-articole");
+    for (const a of [PENSIUNI_ARTICLE, SALI_ARTICLE, FOTOGRAFI_ARTICLE]) {
+      expect(PUBLIC_PAGES.find((p) => p.path === a.path)?.roOnly).toBe(true);
+      expect(a.metaTitle.length).toBeLessThanOrEqual(60);
+      expect(a.metaDescription.length).toBeGreaterThanOrEqual(120);
+      expect(a.metaDescription.length).toBeLessThanOrEqual(155);
+      const t = JSON.stringify(a);
+      expect(t).not.toMatch(/\blei\b|€|\bBiblie|\bDumnez|\bbiseric/i);
+      expect(t).toContain("Irene's World Interior Design Studio");
+    }
+    expect(JSON.stringify(HUB_TEXT)).toMatch(/A\. Design tematic 3D/);
+  });
+  it("ciornele B2B: fiecare adresă din liste are un email, cu sursă publică și refuz", () => {
+    const fs = require("node:fs") as typeof import("node:fs");
+    const rows = ["pensiuni", "sali", "fotografi"].flatMap((k) => fs.readFileSync(`src/data/crm-${k}-2026-12.csv`, "utf8").trim().split("\n").slice(1));
+    const msgs = JSON.parse(fs.readFileSync("src/data/crm-parteneri-2026-12-mesaje.json", "utf8")) as Record<string, { text: string }>;
+    expect(Object.keys(msgs).sort()).toEqual(rows.map((l) => l.split(",")[1]).sort());
+    for (const l of rows) expect(l.split(",").at(-1)).toMatch(/^https?:\/\//);
+    for (const m of Object.values(msgs)) { expect(m.text).toMatch(/nu vă mai scriu/); expect(m.text).not.toMatch(/\blei\b|€/); }
+  });
+});

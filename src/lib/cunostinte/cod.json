@@ -137,7 +137,10 @@
   "src/app/(public)/pub/[v]/produse/page.tsx",
   "src/app/(public)/pub/[v]/resurse-genealogie/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/fotografi-nunti-botezuri-familie/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/pensiuni-colt-foto-de-familie/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-si-cartea-neamului/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
@@ -313,7 +316,10 @@
   "src/app/(site)/scoala/page.tsx",
   "src/app/(site)/securitate/page.tsx",
   "src/app/(site)/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
+  "src/app/(site)/studiouri-partenere/fotografi-nunti-botezuri-familie/page.tsx",
   "src/app/(site)/studiouri-partenere/page.tsx",
+  "src/app/(site)/studiouri-partenere/pensiuni-colt-foto-de-familie/page.tsx",
+  "src/app/(site)/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie/page.tsx",
   "src/app/(site)/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
   "src/app/(site)/studiouri-partenere/sector-5-si-cartea-neamului/page.tsx",
   "src/app/(site)/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
@@ -613,16 +619,20 @@
   "src/components/unelte/PrintButton.tsx",
   "src/components/unelte/PrintableTree.tsx",
   "src/components/unelte/ToolPages.tsx",
+  "src/data/crm-fotografi-2026-12.csv",
   "src/data/crm-gradinite-tm-ar.csv",
   "src/data/crm-linkuri-biblioteci.csv",
   "src/data/crm-linkuri-genealogie.csv",
   "src/data/crm-linkuri-mesaje.json",
   "src/data/crm-magazine-mesaje.json",
   "src/data/crm-magazine.csv",
+  "src/data/crm-parteneri-2026-12-mesaje.json",
+  "src/data/crm-pensiuni-2026-12.csv",
   "src/data/crm-presa-mesaje.json",
   "src/data/crm-presa-unire-mesaje.json",
   "src/data/crm-presa-unire.csv",
   "src/data/crm-presa.csv",
+  "src/data/crm-sali-2026-12.csv",
   "src/data/crm-studiouri-mesaje.json",
   "src/data/crm-studiouri-tm-ar.csv",
   "src/data/places/README.md",
@@ -2238,6 +2248,18 @@
   },
   {
    "path": "/studiouri-partenere/design-tematic-spatii-copii",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/fotografi-nunti-botezuri-familie",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/pensiuni-colt-foto-de-familie",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie",
    "kind": "pagina"
   },
   {

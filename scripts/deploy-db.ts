@@ -13,7 +13,7 @@ import { testBatchOnce, testDigitalOnce } from "../src/lib/carduri-cadou";
 import { probaOnce } from "../src/lib/coduri-activare-proba";
 import { startActivationOnce, startGoogleOnce, startSeoEngineOnce } from "../src/lib/autonomie";
 import { readFileSync } from "node:fs";
-import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce, fixStudioDraftsDesignOnce } from "../src/lib/crm-import";
+import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce, fixStudioDraftsDesignOnce, seedPartnerTargetsOnce } from "../src/lib/crm-import";
 import { fixIgnaTodea, fixCurtuliMaiden, fixAncaSimona } from "../src/lib/corectura-igna-todea";
 
 if (!process.env.DATABASE_URL) {
@@ -90,4 +90,12 @@ try {
 } catch (e) { console.error("deploy-db: lista de parteneri pentru Sector 5 a eșuat", e); }
 // Designul Sector 5 e al Irene's World (Daniel, 02.12.2026): ciornele netrimise primesc textul corectat.
 try { console.log(`deploy-db: ciornele Sector 5 (Irene's World): ${await fixStudioDraftsDesignOnce(db, JSON.parse(readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: corectarea ciornelor Sector 5 a eșuat", e); }
+// Parteneri noi (Daniel, 02.12.2026): pensiuni, săli de evenimente și fotografi, cu câte un email în Aprobări. Nimic nu pleacă fără „Trimite acum”.
+try {
+  console.log(`deploy-db: pensiuni, săli și fotografi în CRM: ${await seedPartnerTargetsOnce(db, [
+    { kind: "pensiuni_lista", text: readFileSync("src/data/crm-pensiuni-2026-12.csv", "utf8") },
+    { kind: "sali_lista", text: readFileSync("src/data/crm-sali-2026-12.csv", "utf8") },
+    { kind: "fotografi_lista", text: readFileSync("src/data/crm-fotografi-2026-12.csv", "utf8") },
+  ], JSON.parse(readFileSync("src/data/crm-parteneri-2026-12-mesaje.json", "utf8")))}`);
+} catch (e) { console.error("deploy-db: lista de pensiuni, săli și fotografi a eșuat", e); }
 process.exit(0);
