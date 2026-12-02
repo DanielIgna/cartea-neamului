@@ -1,0 +1,188 @@
+/**
+ * Studiourile partenere (Daniel, 02.12.2026).
+ *
+ * Etapa 1: pagina studioului Sector 5 din Sânnicolau Mare (decor de navă spațială), cu pozele și videourile lui Daniel.
+ * Etapa 2: /studiouri-partenere, rețeaua de studiouri din țară și serviciul de design tematic și implementare, cu formular
+ * care ajunge în Admin → CRM (organizație „studio_tematic” + deal „studio_retea” sau „design_tematic” + sarcină în „Azi”).
+ *
+ * Mesajul (verificat de două ori): totul duce la amintirile familiei păstrate în arbore. Studioul e locul unde familia face
+ * poza; Cartea Neamului e locul unde poza rămâne, lângă bunici și străbunici. Designul tematic e prezentat ca felul în care
+ * se fac aceste locuri pentru amintiri, nu ca o vânzare separată. Fără limbaj religios (regula de ton din 12.11.2026).
+ * Fără prețuri scrise aici: prețurile sunt pe /produse și vin din Admin. Codul cu reducere se dă pe loc, în studio
+ * (codul NEAM-XXXX al organizației din Admin → CRM), nu pe pagină.
+ */
+import { cleanEmail, txt } from "@/lib/crm";
+
+export const STUDIO_HUB = "/studiouri-partenere";
+export const SECTOR5_PATH = "/studiouri-partenere/sector-5-sannicolau-mare";
+const DIR = "/studiouri-partenere/sector-5";
+
+export type StudioImg = { src: string; width: number; height: number; alt: string; caption: string };
+export type StudioVideo = { src: string; poster: string; width: number; height: number; title: string; caption: string };
+
+export const SECTOR5 = {
+  name: "Sector 5",
+  city: "Sânnicolau Mare",
+  county: "Timiș",
+  street: "Str. Gheorghe Lazăr nr. 18",
+  phone: "0773 537 502",
+  phoneIntl: "+40773537502",
+  site: "https://sector5nava.ro/wp/",
+  sameAs: ["https://www.facebook.com/profile.php?id=61590441915435", "https://www.instagram.com/sector5nava/", "https://www.tiktok.com/@sector5nava", "https://www.youtube.com/@Sector5nava"],
+};
+
+export const SECTOR5_IMAGES: StudioImg[] = [
+  { src: `${DIR}/fatada.webp`, width: 900, height: 1200, alt: "Fațada studioului tematic Sector 5 din Sânnicolau Mare: perete albastru cu literele „Sector 5” și două uși albe în formă de ușă de navă spațială", caption: "Intrarea în Sector 5, Sânnicolau Mare" },
+  { src: `${DIR}/sala-usi.webp`, width: 900, height: 1200, alt: "Sala principală a navei: tavan cu cer înstelat, lumini albe și trei uși colorate, albastru, verde și roșu, cu inscripțiile Misiune, Medicină și Armură", caption: "Sala cu cele trei uși: Misiune, Medicină, Armură" },
+  { src: `${DIR}/puntea-de-comanda.webp`, width: 1200, height: 900, alt: "Puntea de comandă a navei: pupitru alb cu butoane și o fereastră mare luminată spre planeta Pământ", caption: "Puntea de comandă, cu fereastra spre Pământ" },
+  { src: `${DIR}/poarta-pesterii.webp`, width: 900, height: 1200, alt: "Ușă albă de navă spațială încadrată de un perete de stâncă cu mușchi verde și ferigi", caption: "Poarta din stâncă, cu mușchi și ferigi" },
+  { src: `${DIR}/fereastra-spre-stele.webp`, width: 900, height: 1200, alt: "Colț al navei cu ușă rotundă luminată, perete de stâncă cu plante și fereastră spre stele", caption: "Fereastra spre stele" },
+  { src: `${DIR}/panou-de-comanda.webp`, width: 900, height: 1200, alt: "Panou de comandă cu butoane și comutatoare, cu inscripțiile Start și Engine control panel", caption: "Panoul de comandă: pornim călătoria" },
+  { src: `${DIR}/mission-control.webp`, width: 900, height: 1200, alt: "Intrarea Mission Control de lângă Sector 5, cu ușă în formă de ușă de navă și firma albastră", caption: "Mission Control, lângă intrarea în navă" },
+  { src: `${DIR}/fatada-copac.webp`, width: 900, height: 1200, alt: "Fațada albastră Sector 5 văzută din stradă, cu un copac în față și cerul cu nori", caption: "Sector 5 văzut din stradă" },
+  { src: `${DIR}/poarta-pesterii-2.webp`, width: 900, height: 1200, alt: "A doua vedere a ușii de navă din peretele de stâncă cu plante", caption: "Trecerea spre următoarea încăpere" },
+  { src: `${DIR}/hublou-lumina.webp`, width: 675, height: 1200, alt: "Hublou octogonal luminat, cu umbre de frunze, într-un perete alb cu lumini", caption: "Hubloul cu lumină" },
+];
+
+export const SECTOR5_VIDEOS: StudioVideo[] = [
+  { src: `${DIR}/intrarea.mp4`, poster: `${DIR}/intrarea-poster.webp`, width: 960, height: 540, title: "Intrarea în Sector 5", caption: "Fațada și intrarea, de pe stradă (fără sunet)" },
+  { src: `${DIR}/de-la-concept-la-interior.mp4`, poster: `${DIR}/de-la-concept-la-interior-poster.webp`, width: 478, height: 850, title: "De la concept la interior", caption: "Întâi pe ecran, apoi în realitate: interiorul navei (fără sunet)" },
+  { src: `${DIR}/de-la-concept-la-fatada.mp4`, poster: `${DIR}/de-la-concept-la-fatada-poster.webp`, width: 478, height: 850, title: "De la concept la fațadă", caption: "Fațada gândită în 3D și fațada de azi (fără sunet)" },
+];
+
+export const SECTOR5_TEXT = {
+  metaTitle: "Sector 5 Sânnicolau Mare: studio foto tematic de familie",
+  metaDescription: "Sector 5, Sânnicolau Mare (Timiș): decor de navă spațială pentru poze de familie, de absolvire și de grup, păstrate apoi în arborele familiei.",
+  label: "Studio partener · Sânnicolau Mare, Timiș",
+  h1: "Sector 5 din Sânnicolau Mare: studio tematic pentru poze de familie, de absolvire și de grup",
+  intro: [
+    "Sector 5 este un spațiu tematic din Sânnicolau Mare, amenajat ca o navă spațială: cer înstelat pe tavan, puntea de comandă cu fereastra spre Pământ, uși de navă și o peșteră cu mușchi și ferigi. Copiii vin aici la activități și jocuri, iar familiile și grupurile vin să-și facă poze împreună.",
+    "Pentru noi, o poză de familie e o pagină din povestea neamului. De aceea Sector 5 e studio partener Cartea Neamului: poza făcută azi, cu copiii, părinții și bunicii, rămâne în arborele familiei, lângă cei care au fost înainte. O călătorie din trecut spre viitor.",
+  ],
+  forWhoTitle: "Pentru cine e Sector 5",
+  forWho: [
+    "familii care vor o poză cu toate generațiile: copii, părinți, bunici;",
+    "absolvenți de clasa a IV-a, a VIII-a și a XII-a, pentru poza de grup sau poze individuale la final de an;",
+    "grupuri de prieteni, colegi sau clase, la final de an școlar, de 1 Iunie, de Crăciun sau de Paște;",
+    "copii care vin la activități recreative și jocuri de echipă, cu un animator;",
+    "oricine vrea o poză într-un decor care nu seamănă cu nimic din jur.",
+  ],
+  journeyTitle: "O călătorie din trecut spre viitor",
+  journey: [
+    "Nava e un decor despre viitor. Arborele familiei e despre trecut: de unde venim, cine au fost bunicii și străbunicii noștri. Între ele stă poza de azi.",
+    "Peste 20 sau 50 de ani, nepoții se vor uita la poza de la Sector 5 și vor vrea să știe cine e fiecare om din ea. Dacă poza stă în Cartea Neamului, la fiecare persoană din arbore, răspunsul e acolo: numele, anul, locul și povestea.",
+  ],
+  stepsTitle: "Cum ajunge poza în arborele familiei",
+  steps: [
+    "Faceți pozele la Sector 5, singuri sau cu un fotograf.",
+    "Creați arborele familiei pe Cartea Neamului: primele 7 zile sunt gratuite, fără card.",
+    "Puneți poza la fiecare persoană din ea, cu data și locul. Adăugați și o amintire scrisă sau înregistrată cu vocea bunicilor, în lada cu amintiri.",
+    "Rudele văd poza în arbore, de pe telefonul lor, și pot adăuga ce știu. Mai târziu, pozele intră și în Cartea familiei în PDF.",
+  ],
+  benefitTitle: "Ce primesc familiile care vin la Sector 5",
+  benefit: "Familiile care își fac pozele la Sector 5 primesc pe loc, la studio, un cod de reducere de 90% pentru primul an din planul Basic. Codul se pune singur la plată, prin linkul sau codul QR primit la studio.",
+  ctaTree: "Creează arborele familiei",
+  ctaPlans: "Vezi planurile",
+  galleryTitle: "Cum arată Sector 5",
+  videosTitle: "Sector 5 în mișcare",
+  videosNote: "Videourile pornesc doar când apeși pe ele și sunt fără sunet, ca pagina să se încarce repede.",
+  visitTitle: "Unde găsești Sector 5",
+  visitNote: "Pentru program, prețuri și rezervări, întreabă direct echipa Sector 5. Cartea Neamului nu face rezervări pentru studio.",
+  networkTitle: "Ai un spațiu asemănător în alt oraș?",
+  networkText: "Sector 5 este primul studio partener. Dacă ai un studio foto sau un spațiu tematic, sau vrei să faci unul, vezi cum intri în rețeaua de studiouri partenere.",
+  networkCta: "Studiouri partenere din țară",
+};
+
+export const SECTOR5_FAQ: { q: string; a: string }[] = [
+  { q: "Unde se află Sector 5?", a: `În Sânnicolau Mare, județul Timiș, pe ${SECTOR5.street}.` },
+  { q: "Ce fel de poze se pot face la Sector 5?", a: "Poze de familie cu mai multe generații, poze de absolvire pentru clasa a IV-a, a VIII-a și a XII-a, poze de grup și poze individuale, într-un decor de navă spațială." },
+  { q: "Cum ajung pozele în arborele familiei?", a: "Creezi arborele familiei pe Cartea Neamului (7 zile gratuite, fără card) și pui fiecare poză la persoanele din ea, cu data și locul. Rudele o văd de pe telefonul lor." },
+  { q: "Ce reducere primesc la Cartea Neamului dacă vin la Sector 5?", a: "Primești la studio un cod de 90% reducere pentru primul an din planul Basic. Codul se pune singur la plată, prin linkul sau codul QR primit." },
+  { q: "Pot face rezervări pe Cartea Neamului?", a: "Nu încă. Pentru program, prețuri și rezervări vorbești direct cu echipa Sector 5." },
+];
+
+export const HUB_TEXT = {
+  metaTitle: "Studiouri foto tematice partenere și design tematic",
+  metaDescription: "Studiouri și spații tematice din România unde familiile își fac poze împreună, păstrate apoi în arbore. Intră în rețea sau cere design tematic.",
+  label: "Studiouri partenere",
+  h1: "Studiouri partenere Cartea Neamului: locuri unde familiile își fac amintiri",
+  intro: [
+    "Cartea Neamului păstrează amintirile unei familii: arborele, pozele, poveștile și vocile bunicilor. Studiourile partenere sunt locurile unde se fac amintirile noi: un studio foto sau un spațiu tematic unde vin copiii, părinții și bunicii, clasele la final de an și grupurile de prieteni.",
+    "Legătura e simplă: studioul face poza, Cartea Neamului o păstrează în arbore, la fiecare persoană, pentru nepoții de mai târziu. Familiile care vin la un studio partener primesc un cod de reducere pentru primul an pe Cartea Neamului.",
+  ],
+  listTitle: "Studiourile din rețea",
+  whyTitle: "De ce să intri în rețea",
+  why: [
+    "o pagină a studioului pe carteaneamului.ro, cu poze și videouri, scrisă ca să fie găsită în Google de cei din orașul tău;",
+    "un plus pentru clienții tăi: un cod de reducere pentru arborele familiei, ca pozele făcute la tine să rămână în povestea lor;",
+    "legătura cu familiile, școlile și grupurile care caută un loc pentru poze de familie sau de absolvire;",
+    "mai târziu, rezervările prin Cartea Neamului, când le pornim (sunt în pregătire).",
+  ],
+  whyNote: "Condițiile le stabilim împreună, după o discuție. Nu promitem nimic ce nu putem face.",
+  designTitle: "Design tematic și implementare: locuri gândite pentru amintiri",
+  design: [
+    "Sector 5 a fost gândit de echipa Cartea Neamului de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Același drum îl putem face și pentru un spațiu din orașul tău, ca să devină un loc în care familiile vin să-și facă amintiri.",
+    "Nu facem decor pentru orice. Facem locuri unde copiii, părinții și bunicii se adună într-o poză, iar poza ajunge în povestea familiei. Fiecare spațiu făcut așa intră în rețeaua studiourilor partenere.",
+  ],
+  designStepsTitle: "Cum lucrăm, pas cu pas",
+  designSteps: [
+    { t: "Tema și povestea locului", d: "Pornim de la spațiul tău și de la cine vine la tine: o navă spre viitor, o casă bătrânească, o pădure, un sat de altădată." },
+    { t: "Designul în 3D", d: "Vezi locul pe ecran înainte să existe, cu pereții, luminile, ușile și colțurile pentru poze." },
+    { t: "Implementarea", d: "Coordonăm amenajarea până la deschidere, ca locul să arate ca în desen." },
+    { t: "Intrarea în rețea", d: "Locul primește pagina lui pe Cartea Neamului și codul pentru familii." },
+  ],
+  designVideoNote: "Mai jos: Sector 5, întâi în desenul 3D de pe ecran, apoi în realitate.",
+  formTitle: "Scrie-ne despre spațiul tău",
+  formIntro: "Spune-ne dacă ai deja un studio sau un spațiu tematic și vrei să intri în rețea, sau dacă vrei să facem împreună unul nou. Îți răspundem pe email.",
+};
+
+/* ---------- Formularul (Etapa 2) ---------- */
+
+export const STUDIO_KINDS = {
+  retea: "Am un studio sau un spațiu tematic și vreau să intru în rețea",
+  design: "Vreau design tematic și implementare pentru un spațiu",
+} as const;
+export type StudioKind = keyof typeof STUDIO_KINDS;
+export const isStudioKind = (v: unknown): v is StudioKind => typeof v === "string" && v in STUDIO_KINDS;
+
+export const STUDIO_CONSENT = "Sunt de acord ca datele de mai sus să fie folosite doar ca să primesc un răspuns despre studioul sau spațiul meu.";
+
+export type StudioForm = { tip: StudioKind; nume: string; localitate: string; judet: string | null; rol: string | null; email: string; telefon: string | null; site: string | null; mesaj: string | null };
+
+export function checkStudioForm(f: Record<string, unknown>): { ok: StudioForm } | { error: string } {
+  const tip = isStudioKind(f.tip) ? f.tip : null;
+  if (!tip) return { error: "Alege ce vrei: să intri în rețea sau design tematic." };
+  const nume = txt(f.nume, 200);
+  if (!nume) return { error: "Scrie numele studioului, al spațiului sau al firmei." };
+  const localitate = txt(f.localitate, 120);
+  if (!localitate) return { error: "Scrie orașul sau localitatea." };
+  const email = cleanEmail(f.email);
+  if (!email) return { error: "Adresa de email nu pare bună." };
+  if (f.consent !== "on" && f.consent !== true) return { error: "Bifează acordul ca să-ți putem răspunde." };
+  return { ok: { tip, nume, localitate, judet: txt(f.judet, 60), rol: txt(f.rol, 120), email, telefon: txt(f.telefon, 40), site: txt(f.site, 200), mesaj: txt(f.mesaj, 2000) } };
+}
+
+/* ---------- Datele structurate ---------- */
+
+export function sector5JsonLd(siteUrl: string) {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "LocalBusiness",
+        "@id": `${siteUrl}${SECTOR5_PATH}#studio`,
+        name: `${SECTOR5.name} ${SECTOR5.city}`,
+        description: "Spațiu tematic amenajat ca o navă spațială, pentru activități ale copiilor și poze de familie, de absolvire și de grup.",
+        url: SECTOR5.site,
+        telephone: SECTOR5.phoneIntl,
+        image: SECTOR5_IMAGES.slice(0, 3).map((i) => `${siteUrl}${i.src}`),
+        address: { "@type": "PostalAddress", streetAddress: SECTOR5.street, addressLocality: SECTOR5.city, addressRegion: SECTOR5.county, addressCountry: "RO" },
+        sameAs: SECTOR5.sameAs,
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: SECTOR5_FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
+}
