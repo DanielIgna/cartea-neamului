@@ -17,7 +17,7 @@ import { KIN_PAGES, TOOLS_HUB, TOOLS_UPDATED, kinPagePath } from "@/lib/unelte/r
 import { TOOLS, toolPath } from "@/lib/unelte/unelte";
 import { AUTHORITY_PAGES, AUTHORITY_UPDATED } from "@/lib/autoritate";
 import { lastmodOf } from "@/lib/seo/versiuni";
-import { DIASPORA_UPDATED, HUB_LANGS, LOCALES_OF, alternatesFor, entries as diasporaEntries } from "@/lib/diaspora";
+import { DIASPORA_UPDATED, HUB_LANGS, LOCALES_OF, alternatesFor, entries as diasporaEntries, entryCountry } from "@/lib/diaspora";
 
 /**
  * Harta site-ului (sitemap.xml). Cât timp are câteva sute de adrese e un singur fișier; peste INDEX_LIMIT devine un index
@@ -89,7 +89,7 @@ function diasporaGroups(): SitemapGroup[] {
     name: `diaspora-${lang}`, label: `Diaspora (${lang})`,
     urls: diasporaEntries().filter((e) => e.indexable && e.langs.includes(lang)).flatMap((e) => LOCALES_OF[lang].map((loc): SitemapUrl => ({
       path: localizedPath(e.path, loc), lastModified: DIASPORA_UPDATED, changeFrequency: "monthly",
-      priority: e.kind === "hub" ? 0.6 : e.kind === "region" ? 0.4 : 0.5, alternates: alternatesFor(e.path, e.langs),
+      priority: e.kind === "hub" ? 0.6 : e.kind === "region" ? 0.4 : 0.5, alternates: alternatesFor(e.path, e.langs, entryCountry(e)),
     }))),
   })).filter((g) => g.urls.length);
 }

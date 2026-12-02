@@ -84,12 +84,32 @@ export function pickLang(langs: Lang[], locale: Locale): { lang: Lang; native: b
 const firstLocale = (l: Lang): Locale => LOCALES_OF[l][0];
 
 /** Adresele paginii în fiecare limbă în care e scrisă (hreflang), plus „x-default” (româna, altfel engleza). */
-export function alternatesFor(path: string, langs: Lang[]): Record<string, string> {
+/** Țările unde engleza e limba locului: acolo pagina engleză primește și eticheta en-<țară>. */
+const ENGLISH_COUNTRIES = new Set(["GB", "IE", "US", "CA", "AU", "NZ"]);
+
+/**
+ * `country`: codul țării paginii (AT, IT…). Pagina unei țări primește și etichetele „limbă-ȚARĂ” (Daniel, 02.12.2026: „corelează-le
+ * corect pe toate”): ro-AT pentru româna (românii care trăiesc în Austria), de-AT pentru germana paginii, en-GB doar în țările
+ * de limbă engleză. Așa Google știe că pagina e făcută pentru cei din țara aceea.
+ */
+export function alternatesFor(path: string, langs: Lang[], country?: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const l of langs) for (const loc of LOCALES_OF[l]) out[loc] = localizedPath(path, loc);
   out["x-default"] = localizedPath(path, langs.includes("ro") ? "ro" : firstLocale(langs.includes("en") ? "en" : langs[0]));
-  return withRegionalHreflang(out);
+  const res = withRegionalHreflang(out);
+  if (country) {
+    for (const l of langs) {
+      if (l === "en" && !ENGLISH_COUNTRIES.has(country)) continue;
+      const key = l === "en" ? "en" : LOCALES_OF[l][0];
+      const tag = `${l}-${country}`;
+      if (res[key] && !(tag in res)) res[tag] = res[key];
+    }
+  }
+  return res;
 }
+
+/** Codul țării unei pagini de diaspora (pentru hreflang „limbă-ȚARĂ”); nimic pentru hub și teme. */
+export const entryCountry = (e: Entry): string | undefined => (e.kind === "country" || e.kind === "region" ? e.country.code : undefined);
 
 /**
  * Canonica și hreflang pentru o pagină de diaspora în limba dată. Deschisă într-o limbă în care nu e scrisă (de pildă în
@@ -100,7 +120,7 @@ export function diasporaAlternates(e: Entry, locale: Locale): Pick<Metadata, "al
   const { lang, native } = pickLang(e.langs, locale);
   const own = native ? locale : firstLocale(lang);
   const url = canonicalUrl(localizedPath(e.path, own));
-  const languages = Object.fromEntries(Object.entries(alternatesFor(e.path, e.langs)).map(([k, p]) => [k, canonicalUrl(p)]));
+  const languages = Object.fromEntries(Object.entries(alternatesFor(e.path, e.langs, entryCountry(e))).map(([k, p]) => [k, canonicalUrl(p)]));
   const robots = !native || !e.indexable ? { index: false, follow: true } : undefined;
   return { url, lang, alternates: { canonical: url, languages }, ...(robots ? { robots } : {}) };
 }
