@@ -1287,7 +1287,19 @@ export const shopProduct = pgTable("shop_product", {
   // familie); slugul e unic pe categorie. `parts`: ce conține produsul (meniu, carduri de loc… sau varianta pentru bunica / bunic).
   category: text("category").notNull().default("invitatie"),
   parts: jsonb("parts").notNull().default([]),
-}, (t) => [uniqueIndex("shop_product_cat_slug_idx").on(t.category, t.slug), index("shop_product_status_idx").on(t.status, t.sort)]);
+  // Catalogul unic (Daniel, 02.12.2026, migrația 0054; src/lib/catalog/): tipul ofertei, momentele de familie (gol = cele implicite
+  // ale categoriei), etichete, perechea de limbi la produsele bilingve, organizația parteneră din CRM, autorul, felul prețului,
+  // textul de căutare fără diacritice și, pentru Etapa 2, până când e promovat.
+  offerType: text("offer_type").notNull().default("digital"),
+  moments: jsonb("moments").notNull().default([]),
+  tags: jsonb("tags").notNull().default([]),
+  bilingual: text("bilingual"),
+  partnerOrgId: text("partner_org_id"),
+  author: text("author"),
+  priceMode: text("price_mode").notNull().default("fix"),
+  searchPlain: text("search_plain").notNull().default(""),
+  featuredUntil: timestamp("featured_until"),
+}, (t) => [uniqueIndex("shop_product_cat_slug_idx").on(t.category, t.slug), index("shop_product_status_idx").on(t.status, t.sort), index("shop_product_offer_idx").on(t.status, t.offerType)]);
 
 /* ---------- Anunțuri închise cu „Am înțeles”, ținute pe cont (Daniel, 2026-11-27) ---------- */
 // Pentru fiecare om și fiecare anunț: când l-a închis ultima dată și de câte ori (src/lib/anunt-pastrare.ts).

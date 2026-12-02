@@ -408,6 +408,15 @@ export const FUNCTIONS: Fn[] = [
     human: "Daniel pune în studio cartonașul cu QR-ul (carteaneamului.ro/studio/sector-5). Un studio nou = un rând în STUDIO_QR.",
   },
   {
+    key: "catalog-unic", name: "Catalogul unic și momentele de familie", area: "public", lifecycle: "implementat", risk: "scazut", riskWhy: "Pagini publice și câteva coloane noi la produse; nimic nu se vinde altfel și nimic nu pleacă automat.",
+    what: "Etapa 1 din arhitectura de marketplace (02.12.2026): toate ofertele (produsele din magazin, planurile, cartea PDF, darul, Păstrarea, studioul partener, designul tematic, fișele pentru școală) într-o singură listă, pe „momente de familie”: Nunta în familie, Amintirile bunicilor, Cartea neamului, Cadouri de familie, Familia din diaspora, Locuri pentru amintiri, Copii și școală. Paginile /produse/<moment> (doar în română) intră în Google și în sitemap de la 3 oferte. Produsele și momentele apar în căutarea din site (/cauta). În Admin → Catalog se aleg pentru fiecare produs momentele, etichetele, tipul ofertei, felul prețului, perechea de limbi (produse bilingve), autorul și partenerul din CRM; fără momente alese, produsul ia momentele categoriei lui. Fiecare ofertă are o cheie stabilă (item_ref, ex. „jurnal:slug”) pentru favoritele, evenimentele și campaniile din Etapa 2, care nu sunt făcute încă.",
+    engine: ["src/lib/catalog/momente.ts", "src/lib/catalog/oferte.ts", "src/app/catalog-actions.ts", "src/components/Produse.tsx"],
+    pages: ["/produse/[moment]", "/admin/catalog", "/cauta"],
+    tables: ["shop_product"],
+    dashboard: "/admin/catalog", tests: ["tests/catalog.test.ts"],
+    human: "Daniel alege în Admin → Catalog momentele și etichetele produselor noi. Un moment nou = un rând în MOMENTS (src/lib/catalog/momente.ts).",
+  },
+  {
     key: "parteneri", name: "Parteneri (PropManage)", area: "comunicare", lifecycle: "live", risk: "ridicat", riskWhy: "Date trimise unui terț; doar cu acord separat.",
     what: "Acordul pentru parteneri, exportul emailurilor, dezabonarea, Casa bătrânească.",
     engine: ["src/lib/partners.ts", "src/lib/partners-shared.ts", "src/lib/old-house.ts", "src/components/PartnersView.tsx"],
