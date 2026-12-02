@@ -1,5 +1,6 @@
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import ProdText from "@/components/ProdText";
 import { localizedPath, type Locale } from "@/i18n/locales";
 import { SHOP_CATEGORIES, SHOP_PATH, fill, modelPath, modelText, shopPrice, type ShopModel } from "@/lib/invitatii-nunta";
 import { categoryText } from "@/lib/magazin-texte";
@@ -11,13 +12,35 @@ import { money } from "@/lib/plati";
 import { PRODUCTS_PATH, shopPageText } from "@/lib/produse-texte";
 import { SITE_URL } from "@/lib/site-url";
 
-type Item = { key: string; title: string; text: string; price?: string; extra?: string; href: string; cta: string; noAccount: boolean; img?: { src: string; width: number; height: number } };
+type Item = { key: string; title: string; text: string; price?: string; extra?: string; names?: string[]; href: string; cta: string; noAccount: boolean; img?: { src: string; width: number; height: number } };
 
 /**
  * „Produse și servicii” (/produse, Daniel, 27.11.2026): tot ce se poate cumpăra pe site, pe carduri, cu prețul de acum (din Admin)
  * și cu semnul „Fără cont” / „Cu cont”. Invitațiile de nuntă (fără cont) vin din baza de date; restul ține de arbore și duce la
  * paginile care există deja (plata, darul). Planurile apar doar cât timp vânzările sunt pornite.
  */
+/**
+ * Numele scurte ale modelelor (02.12.2026): „Invitație de nuntă Bucovina” → „Bucovina”. Se scoate începutul comun (2–4 cuvinte)
+ * care se repetă la cel puțin două modele, ca lista de pe card să rămână scurtă în orice limbă.
+ */
+function shortNames(names: string[]): string[] {
+  // Începutul care se repetă la cele mai multe modele; la egalitate, cel mai lung („Invitație de nuntă”, nu „Invitație de nuntă Țara”).
+  const count = new Map<string, number>();
+  for (const n of names) {
+    const w = n.split(/\s+/);
+    for (let k = 2; k <= 4 && k < w.length; k++) { const pre = w.slice(0, k).join(" "); count.set(pre, (count.get(pre) ?? 0) + 1); }
+  }
+  let best = "";
+  let bestN = 1;
+  for (const [pre, c] of count) if (c > bestN || (c === bestN && c >= 2 && pre.length > best.length)) { best = pre; bestN = c; }
+  return names.map((n) => {
+    if (!best || !n.startsWith(best + " ")) return n;
+    const rest = n.slice(best.length + 1);
+    return rest.charAt(0).toLocaleUpperCase() + rest.slice(1);
+  });
+}
+const SHOWN = 3;
+
 export default async function Produse({ locale, models, s, more = {} }: {
   locale: Locale; models: ShopModel[]; s: PlanSettings;
   /** Categoriile noi (28.11.2026): accesoriile de nuntă și jurnalele publicate, câte un card fiecare. */
@@ -31,10 +54,10 @@ export default async function Produse({ locale, models, s, more = {} }: {
   const art = (k: string) => ({ src: `/produse/${k}.webp`, width: 1280, height: 640 });
   if (models.length) {
     const cheapest = models.reduce((a, m) => (shopPrice(m, locale).value < shopPrice(a, locale).value ? m : a));
-    const names = models.map((m) => (modelText(m, locale) ?? modelText(m, "ro"))?.name ?? m.slug).join(", ");
+    const names = models.map((m) => (modelText(m, locale) ?? modelText(m, "ro"))?.name ?? m.slug);
     items.push({
       key: "invitatii", title: t.invTitle, text: t.invText, price: fill(t.from, { price: shopPrice(cheapest, locale).label }),
-      extra: fill(t.invModels, { names }), href: SHOP_PATH, cta: t.see, noAccount: true, img: models[0].images[0],
+      names, href: SHOP_PATH, cta: t.see, noAccount: true, img: models[0].images[0],
     });
   }
   for (const c of ["accesorii", "jurnal"] as const) {
@@ -42,10 +65,10 @@ export default async function Produse({ locale, models, s, more = {} }: {
     if (!list.length) continue;
     const ct = categoryText(c, locale);
     const cheapest = list.reduce((a, m) => (shopPrice(m, locale).value < shopPrice(a, locale).value ? m : a));
-    const names = list.map((m) => (modelText(m, locale) ?? modelText(m, "ro"))?.name ?? m.slug).join(", ");
+    const names = list.map((m) => (modelText(m, locale) ?? modelText(m, "ro"))?.name ?? m.slug);
     items.push({
       key: c, title: ct.prodTitle, text: ct.prodText, price: fill(t.from, { price: shopPrice(cheapest, locale).label }),
-      extra: names, href: SHOP_CATEGORIES[c].path, cta: t.see, noAccount: true, img: list[0].images[0],
+      names, href: SHOP_CATEGORIES[c].path, cta: t.see, noAccount: true, img: list[0].images[0],
     });
   }
   const all = [...models, ...(more.accesorii ?? []), ...(more.jurnal ?? [])];
@@ -88,10 +111,23 @@ export default async function Produse({ locale, models, s, more = {} }: {
             )}
             <span className={it.noAccount ? "pill ok" : "pill"}>{it.noAccount ? t.noAccount : t.withAccount}</span>
             <h2><Link href={it.href}>{it.title}</Link></h2>
-            <p className="muted">{it.text}</p>
-            {it.extra && <p className="prod-extra">{it.extra}</p>}
-            {it.price && <p className="prod-price"><b>{it.price}</b></p>}
-            <p className="prod-cta"><Link className={it.noAccount ? "btn primary" : "btn"} href={it.href}>{it.cta} →</Link></p>
+            <ProdText text={it.text} more={t.readMore} less={t.readLess} />
+            {it.names?.length ? (() => {
+              const short = shortNames(it.names);
+              // „+1 modele” nu sună bine: dacă ar rămâne unul singur, îl arătăm și pe el.
+              const shown = short.length - SHOWN <= 1 ? short.length : SHOWN;
+              const rest = short.length - shown;
+              return (
+                <p className="prod-extra" title={it.names.join(", ")}>
+                  {short.slice(0, shown).join(" · ")}
+                  {rest > 0 && <> <Link href={it.href} className="prod-n">{fill(t.moreModels, { n: String(rest) })}</Link></>}
+                </p>
+              );
+            })() : it.extra ? <p className="prod-extra">{it.extra}</p> : null}
+            <div className="prod-foot">
+              {it.price ? <p className="prod-price"><b>{it.price}</b></p> : <span />}
+              <Link className={it.noAccount ? "btn primary" : "btn"} href={it.href}>{it.cta} →</Link>
+            </div>
           </li>
         ))}
       </ul>
