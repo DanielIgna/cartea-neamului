@@ -75,7 +75,7 @@ export const ZONE_ARTICLE: StudioArticle = {
     {
       h2: "Ai un spațiu în Timișoara, Arad sau în alt oraș?",
       paras: [
-        "Rețeaua studiourilor partenere abia începe. Dacă ai un studio foto, un loc de joacă sau un spațiu de evenimente în Timișoara, Arad, Oradea sau în orice alt oraș din România, poți intra în rețea. Dacă vrei să faci unul nou, putem gândi împreună tema, designul și amenajarea.",
+        "Rețeaua studiourilor partenere abia începe. Dacă ai un studio foto, un loc de joacă sau un spațiu de evenimente în Timișoara, Arad, Oradea sau în orice alt oraș din România, poți intra în rețea. Dacă vrei să faci unul nou, Irene's World Interior Design Studio, care a gândit Sector 5, poate face tema, designul și amenajarea.",
       ],
       links: [
         { href: STUDIO_HUB, label: "Studiouri partenere: cum intri în rețea" },
@@ -106,7 +106,7 @@ export const DESIGN_ARTICLE: StudioArticle = {
   h1: "Design tematic și amenajare pentru spații de joacă, studiouri foto și locuri de evenimente din România",
   lead: [
     "Un spațiu tematic bun nu e doar frumos. E un loc în care copiii vor să revină, iar părinții și bunicii vor să-și facă o poză împreună. Pentru Cartea Neamului, asta înseamnă un loc unde se fac amintiri de familie.",
-    "Sector 5 din Sânnicolau Mare, județul Timiș, a fost gândit de echipa Cartea Neamului de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Același drum îl putem face pentru un spațiu din orașul tău, oriunde în România.",
+    "Sector 5 din Sânnicolau Mare, județul Timiș, a fost gândit de Irene's World Interior Design Studio, partenerul de design din rețeaua Cartea Neamului, de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Același drum îl poate face pentru un spațiu din orașul tău, oriunde în România.",
   ],
   hero: img("sala-usi"),
   sections: [
@@ -120,11 +120,11 @@ export const DESIGN_ARTICLE: StudioArticle = {
       ],
     },
     {
-      h2: "Cum lucrăm, pas cu pas",
+      h2: "Cum lucrează Irene's World, pas cu pas",
       list: [
-        "Tema și povestea locului: pornim de la spațiul tău, de la oamenii care vin la tine și de la ce vrei să simtă când intră.",
+        "Tema și povestea locului: se pornește de la spațiul tău, de la oamenii care vin la tine și de la ce vrei să simtă când intră.",
         "Designul 3D: vezi locul pe ecran înainte să existe, cu pereții, luminile, ușile și colțurile pentru poze.",
-        "Amenajarea: coordonăm lucrarea până la deschidere, ca locul să arate ca în desen.",
+        "Amenajarea: lucrarea e coordonată până la deschidere, ca locul să arate ca în desen.",
         "Intrarea în rețea: locul primește pagina lui pe Cartea Neamului și codul pentru familii.",
       ],
       paras: ["Videourile de mai jos arată exact acest drum la Sector 5: întâi desenul de pe ecran, apoi locul adevărat."],
@@ -132,7 +132,7 @@ export const DESIGN_ARTICLE: StudioArticle = {
     {
       h2: "Teme care leagă trecutul de viitor",
       paras: [
-        "Tema o alegem împreună, dar ne plac temele care spun o poveste despre familie și timp: o navă spre viitor, ca la Sector 5; o casă bătrânească, cu tindă și ladă de zestre; un sat de altădată; o pădure; un atelier de meșteșuguri; o gară veche din care pleacă trenul copilăriei.",
+        "Tema se alege împreună cu tine; cele mai potrivite sunt temele care spun o poveste despre familie și timp: o navă spre viitor, ca la Sector 5; o casă bătrânească, cu tindă și ladă de zestre; un sat de altădată; o pădure; un atelier de meșteșuguri; o gară veche din care pleacă trenul copilăriei.",
         "Fiecare temă are colțuri gândite pentru poze: un loc pentru toată familia, unul pentru grupuri mari, unul pentru copii singuri. Pozele făcute acolo ajung apoi în arborele familiei.",
       ],
     },
@@ -159,8 +159,8 @@ export const DESIGN_ARTICLE: StudioArticle = {
   faq: [
     { q: "Lucrați și în alte orașe decât Timișoara?", a: "Da. Primul spațiu este Sector 5 din Sânnicolau Mare, județul Timiș, dar căutăm parteneri în toată România." },
     { q: "Ce primesc dacă spațiul meu intră în rețea?", a: "O pagină a spațiului pe carteaneamului.ro, cu poze și videouri, și un cod de reducere pentru familiile care vin la tine. Condițiile le stabilim împreună, după o discuție." },
-    { q: "Pot vedea designul înainte de amenajare?", a: "Da. Lucrăm cu un desen 3D în care vezi pereții, luminile și colțurile pentru poze înainte să înceapă lucrarea." },
-    { q: "Cât costă?", a: "Depinde de mărimea spațiului și de temă. Scrie-ne în formularul de pe pagina studiourilor partenere și îți răspundem pe email." },
+    { q: "Pot vedea designul înainte de amenajare?", a: "Da. Irene's World Interior Design Studio lucrează cu un desen 3D în care vezi pereții, luminile și colțurile pentru poze înainte să înceapă lucrarea." },
+    { q: "Cât costă?", a: "Depinde de mărimea spațiului și de temă; oferta o face Irene's World Interior Design Studio. Scrie-ne în formularul de pe pagina studiourilor partenere și îți răspundem pe email." },
   ],
   cta: [
     { href: `${STUDIO_HUB}?pentru=design#formular`, label: "Cere design tematic" },

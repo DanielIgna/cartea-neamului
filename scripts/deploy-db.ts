@@ -13,7 +13,7 @@ import { testBatchOnce, testDigitalOnce } from "../src/lib/carduri-cadou";
 import { probaOnce } from "../src/lib/coduri-activare-proba";
 import { startActivationOnce, startGoogleOnce, startSeoEngineOnce } from "../src/lib/autonomie";
 import { readFileSync } from "node:fs";
-import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce } from "../src/lib/crm-import";
+import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce, fixStudioDraftsDesignOnce } from "../src/lib/crm-import";
 import { fixIgnaTodea, fixCurtuliMaiden, fixAncaSimona } from "../src/lib/corectura-igna-todea";
 
 if (!process.env.DATABASE_URL) {
@@ -88,4 +88,6 @@ try {
     { kind: "gradinite_lista", text: readFileSync("src/data/crm-gradinite-tm-ar.csv", "utf8") },
   ], JSON.parse(readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")))}`);
 } catch (e) { console.error("deploy-db: lista de parteneri pentru Sector 5 a eșuat", e); }
+// Designul Sector 5 e al Irene's World (Daniel, 02.12.2026): ciornele netrimise primesc textul corectat.
+try { console.log(`deploy-db: ciornele Sector 5 (Irene's World): ${await fixStudioDraftsDesignOnce(db, JSON.parse(readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: corectarea ciornelor Sector 5 a eșuat", e); }
 process.exit(0);

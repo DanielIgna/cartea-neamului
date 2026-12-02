@@ -330,3 +330,24 @@ export async function seedStudioTargetsOnce(db: Db, csvs: { kind: "studiouri_lis
   await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), noi, ciorne: n }, updatedAt: now }).onConflictDoNothing();
   return `${noi} organizații noi, ${n} emailuri în Aprobări`;
 }
+
+/**
+ * Designul Sector 5 e făcut de Irene's World Interior Design Studio, nu de Cartea Neamului (Daniel, 02.12.2026). Ciornele către
+ * primii parteneri, încă netrimise, primesc textul corectat din src/data/crm-studiouri-mesaje.json. Cele trimise rămân cum au plecat.
+ */
+export async function fixStudioDraftsDesignOnce(db: Db, drafts: Record<string, { subiect: string; text: string }>, now = new Date()): Promise<string> {
+  const MARK = "crm_studiouri_irenes_world_2026_12_02";
+  const [seen] = await db.select({ key: appSetting.key }).from(appSetting).where(eq(appSetting.key, MARK));
+  if (seen) return "deja";
+  const rows = await db.select({ id: crmApprovals.id, payload: crmApprovals.payload }).from(crmApprovals)
+    .where(and(eq(crmApprovals.tipActiune, "email_studiouri"), eq(crmApprovals.status, "in_asteptare")));
+  let n = 0;
+  for (const r of rows) {
+    const d = drafts[String(r.payload?.destinatar ?? "")];
+    if (!d) continue;
+    await db.update(crmApprovals).set({ payload: { ...r.payload, subiect: d.subiect, text: d.text } }).where(eq(crmApprovals.id, r.id));
+    n++;
+  }
+  await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), ciorne: n }, updatedAt: now }).onConflictDoNothing();
+  return `${n} ciorne corectate`;
+}

@@ -32,7 +32,7 @@ export const SECTOR5 = {
   phoneIntl: "+40773537502",
   site: "https://sector5nava.ro/wp/",
   /** Cine a făcut designul (Daniel, 02.12.2026): credit discret pe pagina studioului, link nofollow. */
-  designBy: { name: "Irene's World", url: "https://www.facebook.com/profile.php?id=100047348265209" },
+  designBy: { name: "Irene's World Interior Design Studio", url: "https://www.facebook.com/profile.php?id=100047348265209" },
   sameAs: ["https://www.facebook.com/profile.php?id=61590441915435", "https://www.instagram.com/sector5nava/", "https://www.tiktok.com/@sector5nava", "https://www.youtube.com/@Sector5nava"],
 };
 
@@ -133,19 +133,19 @@ export const HUB_TEXT = {
   whyNote: "Condițiile le stabilim împreună, după o discuție. Nu promitem nimic ce nu putem face.",
   designTitle: "Design tematic și implementare: locuri gândite pentru amintiri",
   design: [
-    "Sector 5 a fost gândit de echipa Cartea Neamului de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Același drum îl putem face și pentru un spațiu din orașul tău, ca să devină un loc în care familiile vin să-și facă amintiri.",
-    "Nu facem decor pentru orice. Facem locuri unde copiii, părinții și bunicii se adună într-o poză, iar poza ajunge în povestea familiei. Fiecare spațiu făcut așa intră în rețeaua studiourilor partenere.",
+    "Sector 5 a fost gândit de Irene's World Interior Design Studio, partenerul de design din rețeaua Cartea Neamului, de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Același drum îl poate face și pentru un spațiu din orașul tău, ca să devină un loc în care familiile vin să-și facă amintiri.",
+    "Nu e decor pentru orice. Sunt locuri unde copiii, părinții și bunicii se adună într-o poză, iar poza ajunge în povestea familiei. Fiecare spațiu făcut așa intră în rețeaua studiourilor partenere.",
   ],
-  designStepsTitle: "Cum lucrăm, pas cu pas",
+  designStepsTitle: "Cum lucrează Irene's World, pas cu pas",
   designSteps: [
-    { t: "Tema și povestea locului", d: "Pornim de la spațiul tău și de la cine vine la tine: o navă spre viitor, o casă bătrânească, o pădure, un sat de altădată." },
+    { t: "Tema și povestea locului", d: "Se pornește de la spațiul tău și de la cine vine la tine: o navă spre viitor, o casă bătrânească, o pădure, un sat de altădată." },
     { t: "Designul în 3D", d: "Vezi locul pe ecran înainte să existe, cu pereții, luminile, ușile și colțurile pentru poze." },
-    { t: "Implementarea", d: "Coordonăm amenajarea până la deschidere, ca locul să arate ca în desen." },
+    { t: "Implementarea", d: "Amenajarea e coordonată până la deschidere, ca locul să arate ca în desen." },
     { t: "Intrarea în rețea", d: "Locul primește pagina lui pe Cartea Neamului și codul pentru familii." },
   ],
   designVideoNote: "Mai jos: Sector 5, întâi în desenul 3D de pe ecran, apoi în realitate.",
   formTitle: "Scrie-ne despre spațiul tău",
-  formIntro: "Spune-ne dacă ai deja un studio sau un spațiu tematic și vrei să intri în rețea, sau dacă vrei să facem împreună unul nou. Îți răspundem pe email.",
+  formIntro: "Spune-ne dacă ai deja un studio sau un spațiu tematic și vrei să intri în rețea, sau dacă vrei un spațiu nou, gândit de Irene's World Interior Design Studio. Îți răspundem pe email.",
 };
 
 /* ---------- Codul QR din studio ---------- */
