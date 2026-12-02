@@ -12,6 +12,8 @@ import { shopProduct } from "@/db/schema";
 import { asc, eq } from "drizzle-orm";
 import { CATEGORY_KEYS, SHOP_CATEGORIES, categoryOf, modelPath, modelText, shopPrice, type ShopCategory, type ShopImage } from "@/lib/invitatii-nunta";
 import { shopOpen } from "@/lib/invitatii-nunta-server";
+import { BUNDLE_PATH, DEFAULT_SETTINGS, bundlePrice, type BundleSettings } from "@/lib/pachet-nunta";
+import { bundleSettings } from "@/lib/pachet-nunta-server";
 import { categoryText } from "@/lib/magazin-texte";
 import { publicPlanSettings } from "@/lib/plan-cache";
 import { tierPrice, type PlanSettings } from "@/lib/plans";
@@ -78,7 +80,7 @@ export function productOffer(r: Row): Offer | null {
 const art = (k: string) => ({ src: `/produse/${k}.webp`, width: 1280, height: 640 });
 
 /** Ofertele fixe, cu prețurile de acum. Planurile, cartea, darul și Păstrarea apar doar cât vânzările sunt pornite. */
-export function builtinOffers(s: PlanSettings): Record<BuiltinKey, Offer | null> {
+export function builtinOffers(s: PlanSettings, bundle: BundleSettings = DEFAULT_SETTINGS): Record<BuiltinKey, Offer | null> {
   const t = shopPageText("ro");
   const lei = (p: { lei: number; eur: number }) => money(p.lei, "ro").label;
   const base = { tags: [] as string[], bilingual: null as string | null, priceMode: "fix" as PriceMode, by: "Cartea Neamului" };
@@ -114,6 +116,12 @@ export function builtinOffers(s: PlanSettings): Record<BuiltinKey, Offer | null>
       text: "Concept și implementare pentru spații care vor să devină locuri pentru amintiri de familie: tema, decorul, colțurile de poze.",
       href: DESIGN_PATH_STUDIO, priceMode: "la_cerere", noAccount: true, tags: ["design", "amenajare", "spatiu tematic"],
     }),
+    "pachet-nunta": bundle.on ? mk("pachet-nunta", {
+      ref: itemRef("serviciu", "pachet-nunta"), kind: "serviciu", offerType: "digital", title: "Pachet de nuntă: darul mirilor pentru invitați",
+      text: "Coduri pentru familiile invitate: fiecare primește un an în Cartea Neamului, cu arborele familiei. Cartonașe de masă cu QR de printat și trimitere pe WhatsApp.",
+      href: BUNDLE_PATH, price: `de la ${bundlePrice(bundle, 25, "ro").label}`, priceMode: "de_la", img: art("cadou"), noAccount: true,
+      tags: ["nunta", "marturii", "miri", "invitati", "qr", "sala evenimente", "fotograf"],
+    }) : null,
     scoala: mk("scoala", {
       ref: itemRef("scoala", "fise"), kind: "scoala", offerType: "digital", title: "Fișe de arbore genealogic pentru școală",
       text: "Fișe gratuite pentru proiectul „arborele familiei”, de printat pentru toată clasa, cu întrebări pentru bunici.",
@@ -139,7 +147,7 @@ async function productOffers(db: Reader): Promise<Offer[]> {
 /** Tot catalogul: produsele, apoi ofertele fixe. */
 export async function catalogOffers(db: Reader, s?: PlanSettings): Promise<Offer[]> {
   const [products, settings] = await Promise.all([productOffers(db), s ? Promise.resolve(s) : publicPlanSettings()]);
-  const fixed = Object.values(builtinOffers(settings)).filter((o): o is Offer => !!o);
+  const fixed = Object.values(builtinOffers(settings, await bundleSettings(db))).filter((o): o is Offer => !!o);
   return [...products, ...fixed];
 }
 

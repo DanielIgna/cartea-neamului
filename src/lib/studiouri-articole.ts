@@ -356,6 +356,13 @@ export const SALI_ARTICLE: StudioArticle = {
       ],
     },
     {
+      h2: "Pachetul de nuntă: un dar pe care sala îl poate oferi mirilor",
+      paras: [
+        "Pe lângă colțul foto, sala poate pune în oferta pentru miri Pachetul de nuntă Cartea Neamului: fiecare familie invitată primește un cod cu un an în Cartea Neamului, pe un cartonaș de masă cu numele mirilor și un cod QR, tipărit din PDF, fără stoc. Pachetele comandate prin legătura sălii sunt trecute pe sală, cu comisionul agreat.",
+      ],
+      links: [{ href: "/pachet-nunta", label: "Pachetul de nuntă: darul mirilor pentru invitați" }],
+    },
+    {
       h2: "Unde căutăm parteneri",
       paras: [`Începem cu sălile din Brașov, Sibiu, Covasna, Harghita, Suceava, Maramureș, Satu Mare, Bihor, Cluj, Alba, Hunedoara, Bistrița-Năsăud și Timiș, iar apoi în restul țării.`],
     },
@@ -407,6 +414,13 @@ export const FOTOGRAFI_ARTICLE: StudioArticle = {
         "Dacă ai un studio și vrei un decor tematic permanent, Irene's World Interior Design Studio face tema, desenul 3D și amenajarea, ca la Sector 5 din Sânnicolau Mare (jud. Timiș). Studioul intră apoi în rețea, cu pagina lui și codul pentru familii.",
       ],
       links: PATHS_LINKS,
+    },
+    {
+      h2: "Pachetul de nuntă, la predarea pozelor",
+      paras: [
+        "Îl poți include în pachetul foto-video: mirii primesc coduri pentru familiile invitate, cu un an în Cartea Neamului, pe cartonașe cu QR sau pe WhatsApp. Pozele nunții ajung apoi în arborele familiei mirilor și al rudelor. Pachetele comandate prin legătura ta sunt trecute pe tine, cu comisionul agreat.",
+      ],
+      links: [{ href: "/pachet-nunta", label: "Pachetul de nuntă: darul mirilor pentru invitați" }],
     },
     {
       h2: "Unde căutăm fotografi",

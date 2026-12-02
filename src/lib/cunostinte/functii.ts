@@ -260,6 +260,16 @@ export const FUNCTIONS: Fn[] = [
     tests: ["tests/coduri-activare.test.ts"],
   },
   {
+    key: "pachet-nunta", name: "Pachet de nuntă (darul mirilor pentru invitați)", area: "bani", lifecycle: "live", risk: "ridicat", riskWhy: "Un pachet plătit generează până la 100 de coduri Basic pe 1 an; paza e generarea o singură dată pe sesiune Stripe (în tranzacție), tokenul lung al linkului privat (doar hash-ul în bază) și termenul codurilor (90 de zile după nuntă).",
+    what: "Mirii cumpără fără cont 25/50/100 de coduri Basic pe 1 an pentru familiile invitate (169/329/629 lei, 35/69/129 €, din Admin). La plată (webhook sau pagina de după plată) se scrie wedding_bundle și se generează codurile în activation_code (sursa „nunta”, expires_at = nunta + 90 de zile). Linkul privat /pachet-nunta/m/<token>: nume, mesaj, limba cartonașelor, data nunții, cartonașe A4 cu QR de tipărit ca PDF, WhatsApp la fiecare cod, CSV, retrimiterea emailului. Partenerul (sală, fotograf) din City Partners (?p= sau cookie-ul /r/), cu comisionul doar pentru raport.",
+    engine: ["src/lib/pachet-nunta.ts", "src/lib/pachet-nunta-texte.ts", "src/lib/pachet-nunta-server.ts", "src/app/pachet-nunta-actions.ts", "src/components/PachetNunta.tsx"],
+    pages: ["/pachet-nunta", "/pachet-nunta/gata", "/pachet-nunta/m/[token]", "/pachet-nunta/m/[token]/tipar", "/pachet-nunta/m/[token]/csv", "/api/pachet-nunta/start", "/admin/pachet-nunta"],
+    tables: ["wedding_bundle", "activation_code", "partners", "app_setting"],
+    metric: { table: "wedding_bundle", label: "pachete" },
+    dashboard: "/admin/pachet-nunta",
+    tests: ["tests/pachet-nunta.test.ts"],
+  },
+  {
     key: "invitatii-nunta", name: "Invitații de nuntă (fără cont)", area: "bani", lifecycle: "live", risk: "mediu", riskWhy: "Fișiere plătite livrate prin link: paza e tokenul lung (HMAC din sesiunea Stripe, doar hash-ul în bază), valabil 30 de zile, și storage-ul privat.",
     what: "Invitații de nuntă digitale cu motive populare pe regiuni (primul model: Maramureș): pagini publice în toate limbile, plata Stripe fără cont (45 lei / 9 €), comanda în shop_order, emailul cu linkul de descărcare, pagina de după plată cu retrimitere, ZIP-ul din storage privat, comutator în Admin. Modelele stau în shop_product și se administrează din Admin → Invitații de nuntă: listă cu vânzări, adăugare și editare (texte pe limbi, prețuri, limbi, formate, SEO), ZIP-ul urcat pe bucăți de 4 MB cu bară de progres și verificat pe server, pozele micșorate în browser și ordonate prin tragere, Publică / Retrage / Arhivează, ștergere cu confirmare doar fără vânzări.",
     engine: ["src/lib/invitatii-nunta.ts", "src/lib/invitatii-nunta-texte.ts", "src/lib/invitatii-nunta-server.ts", "src/lib/invitatii-nunta-produse.ts", "src/lib/invitatii-nunta-incarcare.ts", "src/lib/invitatii-nunta-sitemap.ts", "src/app/invitatii-nunta-actions.ts"],

@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("metaTitle"), robots: PRIVATE_ROBOTS };
 }
 
-const ERRORS = { invalid: "invalid", used: "used", cancelled: "cancelled", prea_multe: "tooMany", has_subscription: "hasSub" } as const;
+const ERRORS = { invalid: "invalid", used: "used", cancelled: "cancelled", expired: "expired", prea_multe: "tooMany", has_subscription: "hasSub" } as const;
 
 /**
  * Activarea codurilor de pe cardurile cadou vândute pe alte platforme (Trendyol…), Daniel 25.11.2026. Codul vine din QR

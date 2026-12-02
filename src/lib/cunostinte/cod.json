@@ -55,6 +55,7 @@
   "drizzle/0053_magazin_categorii.sql",
   "drizzle/0054_catalog.sql",
   "drizzle/0055_catalog_evenimente.sql",
+  "drizzle/0056_pachet_nunta.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -132,6 +133,7 @@
   "src/app/(public)/pub/[v]/nume/[slug]/page.tsx",
   "src/app/(public)/pub/[v]/nume/layout.tsx",
   "src/app/(public)/pub/[v]/nume/page.tsx",
+  "src/app/(public)/pub/[v]/pachet-nunta/page.tsx",
   "src/app/(public)/pub/[v]/page.tsx",
   "src/app/(public)/pub/[v]/parteneri/page.tsx",
   "src/app/(public)/pub/[v]/produse/page.tsx",
@@ -200,6 +202,7 @@
   "src/app/(site)/admin/loading.tsx",
   "src/app/(site)/admin/oameni/[id]/page.tsx",
   "src/app/(site)/admin/oameni/page.tsx",
+  "src/app/(site)/admin/pachet-nunta/page.tsx",
   "src/app/(site)/admin/page.tsx",
   "src/app/(site)/admin/parteneri/[id]/kit/page.tsx",
   "src/app/(site)/admin/parteneri/[id]/page.tsx",
@@ -299,6 +302,11 @@
   "src/app/(site)/nume/[slug]/page.tsx",
   "src/app/(site)/nume/layout.tsx",
   "src/app/(site)/nume/page.tsx",
+  "src/app/(site)/pachet-nunta/gata/page.tsx",
+  "src/app/(site)/pachet-nunta/m/[token]/csv/route.ts",
+  "src/app/(site)/pachet-nunta/m/[token]/page.tsx",
+  "src/app/(site)/pachet-nunta/m/[token]/tipar/page.tsx",
+  "src/app/(site)/pachet-nunta/page.tsx",
   "src/app/(site)/page.tsx",
   "src/app/(site)/parteneri/dezabonare/page.tsx",
   "src/app/(site)/parteneri/page.tsx",
@@ -370,6 +378,7 @@
   "src/app/api/magazin/retrimite/route.ts",
   "src/app/api/magazin/start/route.ts",
   "src/app/api/moneda/route.ts",
+  "src/app/api/pachet-nunta/start/route.ts",
   "src/app/api/parteneri/[partner]/export/route.ts",
   "src/app/api/parteneri/dezabonare/route.ts",
   "src/app/api/ping/route.ts",
@@ -418,6 +427,7 @@
   "src/app/manifest.ts",
   "src/app/opengraph-image.alt.txt",
   "src/app/opengraph-image.png",
+  "src/app/pachet-nunta-actions.ts",
   "src/app/parteneri-actions.ts",
   "src/app/parteneri-crm-actions.ts",
   "src/app/pornire-actions.ts",
@@ -508,6 +518,7 @@
   "src/components/NewsNotice.tsx",
   "src/components/OffersToggle.tsx",
   "src/components/OldHouse.tsx",
+  "src/components/PachetNunta.tsx",
   "src/components/ParentChange.tsx",
   "src/components/PartnersView.tsx",
   "src/components/PartnershipForm.tsx",
@@ -1148,6 +1159,9 @@
   "src/lib/old-house-shared.ts",
   "src/lib/old-house.ts",
   "src/lib/origins.ts",
+  "src/lib/pachet-nunta-server.ts",
+  "src/lib/pachet-nunta-texte.ts",
+  "src/lib/pachet-nunta.ts",
   "src/lib/page-metadata.ts",
   "src/lib/parola-uitata.ts",
   "src/lib/parteneri-crm.ts",
@@ -1329,6 +1343,7 @@
   "tests/oferta-reduceri.test.ts",
   "tests/oferta.test.ts",
   "tests/og-imagini.test.ts",
+  "tests/pachet-nunta.test.ts",
   "tests/parteneri-crm.test.ts",
   "tests/parteneri.test.ts",
   "tests/pastrare.test.ts",
@@ -1587,6 +1602,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/admin/pachet-nunta",
+   "kind": "pagina"
+  },
+  {
    "path": "/admin/parteneri",
    "kind": "pagina"
   },
@@ -1792,6 +1811,10 @@
   },
   {
    "path": "/api/moneda",
+   "kind": "api"
+  },
+  {
+   "path": "/api/pachet-nunta/start",
    "kind": "api"
   },
   {
@@ -2155,6 +2178,26 @@
    "kind": "pagina"
   },
   {
+   "path": "/pachet-nunta",
+   "kind": "pagina"
+  },
+  {
+   "path": "/pachet-nunta/gata",
+   "kind": "pagina"
+  },
+  {
+   "path": "/pachet-nunta/m/[token]",
+   "kind": "pagina"
+  },
+  {
+   "path": "/pachet-nunta/m/[token]/csv",
+   "kind": "api"
+  },
+  {
+   "path": "/pachet-nunta/m/[token]/tipar",
+   "kind": "pagina"
+  },
+  {
    "path": "/parteneri",
    "kind": "pagina"
   },
@@ -2389,6 +2432,7 @@
   "tests/oferta-reduceri.test.ts",
   "tests/oferta.test.ts",
   "tests/og-imagini.test.ts",
+  "tests/pachet-nunta.test.ts",
   "tests/parteneri-crm.test.ts",
   "tests/parteneri.test.ts",
   "tests/pastrare.test.ts",
@@ -2437,5 +2481,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 55
+ "migrations": 56
 }

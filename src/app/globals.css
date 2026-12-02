@@ -2712,3 +2712,34 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .lang-suggest{position:fixed;z-index:71;left:12px;right:12px;bottom:12px;max-width:820px;margin:0 auto;background:var(--bg);box-shadow:0 18px 40px -16px #0007}
 .lang-suggest::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--accent-soft)}
 @media (max-width:640px){.lang-suggest{bottom:max(12px, env(safe-area-inset-bottom, 0px))}}
+/* Pachetul de nuntă (/pachet-nunta, 02.12.2026): pagina, formularul și cartonașele de masă 105×74 mm, 8 pe A4 */
+.pn-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.pn-steps{display:grid;gap:12px;margin:0;padding-inline-start:1.3em}
+.pn-steps li b{display:block}
+.pn-sizes{border:0;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.pn-sizes legend{font-weight:600;margin-bottom:8px}
+.pn-size{position:relative;cursor:pointer}
+.pn-size input{position:absolute;opacity:0;pointer-events:none}
+.pn-size-box{display:flex;flex-direction:column;gap:4px;border:2px solid var(--line);border-radius:12px;padding:14px 16px;height:100%;box-sizing:border-box}
+.pn-size input:checked+.pn-size-box{border-color:var(--accent);background:var(--accent-soft)}
+.pn-size input:focus-visible+.pn-size-box{outline:2px solid var(--accent);outline-offset:2px}
+.pn-price{font-size:24px;font-family:Alegreya,Georgia,serif}
+.pn-badge{align-self:flex-start;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px}
+.pn-stat{font-size:17px}
+.pn-codes code{font-size:14px;letter-spacing:.04em}
+.pn-sheet{padding:0;grid-template-columns:105mm 105mm;grid-auto-rows:74mm;align-content:start}
+.pn-card{box-sizing:border-box;width:105mm;height:74mm;outline:.2mm dashed #bbb;padding:5mm;display:flex;gap:4mm;color:#2a1d17;background:#fffdf8;font-family:"Alegreya Sans",system-ui,sans-serif;overflow:hidden;border-top:2.2mm solid #8a2b23}
+.pn-card-text{flex:1;display:flex;flex-direction:column;gap:1.2mm;min-width:0}
+.pn-card-kicker{font-size:6.5pt;letter-spacing:.12em;text-transform:uppercase;color:#8a4b2a}
+.pn-card-couple{font-family:Alegreya,Georgia,serif;font-size:15pt;line-height:1.05}
+.pn-card-msg{margin:0;font-style:italic;font-size:8.5pt;line-height:1.25}
+.pn-card-gift{margin:0;font-size:7.2pt;line-height:1.25}
+.pn-card-second{color:#5b4a40;font-size:6.4pt}
+.pn-card-code{margin-top:auto;border:.3mm solid #a8722f;border-radius:1.5mm;padding:.8mm 1.5mm;background:#f3ead9;font-size:6pt;text-transform:uppercase;letter-spacing:.06em;color:#7a5520}
+.pn-card-code code{font-size:10pt;font-weight:700;letter-spacing:.05em;color:#2a1d17;background:none;text-transform:none}
+.pn-card-until{font-size:5.8pt;color:#5b4a40}
+.pn-card-side{width:30mm;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;text-align:center}
+.pn-card-side small{font-size:5.6pt;line-height:1.2;color:#5b4a40}
+.pn-card-qr{width:28mm;height:28mm}
+.pn-card-qr svg{width:100%;height:100%}
+.pn-card-brand{display:flex;align-items:center;gap:1mm;font-family:Alegreya,Georgia,serif;font-size:8pt}

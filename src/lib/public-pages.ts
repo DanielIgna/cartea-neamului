@@ -38,6 +38,8 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   { path: "/studiouri-partenere/pensiuni-colt-foto-de-familie", label: "Pensiuni și locuri de vacanță", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie", label: "Săli de evenimente", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/fotografi-nunti-botezuri-familie", label: "Fotografi și videografi", priority: 0.5, changeFrequency: "monthly", roOnly: true },
+  // Pachetul de nuntă, darul mirilor pentru invitați (Daniel, 02.12.2026): în română și engleză (vezi NOT_YET_TRANSLATED).
+  { path: "/pachet-nunta", label: "Pachet de nuntă pentru invitați", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/surse-publice", label: "Unde îți cauți strămoșii gratuit (surse publice)", priority: 0.7, changeFrequency: "monthly", roOnly: true },
   { path: "/contact", label: "Contact", priority: 0.4, changeFrequency: "yearly" },
@@ -47,7 +49,7 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
 ];
 
 /** Părțile private: arborii, invitațiile, mesajele, datele cuiva, intrarea în cont, plata și panoul de admin nu au ce căuta în Google. */
-export const PRIVATE_PREFIXES = ["/admin", "/api/", "/invitatie/", "/arbore/", "/arbore-nou", "/primii-pasi", "/scoala-cod/", "/cod/", "/studio/", "/scoala/fisa/", "/datele-mele", "/mesaje", "/a/", "/intrare", "/intrare/eroare", "/plata", "/parteneri/dezabonare", "/dezabonare", "/cadou/", "/activeaza", "/magazin/", "/card/", "/card-imagine/", "/r/", "/widget/", "/invitatii-nunta/gata", "/api/invitatii-nunta/", "/accesorii-nunta/gata", "/jurnale/gata", "/api/magazin/"];
+export const PRIVATE_PREFIXES = ["/admin", "/api/", "/invitatie/", "/arbore/", "/arbore-nou", "/primii-pasi", "/scoala-cod/", "/cod/", "/studio/", "/scoala/fisa/", "/datele-mele", "/mesaje", "/a/", "/intrare", "/intrare/eroare", "/plata", "/parteneri/dezabonare", "/dezabonare", "/cadou/", "/activeaza", "/magazin/", "/card/", "/card-imagine/", "/r/", "/widget/", "/invitatii-nunta/gata", "/api/invitatii-nunta/", "/accesorii-nunta/gata", "/jurnale/gata", "/api/magazin/", "/pachet-nunta/gata", "/pachet-nunta/m/", "/api/pachet-nunta/"];
 
 /** Paginile din PUBLIC_PAGES care au text în limbile site-ului (toate sau, pentru limbile noi, cele din pageLocales). */
 export const TRANSLATED_PAGES = PUBLIC_PAGES.filter((p) => !p.roOnly);
@@ -59,6 +61,8 @@ export const TRANSLATED_PAGES = PUBLIC_PAGES.filter((p) => !p.roOnly);
 const NOT_YET_TRANSLATED: Record<string, readonly Locale[]> = {
   // Scrisă doar în română și engleză (Daniel, 28.11.2026).
   "/design-by-cartea-neamului": LOCALES.filter((l) => l !== "ro" && l !== "en-GB" && l !== "en-US"),
+  // Scris în română și engleză (02.12.2026); cartonașele au limba lor (6 limbi), aleasă de miri.
+  "/pachet-nunta": LOCALES.filter((l) => l !== "ro" && l !== "en-GB" && l !== "en-US"),
 };
 
 /** Limbile în care o pagină publică are text adevărat (româna mereu). */

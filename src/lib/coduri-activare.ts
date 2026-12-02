@@ -88,7 +88,9 @@ async function audit(db: Pick<Db, "insert">, actorId: string | null, entityId: s
 
 /* ---------- Generarea unui lot ---------- */
 
-export type LotInput = { plan: Tier; cantitate: number; sursa: string; durataLuni?: number };
+export type LotInput = { plan: Tier; cantitate: number; sursa: string; durataLuni?: number;
+  /** Pachetul de nuntă (02.12.2026): până când se poate activa codul și pachetul din care vine. */
+  expiresAt?: Date | null; bundleId?: string | null; lot?: string };
 
 export function checkLot(f: Record<string, unknown>): { ok: LotInput } | { error: string } {
   const plan = typeof f.plan === "string" ? f.plan : "";
@@ -105,12 +107,12 @@ const lotLabel = (sursa: string, now: Date) => `${sursa}-${now.toISOString().sli
 
 /** Un lot de coduri noi. Codurile care se lovesc de unele existente (foarte rar) se refac. Întoarce eticheta lotului și codurile. */
 export async function generateLot(db: Db, v: LotInput, by: string | null, now = new Date()): Promise<{ lot: string; coduri: string[] }> {
-  const lot = lotLabel(v.sursa, now);
+  const lot = v.lot ?? lotLabel(v.sursa, now);
   const durataLuni = v.durataLuni ?? DURATA_LUNI;
   const coduri: string[] = [];
   for (let guard = 0; coduri.length < v.cantitate && guard < 50; guard++) {
     const want = Math.min(500, v.cantitate - coduri.length);
-    const rows = Array.from({ length: want }, () => ({ cod: newActivationCode(v.plan), plan: v.plan, durataLuni, sursa: v.sursa, lot, createdAt: now, createdBy: by }));
+    const rows = Array.from({ length: want }, () => ({ cod: newActivationCode(v.plan), plan: v.plan, durataLuni, sursa: v.sursa, lot, createdAt: now, createdBy: by, expiresAt: v.expiresAt ?? null, bundleId: v.bundleId ?? null }));
     const made = await db.insert(activationCode).values(rows).onConflictDoNothing().returning({ cod: activationCode.cod });
     coduri.push(...made.map((m) => m.cod));
   }
@@ -177,7 +179,10 @@ export async function cancelCodes(db: Db, ids: string[], by: string | null, now 
 
 /* ---------- Activarea ---------- */
 
-export type ActivationResult = "ok" | "used" | "used_by_you" | "invalid" | "cancelled" | "has_subscription";
+export type ActivationResult = "ok" | "used" | "used_by_you" | "invalid" | "cancelled" | "expired" | "has_subscription";
+
+/** Codul are termen de activare (pachetul de nuntă: 90 de zile după nuntă) și a trecut? */
+export const isExpired = (c: { expiresAt?: Date | null }, now = new Date()) => !!c.expiresAt && c.expiresAt.getTime() <= now.getTime();
 
 export async function codeByValue(db: Pick<Db, "select">, cod: string) {
   const [c] = await db.select().from(activationCode).where(eq(activationCode.cod, cod));
@@ -185,13 +190,14 @@ export async function codeByValue(db: Pick<Db, "select">, cod: string) {
 }
 
 /** Ce s-ar întâmpla cu codul, fără să-l folosească (pentru cine încă n-a intrat în cont). */
-export async function checkActivationCode(db: Pick<Db, "select">, input: string): Promise<"ok" | "invalid" | "used" | "cancelled"> {
+export async function checkActivationCode(db: Pick<Db, "select">, input: string, now = new Date()): Promise<"ok" | "invalid" | "used" | "cancelled" | "expired"> {
   const cod = normalizeActivationCode(input);
   if (!cod) return "invalid";
   const c = await codeByValue(db, cod);
   if (!c) return "invalid";
   if (c.status === "folosit") return "used";
   if (c.status === "anulat") return "cancelled";
+  if (isExpired(c, now)) return "expired";
   return "ok";
 }
 
@@ -222,6 +228,7 @@ export async function activateCode(db: Db, input: string, userId: string, now = 
       return { result: "used_by_you" as const, cod, plan: isTier(p?.tier) ? p!.tier as Tier : c.plan, until: p?.paidUntil ?? undefined };
     }
     if (c.status === "anulat") return { result: "cancelled" as const, cod };
+    if (isExpired(c, now)) return { result: "expired" as const, cod };
     if (await renewingSubscription(t, userId, now)) return { result: "has_subscription" as const, cod };
     const taken = await t.update(activationCode).set({ status: "folosit", usedAt: now, usedByUserId: userId })
       .where(and(eq(activationCode.id, c.id), eq(activationCode.status, "nefolosit"))).returning({ id: activationCode.id });

@@ -25,6 +25,7 @@ export const roCodActivare = {
     used: "Acest cod a fost deja folosit.",
     invalid: "Codul nu este valid. Verifică literele și cifrele: codul are forma CN-FAM-7K4M-Q9XT.",
     cancelled: "Acest cod a fost anulat. Pentru lămuriri, scrie-ne la {email}.",
+    expired: "Termenul de activare al acestui cod a trecut (codurile din pachetul de nuntă se pot activa până la 90 de zile după nuntă).",
     tooMany: "Prea multe încercări într-o oră. Te rugăm să mai încerci peste puțin timp.",
     hasSub: "Ai deja un abonament plătit care se reînnoiește automat, așa că nu am folosit codul, ca să nu plătești de două ori. Oprește reînnoirea automată din „Planul meu” (un clic), apoi revino aici: cele {months} luni se adaugă după perioada deja plătită.",
     myPlan: "Planul meu",

@@ -14,7 +14,7 @@ export const CATALOG_PATH = "/produse";
 export const MIN_INDEX = 3;
 
 /** Ofertele fixe, care nu stau în tabelul de produse: planurile și cartea din Admin → Manager control, studioul, designul tematic. */
-export type BuiltinKey = "abonament" | "carte" | "cadou" | "pastrare" | "studio-sector-5" | "design-tematic" | "scoala";
+export type BuiltinKey = "abonament" | "carte" | "cadou" | "pastrare" | "studio-sector-5" | "design-tematic" | "scoala" | "pachet-nunta";
 
 export type Moment = {
   slug: string;
@@ -42,9 +42,9 @@ export const MOMENTS: Moment[] = [
     metaTitle: "Nunta în familie: invitații de nuntă și accesorii tradiționale",
     metaDescription: "Invitații de nuntă și accesorii cu motive populare pe regiuni (meniu, carduri de loc, mulțumire), PDF de printat. Mirii intră apoi în arborele familiei.",
     lead: "O nuntă e o ramură nouă în arbore. Aici găsești invitațiile și accesoriile cu motivele regiunii din care vine familia, de printat acasă sau la tipografie. După nuntă, mirii intră în Cartea Neamului, cu data și pozele zilei.",
-    categories: ["invitatie", "accesorii"], builtins: [],
+    categories: ["invitatie", "accesorii"], builtins: ["pachet-nunta"],
     guides: ["/ghid/cum-scrii-povestea-familiei", "/ghid/cum-pastrezi-pozele-vechi"],
-    keys: ["nunta", "invitatii nunta", "invitatie nunta", "accesorii nunta", "meniu nunta", "carduri de loc", "save the date", "miri"],
+    keys: ["nunta", "invitatii nunta", "invitatie nunta", "accesorii nunta", "meniu nunta", "carduri de loc", "save the date", "miri", "marturii nunta", "pachet nunta", "cadou invitati"],
   },
   {
     slug: "amintirile-bunicilor", name: "Amintirile bunicilor",
