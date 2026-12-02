@@ -4,6 +4,8 @@ import type { SitemapUrl } from "@/lib/continut/sitemap";
 import { CATEGORY_KEYS, modelLocales, modelPath, type ShopModel } from "./invitatii-nunta";
 import { publishedModels } from "./invitatii-nunta-produse";
 import { shopOpen } from "./invitatii-nunta-server";
+import { momentPath } from "./catalog/momente";
+import { catalogOffers, momentStats } from "./catalog/oferte";
 
 /**
  * Modelele de invitații publicate, pentru sitemap: câte o adresă pe fiecare limbă în care e scris modelul (cu hreflang și
@@ -30,6 +32,14 @@ export async function shopSitemap(db: Db): Promise<SitemapUrl[]> {
   const out: SitemapUrl[] = [];
   for (const c of CATEGORY_KEYS) {
     if (await shopOpen(db, c)) out.push(...shopSitemapUrls(await publishedModels(db, c)));
+  }
+  // Paginile momentelor de familie din catalog (02.12.2026), doar cele cu destule oferte (MIN_INDEX), doar în română.
+  try {
+    for (const st of momentStats(await catalogOffers(db))) {
+      if (st.indexed) out.push({ path: momentPath(st.moment), lastModified: new Date("2026-12-02T00:00:00Z"), changeFrequency: "weekly", priority: 0.6 });
+    }
+  } catch (e) {
+    console.error("sitemap catalog", e instanceof Error ? e.name : "Error");
   }
   return out;
 }

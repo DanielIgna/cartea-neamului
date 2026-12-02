@@ -16,8 +16,8 @@ export const roConversie = {
     popupPay: "Alege un plan",
     popupLater: "Mai târziu",
     unsubAsk: "Nu mai vrei emailurile din zilele gratuite de la {app}?",
-    unsubDone: "Gata, nu mai primești emailurile din zilele gratuite. Emailurile despre cont (parola, plățile) pleacă în continuare.",
-    signupNote: "În zilele gratuite îți trimitem câteva emailuri scurte despre cont (cel mult 6, în două săptămâni). Te dezabonezi dintr-un clic.",
+    unsubDone: "Gata, nu mai primești emailurile din zilele gratuite. Emailurile despre cont (parola, plățile) pleacă în continuare. Nu mai primești nici amintirile și ofertele de sezon de după.",
+    signupNote: "În zilele gratuite îți trimitem câteva emailuri scurte despre cont (cel mult 6, în două săptămâni). Te dezabonezi dintr-un clic. După ele, cel mult de două ori pe lună, câte o amintire sau o ofertă de sezon.",
     offerPlata: "Reducerea ta de {percent}% se aplică singură la plata anului (codul {code}), până pe {until}.",
   },
   ConversionMail: {

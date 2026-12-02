@@ -26,6 +26,7 @@ import { huGhidArbore } from "./ghid-arbore/altele";
 import { huAbonament } from "./abonament/altele";
 import { huPreturi } from "./preturi/altele";
 import { huCodActivare } from "./cod-activare/altele";
+import { huOferte } from "./oferte/altele";
 
 /** Magyar, tegezve (ahogy az oldal román szövege is). Számok után a főnév egyes számban marad: „5 személy”. */
 export const hu: Catalog = {
@@ -96,6 +97,7 @@ export const hu: Catalog = {
   ...huAbonament,
   ...huPreturi,
   ...huCodActivare,
+  ...huOferte,
   UsageNotice: {
     label: "Hogyan használod az oldalt",
     lead: "Egy kérdés, csak egyszer.",

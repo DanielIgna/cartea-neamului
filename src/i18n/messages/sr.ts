@@ -4,6 +4,7 @@ import { srGhidArbore } from "./ghid-arbore/altele";
 import { srAbonament } from "./abonament/altele";
 import { srPreturi } from "./preturi/altele";
 import { srCodActivare } from "./cod-activare/altele";
+import { srOferte } from "./oferte/altele";
 
 /**
  * Srpski (latinica), za Rumune i Vlahe u Srbiji (Vojvodina, Timočka krajina) i njihovu decu. Obraćanje sa „ti”.
@@ -75,6 +76,7 @@ export const sr: DeepPartial<Catalog> = {
   ...srAbonament,
   ...srPreturi,
   ...srCodActivare,
+  ...srOferte,
   UsageNotice: {
     label: "Kako koristiš sajt",
     lead: "Jedno pitanje, samo jednom.",

@@ -372,6 +372,20 @@
       "when": 1795003000000,
       "tag": "0053_magazin_categorii",
       "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1795004000000,
+      "tag": "0054_catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1795005000000,
+      "tag": "0055_catalog_evenimente",
+      "breakpoints": true
     }
   ]
 }

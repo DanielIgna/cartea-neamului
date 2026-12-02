@@ -35,6 +35,7 @@ import { roGhidArbore } from "./ghid-arbore/ro";
 import { roAbonament } from "./abonament/ro";
 import { roPreturi } from "./preturi/ro";
 import { roCodActivare } from "./cod-activare/ro";
+import { roOferte } from "./oferte/ro";
 
 export const ro = {
   Meta: {
@@ -106,6 +107,7 @@ export const ro = {
   ...roAbonament,
   ...roPreturi,
   ...roCodActivare,
+  ...roOferte,
   UsageNotice: {
     label: "Cât folosești site-ul",
     lead: "O întrebare, o singură dată.",

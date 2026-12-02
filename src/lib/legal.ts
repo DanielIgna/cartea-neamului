@@ -12,14 +12,14 @@
 // reducerile de școală și din link doar la primul an, fără cumul.
 export const TERMS_DATE = new Date("2026-11-27T18:00:00Z");
 /**
- * Ultima schimbare a Politicii de confidențialitate (25 noiembrie: abonamentul, adică clientul și abonamentul din Stripe, cardul ținut de Stripe și emailul de dinainte de plată; 18 noiembrie, prânz: amprenta emailului păstrată după ștergerea contului, ca zilele
+ * Ultima schimbare a Politicii de confidențialitate (2 decembrie: interesul pentru catalog, numărat anonim, ca vizitele; 25 noiembrie: abonamentul, adică clientul și abonamentul din Stripe, cardul ținut de Stripe și emailul de dinainte de plată; 18 noiembrie, prânz: amprenta emailului păstrată după ștergerea contului, ca zilele
  * gratuite să se dea o dată pe email, și cookie-ul cn-cod; 16 noiembrie, prânz: de unde vine fiecare cont nou, cookie-urile de analiză
  * cn-sursa și cn-sursa-ultima doar cu „Accept”, alegerea schimbată din pagină, cookie-ul cn-de-unde; 16 noiembrie: emailurile din zilele gratuite, cu deschideri, clicuri și codul de reducere; 14 noiembrie seara: conversiile numărate la sursa vizitei, fără legătură cu contul; arhiva sigilată și termenele de după anul plătit, vizibile doar cu regulile pornite; ora 13: contul gratuit PropManage, numele și emailul doar cu bifa; prânz: cardurile digitale trimise de magazin și cookie-ul cn-recomandat; dimineață: cardurile cadou din magazine, codul și amprenta IP de o zi; 13 noiembrie seara: vizitele numărate anonim, fără cookie-uri, pentru Admin → Analiză; ora 15: emailurile site-ului pleacă prin Resend, inclusiv Contactul și cererile ADN, FormSubmit rămâne doar rezervă; după-amiază: siguranța contului, adică verificarea în 2 pași, jurnalul de securitate, cookie-ul cn_dispozitiv și Cloudflare Turnstile; la prânz: „Raportează o problemă”, cu pozele ecranului; 13 noiembrie: Păstrarea arborelui și cookie-ul anunțului ei; tot pe 13, după auditul juridic: plățile și darurile, temeiul obligației legale,
  * contabilul și ANAF, Resend, transferurile spuse exact (FormSubmit fără contract), păstrarea plăților, opoziția, copiii, cookie-urile Stripe; 12 noiembrie: operatorul e PFA-ul lui Daniel, plățile prin Stripe; 11 noiembrie:
  * pozele propuse pentru prima pagină, pagina Contact și WhatsApp, serverul din Frankfurt, istoricul schimbărilor văzut de admin,
  * lista întreagă a cookie-urilor și a ce ține browserul).
  */
-export const PRIVACY_DATE = new Date("2026-11-25T08:00:00Z");
+export const PRIVACY_DATE = new Date("2026-12-02T18:00:00Z");
 /** 25.11.2026: abonamentele cu reînnoire automată (lunar, trimestrial, anual), oprirea dintr-un clic, prețul de reînnoire din al doilea an. */
 export const TERMS_VERSION = "2026-11-25-abonamente";
 export const FAITH_VERSION = "2026-11-06";
@@ -28,19 +28,22 @@ export const USAGE_VERSION = "2026-11-06";
 export const NEWS_VERSION = "2026-11-14";
 /** Emailurile din zilele gratuite (16 noiembrie 2026): fără acord cerut (interes legitim, ca client), doar dezabonarea se ține. */
 export const CONVERSION_VERSION = "2026-11-16";
+/** Ofertele partenerilor trimise de noi (2 decembrie 2026): acord separat, nebifat, retras dintr-un clic; partenerul nu primește adresa. */
+export const OFFERS_VERSION = "2026-12-02";
 
 /**
  * Acordurile păstrate în tabelul `consent`: termenii (la crearea contului), capitolul „Credința” (date ocrotite mai strict) și
  * măsurarea timpului petrecut în site („usage”, cerută o singură dată, cu „Bine” sau „Nu vreau”).
  */
-export type ConsentPurpose = "terms" | "faith" | "usage" | "withdrawal" | "news" | "conversie";
+export type ConsentPurpose = "terms" | "faith" | "usage" | "withdrawal" | "news" | "conversie" | "oferte";
 export const WITHDRAWAL_VERSION = "2026-11-12";
-export const CONSENT_VERSION: Record<ConsentPurpose, string> = { terms: TERMS_VERSION, faith: FAITH_VERSION, usage: USAGE_VERSION, withdrawal: WITHDRAWAL_VERSION, news: NEWS_VERSION, conversie: CONVERSION_VERSION };
+export const CONSENT_VERSION: Record<ConsentPurpose, string> = { terms: TERMS_VERSION, faith: FAITH_VERSION, usage: USAGE_VERSION, withdrawal: WITHDRAWAL_VERSION, news: NEWS_VERSION, conversie: CONVERSION_VERSION, oferte: OFFERS_VERSION };
 export const CONSENT_LABEL: Record<ConsentPurpose, string> = {
   terms: "Termenii și Politica de confidențialitate", faith: "Capitolul „Credința”", usage: "Cât timp folosesc site-ul și ce părți din el",
   withdrawal: "La plată: accesul începe imediat, fără cele 14 zile de retragere (OUG 34/2014, art. 16 lit. m)",
   news: "Sfaturi pe email în primele trei săptămâni (cu dezabonare dintr-un clic)",
-  conversie: "Emailurile din zilele gratuite (cel mult 6, ziua 1–14); se ține doar dezabonarea",
+  conversie: "Emailurile despre cont: zilele gratuite (ziua 1–14), apoi mementouri și campanii de sezon (cel mult unul la 14 zile); se ține doar dezabonarea",
+  oferte: "Oferte de la partenerii Cartea Neamului, trimise de noi (partenerul nu primește adresa)",
 };
 
 /** Ce află cel care ține site-ul dacă omul spune „Bine”, cum îl citește omul în anunț. */

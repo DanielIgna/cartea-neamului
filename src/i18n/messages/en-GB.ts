@@ -26,6 +26,7 @@ import { enGBGhidArbore } from "./ghid-arbore/altele";
 import { enGBAbonament } from "./abonament/altele";
 import { enGBPreturi } from "./preturi/altele";
 import { enGBCodActivare } from "./cod-activare/altele";
+import { enGBOferte } from "./oferte/altele";
 
 /** British English. US English (en-US.ts) is this text with the words that differ put on top. */
 export const enGB: Catalog = {
@@ -96,6 +97,7 @@ export const enGB: Catalog = {
   ...enGBAbonament,
   ...enGBPreturi,
   ...enGBCodActivare,
+  ...enGBOferte,
   UsageNotice: {
     label: "How you use the site",
     lead: "One question, just once.",

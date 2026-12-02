@@ -26,6 +26,7 @@ import { deGhidArbore } from "./ghid-arbore/altele";
 import { deAbonament } from "./abonament/altele";
 import { dePreturi } from "./preturi/altele";
 import { deCodActivare } from "./cod-activare/altele";
+import { deOferte } from "./oferte/altele";
 
 /** Deutsch, mit Du (wie das Rumänische der Seite). */
 export const de: Catalog = {
@@ -96,6 +97,7 @@ export const de: Catalog = {
   ...deAbonament,
   ...dePreturi,
   ...deCodActivare,
+  ...deOferte,
   UsageNotice: {
     label: "Wie du die Seite nutzt",
     lead: "Eine Frage, nur einmal.",

@@ -10,8 +10,8 @@ export const huConversie: ConversieCatalog = {
     popupPay: "Csomagot választok",
     popupLater: "Később",
     unsubAsk: "Nem kéred többé a(z) {app} ingyenes időszakról szóló e-mailjeit?",
-    unsubDone: "Kész, többé nem kapod az ingyenes időszakról szóló e-maileket. A fiókkal kapcsolatos e-mailek (jelszó, fizetések) továbbra is mennek.",
-    signupNote: "Az ingyenes napokban néhány rövid e-mailt küldünk a fiókodról (legfeljebb 6-ot, két hét alatt). Egy kattintással leiratkozhatsz.",
+    unsubDone: "Kész, többé nem kapod az ingyenes időszakról szóló e-maileket. A fiókkal kapcsolatos e-mailek (jelszó, fizetések) továbbra is mennek. A későbbi emlékeztetőket és szezonális ajánlatokat sem kapod többé.",
+    signupNote: "Az ingyenes napokban néhány rövid e-mailt küldünk a fiókodról (legfeljebb 6-ot, két hét alatt). Egy kattintással leiratkozhatsz. Utána legfeljebb havonta kétszer egy emlékeztetőt vagy egy szezonális ajánlatot.",
     offerPlata: "A {percent}% kedvezményed magától érvényesül az éves díj fizetésekor ({code} kód), {until}-ig.",
   },
   ConversionMail: {

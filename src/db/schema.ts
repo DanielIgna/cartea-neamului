@@ -1287,7 +1287,60 @@ export const shopProduct = pgTable("shop_product", {
   // familie); slugul e unic pe categorie. `parts`: ce conține produsul (meniu, carduri de loc… sau varianta pentru bunica / bunic).
   category: text("category").notNull().default("invitatie"),
   parts: jsonb("parts").notNull().default([]),
-}, (t) => [uniqueIndex("shop_product_cat_slug_idx").on(t.category, t.slug), index("shop_product_status_idx").on(t.status, t.sort)]);
+  // Catalogul unic (Daniel, 02.12.2026, migrația 0054; src/lib/catalog/): tipul ofertei, momentele de familie (gol = cele implicite
+  // ale categoriei), etichete, perechea de limbi la produsele bilingve, organizația parteneră din CRM, autorul, felul prețului,
+  // textul de căutare fără diacritice și, pentru Etapa 2, până când e promovat.
+  offerType: text("offer_type").notNull().default("digital"),
+  moments: jsonb("moments").notNull().default([]),
+  tags: jsonb("tags").notNull().default([]),
+  bilingual: text("bilingual"),
+  partnerOrgId: text("partner_org_id"),
+  author: text("author"),
+  priceMode: text("price_mode").notNull().default("fix"),
+  searchPlain: text("search_plain").notNull().default(""),
+  featuredUntil: timestamp("featured_until"),
+}, (t) => [uniqueIndex("shop_product_cat_slug_idx").on(t.category, t.slug), index("shop_product_status_idx").on(t.status, t.sort), index("shop_product_offer_idx").on(t.status, t.offerType)]);
+
+/* ---------- Interesul pentru catalog, numărat anonim (Daniel, 02.12.2026, migrația 0055; src/lib/catalog/evenimente.ts) ---------- */
+// Un rând pe eveniment (vizualizare, apariție în listă, plată începută, cumpărare, click spre partener, cerere, căutare), cu amprenta
+// zilei din Analiză, fără cookie-uri; se șterge după 90 de zile. Totalurile pe zi rămân 13 luni.
+export const catalogEvent = pgTable("catalog_event", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  at: timestamp("at").notNull().defaultNow(),
+  day: date("day").notNull(),
+  visitor: text("visitor").notNull(),
+  type: text("type").notNull(),
+  itemRef: text("item_ref"),
+  placement: text("placement"),
+  query: text("query"),
+  results: integer("results"),
+  amount: integer("amount"),
+  currency: text("currency"),
+  source: text("source"),
+  locale: text("locale"),
+  country: text("country"),
+  logged: boolean("logged").notNull().default(false),
+}, (t) => [index("catalog_event_day_idx").on(t.day, t.type)]);
+
+export const catalogStatsDay = pgTable("catalog_stats_day", {
+  day: date("day").notNull(),
+  itemRef: text("item_ref").notNull(),
+  views: integer("views").notNull().default(0),
+  listViews: integer("list_views").notNull().default(0),
+  saves: integer("saves").notNull().default(0),
+  checkouts: integer("checkouts").notNull().default(0),
+  purchases: integer("purchases").notNull().default(0),
+  outbound: integer("outbound").notNull().default(0),
+  leads: integer("leads").notNull().default(0),
+  visitors: integer("visitors").notNull().default(0),
+}, (t) => [primaryKey({ name: "catalog_stats_day_pk", columns: [t.day, t.itemRef] })]);
+
+export const searchStatsDay = pgTable("search_stats_day", {
+  day: date("day").notNull(),
+  query: text("query").notNull(),
+  searches: integer("searches").notNull().default(0),
+  zero: integer("zero").notNull().default(0),
+}, (t) => [primaryKey({ name: "search_stats_day_pk", columns: [t.day, t.query] })]);
 
 /* ---------- Anunțuri închise cu „Am înțeles”, ținute pe cont (Daniel, 2026-11-27) ---------- */
 // Pentru fiecare om și fiecare anunț: când l-a închis ultima dată și de câte ori (src/lib/anunt-pastrare.ts).

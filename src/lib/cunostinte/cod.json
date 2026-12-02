@@ -53,6 +53,8 @@
   "drizzle/0051_invitatii_nunta_cadou.sql",
   "drizzle/0052_anunt_inchis.sql",
   "drizzle/0053_magazin_categorii.sql",
+  "drizzle/0054_catalog.sql",
+  "drizzle/0055_catalog_evenimente.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -156,11 +158,14 @@
   "src/app/(site)/admin/autonomie/page.tsx",
   "src/app/(site)/admin/business/page.tsx",
   "src/app/(site)/admin/calendar/page.tsx",
+  "src/app/(site)/admin/campanii-email/actions.ts",
+  "src/app/(site)/admin/campanii-email/page.tsx",
   "src/app/(site)/admin/carduri/lot/[id]/csv/route.ts",
   "src/app/(site)/admin/carduri/lot/[id]/page.tsx",
   "src/app/(site)/admin/carduri/lot/[id]/tipar/page.tsx",
   "src/app/(site)/admin/carduri/page.tsx",
   "src/app/(site)/admin/carduri/raport.csv/route.ts",
+  "src/app/(site)/admin/catalog/page.tsx",
   "src/app/(site)/admin/coduri-activare/export.csv/route.ts",
   "src/app/(site)/admin/coduri-activare/page.tsx",
   "src/app/(site)/admin/control/page.tsx",
@@ -299,6 +304,7 @@
   "src/app/(site)/presa/page.tsx",
   "src/app/(site)/primii-pasi/page.tsx",
   "src/app/(site)/problema/page.tsx",
+  "src/app/(site)/produse/[moment]/page.tsx",
   "src/app/(site)/produse/page.tsx",
   "src/app/(site)/resurse-genealogie/page.tsx",
   "src/app/(site)/scoala/[slug]/page.tsx",
@@ -341,10 +347,12 @@
   "src/app/api/cron/abonamente/route.ts",
   "src/app/api/cron/aminteste-plata/route.ts",
   "src/app/api/cron/autonomie/route.ts",
+  "src/app/api/cron/catalog/route.ts",
   "src/app/api/cron/crm-dimineata/route.ts",
   "src/app/api/cron/crm/route.ts",
   "src/app/api/datele-mele/route.ts",
   "src/app/api/document/[docId]/route.ts",
+  "src/app/api/eveniment/route.ts",
   "src/app/api/folosire/route.ts",
   "src/app/api/indexnow/cheie/route.ts",
   "src/app/api/invitatii-nunta/descarca/[token]/route.ts",
@@ -376,6 +384,7 @@
   "src/app/carduri-actions.ts",
   "src/app/carte-actions.ts",
   "src/app/casa-actions.ts",
+  "src/app/catalog-actions.ts",
   "src/app/cod/[cod]/route.ts",
   "src/app/coduri-activare-actions.ts",
   "src/app/cont-actions.ts",
@@ -442,6 +451,7 @@
   "src/components/BranchInvite.tsx",
   "src/components/BranchInviteBox.tsx",
   "src/components/CardShare.tsx",
+  "src/components/CatalogBeacon.tsx",
   "src/components/ChatBox.tsx",
   "src/components/ChatLimit.tsx",
   "src/components/Checks.tsx",
@@ -488,6 +498,7 @@
   "src/components/MyDataTools.tsx",
   "src/components/NearbyFamilies.tsx",
   "src/components/NewsNotice.tsx",
+  "src/components/OffersToggle.tsx",
   "src/components/OldHouse.tsx",
   "src/components/ParentChange.tsx",
   "src/components/PartnersView.tsx",
@@ -541,6 +552,7 @@
   "src/components/ZonaSugestii.tsx",
   "src/components/ZoomBox.tsx",
   "src/components/admin/AdminShell.tsx",
+  "src/components/admin/AnalizaCatalog.tsx",
   "src/components/admin/AnalizaConversii.tsx",
   "src/components/admin/AnalizaSurse.tsx",
   "src/components/admin/AnalizaTools.tsx",
@@ -599,6 +611,7 @@
   "src/components/unelte/PrintButton.tsx",
   "src/components/unelte/PrintableTree.tsx",
   "src/components/unelte/ToolPages.tsx",
+  "src/data/crm-gradinite-tm-ar.csv",
   "src/data/crm-linkuri-biblioteci.csv",
   "src/data/crm-linkuri-genealogie.csv",
   "src/data/crm-linkuri-mesaje.json",
@@ -608,6 +621,8 @@
   "src/data/crm-presa-unire-mesaje.json",
   "src/data/crm-presa-unire.csv",
   "src/data/crm-presa.csv",
+  "src/data/crm-studiouri-mesaje.json",
+  "src/data/crm-studiouri-tm-ar.csv",
   "src/data/places/README.md",
   "src/data/places/judete.json",
   "src/data/places/ro.ts",
@@ -838,6 +853,8 @@
   "src/i18n/messages/noi/sv.ts",
   "src/i18n/messages/noi/tr.ts",
   "src/i18n/messages/noi/uk.ts",
+  "src/i18n/messages/oferte/altele.ts",
+  "src/i18n/messages/oferte/ro.ts",
   "src/i18n/messages/parteneri/de.ts",
   "src/i18n/messages/parteneri/en-GB.ts",
   "src/i18n/messages/parteneri/en-US.ts",
@@ -948,8 +965,12 @@
   "src/lib/cadouri.ts",
   "src/lib/calatorie.ts",
   "src/lib/calendar-continut.ts",
+  "src/lib/campanii-email.ts",
   "src/lib/carduri-cadou.ts",
   "src/lib/carte-model.ts",
+  "src/lib/catalog/evenimente.ts",
+  "src/lib/catalog/momente.ts",
+  "src/lib/catalog/oferte.ts",
   "src/lib/chat.ts",
   "src/lib/cod-link.ts",
   "src/lib/coduri-activare-email.ts",
@@ -1226,8 +1247,11 @@
   "tests/cadou-sarbatori.test.ts",
   "tests/cadouri.test.ts",
   "tests/calatorie.test.ts",
+  "tests/campanii-email.test.ts",
   "tests/carduri-cadou.test.ts",
   "tests/carte-model.test.ts",
+  "tests/catalog-evenimente.test.ts",
+  "tests/catalog.test.ts",
   "tests/chat.test.ts",
   "tests/ciorne.test.ts",
   "tests/coduri-activare-proba.test.ts",
@@ -1419,6 +1443,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/admin/campanii-email",
+   "kind": "pagina"
+  },
+  {
    "path": "/admin/carduri",
    "kind": "pagina"
   },
@@ -1437,6 +1465,10 @@
   {
    "path": "/admin/carduri/raport.csv",
    "kind": "api"
+  },
+  {
+   "path": "/admin/catalog",
+   "kind": "pagina"
   },
   {
    "path": "/admin/coduri-activare",
@@ -1691,6 +1723,10 @@
    "kind": "api"
   },
   {
+   "path": "/api/cron/catalog",
+   "kind": "api"
+  },
+  {
    "path": "/api/cron/crm",
    "kind": "api"
   },
@@ -1704,6 +1740,10 @@
   },
   {
    "path": "/api/document/[docId]",
+   "kind": "api"
+  },
+  {
+   "path": "/api/eveniment",
    "kind": "api"
   },
   {
@@ -2143,6 +2183,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/produse/[moment]",
+   "kind": "pagina"
+  },
+  {
    "path": "/r/[cod]",
    "kind": "api"
   },
@@ -2247,8 +2291,11 @@
   "tests/cadou-sarbatori.test.ts",
   "tests/cadouri.test.ts",
   "tests/calatorie.test.ts",
+  "tests/campanii-email.test.ts",
   "tests/carduri-cadou.test.ts",
   "tests/carte-model.test.ts",
+  "tests/catalog-evenimente.test.ts",
+  "tests/catalog.test.ts",
   "tests/chat.test.ts",
   "tests/ciorne.test.ts",
   "tests/coduri-activare-proba.test.ts",
@@ -2362,5 +2409,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 53
+ "migrations": 55
 }

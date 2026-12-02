@@ -11,6 +11,7 @@ import { tierPrice, type PlanSettings } from "@/lib/plans";
 import { money } from "@/lib/plati";
 import { PRODUCTS_PATH, shopPageText } from "@/lib/produse-texte";
 import { SITE_URL } from "@/lib/site-url";
+import { MOMENTS, momentPath } from "@/lib/catalog/momente";
 
 type Item = { key: string; title: string; text: string; price?: string; extra?: string; names?: string[]; href: string; cta: string; noAccount: boolean; img?: { src: string; width: number; height: number } };
 
@@ -100,6 +101,15 @@ export default async function Produse({ locale, models, s, more = {} }: {
         <h1 style={{ marginTop: 0 }}>{t.title}</h1>
         <p className="shop-lead" style={{ marginBottom: 0 }}>{t.lead}</p>
       </div>
+      {/* Momentele de familie din catalog (02.12.2026): paginile lor sunt deocamdată doar în română. */}
+      {locale === "ro" && (
+        <nav className="card prod-moments" aria-label="Momente de familie">
+          <h2 style={{ marginTop: 0, fontSize: "1.1rem" }}>Caută după momentul din familie</h2>
+          <p style={{ margin: 0, display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {MOMENTS.map((m) => <Link key={m.slug} className="btn" href={momentPath(m)}>{m.name}</Link>)}
+          </p>
+        </nav>
+      )}
       <ul className="prod-grid">
         {items.map((it) => (
           <li key={it.key} className={`card prod-item prod-${it.key}`}>
