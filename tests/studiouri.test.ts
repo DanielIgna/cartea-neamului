@@ -101,3 +101,19 @@ describe("designul Sector 5 e al Irene's World", () => {
     expect(all).toMatch(/gândit de Irene's World Interior Design Studio/);
   });
 });
+
+describe("articolul despre colaborarea cu Sector 5", () => {
+  it("e public, în română, cu titlu și descriere bune și legat de celelalte pagini", async () => {
+    const { STORY_ARTICLE, ZONE_ARTICLE } = await import("@/lib/studiouri-articole");
+    expect(PUBLIC_PAGES.find((p) => p.path === STORY_ARTICLE.path)?.roOnly).toBe(true);
+    expect(STORY_ARTICLE.metaTitle.length).toBeLessThanOrEqual(60);
+    expect(STORY_ARTICLE.metaDescription.length).toBeGreaterThanOrEqual(120);
+    expect(STORY_ARTICLE.metaDescription.length).toBeLessThanOrEqual(155);
+    const text = JSON.stringify(STORY_ARTICLE);
+    expect(text).toContain("Irene's World Interior Design Studio");
+    expect(text).toMatch(/Nu e vorba de Sectorul 5 din București|Nu are legătură cu Sectorul 5/);
+    expect(text).not.toMatch(/\blei\b|€|\bBiblie|\bDumnez|\bbiseric/i);
+    for (const p of [SECTOR5_PATH, STUDIO_HUB]) expect(text).toContain(p);
+    expect(JSON.stringify(ZONE_ARTICLE)).toContain(STORY_ARTICLE.path);
+  });
+});

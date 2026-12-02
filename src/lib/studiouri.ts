@@ -18,6 +18,7 @@ export const SECTOR5_PATH = "/studiouri-partenere/sector-5-sannicolau-mare";
 /** Paginile SEO (Daniel, 02.12.2026): zona Timișoara–Arad și designul tematic în toată țara (src/lib/studiouri-articole.ts). */
 export const ZONE_PATH = "/studiouri-partenere/studio-foto-tematic-timisoara-arad";
 export const DESIGN_PATH_STUDIO = "/studiouri-partenere/design-tematic-spatii-copii";
+export const STORY_PATH = "/studiouri-partenere/sector-5-si-cartea-neamului";
 const DIR = "/studiouri-partenere/sector-5";
 
 export type StudioImg = { src: string; width: number; height: number; alt: string; caption: string };
@@ -102,6 +103,7 @@ export const SECTOR5_TEXT = {
   networkCta: "Studiouri partenere din țară",
   zoneCta: "Venim din Timișoara sau Arad: cum ajungem",
   designCta: "Design tematic pentru un spațiu ca acesta",
+  storyCta: "Cum ajunge poza în arborele familiei",
 };
 
 export const SECTOR5_FAQ: { q: string; a: string }[] = [

@@ -34,6 +34,7 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   { path: "/studiouri-partenere/sector-5-sannicolau-mare", label: "Sector 5 Sânnicolau Mare (studio partener)", priority: 0.6, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/studio-foto-tematic-timisoara-arad", label: "Studio foto tematic Timișoara–Arad", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/design-tematic-spatii-copii", label: "Design tematic pentru spații", priority: 0.5, changeFrequency: "monthly", roOnly: true },
+  { path: "/studiouri-partenere/sector-5-si-cartea-neamului", label: "Sector 5 și Cartea Neamului", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/surse-publice", label: "Unde îți cauți strămoșii gratuit (surse publice)", priority: 0.7, changeFrequency: "monthly", roOnly: true },
   { path: "/contact", label: "Contact", priority: 0.4, changeFrequency: "yearly" },
