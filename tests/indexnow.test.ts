@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import { currentVersions, indexNowBody, indexNowKey, pendingPaths, runIndexNow } from "@/lib/seo/indexnow";
+import { DEFAULT_INDEXNOW_KEY, currentVersions, indexNowBody, indexNowKey, pendingPaths, runIndexNow } from "@/lib/seo/indexnow";
 import { GET } from "@/app/api/indexnow/cheie/route";
 
 /** IndexNow (planul SEO, secțiunea 8): cheia din mediu, fișierul cheii, ce se trimite și de câte ori. */
 describe("IndexNow", () => {
   it("primește doar o cheie curată din INDEXNOW_KEY", () => {
-    expect(indexNowKey({})).toBeNull();
+    expect(indexNowKey({})).toBe(DEFAULT_INDEXNOW_KEY);
     expect(indexNowKey({ INDEXNOW_KEY: "scurt" })).toBeNull();
     expect(indexNowKey({ INDEXNOW_KEY: "abc def 1234" })).toBeNull();
     expect(indexNowKey({ INDEXNOW_KEY: " a1b2c3d4e5f6a7b8 " })).toBe("a1b2c3d4e5f6a7b8");
@@ -26,12 +26,12 @@ describe("IndexNow", () => {
     expect(b).toEqual({ host: "carteaneamului.ro", key: "a1b2c3d4e5f6a7b8", keyLocation: "https://carteaneamului.ro/a1b2c3d4e5f6a7b8.txt", urlList: ["https://carteaneamului.ro/", "https://carteaneamului.ro/cadouri"] });
   });
 
-  it("fără cheie nu trimite nimic și nu atinge baza de date", async () => {
+  it("cu o cheie greșită în mediu nu trimite nimic și nu atinge baza de date", async () => {
     const old = process.env.INDEXNOW_KEY;
-    delete process.env.INDEXNOW_KEY;
+    process.env.INDEXNOW_KEY = "cheie gresita";
     const db = { select: () => { throw new Error("nu"); }, insert: () => { throw new Error("nu"); } } as never;
     expect(await runIndexNow(db, { by: "test", fetcher: () => { throw new Error("nu"); } })).toEqual({ state: "fara-cheie", count: 0 });
-    if (old) process.env.INDEXNOW_KEY = old;
+    if (old) process.env.INDEXNOW_KEY = old; else delete process.env.INDEXNOW_KEY;
   });
 
   it("cu cheie: trimite paginile, ține minte ce a trimis și a doua oară în aceeași zi nu mai trimite", async () => {
