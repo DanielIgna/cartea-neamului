@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { canonicalUrl, webPageJsonLd } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site-url";
-import { HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { DESIGN_PATH_STUDIO, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 import StudioForm from "@/components/StudioForm";
+import type { StudioArticle } from "@/lib/studiouri-articole";
 
 /** Paginile studiourilor partenere (Daniel, 02.12.2026), doar în română: Sector 5 (Etapa 1) și rețeaua din țară (Etapa 2). */
 
@@ -102,6 +103,9 @@ export function Sector5Page() {
           <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">Vezi pe hartă</a>
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>{t.visitNote}</p>
+        <p className="muted" style={{ fontSize: 14, marginBottom: 0 }}>
+          Design: Powered by <a href={SECTOR5.designBy.url} target="_blank" rel="nofollow noopener">{SECTOR5.designBy.name}</a>
+        </p>
       </div>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>Întrebări frecvente</h2>
@@ -115,7 +119,11 @@ export function Sector5Page() {
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{t.networkTitle}</h2>
         <p>{t.networkText}</p>
-        <p style={{ marginBottom: 0 }}><Link className="btn" href={STUDIO_HUB}>{t.networkCta} →</Link></p>
+        <p style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 0 }}>
+          <Link className="btn" href={STUDIO_HUB}>{t.networkCta} →</Link>
+          <Link className="btn" href={ZONE_PATH}>{t.zoneCta}</Link>
+          <Link className="btn" href={DESIGN_PATH_STUDIO}>{t.designCta}</Link>
+        </p>
       </div>
     </section>
   );
@@ -125,6 +133,7 @@ export function StudiosHubPage({ kind }: { kind?: string }) {
   const t = HUB_TEXT;
   const ld = webPageJsonLd({ path: STUDIO_HUB, title: t.h1, description: t.metaDescription, crumb: "Studiouri partenere", locale: "ro" });
   const concept = SECTOR5_VIDEOS.filter((v) => v.src.includes("concept"));
+  (ld["@graph"] as Record<string, unknown>[]).push(...concept.map((v) => videoLd(SITE_URL, v)));
   return (
     <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
@@ -148,7 +157,12 @@ export function StudiosHubPage({ kind }: { kind?: string }) {
         </Link>
       </div>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>{t.whyTitle}</h2>
+        <h2 style={{ marginTop: 0 }}>Pe zone</h2>
+        <ul style={{ marginTop: 0 }}>
+          <li><Link href={ZONE_PATH}>Studio foto tematic în zona Timișoara–Arad</Link>: Sector 5 Sânnicolau Mare, pentru familiile și școlile din Banat.</li>
+          <li><Link href={DESIGN_PATH_STUDIO}>Design tematic pentru spații de joacă și studiouri foto</Link>, în toată România.</li>
+        </ul>
+        <h2>{t.whyTitle}</h2>
         <ul>{t.why.map((li) => <li key={li}>{li}</li>)}</ul>
         <p className="muted" style={{ marginBottom: 0 }}>{t.whyNote}</p>
       </div>
@@ -192,6 +206,59 @@ export function StudiosProductCard() {
             <Link className="btn" href={STUDIO_HUB}>Studiouri partenere și design tematic</Link>
           </p>
         </div>
+      </div>
+    </section>
+  );
+}
+
+/** Paginile SEO ale studiourilor (zona Timișoara–Arad, design tematic): text bogat, poze, videouri, întrebări, VideoObject + FAQ. */
+export function StudioArticlePage({ a }: { a: StudioArticle }) {
+  const page = webPageJsonLd({ path: a.path, title: a.h1, description: a.metaDescription, crumb: a.crumb, locale: "ro" });
+  const graph = page["@graph"] as Record<string, unknown>[];
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { ...graph[0], about: { "@id": `${SITE_URL}${SECTOR5_PATH}#studio` }, image: [a.hero, ...a.images].map((i) => canonicalUrl(i.src)) }, ...graph.slice(1),
+      ...a.videos.map((v) => videoLd(SITE_URL, v)),
+      { "@type": "FAQPage", mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
+    ],
+  };
+  return (
+    <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      {crumbs([{ href: "/", label: "Acasă" }, { href: STUDIO_HUB, label: "Studiouri partenere" }, { label: a.crumb }])}
+      <div className="card">
+        <div className="section-label" style={{ marginTop: 0 }}>{a.label}</div>
+        <h1>{a.h1}</h1>
+        {a.lead.map((p) => <p key={p}>{p}</p>)}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={a.hero.src} width={a.hero.width} height={a.hero.height} alt={a.hero.alt} fetchPriority="high"
+          style={{ width: "100%", height: "auto", maxHeight: 560, objectFit: "cover", borderRadius: 10, display: "block" }} />
+      </div>
+      {a.sections.map((sec) => (
+        <div className="card" key={sec.h2}>
+          <h2 style={{ marginTop: 0 }}>{sec.h2}</h2>
+          {sec.paras?.map((p) => <p key={p}>{p}</p>)}
+          {sec.list && <ul>{sec.list.map((li) => <li key={li}>{li}</li>)}</ul>}
+          {sec.links && <ul style={{ marginBottom: 0 }}>{sec.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>}
+        </div>
+      ))}
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Din Sector 5 Sânnicolau Mare</h2>
+        <Gallery images={a.images} />
+        {a.videos.length > 0 && <div style={{ marginTop: 16 }}><Videos videos={a.videos} /></div>}
+      </div>
+      <div className="card">
+        <h2 style={{ marginTop: 0 }}>Întrebări frecvente</h2>
+        {a.faq.map((f) => (
+          <div key={f.q}>
+            <h3 style={{ fontSize: 17, marginBottom: 4 }}>{f.q}</h3>
+            <p style={{ marginTop: 0 }}>{f.a}</p>
+          </div>
+        ))}
+        <p style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 0 }}>
+          {a.cta.map((c, i) => <Link key={c.href} className={i === 0 ? "btn primary" : "btn"} href={c.href}>{c.label}</Link>)}
+        </p>
       </div>
     </section>
   );

@@ -48,3 +48,27 @@ describe("QR-ul din studio", () => {
     expect(existsSync("src/app/studio/[slug]/route.ts")).toBe(true);
   });
 });
+
+describe("paginile SEO ale studiourilor", async () => {
+  const { STUDIO_ARTICLES, studioSitemapMedia } = await import("@/lib/studiouri-articole");
+  const { urlsetXml } = await import("@/lib/continut/sitemap");
+  it("sunt publice, doar în română, fără limbaj religios sau prețuri, și deosebesc Sector 5 de București", () => {
+    for (const a of STUDIO_ARTICLES) {
+      expect(PUBLIC_PAGES.find((p) => p.path === a.path)?.roOnly).toBe(true);
+      const text = JSON.stringify(a);
+      expect(text).not.toMatch(/Dumnezeu|Biblie|biblic|Biseric|credin|rugăciun/i);
+      expect(text).not.toMatch(/\d+\s*(lei|€|euro)/i);
+      expect(text).toMatch(/Sânnicolau Mare/);
+    }
+    expect(JSON.stringify(STUDIO_ARTICLES[0])).toMatch(/București/);
+    expect(SECTOR5_TEXT.intro.join(" ")).toMatch(/Sectorul 5 al Bucureștiului/);
+  });
+  it("sitemap-ul are pozele și videourile paginii Sector 5", () => {
+    const m = studioSitemapMedia(SECTOR5_PATH);
+    expect(m.images).toHaveLength(12);
+    const xml = urlsetXml([{ path: SECTOR5_PATH, lastModified: new Date("2026-12-02"), ...m }]);
+    expect(xml).toContain("xmlns:video=");
+    expect(xml.match(/<video:video>/g)).toHaveLength(3);
+    expect(xml).toContain("<video:duration>11</video:duration>");
+  });
+});
