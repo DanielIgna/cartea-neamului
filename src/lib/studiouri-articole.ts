@@ -6,7 +6,7 @@
  * Peste tot „Sector 5 Sânnicolau Mare, jud. Timiș”, ca să nu fie confundat cu Sectorul 5 din București. Fără limbaj religios,
  * fără prețuri scrise de mână.
  */
-import { STORY_PATH, DESIGN_PATH_STUDIO, SECTOR5, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_VIDEOS, STUDIO_HUB, ZONE_PATH, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { FOTOGRAFI_PATH, PENSIUNI_PATH, SALI_PATH, STORY_PATH, DESIGN_PATH_STUDIO, SECTOR5, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_VIDEOS, STUDIO_HUB, ZONE_PATH, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 
 export type ArticleSection = { h2: string; paras?: string[]; list?: string[]; links?: { href: string; label: string }[] };
 export type StudioArticle = {
@@ -257,7 +257,176 @@ export const STORY_ARTICLE: StudioArticle = {
   ],
 };
 
-export const STUDIO_ARTICLES = [ZONE_ARTICLE, DESIGN_ARTICLE, STORY_ARTICLE];
+/* ---------- Paginile pe nișe (Daniel, 02.12.2026): pensiuni, săli de evenimente, fotografi ---------- */
+
+const PATHS_LINKS = [
+  { href: `${STUDIO_HUB}#cai`, label: "Cele două căi de colaborare: design 3D sau partener în rețea" },
+  { href: STORY_PATH, label: "Exemplul Sector 5: cum ajunge poza în arborele familiei" },
+];
+
+export const PENSIUNI_ARTICLE: StudioArticle = {
+  path: PENSIUNI_PATH,
+  crumb: "Pensiuni și locuri de vacanță",
+  metaTitle: "Colț foto tematic pentru pensiuni de familie",
+  metaDescription: "Idei de colț foto și decor tematic pentru pensiuni montane și de familie, plus un cod pentru oaspeți ca pozele din vacanță să rămână în arbore.",
+  label: "Parteneri · pensiuni și turism de familie",
+  h1: "Colț foto și decor tematic pentru pensiuni montane și de familie",
+  lead: [
+    "Familiile nu țin minte o vacanță după camera în care au dormit. O țin minte după poza cu bunicul pe prispă, după seara de lângă foc, după colțul în care copiii au stat toți trei în rând. O pensiune care are un astfel de loc rămâne în pozele familiei ani la rând.",
+    "Cartea Neamului lucrează cu pensiuni și locuri de vacanță în familie în două feluri: le ajutăm să-și facă un colț tematic pentru poze și le dăm un beneficiu pentru oaspeți, ca pozele din vacanță să ajungă în arborele familiei.",
+  ],
+  hero: img("fatada-copac"),
+  sections: [
+    {
+      h2: "De ce un colț foto contează pentru o pensiune",
+      list: [
+        "oaspeții fac poze acolo și le pun pe rețelele lor, cu numele pensiunii;",
+        "familiile cu copii și bunici caută locuri unde se pot aduna toți într-un cadru frumos;",
+        "un decor cu poveste (o casă bătrânească, o ladă de zestre, un atelier de altădată, o gară mică) îi face pe oaspeți să revină și să recomande locul;",
+        "poza nu se pierde: cu codul de la recepție, familia o păstrează în arbore, la fiecare persoană din ea.",
+      ],
+    },
+    {
+      h2: "Teme potrivite pentru munte și sat",
+      paras: [
+        "Cele mai bune teme pentru pensiuni pornesc de la locul în care sunt: tinda casei țărănești cu lăzi pictate, o bucătărie de altădată, un colț de meșteșuguri, un pod cu fân pentru copii, o poartă maramureșeană, un perete cu hărți vechi ale zonei. Nu e nevoie de decor scump, ci de o poveste care se vede în poză.",
+        "Pentru cine vrea un loc gândit de la zero, Irene's World Interior Design Studio, partenerul de design din rețea, face tema, desenul 3D și amenajarea, cum a făcut la Sector 5 din Sânnicolau Mare.",
+      ],
+    },
+    {
+      h2: "Ce primesc oaspeții tăi",
+      paras: [
+        "La recepție pui un mic card cu un cod QR. Familiile care îl scanează primesc o reducere la primul an pe Cartea Neamului și pot pune pozele din vacanță în arborele familiei, cu data și locul: numele pensiunii tale rămâne în povestea lor.",
+      ],
+    },
+    {
+      h2: "Unde căutăm parteneri",
+      paras: [
+        `Începem cu zonele de vacanță aflate la câteva ore de Cluj: Brașov, Sibiu, Covasna, Harghita, Suceava, Maramureș, Satu Mare, Bihor, Cluj, Alba, Hunedoara, Bistrița-Năsăud și Timiș, de la Bran-Moieciu și Mărginimea Sibiului până la Apuseni, Maramureș și Bucovina.`,
+      ],
+      links: PATHS_LINKS,
+    },
+  ],
+  images: ["peretele-de-stanca", "hublou-lumina", "fatada"].map(img),
+  videos: [],
+  faq: [
+    { q: "Trebuie să refac toată pensiunea?", a: "Nu. De cele mai multe ori ajunge un colț bine gândit: un perete, o tindă, o terasă. Pentru proiecte mai mari, Irene's World face desenul 3D înainte de orice lucrare." },
+    { q: "Ce câștigă pensiunea din rețea?", a: "O pagină pe carteaneamului.ro, vizibilitate la familiile care caută locuri de vacanță cu copiii și bunicii și un cod pentru oaspeți. Condițiile le stabilim împreună." },
+    { q: "Lucrați și în alte zone decât cele de pe listă?", a: "Da. Lista e locul de unde începem; scrie-ne din orice zonă din România." },
+  ],
+  cta: [
+    { href: `${STUDIO_HUB}?cine=pensiune#formular`, label: "Scrie-ne despre pensiunea ta" },
+    { href: SECTOR5_PATH, label: "Vezi exemplul Sector 5" },
+  ],
+};
+
+export const SALI_ARTICLE: StudioArticle = {
+  path: SALI_PATH,
+  crumb: "Săli de evenimente",
+  metaTitle: "Colț foto de familie pentru săli de nuntă și botez",
+  metaDescription: "Colț foto tematic pentru săli de evenimente: la nuntă și la botez se adună tot neamul. Design 3D, implementare și un cod pentru familii.",
+  label: "Parteneri · săli de evenimente",
+  h1: "Colț foto de familie pentru săli de evenimente: nunți, botezuri, aniversări",
+  lead: [
+    "La nuntă și la botez se adună tot neamul: străbunica venită de la țară, verii din străinătate, nașii, copiii. De multe ori e singura zi din câțiva ani în care toți sunt în aceeași încăpere. Poza de familie făcută atunci devine, peste ani, poza după care nepoții își recunosc rudele.",
+    "Pentru o sală de evenimente, un colț gândit pentru această poză (în foaier, la recepție sau în grădină) e un motiv în plus pentru care familiile o aleg.",
+  ],
+  hero: img("usile-misiune-medicina-armura"),
+  sections: [
+    {
+      h2: "Ce înseamnă un colț foto de familie",
+      list: [
+        "un fundal care încape o familie mare, nu doar un cuplu: 15–30 de oameni, cu loc pentru bunici pe scaune;",
+        "lumină bună și seara, nu doar la ora de aur;",
+        "o temă care se potrivește sălii: arbore al familiei, poartă de lemn, perete cu rame vechi, grădină cu bancă;",
+        "un mic panou cu codul QR al Cartea Neamului, ca poza să ajungă în arborele familiei.",
+      ],
+    },
+    {
+      h2: "Două feluri de a lucra cu noi",
+      paras: [
+        "Dacă vrei un colț nou, Irene's World Interior Design Studio face tema, desenul 3D și amenajarea, cum a făcut la Sector 5 din Sânnicolau Mare (jud. Timiș), iar sala intră apoi în rețeaua Cartea Neamului. Dacă ai deja un spațiu frumos, poți intra direct în rețea: primești o pagină pe carteaneamului.ro și un cod pentru familiile care fac evenimentul la tine.",
+      ],
+      links: PATHS_LINKS,
+    },
+    {
+      h2: "Ce primesc familiile",
+      paras: [
+        "Mirii, părinții sau nașii primesc codul la sală. Cu el, primul an pe Cartea Neamului e mai ieftin, iar pozele de la nuntă sau de la botez ajung la fiecare persoană din arbore. Rudele din străinătate le văd de pe telefon.",
+      ],
+    },
+    {
+      h2: "Unde căutăm parteneri",
+      paras: [`Începem cu sălile din Brașov, Sibiu, Covasna, Harghita, Suceava, Maramureș, Satu Mare, Bihor, Cluj, Alba, Hunedoara, Bistrița-Năsăud și Timiș, iar apoi în restul țării.`],
+    },
+  ],
+  images: ["fatada-noaptea", "sala-usi", "panou-de-comanda"].map(img),
+  videos: SECTOR5_VIDEOS.filter((v) => v.src.includes("concept-la-interior")),
+  faq: [
+    { q: "Cât spațiu trebuie pentru un colț foto de familie?", a: "Depinde de sală, dar de obicei un perete de 4–6 metri și puțin loc în față ajung. Desenul 3D arată exact cum încape o familie mare." },
+    { q: "Colțul se poate folosi și la evenimente de firmă?", a: "Da, dar îl gândim mai ales pentru familii: nunți, botezuri, aniversări, revederi de neam." },
+    { q: "Cât costă?", a: "Depinde de spațiu și de temă. Pentru calea de rețea, condițiile le stabilim după o discuție; pentru design, oferta o face Irene's World." },
+  ],
+  cta: [
+    { href: `${STUDIO_HUB}?cine=sala#formular`, label: "Scrie-ne despre sala ta" },
+    { href: `${STUDIO_HUB}?pentru=design&cine=sala#formular`, label: "Cere un desen 3D" },
+  ],
+};
+
+export const FOTOGRAFI_ARTICLE: StudioArticle = {
+  path: FOTOGRAFI_PATH,
+  crumb: "Fotografi și videografi",
+  metaTitle: "Fotografi de nuntă și familie: partener Cartea Neamului",
+  metaDescription: "Pentru fotografi și videografi de nunți, botezuri și familie: oferă-le clienților un loc unde pozele rămân pe generații, în arborele familiei.",
+  label: "Parteneri · fotografi și videografi",
+  h1: "Fotografi de nunți, botezuri și familie: pozele tale, păstrate pe generații",
+  lead: [
+    "Livrezi familiilor sute de poze frumoase. Peste câțiva ani, multe ajung într-un telefon schimbat sau într-un link expirat. Peste 30 de ani, nepoții nu mai știu cine e omul de lângă bunica.",
+    "Cartea Neamului e locul unde pozele de familie rămân la fiecare persoană din arbore, cu numele, data și locul. Ca partener, le poți oferi clienților tăi acest loc, ca parte din serviciul tău.",
+  ],
+  hero: img("mission-control"),
+  sections: [
+    {
+      h2: "Ce primești ca fotograf partener",
+      list: [
+        "un cod pentru clienții tăi, cu reducere la primul an pe Cartea Neamului, pe care îl dai odată cu pozele;",
+        "o pagină a ta pe carteaneamului.ro, cu legătura spre portofoliu, ca să te găsească familiile din zona ta;",
+        "un argument în plus la ofertă: „pozele voastre rămân și pentru nepoți”;",
+        "acces la locurile tematice din rețea, cum e Sector 5, pentru ședințe de familie, absolvire sau botez.",
+      ],
+    },
+    {
+      h2: "Cum o explici clienților",
+      paras: [
+        "Simplu: „Pe lângă galerie, vă dau un cod pentru Cartea Neamului. Acolo puneți pozele la fiecare om din familie, iar bunicii și rudele din străinătate le văd de pe telefon.” Familia alege singură ce poze păstrează și cine le vede.",
+      ],
+    },
+    {
+      h2: "Pentru studiouri foto-video",
+      paras: [
+        "Dacă ai un studio și vrei un decor tematic permanent, Irene's World Interior Design Studio face tema, desenul 3D și amenajarea, ca la Sector 5 din Sânnicolau Mare (jud. Timiș). Studioul intră apoi în rețea, cu pagina lui și codul pentru familii.",
+      ],
+      links: PATHS_LINKS,
+    },
+    {
+      h2: "Unde căutăm fotografi",
+      paras: [`Începem cu fotografii și videografii din Brașov, Sibiu, Covasna, Harghita, Suceava, Maramureș, Satu Mare, Bihor, Cluj, Alba, Hunedoara, Bistrița-Năsăud și Timiș, apoi din toată țara.`],
+    },
+  ],
+  images: ["puntea-de-comanda", "fereastra-spre-stele", "fatada-copac"].map(img),
+  videos: [],
+  faq: [
+    { q: "Trebuie să urc eu pozele în Cartea Neamului?", a: "Nu. Le dai clienților codul, iar ei își pun pozele în arbore. Dacă vrei, îi poți ajuta la prima poză." },
+    { q: "Pozele rămân ale mele?", a: "Drepturile de autor rămân ale tale, ca până acum. Familia păstrează în arbore pozele primite de la tine, pentru uz personal." },
+    { q: "Costă ceva să fiu partener?", a: "Condițiile le stabilim împreună, după o discuție. Nu promitem nimic ce nu putem face." },
+  ],
+  cta: [
+    { href: `${STUDIO_HUB}?cine=fotograf#formular`, label: "Devino fotograf partener" },
+    { href: STORY_PATH, label: "Vezi exemplul Sector 5" },
+  ],
+};
+
+export const STUDIO_ARTICLES = [ZONE_ARTICLE, DESIGN_ARTICLE, STORY_ARTICLE, PENSIUNI_ARTICLE, SALI_ARTICLE, FOTOGRAFI_ARTICLE];
 
 /** Pozele și videourile paginilor studiourilor, pentru sitemap (image:image și video:video). */
 export function studioSitemapMedia(path: string): { images?: string[]; videos?: { thumb: string; title: string; description: string; content: string; seconds: number }[] } {

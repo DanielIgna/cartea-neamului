@@ -19,6 +19,22 @@ export const SECTOR5_PATH = "/studiouri-partenere/sector-5-sannicolau-mare";
 export const ZONE_PATH = "/studiouri-partenere/studio-foto-tematic-timisoara-arad";
 export const DESIGN_PATH_STUDIO = "/studiouri-partenere/design-tematic-spatii-copii";
 export const STORY_PATH = "/studiouri-partenere/sector-5-si-cartea-neamului";
+/** Paginile pe nișe (Daniel, 02.12.2026: pensiuni, săli de evenimente, fotografi), în src/lib/studiouri-articole.ts. */
+export const PENSIUNI_PATH = "/studiouri-partenere/pensiuni-colt-foto-de-familie";
+export const SALI_PATH = "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie";
+export const FOTOGRAFI_PATH = "/studiouri-partenere/fotografi-nunti-botezuri-familie";
+/** Irene's World Interior Design Studio: partenerul care face calea A (design 3D și implementare); tot Daniel, altă identitate. */
+export const IRENES_WORLD = { name: "Irene's World Interior Design Studio", url: "https://www.facebook.com/profile.php?id=100047348265209" };
+
+/** Cele 4 feluri de parteneri (Daniel, 02.12.2026), cu un singur fir: locuri și oameni care fac amintiri de familie. */
+export const PARTNER_CATEGORIES = {
+  studio: { label: "Studiouri foto și spații tematice", line: "Un loc gândit pentru poza de familie, de absolvire sau de grup.", path: SECTOR5_PATH, crm: "studio_tematic" },
+  pensiune: { label: "Pensiuni și locuri de vacanță în familie", line: "Vacanța cu copiii și bunicii, într-un colț de care își amintesc toți.", path: PENSIUNI_PATH, crm: "pensiune" },
+  sala: { label: "Săli de evenimente", line: "La nuntă și la botez se adună tot neamul; un colț pentru poza de familie îi prinde pe toți.", path: SALI_PATH, crm: "sala_evenimente" },
+  fotograf: { label: "Fotografi și videografi de nunți, botezuri și familie", line: "Voi le dați pozele; Cartea Neamului îi ajută să le păstreze pe generații.", path: FOTOGRAFI_PATH, crm: "fotograf" },
+} as const;
+export type PartnerCategory = keyof typeof PARTNER_CATEGORIES;
+export const isPartnerCategory = (v: unknown): v is PartnerCategory => typeof v === "string" && v in PARTNER_CATEGORIES;
 const DIR = "/studiouri-partenere/sector-5";
 
 export type StudioImg = { src: string; width: number; height: number; alt: string; caption: string };
@@ -116,27 +132,43 @@ export const SECTOR5_FAQ: { q: string; a: string }[] = [
 ];
 
 export const HUB_TEXT = {
-  metaTitle: "Studiouri foto tematice partenere și design tematic",
-  metaDescription: "Studiouri și spații tematice din România unde familiile își fac poze împreună, păstrate apoi în arbore. Intră în rețea sau cere design tematic.",
-  label: "Studiouri partenere",
-  h1: "Studiouri partenere Cartea Neamului: locuri unde familiile își fac amintiri",
+  metaTitle: "Parteneri Cartea Neamului: locuri pentru amintiri de familie",
+  metaDescription: "Studiouri foto, pensiuni, săli de evenimente și fotografi unde familiile își fac amintiri, păstrate apoi în arbore. Design 3D sau partener în rețea.",
+  label: "Parteneri pentru amintiri de familie",
+  h1: "Locuri și oameni care fac amintiri de familie",
   intro: [
-    "Cartea Neamului păstrează amintirile unei familii: arborele, pozele, poveștile și vocile bunicilor. Studiourile partenere sunt locurile unde se fac amintirile noi: un studio foto sau un spațiu tematic unde vin copiii, părinții și bunicii, clasele la final de an și grupurile de prieteni.",
-    "Legătura e simplă: studioul face poza, Cartea Neamului o păstrează în arbore, la fiecare persoană, pentru nepoții de mai târziu. Familiile care vin la un studio partener primesc un cod de reducere pentru primul an pe Cartea Neamului.",
+    "Cartea Neamului păstrează amintirile unei familii: arborele, pozele, poveștile și vocile bunicilor. Partenerii noștri sunt locurile și oamenii unde se nasc amintirile noi: un studio tematic, o pensiune unde copiii merg în vacanță cu bunicii, o sală unde se adună tot neamul la nuntă sau la botez, un fotograf care prinde toate fețele într-o poză.",
+    "Legătura e simplă: voi faceți poza, Cartea Neamului o păstrează în povestea familiei, pentru nepoți.",
   ],
-  listTitle: "Studiourile din rețea",
-  whyTitle: "De ce să intri în rețea",
-  why: [
-    "o pagină a studioului pe carteaneamului.ro, cu poze și videouri, scrisă ca să fie găsită în Google de cei din orașul tău;",
-    "un plus pentru clienții tăi: un cod de reducere pentru arborele familiei, ca pozele făcute la tine să rămână în povestea lor;",
-    "legătura cu familiile, școlile și grupurile care caută un loc pentru poze de familie sau de absolvire;",
-    "mai târziu, rezervările prin Cartea Neamului, când le pornim (sunt în pregătire).",
+  howTitle: "Cum se leagă totul",
+  how: [
+    { t: "Familia vine la voi", d: "La studio, în vacanță, la nuntă, la botez sau la o ședință foto." },
+    { t: "Face poze împreună", d: "Copiii, părinții și bunicii, în același cadru, într-un loc de care își vor aminti." },
+    { t: "Pozele ajung în arbore", d: "La fiecare persoană din ele, cu data și locul, unde le văd toate rudele." },
   ],
+  categoriesTitle: "Cu cine lucrăm",
+  pathsTitle: "Două căi de colaborare",
+  pathA: {
+    title: "A. Design tematic 3D și implementare la cheie",
+    who: "Pentru spații care vor un loc nou: o sală, un colț de poze, o cameră tematică.",
+    by: "Face Irene's World Interior Design Studio, partenerul de design din rețeaua Cartea Neamului, care a gândit și Sector 5.",
+    cta: "Vreau un spațiu tematic",
+  },
+  pathB: {
+    title: "B. Partener în rețea, cu un beneficiu pentru familii",
+    who: "Pentru locuri și fotografi care există deja și nu au nevoie de decor nou.",
+    list: [
+      "o pagină a ta pe carteaneamului.ro, scrisă ca să fii găsit în Google de cei din zona ta;",
+      "un cod QR pentru familiile care trec pragul tău: reducere la primul an pe Cartea Neamului;",
+      "legătura cu familii, școli și grupuri care caută un loc sau un fotograf pentru amintiri.",
+    ],
+    cta: "Vreau să intru în rețea",
+  },
   whyNote: "Condițiile le stabilim împreună, după o discuție. Nu promitem nimic ce nu putem face.",
-  designTitle: "Design tematic și implementare: locuri gândite pentru amintiri",
+  listTitle: "Primul partener: Sector 5",
+  designTitle: "Exemplu: Sector 5, de pe ecran în realitate",
   design: [
-    "Sector 5 a fost gândit de Irene's World Interior Design Studio, partenerul de design din rețeaua Cartea Neamului, de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Același drum îl poate face și pentru un spațiu din orașul tău, ca să devină un loc în care familiile vin să-și facă amintiri.",
-    "Nu e decor pentru orice. Sunt locuri unde copiii, părinții și bunicii se adună într-o poză, iar poza ajunge în povestea familiei. Fiecare spațiu făcut așa intră în rețeaua studiourilor partenere.",
+    "Sector 5 din Sânnicolau Mare (jud. Timiș) a fost gândit de Irene's World Interior Design Studio de la idee până la ultimul detaliu: povestea locului, desenul în 3D și amenajarea. Apoi a intrat în rețeaua Cartea Neamului, cu pagina lui și codul pentru familii.",
   ],
   designStepsTitle: "Cum lucrează Irene's World, pas cu pas",
   designSteps: [
@@ -146,8 +178,8 @@ export const HUB_TEXT = {
     { t: "Intrarea în rețea", d: "Locul primește pagina lui pe Cartea Neamului și codul pentru familii." },
   ],
   designVideoNote: "Mai jos: Sector 5, întâi în desenul 3D de pe ecran, apoi în realitate.",
-  formTitle: "Scrie-ne despre spațiul tău",
-  formIntro: "Spune-ne dacă ai deja un studio sau un spațiu tematic și vrei să intri în rețea, sau dacă vrei un spațiu nou, gândit de Irene's World Interior Design Studio. Îți răspundem pe email.",
+  formTitle: "Scrie-ne",
+  formIntro: "Spune-ne cine ești și ce cale ți se potrivește. Îți răspundem pe email, de obicei în 1–2 zile lucrătoare.",
 };
 
 /* ---------- Codul QR din studio ---------- */
@@ -167,27 +199,29 @@ export const studioQrPath = (slug: string) => `/studio/${slug}`;
 /* ---------- Formularul (Etapa 2) ---------- */
 
 export const STUDIO_KINDS = {
-  retea: "Am un studio sau un spațiu tematic și vreau să intru în rețea",
-  design: "Vreau design tematic și implementare pentru un spațiu",
+  retea: "B. Partener în rețea: am deja un loc sau lucrez ca fotograf",
+  design: "A. Design tematic 3D și implementare la cheie (Irene's World)",
 } as const;
 export type StudioKind = keyof typeof STUDIO_KINDS;
 export const isStudioKind = (v: unknown): v is StudioKind => typeof v === "string" && v in STUDIO_KINDS;
 
-export const STUDIO_CONSENT = "Sunt de acord ca datele de mai sus să fie folosite doar ca să primesc un răspuns despre studioul sau spațiul meu.";
+export const STUDIO_DESIGN_CONSENT = "Vreau să fiu contactat și de Irene's World Interior Design Studio pentru proiecte de design tematic (opțional).";
+export const STUDIO_CONSENT = "Sunt de acord ca datele de mai sus să fie folosite doar ca să primesc un răspuns despre colaborare.";
 
-export type StudioForm = { tip: StudioKind; nume: string; localitate: string; judet: string | null; rol: string | null; email: string; telefon: string | null; site: string | null; mesaj: string | null };
+export type StudioForm = { tip: StudioKind; categorie: PartnerCategory; acordDesign: boolean; nume: string; localitate: string; judet: string | null; rol: string | null; email: string; telefon: string | null; site: string | null; mesaj: string | null };
 
 export function checkStudioForm(f: Record<string, unknown>): { ok: StudioForm } | { error: string } {
   const tip = isStudioKind(f.tip) ? f.tip : null;
-  if (!tip) return { error: "Alege ce vrei: să intri în rețea sau design tematic." };
+  if (!tip) return { error: "Alege calea: design tematic (A) sau partener în rețea (B)." };
+  const categorie: PartnerCategory = isPartnerCategory(f.categorie) ? f.categorie : "studio";
   const nume = txt(f.nume, 200);
-  if (!nume) return { error: "Scrie numele studioului, al spațiului sau al firmei." };
+  if (!nume) return { error: "Scrie numele locului, al firmei sau numele tău de fotograf." };
   const localitate = txt(f.localitate, 120);
   if (!localitate) return { error: "Scrie orașul sau localitatea." };
   const email = cleanEmail(f.email);
   if (!email) return { error: "Adresa de email nu pare bună." };
   if (f.consent !== "on" && f.consent !== true) return { error: "Bifează acordul ca să-ți putem răspunde." };
-  return { ok: { tip, nume, localitate, judet: txt(f.judet, 60), rol: txt(f.rol, 120), email, telefon: txt(f.telefon, 40), site: txt(f.site, 200), mesaj: txt(f.mesaj, 2000) } };
+  return { ok: { tip, categorie, acordDesign: f.acordDesign === "on" || f.acordDesign === true, nume, localitate, judet: txt(f.judet, 60), rol: txt(f.rol, 120), email, telefon: txt(f.telefon, 40), site: txt(f.site, 200), mesaj: txt(f.mesaj, 2000) } };
 }
 
 /* ---------- Datele structurate ---------- */

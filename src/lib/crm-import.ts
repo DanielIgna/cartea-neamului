@@ -21,6 +21,9 @@ export const IMPORT_KINDS = {
   biblioteci_lista: { tip: "biblioteca", what: "Biblioteci de adăugat (nume, email, site, localitate, tara, sursa)" },
   genealogie_lista: { tip: "site_genealogie", what: "Societăți și liste de resurse de genealogie (nume, email, site, localitate, tara, sursa)" },
   studiouri_lista: { tip: "studio_tematic", what: "Spații de joacă, studiouri foto și fotografi de adăugat (nume, email, telefon, site, localitate, tara, sursa)" },
+  pensiuni_lista: { tip: "pensiune", what: "Pensiuni și locuri de vacanță în familie de adăugat (nume, email, telefon, site, localitate, judet, tara, sursa)" },
+  sali_lista: { tip: "sala_evenimente", what: "Săli de evenimente de adăugat (nume, email, telefon, site, localitate, judet, tara, sursa)" },
+  fotografi_lista: { tip: "fotograf", what: "Fotografi și videografi de evenimente și familie de adăugat (nume, email, telefon, site, localitate, judet, tara, sursa)" },
   gradinite_lista: { tip: "scoala", what: "Grădinițe de adăugat (nume, email, telefon, site, localitate, tara, sursa)" },
   asociatii_lista: { tip: "asociatie_diaspora", what: "Asociații ale românilor din străinătate de adăugat (nume, email, site, localitate, tara, sursa)" },
 } as const satisfies Record<string, { tip: OrgType; what: string }>;
@@ -350,4 +353,31 @@ export async function fixStudioDraftsDesignOnce(db: Db, drafts: Record<string, {
   }
   await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), ciorne: n }, updatedAt: now }).onConflictDoNothing();
   return `${n} ciorne corectate`;
+}
+
+/**
+ * Parteneri noi pentru amintiri de familie (Daniel, 02.12.2026): pensiuni, săli de evenimente și fotografi din zona aflată la
+ * 5–6 ore de Cluj (Brașov, Sibiu, Covasna, Harghita, Suceava, Maramureș, Satu Mare, Bihor, Timiș, Hunedoara, Alba, Bistrița).
+ * Doar adrese publice, cu pagina-sursă; câte un email scris pe categorie stă în Aprobări 21 de zile, pleacă doar cu „Trimite acum”.
+ */
+export async function seedPartnerTargetsOnce(db: Db, csvs: { kind: "pensiuni_lista" | "sali_lista" | "fotografi_lista"; text: string }[], drafts: Record<string, { subiect: string; text: string }>, now = new Date()): Promise<string> {
+  const MARK = "crm_parteneri_pensiuni_sali_fotografi_2026_12_02";
+  const [seen] = await db.select({ key: appSetting.key }).from(appSetting).where(eq(appSetting.key, MARK));
+  if (seen) return "deja";
+  let noi = 0;
+  for (const c of csvs) noi += (await importCsv(db, c.kind, c.text, null, now)).orgsNew;
+  const { queueApproval } = await import("./crm-admin");
+  let n = 0;
+  for (const [email, d] of Object.entries(drafts)) {
+    const [org] = await db.select({ id: crmOrganizations.id, nume: crmOrganizations.nume }).from(crmOrganizations).where(eq(crmOrganizations.emailOficial, email)).limit(1);
+    if (!org) continue;
+    const id = await queueApproval(db, {
+      tipActiune: "email_parteneri", risc: "MEDIUM", organizationId: org.id, dedupeKey: `parteneri-1:${email}`, hours: 21 * 24,
+      motiv: `Invitație în rețeaua de parteneri pentru amintiri de familie, pentru ${org.nume}. Citește, schimbă ce vrei, apoi „Trimite acum”.`,
+      payload: { destinatar: email, subiect: d.subiect, text: d.text, replyTo: "contact@carteaneamului.ro" },
+    }, now);
+    if (id) n++;
+  }
+  await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), noi, ciorne: n }, updatedAt: now }).onConflictDoNothing();
+  return `${noi} organizații noi, ${n} emailuri în Aprobări`;
 }

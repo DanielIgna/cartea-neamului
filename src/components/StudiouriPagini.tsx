@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { canonicalUrl, webPageJsonLd } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site-url";
-import { DESIGN_PATH_STUDIO, STORY_PATH, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { IRENES_WORLD, PARTNER_CATEGORIES, STUDIO_DESIGN_CONSENT, type PartnerCategory, DESIGN_PATH_STUDIO, STORY_PATH, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 import StudioForm from "@/components/StudioForm";
 import type { StudioArticle } from "@/lib/studiouri-articole";
 
@@ -130,57 +130,85 @@ export function Sector5Page() {
   );
 }
 
-export function StudiosHubPage({ kind }: { kind?: string }) {
+export function StudiosHubPage({ kind, category }: { kind?: string; category?: string }) {
   const t = HUB_TEXT;
-  const ld = webPageJsonLd({ path: STUDIO_HUB, title: t.h1, description: t.metaDescription, crumb: "Studiouri partenere", locale: "ro" });
+  const ld = webPageJsonLd({ path: STUDIO_HUB, title: t.h1, description: t.metaDescription, crumb: "Parteneri", locale: "ro" });
   const concept = SECTOR5_VIDEOS.filter((v) => v.src.includes("concept"));
-  (ld["@graph"] as Record<string, unknown>[]).push(...concept.map((v) => videoLd(SITE_URL, v)));
+  (ld["@graph"] as Record<string, unknown>[]).push(...concept.map((v) => videoLd(SITE_URL, v)),
+    { "@type": "Organization", "@id": `${SITE_URL}${STUDIO_HUB}#irenes-world`, name: IRENES_WORLD.name, url: IRENES_WORLD.url, description: "Design tematic 3D și implementare pentru spații de familie; partener de design în rețeaua Cartea Neamului.", sameAs: [IRENES_WORLD.url] });
+  const cats = Object.entries(PARTNER_CATEGORIES) as [PartnerCategory, (typeof PARTNER_CATEGORIES)[PartnerCategory]][];
   return (
     <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      {crumbs([{ href: "/", label: "Acasă" }, { label: "Studiouri partenere" }])}
+      {crumbs([{ href: "/", label: "Acasă" }, { label: "Parteneri" }])}
       <div className="card">
         <div className="section-label" style={{ marginTop: 0 }}>{t.label}</div>
         <h1>{t.h1}</h1>
         {t.intro.map((p) => <p key={p}>{p}</p>)}
+        <h2>{t.howTitle}</h2>
+        <ol style={{ marginBottom: 0 }}>{t.how.map((s) => <li key={s.t}><b>{s.t}.</b> {s.d}</li>)}</ol>
       </div>
       <div className="card">
-        <h2 style={{ marginTop: 0 }}>{t.listTitle}</h2>
-        <Link href={SECTOR5_PATH} style={{ display: "grid", gridTemplateColumns: "minmax(110px, 160px) 1fr", gap: 14, alignItems: "center", textDecoration: "none", color: "inherit" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={SECTOR5_IMAGES[0].src} width={SECTOR5_IMAGES[0].width} height={SECTOR5_IMAGES[0].height} alt={SECTOR5_IMAGES[0].alt} loading="lazy"
-            style={{ width: "100%", height: 150, objectFit: "cover", borderRadius: 8 }} />
-          <span>
-            <b style={{ fontSize: 18 }}>Sector 5, Sânnicolau Mare (Timiș)</b><br />
-            <span className="muted">Navă spațială pentru poze de familie, de absolvire și de grup. Primul studio partener.</span><br />
-            <span style={{ textDecoration: "underline" }}>Vezi studioul →</span>
-          </span>
-        </Link>
+        <h2 style={{ marginTop: 0 }}>{t.categoriesTitle}</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+          {cats.map(([k, c]) => (
+            <Link key={k} href={c.path} className="card" style={{ margin: 0, textDecoration: "none", color: "inherit" }}>
+              <b>{c.label}</b>
+              <p className="muted" style={{ margin: "6px 0" }}>{c.line}</p>
+              <span style={{ textDecoration: "underline" }}>Află mai mult →</span>
+            </Link>
+          ))}
+        </div>
       </div>
-      <div className="card">
-        <h2 style={{ marginTop: 0 }}>Pe zone</h2>
-        <ul style={{ marginTop: 0 }}>
-          <li><Link href={ZONE_PATH}>Studio foto tematic în zona Timișoara–Arad</Link>: Sector 5 Sânnicolau Mare, pentru familiile și școlile din Banat.</li>
-          <li><Link href={DESIGN_PATH_STUDIO}>Design tematic pentru spații de joacă și studiouri foto</Link>, în toată România.</li>
-        </ul>
-        <h2>{t.whyTitle}</h2>
-        <ul>{t.why.map((li) => <li key={li}>{li}</li>)}</ul>
+      <div className="card" id="cai">
+        <h2 style={{ marginTop: 0 }}>{t.pathsTitle}</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
+          <div>
+            <h3 style={{ marginTop: 0 }}>{t.pathA.title}</h3>
+            <p>{t.pathA.who}</p>
+            <p>{t.pathA.by} <a href={IRENES_WORLD.url} target="_blank" rel="nofollow noopener">Irene&apos;s World pe Facebook</a></p>
+            <ol>{t.designSteps.map((s) => <li key={s.t}><b>{s.t}.</b> {s.d}</li>)}</ol>
+            <Link className="btn primary" href={`${STUDIO_HUB}?pentru=design#formular`}>{t.pathA.cta}</Link>
+          </div>
+          <div>
+            <h3 style={{ marginTop: 0 }}>{t.pathB.title}</h3>
+            <p>{t.pathB.who}</p>
+            <ul>{t.pathB.list.map((li) => <li key={li}>{li}</li>)}</ul>
+            <Link className="btn primary" href={`${STUDIO_HUB}?pentru=retea#formular`}>{t.pathB.cta}</Link>
+          </div>
+        </div>
         <p className="muted" style={{ marginBottom: 0 }}>{t.whyNote}</p>
       </div>
       <div className="card" id="design-tematic">
         <h2 style={{ marginTop: 0 }}>{t.designTitle}</h2>
         {t.design.map((p) => <p key={p}>{p}</p>)}
-        <h3>{t.designStepsTitle}</h3>
-        <ol>{t.designSteps.map((s) => <li key={s.t}><b>{s.t}.</b> {s.d}</li>)}</ol>
+        <Link href={SECTOR5_PATH} style={{ display: "grid", gridTemplateColumns: "minmax(110px, 160px) 1fr", gap: 14, alignItems: "center", textDecoration: "none", color: "inherit", marginBottom: 12 }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={SECTOR5_IMAGES[0].src} width={SECTOR5_IMAGES[0].width} height={SECTOR5_IMAGES[0].height} alt={SECTOR5_IMAGES[0].alt} loading="lazy"
+            style={{ width: "100%", height: 150, objectFit: "cover", borderRadius: 8 }} />
+          <span>
+            <b style={{ fontSize: 18 }}>Sector 5, Sânnicolau Mare (Timiș)</b><br />
+            <span className="muted">Navă spațială pentru poze de familie, de absolvire și de grup. Primul partener din rețea.</span><br />
+            <span style={{ textDecoration: "underline" }}>Vezi Sector 5 →</span>
+          </span>
+        </Link>
         <p className="muted">{t.designVideoNote}</p>
         <Videos videos={concept} />
+        <ul style={{ marginBottom: 0 }}>
+          <li><Link href={STORY_PATH}>Sector 5 și Cartea Neamului: cum ajunge poza în arborele familiei</Link></li>
+          <li><Link href={ZONE_PATH}>Studio foto tematic în zona Timișoara–Arad</Link></li>
+          <li><Link href={DESIGN_PATH_STUDIO}>Design tematic și amenajare pentru spații de joacă și studiouri foto</Link></li>
+        </ul>
       </div>
       <div className="card" id="formular">
         <h2 style={{ marginTop: 0 }}>{t.formTitle}</h2>
         <p>{t.formIntro}</p>
-        <StudioForm kinds={Object.entries(STUDIO_KINDS)} consent={STUDIO_CONSENT} defaultKind={kind} />
+        <StudioForm kinds={Object.entries(STUDIO_KINDS)} categories={cats.map(([k, c]) => [k, c.label])} consent={STUDIO_CONSENT} designConsent={STUDIO_DESIGN_CONSENT}
+          defaultKind={kind} defaultCategory={category} />
         <p className="muted" style={{ marginBottom: 0 }}>
-          Folosim datele doar ca să-ți răspundem; nu le dăm nimănui. Detalii în <Link href="/confidentialitate">Politica de confidențialitate</Link>.
+          Folosim datele doar ca să-ți răspundem. Cartea Neamului și Irene&apos;s World Interior Design Studio sunt două mărci ale aceluiași operator,
+          Igna Ioan Daniel PFA; pentru un proiect de design, datele pot ajunge la specialiștii care lucrează la amenajare doar după ce începem proiectul.
+          Detalii în <Link href="/confidentialitate">Politica de confidențialitate</Link>.
         </p>
       </div>
     </section>

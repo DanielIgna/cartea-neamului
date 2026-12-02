@@ -24,7 +24,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<Rec
     catalogOffers(db),
     adminCatalogRows(db).catch(() => []),
     db.select({ id: crmOrganizations.id, nume: crmOrganizations.nume, localitate: crmOrganizations.localitate }).from(crmOrganizations)
-      .where(inArray(crmOrganizations.tip, ["studio_tematic", "alt_partener"])).limit(300).catch(() => []),
+      .where(inArray(crmOrganizations.tip, ["studio_tematic", "pensiune", "sala_evenimente", "fotograf", "alt_partener"])).limit(300).catch(() => []),
   ]);
   const stats = momentStats(offers);
   return (
