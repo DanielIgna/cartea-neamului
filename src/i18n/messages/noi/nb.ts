@@ -2613,7 +2613,7 @@ export const nbExtra: DeepPartial<Catalog> = {
         },
         controller: {
           h: "Hvem som er ansvarlig for opplysningene",
-          p1: "Behandlingsansvarlig for opplysningene i Slektsboka etter personvernforordningen (EU-forordning 2016/679, «GDPR») er <b>{name}</b>, forretningsadresse {address} (skatte-ID CUI {cui}, handelsregister nr. {regCom}, EUID {euid}). Skriv til oss på <mail>{email}</mail> med spørsmål eller ønsker om opplysningene dine.",
+          p1: "Behandlingsansvarlig for opplysningene i Slektsboka etter personvernforordningen (EU-forordning 2016/679, «GDPR») er <b>{name}</b>, forretningsadresse {address} (skatte-ID CUI {cui}, handelsregister nr. {regCom}, EUID {euid}). Skriv til oss på <mail>{email}</mail> med spørsmål eller ønsker om opplysningene dine. Den samme behandlingsansvarlige står også for henvendelser fra partnersiden om temadesign: Irene’s World Interior Design Studio og Cartea Neamului er to merker hos den samme behandlingsansvarlige. Opplysningene dine når bare Irene’s World hvis du krysser av for det i skjemaet, og fagfolkene som utfører innredningen først når et prosjekt starter.",
           beta: "Slektsboka testes akkurat nå: bare familie og nære venner bruker den, for å fortelle oss hva som fungerer og hva som ikke gjør det. Også under testen blir opplysningene dine lagret og beskyttet slik det er beskrevet her.",
         },
         data: {

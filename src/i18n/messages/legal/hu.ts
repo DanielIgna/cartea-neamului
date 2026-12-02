@@ -16,7 +16,7 @@ export const huLegal: LegalCatalog = {
         },
         controller: {
           h: "Ki felel az adatokért",
-          p1: "A Család Könyve adataiért az általános adatvédelmi rendelet (az (EU) 2016/679 rendelet, „GDPR”) szerinti adatkezelőként <b>{name}</b> (székhely: {address}; CUI {cui}, cégjegyzékszám {regCom}, EUID {euid}) felel. Ha bármilyen kérdésed vagy kérésed van az adataiddal kapcsolatban, írj nekünk ide: <mail>{email}</mail>.",
+          p1: "A Család Könyve adataiért az általános adatvédelmi rendelet (az (EU) 2016/679 rendelet, „GDPR”) szerinti adatkezelőként <b>{name}</b> (székhely: {address}; CUI {cui}, cégjegyzékszám {regCom}, EUID {euid}) felel. Ha bármilyen kérdésed vagy kérésed van az adataiddal kapcsolatban, írj nekünk ide: <mail>{email}</mail>. Ugyanez az adatkezelő felel a partneroldalon tematikus tervezésre küldött kérésekért is: az Irene’s World Interior Design Studio és a Cartea Neamului ugyanannak az adatkezelőnek két márkája. Az adataid csak akkor jutnak el az Irene’s Worldhöz, ha ezt bejelölöd az űrlapon, a kivitelező szakemberekhez pedig csak egy projekt indulásakor.",
           beta: "A Család Könyve most próbaidőszakban van: csak a család és a közeli barátok használják, hogy elmondják, mi működik és mi nem. A próbaidőszakban is úgy őrizzük és védjük az adataitokat, ahogy itt áll.",
         },
         data: {

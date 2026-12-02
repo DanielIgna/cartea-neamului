@@ -2613,7 +2613,7 @@ export const ptExtra: DeepPartial<Catalog> = {
         },
         controller: {
           h: "Quem é responsável pelos dados",
-          p1: "O responsável pelo tratamento dos dados n’O Livro da Família, nos termos do Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679, “RGPD”), é <b>{name}</b>, sede em {address} (código fiscal CUI {cui}, Registo Comercial n.º {regCom}, EUID {euid}). Para qualquer pergunta ou pedido sobre os teus dados, escreve-nos para <mail>{email}</mail>.",
+          p1: "O responsável pelo tratamento dos dados n’O Livro da Família, nos termos do Regulamento Geral sobre a Proteção de Dados (Regulamento (UE) 2016/679, “RGPD”), é <b>{name}</b>, sede em {address} (código fiscal CUI {cui}, Registo Comercial n.º {regCom}, EUID {euid}). Para qualquer pergunta ou pedido sobre os teus dados, escreve-nos para <mail>{email}</mail>. O mesmo responsável trata também os pedidos enviados a partir da página de parceiros para design temático: Irene’s World Interior Design Studio e Cartea Neamului são duas marcas do mesmo responsável. Os teus dados só chegam à Irene’s World se o assinalares no formulário, e aos especialistas que fazem a obra só quando começa um projeto.",
           beta: "O Livro da Família está neste momento em testes: só a família e amigos próximos o usam, para nos dizerem o que funciona e o que não funciona. Mesmo durante os testes, os teus dados são guardados e protegidos como aqui se descreve.",
         },
         data: {

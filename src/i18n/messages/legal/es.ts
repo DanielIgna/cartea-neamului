@@ -16,7 +16,7 @@ export const esLegal: LegalCatalog = {
         },
         controller: {
           h: "Quién es responsable de los datos",
-          p1: "El responsable del tratamiento de los datos del Libro de la Familia según el Reglamento General de Protección de Datos (Reglamento UE 2016/679, «RGPD») es <b>{name}</b>, con domicilio social en {address} (CUI {cui}, n.º de registro mercantil {regCom}, EUID {euid}). Para cualquier pregunta o solicitud sobre tus datos, escríbenos a <mail>{email}</mail>.",
+          p1: "El responsable del tratamiento de los datos del Libro de la Familia según el Reglamento General de Protección de Datos (Reglamento UE 2016/679, «RGPD») es <b>{name}</b>, con domicilio social en {address} (CUI {cui}, n.º de registro mercantil {regCom}, EUID {euid}). Para cualquier pregunta o solicitud sobre tus datos, escríbenos a <mail>{email}</mail>. El mismo responsable atiende las solicitudes enviadas desde la página de socios para diseño temático: Irene’s World Interior Design Studio y Cartea Neamului son dos marcas del mismo responsable. Tus datos llegan a Irene’s World solo si lo marcas en el formulario, y a los especialistas que hacen la obra solo cuando empieza un proyecto.",
           beta: "Ahora, el Libro de la Familia está en fase de prueba: solo lo usan la familia y los amigos cercanos, para decirnos qué funciona y qué no. También durante la prueba, vuestros datos se guardan y se protegen como se describe aquí.",
         },
         data: {

@@ -16,7 +16,7 @@ export const enGBLegal: LegalCatalog = {
         },
         controller: {
           h: "Who is responsible for the data",
-          p1: "The controller of the data in the Family Book under the General Data Protection Regulation (EU Regulation 2016/679, “GDPR”) is <b>{name}</b>, registered office {address} (tax ID CUI {cui}, Trade Register no. {regCom}, EUID {euid}). For any question or request about your data, write to us at <mail>{email}</mail>.",
+          p1: "The controller of the data in the Family Book under the General Data Protection Regulation (EU Regulation 2016/679, “GDPR”) is <b>{name}</b>, registered office {address} (tax ID CUI {cui}, Trade Register no. {regCom}, EUID {euid}). For any question or request about your data, write to us at <mail>{email}</mail>. The same controller is responsible for requests sent from the partners page for themed design: Irene’s World Interior Design Studio and Cartea Neamului are two brands of the same controller. Your data reaches Irene’s World only if you tick that box in the form, and the specialists who carry out a fit-out only once a project starts.",
           beta: "The Family Book is currently being tested: only family and close friends use it, to tell us what works and what does not. Even during testing, your data is kept and protected as described here.",
         },
         data: {
