@@ -12,8 +12,8 @@ import type { Locale } from "@/i18n/locales";
  * - butonul WhatsApp la fiecare cod, cu mesajul gata scris, și lista codurilor (CSV);
  * - câte coduri s-au activat.
  *
- * Prețul: 90% reducere din Basic (69 lei / 14 € pe an), cu puțin mai ieftin la pachetele mari: 169 / 329 / 629 lei,
- * 35 / 69 / 129 € (ales de Daniel pe 02.12.2026). Se schimbă din Admin → Pachet de nuntă. PFA, fără TVA.
+ * Prețurile (Daniel, 02.12.2026 seara, sume rotunde, fără zecimale): 449 / 749 / 1.089 lei și 90 / 150 / 220 € pentru 25 / 50 / 100
+ * de coduri (cam 18 / 15 / 11 lei de familie). Se schimbă din Admin → Pachet de nuntă. PFA, fără TVA.
  *
  * Sălile de evenimente și fotografii: recomandă pachetul cu legătura lor de partener (/r/<cod> din City Partners sau
  * /pachet-nunta?p=<cod>); pachetul e trecut pe ei, cu procentul lor de comision, doar pentru raport. Comisionul se plătește în afara
@@ -38,7 +38,7 @@ export type BundleSize = (typeof BUNDLE_SIZES)[number];
 export const isBundleSize = (v: unknown): v is BundleSize => BUNDLE_SIZES.includes(Number(v) as BundleSize);
 
 export type BundlePrices = Record<`${BundleSize}`, { lei: number; eur: number }>;
-export const DEFAULT_PRICES: BundlePrices = { 25: { lei: 169, eur: 35 }, 50: { lei: 329, eur: 69 }, 100: { lei: 629, eur: 129 } };
+export const DEFAULT_PRICES: BundlePrices = { 25: { lei: 449, eur: 90 }, 50: { lei: 749, eur: 150 }, 100: { lei: 1089, eur: 220 } };
 export type BundleSettings = { on: boolean; prices: BundlePrices };
 export const DEFAULT_SETTINGS: BundleSettings = { on: true, prices: DEFAULT_PRICES };
 
@@ -61,7 +61,8 @@ export function bundlePrice(s: BundleSettings, size: BundleSize, locale: Locale 
   const d = Number.isInteger(v) ? 0 : 2;
   const n = new Intl.NumberFormat(lei ? "ro" : locale, { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
   const per = v / size;
-  const perLabel = new Intl.NumberFormat(lei ? "ro" : locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(per);
+  // Prețul pe familie, rotunjit (Daniel: fără zecimale la bani); pagina îl scrie cu „cam”.
+  const perLabel = new Intl.NumberFormat(lei ? "ro" : locale, { maximumFractionDigits: 0 }).format(Math.round(per));
   return { value: v, amount: Math.round(v * 100), currency: lei ? ("ron" as const) : ("eur" as const), label: lei ? `${n} lei` : `${n} €`, perCode: lei ? `${perLabel} lei` : `${perLabel} €` };
 }
 

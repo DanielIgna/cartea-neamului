@@ -70,7 +70,7 @@ export const ZONE_ARTICLE: StudioArticle = {
         "adaugi o amintire scrisă sau vocea bunicilor, în lada cu amintiri;",
         "rudele văd poza de pe telefonul lor și pot adăuga ce știu.",
       ],
-      paras: ["Familiile care vin la Sector 5 primesc la studio, prin codul QR, o reducere de 90% pentru primul an din planul Basic."],
+      paras: ["Familiile care vin la Sector 5 primesc la studio, prin codul QR, o reducere pentru primul an din planul Basic."],
     },
     {
       h2: "Ai un spațiu în Timișoara, Arad sau în alt oraș?",
@@ -90,7 +90,7 @@ export const ZONE_ARTICLE: StudioArticle = {
     { q: "Unde e cel mai apropiat studio foto tematic de Timișoara?", a: "Studioul partener Cartea Neamului cel mai apropiat este Sector 5, în Sânnicolau Mare, județul Timiș, la aproximativ o oră cu mașina de Timișoara." },
     { q: "Sector 5 din Sânnicolau Mare are legătură cu Sectorul 5 din București?", a: "Nu. Sector 5 este numele unui studio tematic din orașul Sânnicolau Mare, județul Timiș. Nu are legătură cu Sectorul 5 al Bucureștiului." },
     { q: "Pot veni cu o clasă din Arad pentru poza de final de an?", a: "Da. Sector 5 face ședințe foto de grup pentru clase. Pentru program și rezervări vorbești direct cu echipa Sector 5; datele de contact sunt pe pagina studioului." },
-    { q: "Ce fac cu pozele după aceea?", a: "Le poți păstra în arborele familiei pe Cartea Neamului, la fiecare persoană din ele. Familiile care vin la Sector 5 primesc la studio un cod de 90% reducere pentru primul an din planul Basic." },
+    { q: "Ce fac cu pozele după aceea?", a: "Le poți păstra în arborele familiei pe Cartea Neamului, la fiecare persoană din ele. Familiile care vin la Sector 5 primesc la studio un cod de reducere pentru primul an din planul Basic." },
   ],
   cta: [
     { href: SECTOR5_PATH, label: "Vezi Sector 5 Sânnicolau Mare" },
@@ -217,7 +217,7 @@ export const STORY_ARTICLE: StudioArticle = {
     {
       h2: "Ce primesc familiile",
       paras: [
-        "Familiile care trec pragul Sector 5 primesc la studio un cod de reducere de 90% pentru primul an din planul Basic al Cartea Neamului. Codul nu e scris pe site: îl primești pe loc, prin cardul cu QR de la recepție.",
+        "Familiile care trec pragul Sector 5 primesc la studio un cod de reducere pentru primul an din planul Basic al Cartea Neamului. Codul nu e scris pe site: îl primești pe loc, prin cardul cu QR de la recepție.",
         "Pentru program, prețuri și rezervări la studio vorbești direct cu echipa Sector 5. Cartea Neamului nu face rezervări pentru studio.",
       ],
       links: [{ href: SECTOR5_PATH, label: "Pagina Sector 5 Sânnicolau Mare: poze, videouri, adresă" }],
@@ -248,7 +248,7 @@ export const STORY_ARTICLE: StudioArticle = {
     { q: "Ce legătură are Cartea Neamului cu Sector 5?", a: "Sector 5 din Sânnicolau Mare (Timiș) este primul studio partener Cartea Neamului. Familiile își fac pozele acolo și le păstrează apoi în arborele familiei pe Cartea Neamului, cu un cod de reducere primit la studio." },
     { q: "Este Sector 5 din București?", a: "Nu. Sector 5 este numele unui spațiu tematic din orașul Sânnicolau Mare, județul Timiș. Nu are legătură cu Sectorul 5 al Bucureștiului." },
     { q: "Cine a făcut designul Sector 5?", a: "Irene's World Interior Design Studio, partenerul de design din rețeaua Cartea Neamului: povestea locului, desenul 3D și amenajarea." },
-    { q: "Unde primesc codul pentru Cartea Neamului?", a: "La Sector 5, pe cardul cu cod QR. Codul dă 90% reducere pentru primul an din planul Basic și se aplică singur la plată." },
+    { q: "Unde primesc codul pentru Cartea Neamului?", a: "La Sector 5, pe cardul cu cod QR. Codul dă o reducere pentru primul an din planul Basic și se aplică singur la plată." },
     { q: "Trebuie să plătesc ca să încerc arborele?", a: "Nu. Primele 7 zile pe Cartea Neamului sunt gratuite și nu cer card. Codul de la studio contează abia când alegi un plan." },
   ],
   cta: [

@@ -64,7 +64,7 @@ export default async function AdminPachetNunta({ searchParams }: { searchParams:
               </tbody>
             </table>
           </div>
-          <p className="muted" style={{ margin: 0 }}>Basic costă 69 lei / 14 € pe an; 90% reducere = 6,90 lei / 1,40 € pe cod. PFA, fără TVA.</p>
+          <p className="muted" style={{ margin: 0 }}>Scrie prețuri rotunde, fără zecimale (Daniel, 02.12.2026: 449 / 749 / 1.089 lei, 90 / 150 / 220 €). Basic costă 69 lei / 14 € pe an. PFA, fără TVA.</p>
           <div className="actions"><button className="btn primary">Salvează</button></div>
         </form>
       </div>
