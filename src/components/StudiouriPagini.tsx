@@ -171,3 +171,28 @@ export function StudiosHubPage({ kind }: { kind?: string }) {
     </section>
   );
 }
+
+/** Cardul „Studiouri partenere” de sub magazin (/produse), doar în română: pozele de la Sector 5 și legătura spre rețea. */
+export function StudiosProductCard() {
+  const img = SECTOR5_IMAGES[1];
+  return (
+    <section className="stack" style={{ maxWidth: 1100, margin: "24px auto 0", padding: "0 16px" }} aria-labelledby="produse-studiouri">
+      <div className="card" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 18, alignItems: "center" }}>
+        <Link href={SECTOR5_PATH} aria-label="Vezi studioul Sector 5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async"
+            style={{ width: "100%", height: 260, objectFit: "cover", borderRadius: 8, display: "block" }} />
+        </Link>
+        <div>
+          <div className="section-label" style={{ marginTop: 0 }}>Studiouri partenere</div>
+          <h2 id="produse-studiouri" style={{ marginTop: 4 }}>Locuri pentru amintiri de familie</h2>
+          <p>Studiouri și spații tematice unde familiile își fac poze împreună, păstrate apoi în arborele familiei. Familiile care vin la un studio partener primesc acolo un cod de reducere pentru primul an.</p>
+          <p style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 0 }}>
+            <Link className="btn primary" href={SECTOR5_PATH}>Sector 5, Sânnicolau Mare →</Link>
+            <Link className="btn" href={STUDIO_HUB}>Studiouri partenere și design tematic</Link>
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

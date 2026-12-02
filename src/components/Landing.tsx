@@ -22,6 +22,7 @@ import { FAQ_TITLE, faqLang, homeFaq, homeJsonLd } from "@/lib/seo/home-faq";
 import ZonaSugestii from "@/components/ZonaSugestii";
 import FanChart from "@/components/FanChart";
 import TryTree from "@/components/TryTree";
+import { SECTOR5_IMAGES, SECTOR5_PATH, STUDIO_HUB } from "@/lib/studiouri";
 import { UNIRE_BANNER, UNIRE_SERIES, inUnireSeason } from "@/lib/sezon-unire";
 
 /**
@@ -66,6 +67,9 @@ const cachedHomeImages = unstable_cache(() => homeImages(db), ["home-images"], {
 const cachedPlans = unstable_cache(() => planSettings(db), ["plan-settings"], { tags: [PLANS_TAG], revalidate: 600 });
 
 /** Huburile și cele 6 ghiduri de pornire din „Începe de aici”. */
+/** Pozele studioului partener de pe prima pagină: fațada, sala cu cele trei uși, puntea de comandă. */
+const HOME_STUDIO_IMAGES = SECTOR5_IMAGES.slice(0, 3);
+
 const START_HUBS: [string, string][] = [
   ["/genealogie", "Genealogie pe regiuni, județe și orașe"], ["/nume", "Nume de familie explicate"], ["/localitati", "Arhive și registre pe județe"],
   ["/ghid", "Toate ghidurile"], ["/glosar", "Glosarul cuvintelor din acte"], ["/surse-publice", "Surse publice de genealogie"], ["/cadouri", "Idei de cadou pentru familie"], ["/unelte", "Unelte gratuite: rudenie, arbore de tipărit"],
@@ -352,6 +356,30 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
                 </details>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* „Locuri pentru amintiri de familie” (Daniel, 02.12.2026): studiourile partenere, jos pe pagină, doar în română (paginile
+          sunt doar în română). Trei poze mici, încărcate doar când ajunge omul la ele; fără video aici, ca pagina să rămână rapidă. */}
+      {lei && (
+        <section className="lp-band lp-paper lp-what" aria-labelledby="lp-studiouri">
+          <div className="lp-in">
+            <h2 id="lp-studiouri">Locuri pentru amintiri de familie</h2>
+            <p>Poza de azi, cu copiii, părinții și bunicii, e o pagină din povestea neamului. În studiourile partenere familiile își fac poze împreună, iar pozele rămân în arborele familiei. Primul studio partener: Sector 5 din Sânnicolau Mare, o navă spațială pentru poze de familie, de absolvire și de grup.</p>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 10, margin: "14px 0" }}>
+              {HOME_STUDIO_IMAGES.map((img) => (
+                <Link key={img.src} href={SECTOR5_PATH} aria-label="Vezi studioul Sector 5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async"
+                    style={{ width: "100%", height: "clamp(120px, 28vw, 240px)", objectFit: "cover", borderRadius: 8, display: "block" }} />
+                </Link>
+              ))}
+            </div>
+            <p style={{ display: "flex", flexWrap: "wrap", gap: 16, margin: 0 }}>
+              <Link href={SECTOR5_PATH}>Vezi pozele și videourile de la Sector 5 →</Link>
+              <Link href={STUDIO_HUB}>Ai un studio sau un spațiu tematic? Studiouri partenere →</Link>
+            </p>
           </div>
         </section>
       )}
