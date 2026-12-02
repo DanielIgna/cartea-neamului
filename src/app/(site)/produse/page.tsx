@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { db } from "@/db";
 import { getLocale } from "@/i18n/server";
 import Produse from "@/components/Produse";
+import { StudiosProductCard } from "@/components/StudiouriPagini";
 import { publishedModels } from "@/lib/invitatii-nunta-produse";
 import { shopOpen } from "@/lib/invitatii-nunta-server";
 import { publicPageMetadata } from "@/lib/page-metadata";
@@ -22,5 +23,11 @@ export default async function ProdusePage() {
   const [models, accesorii, jurnal] = await Promise.all([
     open ? publishedModels(db) : [], openAcc ? publishedModels(db, "accesorii") : [], openJur ? publishedModels(db, "jurnal") : [],
   ]);
-  return <Produse locale={locale} models={models} s={s} more={{ accesorii, jurnal }} />;
+  // Studiourile partenere (02.12.2026), sub magazin și doar în română: paginile lor sunt doar în română.
+  return (
+    <>
+      <Produse locale={locale} models={models} s={s} more={{ accesorii, jurnal }} />
+      {locale === "ro" && <StudiosProductCard />}
+    </>
+  );
 }
