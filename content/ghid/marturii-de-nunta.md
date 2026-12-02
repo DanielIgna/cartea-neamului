@@ -4,7 +4,7 @@ seo: Mărturii de nuntă: idei de cadouri pentru nuntași
 description: Idei de mărturii de nuntă și cadouri pentru nuntași care nu ajung în sertar: ce se poartă, cât costă, cum le alegi și cum le dai invitaților din diaspora.
 category: Poze, documente și amintiri
 updated: 2026-12-02
-related: reuniune-de-familie, arborele-familiei-la-masa-de-sarbatori, cadou-pentru-bunicii-care-au-tot, cum-implici-familia
+related: traditii-de-nunta-pe-regiuni, calendarul-nuntii, lista-de-invitati-pe-familii, nunta-in-romania-cu-invitati-din-diaspora, reuniune-de-familie, arborele-familiei-la-masa-de-sarbatori, cadou-pentru-bunicii-care-au-tot, cum-implici-familia
 terms: arbore-genealogic, spita-neamului
 ---
 Mărturia de nuntă e micul dar pe care mirii îl lasă fiecărui invitat, ca mulțumire că a fost alături de ei. La noi are o tradiție lungă: de la batista sau ștergarul de altădată, prinse în piept sau date nașilor și socrilor, până la cutiuțele cu bomboane de pe mesele de azi. Rostul a rămas același: nuntașul pleacă acasă cu ceva care îi amintește de ziua aceea.
@@ -48,4 +48,4 @@ Mărturia digitală merge bine și lângă una mică, de pus pe masă: o cutiuț
 
 ## Restul pregătirilor
 
-Mărturiile se aleg de obicei odată cu invitațiile și cu decorul meselor. Dacă sunteți la pasul acesta, găsiți [invitații de nuntă de printat](/invitatii-nunta) și [accesorii de nuntă potrivite cu ele](/accesorii-nunta). Iar dacă la nuntă se strâng rude care nu s-au mai văzut de ani buni, profitați: e momentul bun să notați cine cu cine se înrudește, înainte să se piardă.
+Mărturiile se aleg de obicei odată cu invitațiile și cu decorul meselor. Un plan lună de lună găsiți în [calendarul nunții](/ghid/calendarul-nuntii), iar pentru socoteala pe familii, ghidul [lista de invitați pe familii](/ghid/lista-de-invitati-pe-familii). Dacă sunteți la pasul acesta, găsiți [invitații de nuntă de printat](/invitatii-nunta) și [accesorii de nuntă potrivite cu ele](/accesorii-nunta). Iar dacă la nuntă se strâng rude care nu s-au mai văzut de ani buni, profitați: e momentul bun să notați cine cu cine se înrudește, înainte să se piardă.

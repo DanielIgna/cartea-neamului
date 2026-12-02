@@ -155,7 +155,11 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
             <p style={{ marginTop: 0 }}>{a}</p>
           </div>
         ))}
-        {ro && <p style={{ marginBottom: 0 }}>Mai multe idei: <Link href="/ghid/marturii-de-nunta">Mărturii de nuntă: idei de cadouri pentru nuntași</Link>.</p>}
+        {ro ? (
+          <p style={{ marginBottom: 0 }}>Mai multe idei: <Link href="/ghid/marturii-de-nunta">Mărturii de nuntă: idei de cadouri pentru nuntași</Link> · <Link href="/ghid/calendarul-nuntii">Calendarul nunții</Link> · <Link href="/ghid/lista-de-invitati-pe-familii">Lista de invitați pe familii</Link> · <Link href="/ghid/traditii-de-nunta-pe-regiuni">Tradiții de nuntă pe regiuni</Link> · <Link href="/ghid/nunta-in-romania-cu-invitati-din-diaspora">Nunta în România pentru mirii din diaspora</Link> · <Link href="/ghid/ai-primit-un-cod-la-nunta">Ai primit un cod la nuntă?</Link></p>
+        ) : (
+          <p style={{ marginBottom: 0 }}>More: <Link href="/ghid/romanian-wedding-traditions">Romanian wedding traditions</Link> · <Link href="/ghid/matrimonio-rumeno-tradizioni" lang="it">Matrimonio rumeno</Link> · <Link href="/ghid/boda-rumana-tradiciones" lang="es">Boda rumana</Link> · <Link href="/ghid/rumaenische-hochzeit-traditionen" lang="de">Rumänische Hochzeit</Link> · <Link href="/ghid/mariage-roumain-traditions" lang="fr">Mariage roumain</Link></p>
+        )}
       </div>
     </section>
   );
