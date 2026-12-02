@@ -4,6 +4,7 @@ import { bgGhidArbore } from "./ghid-arbore/altele";
 import { bgAbonament } from "./abonament/altele";
 import { bgPreturi } from "./preturi/altele";
 import { bgCodActivare } from "./cod-activare/altele";
+import { bgOferte } from "./oferte/altele";
 
 /**
  * Български, за румънците и власите в България и за децата им. Обръщение на „ти”. Каквото още не е преведено, се
@@ -75,6 +76,7 @@ export const bg: DeepPartial<Catalog> = {
   ...bgAbonament,
   ...bgPreturi,
   ...bgCodActivare,
+  ...bgOferte,
   UsageNotice: {
     label: "Как използваш сайта",
     lead: "Един въпрос, само веднъж.",

@@ -165,7 +165,7 @@ export async function planActivity(db: Db, now = new Date()): Promise<{ planned:
     // Cine a primit deja azi un email de marketing de la noi: din zilele gratuite, sfaturile de bun venit, CRM, surse publice sau de aici.
     rows<{ id: string }>(db, sql`
       select user_id as id from conversion_mail where sent_at > ${since}
-      union select split_part(ref, ':', 1) from automation_mark where at > ${since} and automation in ('bun-venit','crm-reactivare','aproape-plata','surse-publice',${AUTO_KEY})`),
+      union select split_part(ref, ':', 1) from automation_mark where at > ${since} and automation in ('bun-venit','crm-reactivare','aproape-plata','surse-publice','campanii-email',${AUTO_KEY})`),
     planSettings(db), accountPlans(db),
   ]);
   const busyIds = new Set(busy.map((b) => b.id));

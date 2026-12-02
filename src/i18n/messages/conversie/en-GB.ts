@@ -10,8 +10,8 @@ export const enGBConversie: ConversieCatalog = {
     popupPay: "Choose a plan",
     popupLater: "Later",
     unsubAsk: "Don’t want the free-period emails from {app} any more?",
-    unsubDone: "Done, you won’t get the free-period emails any more. Account emails (password, payments) still go out.",
-    signupNote: "During the free days we send you a few short emails about your account (at most 6, over two weeks). Unsubscribe with one click.",
+    unsubDone: "Done, you won’t get the free-period emails any more. Account emails (password, payments) still go out. You also won’t get the later reminders and seasonal offers.",
+    signupNote: "During the free days we send you a few short emails about your account (at most 6, over two weeks). Unsubscribe with one click. After that, at most twice a month, a reminder or a seasonal offer.",
     offerPlata: "Your {percent}% discount is applied automatically when you pay for the year (code {code}), until {until}.",
   },
   ConversionMail: {

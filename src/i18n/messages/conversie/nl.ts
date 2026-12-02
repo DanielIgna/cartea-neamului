@@ -10,8 +10,8 @@ export const nlConversie: ConversieCatalog = {
     popupPay: "Kies een abonnement",
     popupLater: "Later",
     unsubAsk: "Wil je de e-mails over de gratis periode van {app} niet meer ontvangen?",
-    unsubDone: "Klaar, je ontvangt de e-mails over de gratis periode niet meer. E-mails over je account (wachtwoord, betalingen) blijven komen.",
-    signupNote: "Tijdens de gratis dagen sturen we je een paar korte e-mails over je account (hooguit 6, in twee weken). Afmelden met één klik.",
+    unsubDone: "Klaar, je ontvangt de e-mails over de gratis periode niet meer. E-mails over je account (wachtwoord, betalingen) blijven komen. Je ontvangt ook de latere herinneringen en seizoensaanbiedingen niet meer.",
+    signupNote: "Tijdens de gratis dagen sturen we je een paar korte e-mails over je account (hooguit 6, in twee weken). Afmelden met één klik. Daarna hooguit twee keer per maand een herinnering of een seizoensaanbieding.",
     offerPlata: "Je korting van {percent}% wordt bij het betalen van het jaar vanzelf toegepast (code {code}), tot {until}.",
   },
   ConversionMail: {

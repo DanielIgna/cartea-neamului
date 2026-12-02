@@ -37,7 +37,7 @@ export type EmailMessage = {
 };
 
 /** Emailurile de marketing (sfaturi, conversie, CRM, reactivare): verificate cu lista „nu contacta” înainte de trimitere. */
-export const MARKETING_TAG = /^(bun-venit|conversie|crm|reactivare|ambasador|aproape-plata)/;
+export const MARKETING_TAG = /^(bun-venit|conversie|crm|reactivare|ambasador|aproape-plata|campanie|activitate)/;
 
 /** Destinatarii de pe lista „nu contacta” (src/lib/crm.ts). Dacă lista nu se poate citi, emailul de marketing nu pleacă. */
 async function suppressedAny(to: string | string[]): Promise<boolean> {

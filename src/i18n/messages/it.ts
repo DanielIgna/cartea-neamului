@@ -26,6 +26,7 @@ import { itGhidArbore } from "./ghid-arbore/altele";
 import { itAbonament } from "./abonament/altele";
 import { itPreturi } from "./preturi/altele";
 import { itCodActivare } from "./cod-activare/altele";
+import { itOferte } from "./oferte/altele";
 
 /** Italiano, dando del tu (come il rumeno del sito). */
 export const it: Catalog = {
@@ -96,6 +97,7 @@ export const it: Catalog = {
   ...itAbonament,
   ...itPreturi,
   ...itCodActivare,
+  ...itOferte,
   UsageNotice: {
     label: "Come usi il sito",
     lead: "Una domanda, una volta sola.",

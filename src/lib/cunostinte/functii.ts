@@ -715,6 +715,15 @@ export const FUNCTIONS: Fn[] = [
     human: "Citește și aprobă fiecare mesaj; bifează „Făcut” în jurnal.",
   },
   {
+    key: "campanii-neplatitori", name: "Emailuri către neplătitori", area: "bani", lifecycle: "live", risk: "mediu",
+    riskWhy: "Scrie oamenilor fără plan: oprită până o pornești; cel mult un email la 14 zile, dezabonare dintr-un clic, ofertele partenerilor doar cu acord separat.",
+    what: "După zilele gratuite: mementouri la 30/60/120/240/365 de zile (unele cu cod personal la Basic), campanii de sezon din calendar (Crăciun, Anul Nou, Bobotează, 1–8 Martie, Paște, 1 Iunie, vara acasă, 1 Octombrie, 1 Decembrie) și oferte de la parteneri trimise de noi. Conturile neplătite rămân.",
+    engine: ["src/lib/campanii-email.ts", "src/app/vesti-actions.ts", "src/components/OffersToggle.tsx"], pages: ["/admin/campanii-email", "/datele-mele", "/dezabonare"],
+    api: ["/api/vesti/dezabonare"], tables: ["automation_mark", "consent", "conversion_offer", "app_setting"], tests: ["tests/campanii-email.test.ts"],
+    automations: ["campanii-email"], dashboard: "/admin/campanii-email",
+    human: "Citește textele în Admin, pornește campaniile dorite și automatizarea din Autonomie; scrie ofertele partenerilor.",
+  },
+  {
     key: "recomandari-admin", name: "Creștere și recomandări", area: "admin", lifecycle: "live", risk: "scazut", riskWhy: "Doar citește și comută.",
     what: "Invitații, rude aduse, daruri, acorduri pentru email și vizitele aduse de distribuiri, cu comutatoarele creșterii.",
     engine: ["src/lib/crestere.ts", "src/app/crestere-actions.ts"], pages: ["/admin/crestere"], tables: ["referral_bonus", "gift"],
