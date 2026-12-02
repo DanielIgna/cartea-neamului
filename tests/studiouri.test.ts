@@ -72,3 +72,23 @@ describe("paginile SEO ale studiourilor", async () => {
     expect(xml).toContain("<video:duration>11</video:duration>");
   });
 });
+
+describe("primii parteneri pentru Sector 5 (emailuri în Aprobări)", () => {
+  const fs = require("node:fs") as typeof import("node:fs");
+  const csv = ["src/data/crm-studiouri-tm-ar.csv", "src/data/crm-gradinite-tm-ar.csv"].flatMap((f) => fs.readFileSync(f, "utf8").trim().split("\n").slice(1));
+  const msgs = JSON.parse(fs.readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")) as Record<string, { subiect: string; text: string }>;
+  it("fiecare adresă din listă are un email și invers, cu sursa publică", () => {
+    const emails = csv.map((l) => l.split(",")[1]);
+    expect(new Set(emails).size).toBe(emails.length);
+    expect(Object.keys(msgs).sort()).toEqual([...emails].sort());
+    for (const l of csv) expect(l.split(",").at(-1)).toMatch(/^https?:\/\//);
+  });
+  it("emailurile duc spre Sector 5, nu au prețuri sau cuvinte religioase și se pot refuza", () => {
+    for (const m of Object.values(msgs)) {
+      expect(m.text).toContain("https://carteaneamului.ro/studiouri-partenere/sector-5-sannicolau-mare");
+      expect(m.text).toMatch(/nu vă mai scriu/);
+      expect(m.text).not.toMatch(/\blei\b|€|\bBiblie|\bDumnez|\bbiseric/i);
+      expect(m.subiect.length).toBeLessThan(90);
+    }
+  });
+});

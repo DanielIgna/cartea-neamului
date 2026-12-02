@@ -13,7 +13,7 @@ import { testBatchOnce, testDigitalOnce } from "../src/lib/carduri-cadou";
 import { probaOnce } from "../src/lib/coduri-activare-proba";
 import { startActivationOnce, startGoogleOnce, startSeoEngineOnce } from "../src/lib/autonomie";
 import { readFileSync } from "node:fs";
-import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce } from "../src/lib/crm-import";
+import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce } from "../src/lib/crm-import";
 import { fixIgnaTodea, fixCurtuliMaiden, fixAncaSimona } from "../src/lib/corectura-igna-todea";
 
 if (!process.env.DATABASE_URL) {
@@ -80,4 +80,12 @@ try {
 } catch (e) { console.error("deploy-db: lista pentru linkuri externe a eșuat", e); }
 // Comunicatul de 1 Decembrie (Daniel, 26.11.2026): redacții locale noi + câte un email în Aprobări, expiră pe 1 decembrie.
 try { console.log(`deploy-db: comunicatul de 1 Decembrie: ${await seedUnirePressOnce(db, readFileSync("src/data/crm-presa-unire.csv", "utf8"), JSON.parse(readFileSync("src/data/crm-presa-unire-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: comunicatul de 1 Decembrie a eșuat", e); }
+// Primii parteneri pentru Sector 5 (Daniel, 02.12.2026): spații de joacă, studiouri foto și grădinițe din Timișoara și Arad,
+// cu câte un email în Aprobări. Nimic nu pleacă fără „Trimite acum”.
+try {
+  console.log(`deploy-db: parteneri Sector 5 în CRM: ${await seedStudioTargetsOnce(db, [
+    { kind: "studiouri_lista", text: readFileSync("src/data/crm-studiouri-tm-ar.csv", "utf8") },
+    { kind: "gradinite_lista", text: readFileSync("src/data/crm-gradinite-tm-ar.csv", "utf8") },
+  ], JSON.parse(readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")))}`);
+} catch (e) { console.error("deploy-db: lista de parteneri pentru Sector 5 a eșuat", e); }
 process.exit(0);

@@ -20,6 +20,8 @@ export const IMPORT_KINDS = {
   magazine_lista: { tip: "librarie_magazin", what: "Librării și magazine online de adăugat (nume, email, telefon, site, localitate, tara, sursa)" },
   biblioteci_lista: { tip: "biblioteca", what: "Biblioteci de adăugat (nume, email, site, localitate, tara, sursa)" },
   genealogie_lista: { tip: "site_genealogie", what: "Societăți și liste de resurse de genealogie (nume, email, site, localitate, tara, sursa)" },
+  studiouri_lista: { tip: "studio_tematic", what: "Spații de joacă, studiouri foto și fotografi de adăugat (nume, email, telefon, site, localitate, tara, sursa)" },
+  gradinite_lista: { tip: "scoala", what: "Grădinițe de adăugat (nume, email, telefon, site, localitate, tara, sursa)" },
   asociatii_lista: { tip: "asociatie_diaspora", what: "Asociații ale românilor din străinătate de adăugat (nume, email, site, localitate, tara, sursa)" },
 } as const satisfies Record<string, { tip: OrgType; what: string }>;
 export type ImportKind = keyof typeof IMPORT_KINDS;
@@ -299,4 +301,32 @@ export async function seedUnirePressOnce(db: Db, csv: string, drafts: Record<str
   }
   await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), noi, ciorne: n }, updatedAt: now }).onConflictDoNothing();
   return `${noi} redacții noi, ${n} emailuri de 1 Decembrie în Aprobări`;
+}
+
+/**
+ * Primii parteneri pentru Sector 5 (Daniel, 02.12.2026: „da” la emailurile către spații de joacă, studiouri foto și grădinițe din
+ * Timișoara și Arad). Lista (src/data/crm-studiouri-tm-ar.csv, crm-gradinite-tm-ar.csv) are doar adrese publice, cu pagina pe care
+ * sunt scrise. Câte un email scris pentru fiecare (src/data/crm-studiouri-mesaje.json) stă în Aprobări 21 de zile; nu pleacă nimic
+ * până nu apasă Daniel „Trimite acum”.
+ */
+export async function seedStudioTargetsOnce(db: Db, csvs: { kind: "studiouri_lista" | "gradinite_lista"; text: string }[], drafts: Record<string, { subiect: string; text: string }>, now = new Date()): Promise<string> {
+  const MARK = "crm_studiouri_tm_ar_2026_12_02";
+  const [seen] = await db.select({ key: appSetting.key }).from(appSetting).where(eq(appSetting.key, MARK));
+  if (seen) return "deja";
+  let noi = 0;
+  for (const c of csvs) noi += (await importCsv(db, c.kind, c.text, null, now)).orgsNew;
+  const { queueApproval } = await import("./crm-admin");
+  let n = 0;
+  for (const [email, d] of Object.entries(drafts)) {
+    const [org] = await db.select({ id: crmOrganizations.id, nume: crmOrganizations.nume }).from(crmOrganizations).where(eq(crmOrganizations.emailOficial, email)).limit(1);
+    if (!org) continue;
+    const id = await queueApproval(db, {
+      tipActiune: "email_studiouri", risc: "MEDIUM", organizationId: org.id, dedupeKey: `studiouri-1:${email}`, hours: 21 * 24,
+      motiv: `Prezentarea Sector 5 și a rețelei de studiouri partenere pentru ${org.nume}, scrisă pentru ei. Citește, schimbă ce vrei, apoi „Trimite acum”.`,
+      payload: { destinatar: email, subiect: d.subiect, text: d.text, replyTo: "contact@carteaneamului.ro" },
+    }, now);
+    if (id) n++;
+  }
+  await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), noi, ciorne: n }, updatedAt: now }).onConflictDoNothing();
+  return `${noi} organizații noi, ${n} emailuri în Aprobări`;
 }
