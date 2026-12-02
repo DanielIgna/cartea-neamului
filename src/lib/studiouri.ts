@@ -106,7 +106,7 @@ export const SECTOR5_TEXT = {
     "Rudele văd poza în arbore, de pe telefonul lor, și pot adăuga ce știu. Mai târziu, pozele intră și în Cartea familiei în PDF.",
   ],
   benefitTitle: "Ce primesc familiile care vin la Sector 5",
-  benefit: "Familiile care își fac pozele la Sector 5 primesc pe loc, la studio, un cod de reducere de 90% pentru primul an din planul Basic. Codul se pune singur la plată, prin linkul sau codul QR primit la studio.",
+  benefit: "Familiile care își fac pozele la Sector 5 primesc pe loc, la studio, un cod de reducere pentru primul an pe Cartea Neamului. Codul se pune singur la plată, prin linkul sau codul QR primit la studio.",
   ctaTree: "Creează arborele familiei",
   ctaPlans: "Vezi planurile",
   galleryTitle: "Cum arată Sector 5",
@@ -127,7 +127,7 @@ export const SECTOR5_FAQ: { q: string; a: string }[] = [
   { q: "Sector 5 Sânnicolau Mare e același lucru cu Sectorul 5 din București?", a: "Nu. Sector 5 este numele unui studio tematic din orașul Sânnicolau Mare, județul Timiș, în vestul țării. Nu are nicio legătură cu Sectorul 5 al Bucureștiului." },
   { q: "Ce fel de poze se pot face la Sector 5?", a: "Poze de familie cu mai multe generații, poze de absolvire pentru clasa a IV-a, a VIII-a și a XII-a, poze de grup și poze individuale, într-un decor de navă spațială." },
   { q: "Cum ajung pozele în arborele familiei?", a: "Creezi arborele familiei pe Cartea Neamului (7 zile gratuite, fără card) și pui fiecare poză la persoanele din ea, cu data și locul. Rudele o văd de pe telefonul lor." },
-  { q: "Ce reducere primesc la Cartea Neamului dacă vin la Sector 5?", a: "Primești la studio un cod de 90% reducere pentru primul an din planul Basic. Codul se pune singur la plată, prin linkul sau codul QR primit." },
+  { q: "Ce reducere primesc la Cartea Neamului dacă vin la Sector 5?", a: "Primești la studio un cod de reducere pentru primul an pe Cartea Neamului. Codul se pune singur la plată, prin linkul sau codul QR primit." },
   { q: "Pot face rezervări pe Cartea Neamului?", a: "Nu încă. Pentru program, prețuri și rezervări vorbești direct cu echipa Sector 5." },
 ];
 

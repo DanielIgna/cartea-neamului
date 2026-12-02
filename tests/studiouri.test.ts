@@ -151,3 +151,12 @@ describe("parteneri pe 4 categorii, căile A și B", () => {
     for (const m of Object.values(msgs)) { expect(m.text).toMatch(/nu vă mai scriu/); expect(m.text).not.toMatch(/\blei\b|€/); }
   });
 });
+
+describe("reducerea pentru familii nu are suma pe site (Daniel, 02.12.2026)", () => {
+  it("paginile studiourilor nu scriu procentul codului", async () => {
+    const m = await import("@/lib/studiouri");
+    const a = await import("@/lib/studiouri-articole");
+    const t = JSON.stringify([m.SECTOR5_TEXT, m.SECTOR5_FAQ, m.HUB_TEXT, m.PARTNER_CATEGORIES, a.STUDIO_ARTICLES]);
+    expect(t).not.toMatch(/\d+\s*%/);
+  });
+});
