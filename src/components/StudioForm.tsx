@@ -1,14 +1,15 @@
 "use client";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { studioAction, type StudioState } from "@/app/studiouri-actions";
 
 /** Formularul „Scrie-ne despre spațiul tău” (/studiouri-partenere). Bifa de acord e nebifată implicit. */
 export default function StudioForm({ kinds, consent, defaultKind }: { kinds: [string, string][]; consent: string; defaultKind?: string }) {
   const [state, action, pending] = useActionState<StudioState, FormData>(studioAction, null);
+  const [tip, setTip] = useState(defaultKind ?? kinds[0][0]);
   if (state?.ok) return <p className="cc-ok" role="status">Mulțumim! Am primit cererea și îți răspundem pe email, de obicei în 1–2 zile lucrătoare.</p>;
   return (
-    <form action={action} className="form" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
-      <label style={{ gridColumn: "1/-1" }}>Ce vrei<select name="tip" defaultValue={defaultKind ?? kinds[0][0]} required>{kinds.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
+    <form action={action} className="form" data-cat-ev="lead" data-cat-ref={tip === "design" ? "serviciu:design-tematic" : "studio:retea"} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
+      <label style={{ gridColumn: "1/-1" }}>Ce vrei<select name="tip" defaultValue={defaultKind ?? kinds[0][0]} onChange={(e) => setTip(e.target.value)} required>{kinds.map(([k, l]) => <option key={k} value={k}>{l}</option>)}</select></label>
       <label>Numele studioului, spațiului sau firmei<input name="nume" required maxLength={200} autoComplete="organization" /></label>
       <label>Orașul sau localitatea<input name="localitate" required maxLength={120} /></label>
       <label>Județul (opțional)<input name="judet" maxLength={60} /></label>

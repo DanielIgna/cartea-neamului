@@ -57,7 +57,7 @@ export function Sector5Page() {
   const ld = { "@context": "https://schema.org", "@graph": [{ ...graph[0], about: { "@id": `${SITE_URL}${SECTOR5_PATH}#studio` }, image: SECTOR5_IMAGES.slice(0, 4).map((i) => canonicalUrl(i.src)) }, ...graph.slice(1), ...studio] };
   const mapQuery = encodeURIComponent(`${SECTOR5.street}, ${SECTOR5.city}, ${SECTOR5.county}`);
   return (
-    <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }}>
+    <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }} data-cat-view="studio:sector-5">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       {crumbs([{ href: "/", label: "Acasă" }, { href: STUDIO_HUB, label: "Studiouri partenere" }, { label: "Sector 5, Sânnicolau Mare" }])}
       <div className="card">
@@ -99,8 +99,8 @@ export function Sector5Page() {
         <h2 style={{ marginTop: 0 }}>{t.visitTitle}</h2>
         <p>
           <b>{SECTOR5.name}</b>, {SECTOR5.street}, {SECTOR5.city}, județul {SECTOR5.county}<br />
-          Telefon: <a href={`tel:${SECTOR5.phoneIntl}`}>{SECTOR5.phone}</a> · Site: <a href={SECTOR5.site} target="_blank" rel="noopener">sector5nava.ro</a> ·{" "}
-          <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener">Vezi pe hartă</a>
+          Telefon: <a href={`tel:${SECTOR5.phoneIntl}`} data-cat-ev="outbound" data-cat-ref="studio:sector-5" data-cat-pl="telefon">{SECTOR5.phone}</a> · Site: <a href={SECTOR5.site} target="_blank" rel="noopener" data-cat-ev="outbound" data-cat-ref="studio:sector-5" data-cat-pl="site">sector5nava.ro</a> ·{" "}
+          <a href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener" data-cat-ev="outbound" data-cat-ref="studio:sector-5" data-cat-pl="harta">Vezi pe hartă</a>
         </p>
         <p className="muted" style={{ marginBottom: 0 }}>{t.visitNote}</p>
         <p className="muted" style={{ fontSize: 14, marginBottom: 0 }}>
@@ -224,7 +224,7 @@ export function StudioArticlePage({ a }: { a: StudioArticle }) {
     ],
   };
   return (
-    <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }}>
+    <section className="stack" style={{ maxWidth: 920, margin: "0 auto" }} data-cat-view={a.path === DESIGN_PATH_STUDIO ? "serviciu:design-tematic" : "studio:sector-5"}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       {crumbs([{ href: "/", label: "Acasă" }, { href: STUDIO_HUB, label: "Studiouri partenere" }, { label: a.crumb }])}
       <div className="card">

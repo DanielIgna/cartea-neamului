@@ -23,6 +23,7 @@ import LanguagePicker from "@/components/LanguagePicker";
 import SignInLink from "@/components/SignInLink";
 import SiteFooter from "@/components/SiteFooter";
 import VisitBeacon from "@/components/VisitBeacon";
+import CatalogBeacon from "@/components/CatalogBeacon";
 import SourceTracker from "@/components/SourceTracker";
 import PreturiLocale from "@/components/PreturiLocale";
 import IntlClient from "@/i18n/IntlClient";
@@ -72,6 +73,7 @@ export default async function PublicLayout({ children, params }: { children: Rea
             {!v.cookieSeen && <CookieNotice lead={t("cookieLead")} text={t("cookieText")} more={t("cookieMore")} ok={t("cookieOk")} necessary={t("cookieNecessary")} />}
             <main id="continut">{children}</main>
             <VisitBeacon />
+            <CatalogBeacon />
             <SourceTracker />
             <PreturiLocale />
             <SiteFooter signedIn={false} />

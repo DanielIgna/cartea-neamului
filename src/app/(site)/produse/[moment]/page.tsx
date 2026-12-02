@@ -58,7 +58,7 @@ export default async function MomentPage({ params }: Props) {
       ) : (
         <ul className="prod-grid">
           {offers.map((o) => (
-            <li key={o.ref} className="card prod-item">
+            <li key={o.ref} className="card prod-item" data-cat-ref={o.ref} data-cat-pl={`moment:${m.slug}`}>
               {o.img && (
                 <Link href={o.href} className="prod-img" tabIndex={-1} aria-hidden="true">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

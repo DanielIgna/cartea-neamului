@@ -172,14 +172,14 @@ export function ShopModelPage({ model, locale, open, payReady, error, extra }: {
                 </button>
               </figure>
             )}
-            <div className="shop-buy" id="cumpara">
+            <div className="shop-buy" id="cumpara" data-cat-view={`invitatie:${model.slug}`}>
               <div className="section-label" style={{ marginTop: 0 }}>{t.label}</div>
               <h1>{tm.title}</h1>
               <p className="shop-lead">{tm.tagline}</p>
               <p className="shop-price"><span className="muted">{t.priceLabel}:</span> <b>{price.label}</b></p>
               {err && <p className="err" role="alert">{err}</p>}
               {payReady ? (
-                <form method="post" action="/api/invitatii-nunta/start" className="shop-form">
+                <form method="post" action="/api/invitatii-nunta/start" className="shop-form" data-cat-ev="checkout_start" data-cat-ref={`invitatie:${model.slug}`}>
                   <input type="hidden" name="slug" value={model.slug} />
                   <input type="hidden" name="locale" value={locale} />
                   <div className="field shop-email">

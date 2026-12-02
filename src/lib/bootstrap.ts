@@ -244,6 +244,11 @@ const ADDITIVE = [
   sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "search_plain" text DEFAULT '' NOT NULL`,
   sql`ALTER TABLE "shop_product" ADD COLUMN IF NOT EXISTS "featured_until" timestamp`,
   sql`CREATE INDEX IF NOT EXISTS "shop_product_offer_idx" ON "shop_product" ("status","offer_type")`,
+  // Interesul pentru catalog, anonim (migrația 0055).
+  sql`CREATE TABLE IF NOT EXISTS "catalog_event" ("id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL, "at" timestamp DEFAULT now() NOT NULL, "day" date NOT NULL, "visitor" text NOT NULL, "type" text NOT NULL, "item_ref" text, "placement" text, "query" text, "results" integer, "amount" integer, "currency" text, "source" text, "locale" text, "country" text, "logged" boolean DEFAULT false NOT NULL)`,
+  sql`CREATE INDEX IF NOT EXISTS "catalog_event_day_idx" ON "catalog_event" ("day","type")`,
+  sql`CREATE TABLE IF NOT EXISTS "catalog_stats_day" ("day" date NOT NULL, "item_ref" text NOT NULL, "views" integer DEFAULT 0 NOT NULL, "list_views" integer DEFAULT 0 NOT NULL, "saves" integer DEFAULT 0 NOT NULL, "checkouts" integer DEFAULT 0 NOT NULL, "purchases" integer DEFAULT 0 NOT NULL, "outbound" integer DEFAULT 0 NOT NULL, "leads" integer DEFAULT 0 NOT NULL, "visitors" integer DEFAULT 0 NOT NULL, CONSTRAINT "catalog_stats_day_pk" PRIMARY KEY("day","item_ref"))`,
+  sql`CREATE TABLE IF NOT EXISTS "search_stats_day" ("day" date NOT NULL, "query" text NOT NULL, "searches" integer DEFAULT 0 NOT NULL, "zero" integer DEFAULT 0 NOT NULL, CONSTRAINT "search_stats_day_pk" PRIMARY KEY("day","query"))`,
 ];
 
 export async function applySchema(target: Db) {
