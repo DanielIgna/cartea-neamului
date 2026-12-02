@@ -21,9 +21,16 @@ export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
 /** Limita IndexNow pe o cerere. */
 export const MAX_URLS = 10_000;
 
+/**
+ * Cheia implicită (02.12.2026): cheia IndexNow e publică prin natura ei (se servește la /<cheie>.txt), așa că o ținem în cod,
+ * ca anunțul spre Bing și Yandex să meargă și fără variabila din Vercel. INDEXNOW_KEY, dacă e pusă, are întâietate.
+ */
+export const DEFAULT_INDEXNOW_KEY = "431c82ba1cffe2986ff36538561d74d4";
+
 export function indexNowKey(env: Record<string, string | undefined> = process.env): string | null {
   const k = env.INDEXNOW_KEY?.trim();
-  return k && /^[a-zA-Z0-9-]{8,128}$/.test(k) ? k : null;
+  if (k === undefined || k === "") return DEFAULT_INDEXNOW_KEY;
+  return /^[a-zA-Z0-9-]{8,128}$/.test(k) ? k : null;
 }
 
 export type IndexNowLog = { at: string; count: number; status: number | null; error?: string; by: string };
