@@ -24,15 +24,15 @@ type Item = { key: string; title: string; text: string; price?: string; extra?: 
  * care se repetă la cel puțin două modele, ca lista de pe card să rămână scurtă în orice limbă.
  */
 function shortNames(names: string[]): string[] {
-  let best = "";
-  for (let k = 4; k >= 2 && !best; k--) {
-    const count = new Map<string, number>();
-    for (const n of names) {
-      const w = n.split(/\s+/);
-      if (w.length > k) { const pre = w.slice(0, k).join(" "); count.set(pre, (count.get(pre) ?? 0) + 1); }
-    }
-    for (const [pre, c] of count) if (c >= 2 && (!best || c > (count.get(best) ?? 0))) best = pre;
+  // Începutul care se repetă la cele mai multe modele; la egalitate, cel mai lung („Invitație de nuntă”, nu „Invitație de nuntă Țara”).
+  const count = new Map<string, number>();
+  for (const n of names) {
+    const w = n.split(/\s+/);
+    for (let k = 2; k <= 4 && k < w.length; k++) { const pre = w.slice(0, k).join(" "); count.set(pre, (count.get(pre) ?? 0) + 1); }
   }
+  let best = "";
+  let bestN = 1;
+  for (const [pre, c] of count) if (c > bestN || (c === bestN && c >= 2 && pre.length > best.length)) { best = pre; bestN = c; }
   return names.map((n) => {
     if (!best || !n.startsWith(best + " ")) return n;
     const rest = n.slice(best.length + 1);
@@ -114,10 +114,12 @@ export default async function Produse({ locale, models, s, more = {} }: {
             <ProdText text={it.text} more={t.readMore} less={t.readLess} />
             {it.names?.length ? (() => {
               const short = shortNames(it.names);
-              const rest = short.length - SHOWN;
+              // „+1 modele” nu sună bine: dacă ar rămâne unul singur, îl arătăm și pe el.
+              const shown = short.length - SHOWN <= 1 ? short.length : SHOWN;
+              const rest = short.length - shown;
               return (
                 <p className="prod-extra" title={it.names.join(", ")}>
-                  {short.slice(0, SHOWN).join(" · ")}
+                  {short.slice(0, shown).join(" · ")}
                   {rest > 0 && <> <Link href={it.href} className="prod-n">{fill(t.moreModels, { n: String(rest) })}</Link></>}
                 </p>
               );
