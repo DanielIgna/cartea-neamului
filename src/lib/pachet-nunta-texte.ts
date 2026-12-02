@@ -110,7 +110,7 @@ const RO: BundleTexts = {
     ["Ce se întâmplă cu codurile nefolosite?", "Rămân pe linkul vostru până la termen. Le puteți trimite pe WhatsApp oricui n-a apucat să scaneze."],
     ["Putem schimba numele sau data?", "Da, din linkul vostru privat, înainte să tipăriți. Data nouă mută și termenul codurilor nefolosite."],
     ["Cum tipărim cartonașele?", "Apăsați „Tipărește cartonașele”, apoi „Salvează ca PDF”. Sunt 8 cartonașe pe o foaie A4, cu linii de tăiere."],
-    ["Primim factură?", "Da, Stripe trimite chitanța și factura pe email. Vânzătorul este o PFA neplătitoare de TVA."],
+    ["Primim factură?", "Da, Stripe trimite chitanța și factura pe email. Vânzătorul este un PFA neplătitor de TVA."],
   ],
   stripeName: "Pachet de nuntă Cartea Neamului: {n} de coduri Basic pe 1 an",
   consent: "Cer livrarea imediată a codurilor și a cartonașelor (conținut digital) și înțeleg că, după livrare, pierd dreptul de retragere de 14 zile (OUG 34/2014, art. 16 lit. m).",
