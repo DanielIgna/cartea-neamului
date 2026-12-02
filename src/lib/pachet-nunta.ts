@@ -186,3 +186,30 @@ export const whatsappUrl = (text: string) => `https://wa.me/?text=${encodeURICom
 export const cleanLine = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, max) : "");
 export const COUPLE_MAX = 80;
 export const MESSAGE_MAX = 160;
+
+/* ---------- Cererea de ofertă personalizată (02.12.2026) ---------- */
+
+/** Cine cere oferta: miri (nuntă mare), sală, fotograf sau organizator. Cererea ajunge în Admin → CRM ca deal „pachet_nunta”. */
+export const OFFER_WHO = ["miri", "sala", "fotograf", "altul"] as const;
+export type OfferWho = (typeof OFFER_WHO)[number];
+export const isOfferWho = (v: unknown): v is OfferWho => typeof v === "string" && (OFFER_WHO as readonly string[]).includes(v);
+/** Tipul organizației din CRM pentru fiecare. */
+export const OFFER_ORG_TYPE: Record<OfferWho, "alt_partener" | "sala_evenimente" | "fotograf"> = { miri: "alt_partener", sala: "sala_evenimente", fotograf: "fotograf", altul: "alt_partener" };
+export type OfferForm = { cine: OfferWho; nume: string; localitate: string | null; email: string; telefon: string | null; familii: number | null; data: string | null; mesaj: string | null };
+export type OfferError = "cine" | "nume" | "email" | "familii" | "acord";
+
+export function checkOfferForm(f: Record<string, unknown>): { ok: OfferForm } | { error: OfferError } {
+  if (!isOfferWho(f.cine)) return { error: "cine" };
+  const nume = cleanLine(f.nume, 200);
+  if (nume.length < 2) return { error: "nume" };
+  const email = cleanLine(f.email, 254).toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "email" };
+  const raw = cleanLine(f.familii, 10);
+  const familii = raw ? Number(raw) : null;
+  if (familii !== null && (!Number.isInteger(familii) || familii < 1 || familii > 100_000)) return { error: "familii" };
+  if (f.acord !== "on" && f.acord !== true) return { error: "acord" };
+  const data = typeof f.data === "string" && DATE_RE.test(f.data) ? f.data : null;
+  const opt = (v: unknown, max: number) => cleanLine(v, max) || null;
+  const mesaj = typeof f.mesaj === "string" ? f.mesaj.trim().slice(0, 2000) || null : null;
+  return { ok: { cine: f.cine, nume, localitate: opt(f.localitate, 120), email, telefon: opt(f.telefon, 40), familii, data, mesaj } };
+}

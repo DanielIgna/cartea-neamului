@@ -17,6 +17,9 @@ export type BundleTexts = {
   errors: Record<"marime" | "email" | "data" | "acord" | "oprit" | "1", string>;
   partnersTitle: string; partnersLead: string; hallsTitle: string; halls: string[]; photoTitle: string; photo: string[]; partnersHow: string;
   partnersCta: string; partnersContact: string;
+  offer: { title: string; lead: string; who: string; whoOpts: Record<"miri" | "sala" | "fotograf" | "altul", string>; name: string; city: string; email: string;
+    phone: string; families: string; date: string; message: string; messagePh: string; consent: string; button: string; sending: string; ok: string;
+    errors: Record<"cine" | "nume" | "email" | "familii" | "acord" | "rate" | "1", string> };
   faqTitle: string; faq: [string, string][];
   stripeName: string; consent: string;
   // pagina de după plată și pagina mirilor
@@ -30,12 +33,12 @@ export type BundleTexts = {
 };
 
 const RO: BundleTexts = {
-  metaTitle: "Pachet de nuntă: darul mirilor pentru invitați | Cartea Neamului",
-  metaDescription: "Mărturie digitală pentru nuntă: fiecare familie invitată primește un an în Cartea Neamului, cu arborele familiei. Cartonașe cu QR de printat și trimitere pe WhatsApp.",
+  metaTitle: "Mărturii de nuntă: cadou pentru nuntași | Cartea Neamului",
+  metaDescription: "Mărturii de nuntă originale: fiecare familie de nuntași primește un an în Cartea Neamului, cu arborele ei. Cartonașe cu QR de printat și pe WhatsApp.",
   crumb: "Pachet de nuntă",
-  label: "Darul mirilor pentru invitați",
-  h1: "Pachet de nuntă: un an în Cartea Neamului pentru fiecare familie invitată",
-  lead: "O mărturie care nu se uită într-un sertar. Fiecare familie de la masă primește un cod cu care își face arborele familiei, cu pozele și poveștile ei, gratuit un an. Voi primiți cartonașe elegante de masă, cu numele voastre și un cod QR, de printat, plus trimiterea pe WhatsApp pentru cine n-a putut veni.",
+  label: "Mărturii de nuntă · darul mirilor pentru invitați",
+  h1: "Mărturii de nuntă și cadou pentru nuntași: un an în Cartea Neamului pentru fiecare familie",
+  lead: "O mărturie de nuntă care nu se uită într-un sertar. Fiecare familie de la masă primește un cod cu care își face arborele familiei, cu pozele și poveștile ei, gratuit un an. Voi primiți cartonașe elegante de masă, cu numele voastre și un cod QR, de printat, plus trimiterea pe WhatsApp pentru cine n-a putut veni.",
   heroCta: "Alege pachetul",
   heroNote: "Plată o singură dată, fără cont și fără abonament pentru voi.",
   howTitle: "Cum funcționează",
@@ -44,7 +47,7 @@ const RO: BundleTexts = {
     ["Primiți cartonașele", "Pe email vine linkul vostru privat: cartonașele de masă în PDF (8 pe o foaie A4), lista codurilor și butonul WhatsApp la fiecare cod."],
     ["Invitații scanează", "Fiecare familie scanează QR-ul, își face cont și primește planul Basic pe 1 an. Codurile se pot activa până la 90 de zile după nuntă."],
   ],
-  guestTitle: "Ce primește fiecare familie invitată",
+  guestTitle: "Ce primesc nuntașii: cadoul fiecărei familii invitate",
   guestList: [
     "planul Basic pe 1 an, gratuit, fără card, cu arborele familiei lor;",
     "loc pentru poze, povești și date pentru fiecare rudă, completate împreună, de pe telefon;",
@@ -103,7 +106,30 @@ const RO: BundleTexts = {
   partnersHow: "Primiți o legătură de partener (și un QR). Pachetele comandate prin ea sunt trecute pe voi, cu comisionul agreat. Deocamdată comisionul se decontează direct cu noi, lunar.",
   partnersCta: "Vreau să devin partener",
   partnersContact: "Sau scrieți-ne pe pagina de contact.",
-  faqTitle: "Întrebări",
+  offer: {
+    title: "Cereți o ofertă personalizată",
+    lead: "Aveți o nuntă mare, mai multe nunți pe an sau vreți pachetul în oferta sălii ori a studioului foto? Scrieți-ne și vă facem o ofertă pe măsură, cu preț special pentru invitați.",
+    who: "Cine sunteți",
+    whoOpts: { miri: "Miri sau familia mirilor", sala: "Sală de evenimente sau restaurant", fotograf: "Fotograf sau videograf", altul: "Organizator de evenimente sau altceva" },
+    name: "Numele vostru sau al firmei",
+    city: "Orașul (opțional)",
+    email: "Email",
+    phone: "Telefon (opțional)",
+    families: "Câte familii invitate, cam (opțional)",
+    date: "Data nunții (opțional)",
+    message: "Ce v-ar trebui (opțional)",
+    messagePh: "de pildă: 140 de familii, cartonașe în română și italiană; sau: vrem pachetul pentru toate nunțile din 2027",
+    consent: "Sunt de acord ca datele de mai sus să fie folosite doar ca să primesc oferta cerută.",
+    button: "Cere oferta",
+    sending: "Se trimite...",
+    ok: "Mulțumim! Am primit cererea și vă răspundem pe email, de obicei în 1–2 zile lucrătoare.",
+    errors: {
+      cine: "Alegeți cine sunteți.", nume: "Scrieți numele vostru sau al firmei.", email: "Scrieți un email valid.",
+      familii: "Numărul de familii nu pare bun.", acord: "Bifați acordul ca să vă putem răspunde.",
+      rate: "Ați trimis deja câteva cereri. Încercați din nou peste o oră.", "1": "Cererea nu a plecat. Mai încercați o dată sau scrieți-ne pe pagina de contact.",
+    },
+  },
+  faqTitle: "Întrebări despre mărturiile de nuntă",
   faq: [
     ["Invitații plătesc ceva?", "Nu. Codul le dă planul Basic pe 1 an, fără card. La final nu se plătește nimic automat; dacă vor să continue, aleg ei."],
     ["Până când se pot folosi codurile?", "Se pot activa până la 90 de zile după data nunții. Din ziua activării, familia are planul un an întreg."],
@@ -111,6 +137,9 @@ const RO: BundleTexts = {
     ["Putem schimba numele sau data?", "Da, din linkul vostru privat, înainte să tipăriți. Data nouă mută și termenul codurilor nefolosite."],
     ["Cum tipărim cartonașele?", "Apăsați „Tipărește cartonașele”, apoi „Salvează ca PDF”. Sunt 8 cartonașe pe o foaie A4, cu linii de tăiere."],
     ["Primim factură?", "Da, Stripe trimite chitanța și factura pe email. Vânzătorul este un PFA neplătitor de TVA."],
+    ["Poate fi pachetul mărturia de nuntă?", "Da. Mulți miri îl dau în locul mărturiilor clasice sau lângă o mărturie mică, de pus pe masă. Cartonașul cu QR stă lângă meniu, iar codul ajunge la fiecare familie de nuntași, nu la fiecare persoană."],
+    ["E un cadou potrivit și pentru nuntașii din diaspora?", "Da. Codul se activează de oriunde, iar site-ul e în 19 limbi. Pentru cine nu ajunge la nuntă, trimiteți codul pe WhatsApp, direct din linkul vostru."],
+    ["Cât costă față de mărturiile obișnuite?", "Prețul fiecărui pachet e scris mai sus. Pentru invitați e un preț special, mult sub prețul obișnuit al planului Basic. Nu aveți cutii, transport sau stoc: tipăriți cartonașele când vreți."],
   ],
   stripeName: "Pachet de nuntă Cartea Neamului: {n} de coduri Basic pe 1 an",
   consent: "Cer livrarea imediată a codurilor și a cartonașelor (conținut digital) și înțeleg că, după livrare, pierd dreptul de retragere de 14 zile (OUG 34/2014, art. 16 lit. m).",
@@ -228,6 +257,29 @@ const EN: BundleTexts = {
   partnersHow: "You get a partner link (and a QR code). Packages ordered through it are credited to you, with the agreed commission. For now the commission is settled directly with us, monthly.",
   partnersCta: "Become a partner",
   partnersContact: "Or write to us on the contact page.",
+  offer: {
+    title: "Ask for a custom offer",
+    lead: "A large wedding, several weddings a year, or want the package in your venue’s or studio’s offer? Write to us and we’ll make you a tailored offer, with a special price for guests.",
+    who: "Who you are",
+    whoOpts: { miri: "The couple or their family", sala: "Event venue or restaurant", fotograf: "Photographer or videographer", altul: "Event planner or other" },
+    name: "Your name or company",
+    city: "City (optional)",
+    email: "Email",
+    phone: "Phone (optional)",
+    families: "Roughly how many guest families (optional)",
+    date: "Wedding date (optional)",
+    message: "What you need (optional)",
+    messagePh: "e.g. 140 families, cards in Romanian and Italian; or: we want the package for all our 2027 weddings",
+    consent: "I agree that the details above are used only to send me the offer I asked for.",
+    button: "Ask for the offer",
+    sending: "Sending...",
+    ok: "Thank you! We got your request and will reply by email, usually within 1–2 working days.",
+    errors: {
+      cine: "Choose who you are.", nume: "Write your name or your company’s.", email: "Write a valid email.",
+      familii: "The number of families doesn’t look right.", acord: "Tick the consent box so we can reply.",
+      rate: "You’ve already sent a few requests. Try again in an hour.", "1": "The request didn’t go through. Try again or write to us on the contact page.",
+    },
+  },
   faqTitle: "Questions",
   faq: [
     ["Do guests pay anything?", "No. The code gives them the Basic plan for 1 year, with no card. Nothing is charged automatically at the end; if they want to continue, it’s their choice."],

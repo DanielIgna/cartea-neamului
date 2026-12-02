@@ -44,7 +44,7 @@ export const MOMENTS: Moment[] = [
     lead: "O nuntă e o ramură nouă în arbore. Aici găsești invitațiile și accesoriile cu motivele regiunii din care vine familia, de printat acasă sau la tipografie. După nuntă, mirii intră în Cartea Neamului, cu data și pozele zilei.",
     categories: ["invitatie", "accesorii"], builtins: ["pachet-nunta"],
     guides: ["/ghid/cum-scrii-povestea-familiei", "/ghid/cum-pastrezi-pozele-vechi"],
-    keys: ["nunta", "invitatii nunta", "invitatie nunta", "accesorii nunta", "meniu nunta", "carduri de loc", "save the date", "miri", "marturii nunta", "pachet nunta", "cadou invitati"],
+    keys: ["nunta", "invitatii nunta", "invitatie nunta", "accesorii nunta", "meniu nunta", "carduri de loc", "save the date", "miri", "marturii nunta", "pachet nunta", "cadou invitati", "cadouri nuntasi", "cadou nuntasi"],
   },
   {
     slug: "amintirile-bunicilor", name: "Amintirile bunicilor",

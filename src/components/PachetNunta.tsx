@@ -3,6 +3,7 @@ import { localizedPath, type Locale } from "@/i18n/locales";
 import { webPageJsonLd, canonicalUrl } from "@/lib/page-metadata";
 import { BUNDLE_PATH, BUNDLE_SIZES, CARD_CHOICES, bundlePrice, cardChoiceLabel, type BundleSettings } from "@/lib/pachet-nunta";
 import { bundleText } from "@/lib/pachet-nunta-texte";
+import PachetNuntaOferta from "@/components/PachetNuntaOferta";
 import { FOTOGRAFI_PATH, SALI_PATH, STUDIO_HUB } from "@/lib/studiouri";
 
 /**
@@ -38,6 +39,7 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
         <p style={{ fontSize: 18 }}>{t.lead}</p>
         <p style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
           <a className="btn primary" href="#cumpara">{t.heroCta} →</a>
+          <a className="btn" href="#oferta">{t.offer.title}</a>
           <span className="muted">{t.heroNote}</span>
         </p>
       </div>
@@ -118,6 +120,12 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
         )}
       </div>
 
+      <div className="card" id="oferta">
+        <h2 style={{ marginTop: 0 }}>{t.offer.title}</h2>
+        <p>{t.offer.lead}</p>
+        <PachetNuntaOferta t={t.offer} partner={partner?.ref ?? null} />
+      </div>
+
       <div className="card" id="parteneri">
         <h2 style={{ marginTop: 0 }}>{t.partnersTitle}</h2>
         <p>{t.partnersLead}</p>
@@ -135,6 +143,7 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
             <Link className="btn" href={partnerHref("fotograf")}>{t.partnersCta}</Link>
           </div>
         </div>
+        <p><a className="btn primary" href="#oferta">{t.offer.title}</a></p>
         <p className="muted" style={{ marginBottom: 0 }}>{t.partnersHow} {ro && <Link href={own("/contact")}>{t.partnersContact}</Link>}</p>
       </div>
 
@@ -146,6 +155,7 @@ export default function PachetNunta({ locale, settings, open, error, partner }: 
             <p style={{ marginTop: 0 }}>{a}</p>
           </div>
         ))}
+        {ro && <p style={{ marginBottom: 0 }}>Mai multe idei: <Link href="/ghid/marturii-de-nunta">Mărturii de nuntă: idei de cadouri pentru nuntași</Link>.</p>}
       </div>
     </section>
   );

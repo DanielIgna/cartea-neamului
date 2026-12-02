@@ -520,6 +520,7 @@
   "src/components/OffersToggle.tsx",
   "src/components/OldHouse.tsx",
   "src/components/PachetNunta.tsx",
+  "src/components/PachetNuntaOferta.tsx",
   "src/components/ParentChange.tsx",
   "src/components/PartnersView.tsx",
   "src/components/PartnershipForm.tsx",

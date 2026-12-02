@@ -360,7 +360,7 @@ export const SALI_ARTICLE: StudioArticle = {
       paras: [
         "Pe lângă colțul foto, sala poate pune în oferta pentru miri Pachetul de nuntă Cartea Neamului: fiecare familie invitată primește un cod cu un an în Cartea Neamului, pe un cartonaș de masă cu numele mirilor și un cod QR, tipărit din PDF, fără stoc. Pachetele comandate prin legătura sălii sunt trecute pe sală, cu comisionul agreat.",
       ],
-      links: [{ href: "/pachet-nunta", label: "Pachetul de nuntă: darul mirilor pentru invitați" }],
+      links: [{ href: "/pachet-nunta", label: "Mărturii de nuntă: pachetul de cadouri pentru nuntași" }],
     },
     {
       h2: "Unde căutăm parteneri",
@@ -420,7 +420,7 @@ export const FOTOGRAFI_ARTICLE: StudioArticle = {
       paras: [
         "Îl poți include în pachetul foto-video: mirii primesc coduri pentru familiile invitate, cu un an în Cartea Neamului, pe cartonașe cu QR sau pe WhatsApp. Pozele nunții ajung apoi în arborele familiei mirilor și al rudelor. Pachetele comandate prin legătura ta sunt trecute pe tine, cu comisionul agreat.",
       ],
-      links: [{ href: "/pachet-nunta", label: "Pachetul de nuntă: darul mirilor pentru invitați" }],
+      links: [{ href: "/pachet-nunta", label: "Mărturii de nuntă: pachetul de cadouri pentru nuntași" }],
     },
     {
       h2: "Unde căutăm fotografi",

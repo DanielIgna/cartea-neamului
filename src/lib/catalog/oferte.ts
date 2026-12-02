@@ -117,10 +117,10 @@ export function builtinOffers(s: PlanSettings, bundle: BundleSettings = DEFAULT_
       href: DESIGN_PATH_STUDIO, priceMode: "la_cerere", noAccount: true, tags: ["design", "amenajare", "spatiu tematic"],
     }),
     "pachet-nunta": bundle.on ? mk("pachet-nunta", {
-      ref: itemRef("serviciu", "pachet-nunta"), kind: "serviciu", offerType: "digital", title: "Pachet de nuntă: darul mirilor pentru invitați",
+      ref: itemRef("serviciu", "pachet-nunta"), kind: "serviciu", offerType: "digital", title: "Mărturii de nuntă: cadou pentru nuntași",
       text: "Coduri pentru familiile invitate: fiecare primește un an în Cartea Neamului, cu arborele familiei. Cartonașe de masă cu QR de printat și trimitere pe WhatsApp.",
       href: BUNDLE_PATH, price: `de la ${bundlePrice(bundle, 25, "ro").label}`, priceMode: "de_la", img: art("cadou"), noAccount: true,
-      tags: ["nunta", "marturii", "miri", "invitati", "qr", "sala evenimente", "fotograf"],
+      tags: ["nunta", "marturii", "marturii nunta", "cadouri nuntasi", "miri", "invitati", "qr", "sala evenimente", "fotograf"],
     }) : null,
     scoala: mk("scoala", {
       ref: itemRef("scoala", "fise"), kind: "scoala", offerType: "digital", title: "Fișe de arbore genealogic pentru școală",
