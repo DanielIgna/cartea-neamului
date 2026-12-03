@@ -140,16 +140,20 @@ export const hourglassUp = (generations: number, side?: Side | null) => Math.min
  * Clepsidra: persoana aleasă la mijloc, strămoșii ei deasupra (tatăl spre stânga, mama spre dreapta, ori doar spița aleasă)
  * și urmașii dedesubt, cu soții alături. Forma se lărgește singură în sus sau în jos, după câte generații sunt.
  */
-export function Hourglass({ slots, generations, down, people, selectedId, onSelectPerson, onSelectSlot, onCenter, side }: {
+export function Hourglass({ slots, generations, down, people, selectedId, onSelectPerson, onSelectSlot, onCenter, side, onAddSlot, addLabels }: {
   slots: Slots; generations: number; down: DescNode; people: Record<string, PersonView>; selectedId: string | null;
   onSelectPerson: (id: string) => void; onSelectSlot: (n: number) => void; onCenter: (id: string) => void; side?: Side | null;
+  /** Cine poate adăuga: deasupra celor fără tată sau mamă apare o căsuță „+ Tată” / „+ Mamă” (Daniel, 3.12.2026). */
+  onAddSlot?: (n: number) => void; addLabels?: { father: string; mother: string };
 }) {
   const t = useTranslations("Charts"), locale = useLocale();
   const bw = 118, bh = 40, rowH = 74, colW = bw + 10;
   const upGens = hourglassUp(generations, side);
   // Strămoșii ca un arbore „întors”: fiecare are loc doar cât îi trebuie, ca să nu rămână găuri pentru părinți necunoscuți.
   // Cu o singură spiță, deasupra urcă doar neamul tatălui sau doar al mamei.
-  const toNode = (n: number): DescNode => ({ id: String(n), partners: [], children: [2 * n, 2 * n + 1].filter((c) => slots[c] && genOf(c) <= upGens && onSide(c, side)).map(toNode) });
+  const toNode = (n: number): DescNode => ({ id: String(n), partners: [], children: [2 * n, 2 * n + 1]
+    .filter((c) => (slots[c] || (onAddSlot && addLabels)) && genOf(c) <= upGens && onSide(c, side))
+    .map((c) => (slots[c] ? toNode(c) : { id: String(c), partners: [], children: [] })) });
   const upTree = place(toNode(1));
   const topGen = upTree.depth;
   const { placed, leaves, depth } = place(down);
@@ -184,7 +188,18 @@ export function Hourglass({ slots, generations, down, people, selectedId, onSele
         return <path key={`d${p.node.id}`} d={`M${a.x} ${a.y + bh / 2}V${(a.y + b.y) / 2}H${b.x}V${b.y - bh / 2}`} fill="none" stroke="var(--line)"
           strokeWidth={p.node.apart ? 0.8 : 1.2} opacity={p.node.apart ? 0.75 : 1} />;
       })}
-      {ups.map((n) => { const { x, y } = upPos(n); return box(x, y, slots[n], `n${n}`, fillFor(n), selectedId === slots[n].id, () => onSelectSlot(n), () => onCenter(slots[n].id)); })}
+      {ups.map((n) => {
+        const { x, y } = upPos(n);
+        if (slots[n]) return box(x, y, slots[n], `n${n}`, fillFor(n), selectedId === slots[n].id, () => onSelectSlot(n), () => onCenter(slots[n].id));
+        const add = () => onAddSlot?.(n), label = `+ ${n % 2 === 0 ? addLabels?.father : addLabels?.mother}`;
+        return (
+          <g key={`n${n}`} className="sector hg-add" tabIndex={0} role="button" aria-label={label} onClick={add} onKeyDown={keyAct(add)}>
+            <title>{label}</title>
+            <rect x={x - bw / 2} y={y - bh / 2} width={bw} height={bh} rx={6} fill="var(--surface)" stroke="var(--accent)" strokeDasharray="4 3" />
+            <text x={x} y={y + 4} textAnchor="middle" fill="var(--accent)" fontSize={12} fontWeight={700}>{label}</text>
+          </g>
+        );
+      })}
       {placed.map((p) => {
         const person = people[p.node.id];
         if (!person) return null;

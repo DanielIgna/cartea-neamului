@@ -7,6 +7,8 @@ export const roGhidArbore = {
     addPerson: "+ Adaugă persoană",
     addRelative: "+ Adaugă rudă",
     addFor: "Pe cine adaugi lângă {name}?",
+    nextTo: "Lângă cine?",
+    moreDetails: "Mai multe detalii (ocupație, câteva rânduri, note)",
     addHint: "Pentru bunici: deschide fișa tatălui sau a mamei și adaugă-le părinții.",
     helpLabel: "Ghidul arborelui, pas cu pas",
     gedcomButton: "Descarcă GEDCOM",
