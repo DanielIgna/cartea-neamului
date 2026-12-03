@@ -23,6 +23,7 @@ import { esPastrare } from "./pastrare/es";
 import { esSecuritate } from "./securitate/es";
 import { esEmailuri } from "./emailuri/es";
 import { esGhidArbore } from "./ghid-arbore/altele";
+import { esAsistent } from "./asistent/altele";
 import { esAbonament } from "./abonament/altele";
 import { esPreturi } from "./preturi/altele";
 import { esCodActivare } from "./cod-activare/altele";
@@ -94,6 +95,7 @@ export const es: Catalog = {
     guides: "Guías",
   },
   ...esGhidArbore,
+  ...esAsistent,
   ...esAbonament,
   ...esPreturi,
   ...esCodActivare,

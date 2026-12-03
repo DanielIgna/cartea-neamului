@@ -23,6 +23,7 @@ import { dePastrare } from "./pastrare/de";
 import { deSecuritate } from "./securitate/de";
 import { deEmailuri } from "./emailuri/de";
 import { deGhidArbore } from "./ghid-arbore/altele";
+import { deAsistent } from "./asistent/altele";
 import { deAbonament } from "./abonament/altele";
 import { dePreturi } from "./preturi/altele";
 import { deCodActivare } from "./cod-activare/altele";
@@ -94,6 +95,7 @@ export const de: Catalog = {
     guides: "Ratgeber",
   },
   ...deGhidArbore,
+  ...deAsistent,
   ...deAbonament,
   ...dePreturi,
   ...deCodActivare,

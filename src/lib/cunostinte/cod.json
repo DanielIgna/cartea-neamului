@@ -57,6 +57,7 @@
   "drizzle/0055_catalog_evenimente.sql",
   "drizzle/0056_pachet_nunta.sql",
   "drizzle/0057_pachet_nunta_preturi.sql",
+  "drizzle/0058_asistent.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -221,6 +222,7 @@
   "src/app/(site)/admin/surse-publice/page.tsx",
   "src/app/(site)/admin/texte/page.tsx",
   "src/app/(site)/arbore-nou/page.tsx",
+  "src/app/(site)/arbore/[id]/asistent/page.tsx",
   "src/app/(site)/arbore/[id]/bun-venit/page.tsx",
   "src/app/(site)/arbore/[id]/calatorie/page.tsx",
   "src/app/(site)/arbore/[id]/carte/page.tsx",
@@ -737,6 +739,8 @@
   "src/i18n/messages/arhive/it.ts",
   "src/i18n/messages/arhive/nl.ts",
   "src/i18n/messages/arhive/ro.ts",
+  "src/i18n/messages/asistent/altele.ts",
+  "src/i18n/messages/asistent/ro.ts",
   "src/i18n/messages/bg.ts",
   "src/i18n/messages/biserica/de.ts",
   "src/i18n/messages/biserica/en-GB.ts",
@@ -978,6 +982,9 @@
   "src/lib/ancestry.ts",
   "src/lib/anunt-pastrare.ts",
   "src/lib/arhivare.ts",
+  "src/lib/asistent-db.ts",
+  "src/lib/asistent-nume.ts",
+  "src/lib/asistent.ts",
   "src/lib/auth-client.ts",
   "src/lib/auth.ts",
   "src/lib/autobiografie.ts",
@@ -1162,6 +1169,7 @@
   "src/lib/old-house.ts",
   "src/lib/origins.ts",
   "src/lib/pachet-nunta-server.ts",
+  "src/lib/pachet-nunta-texte-limbi.ts",
   "src/lib/pachet-nunta-texte.ts",
   "src/lib/pachet-nunta.ts",
   "src/lib/page-metadata.ts",
@@ -1267,6 +1275,7 @@
   "tests/ancestry.test.ts",
   "tests/anunt-pastrare.test.ts",
   "tests/arhivare.test.ts",
+  "tests/asistent.test.ts",
   "tests/autobiografie.test.ts",
   "tests/autonomie.test.ts",
   "tests/autoritate.test.ts",
@@ -1892,6 +1901,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/arbore/[id]/asistent",
+   "kind": "pagina"
+  },
+  {
    "path": "/arbore/[id]/bun-venit",
    "kind": "pagina"
   },
@@ -2356,6 +2369,7 @@
   "tests/ancestry.test.ts",
   "tests/anunt-pastrare.test.ts",
   "tests/arhivare.test.ts",
+  "tests/asistent.test.ts",
   "tests/autobiografie.test.ts",
   "tests/autonomie.test.ts",
   "tests/autoritate.test.ts",
@@ -2483,5 +2497,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 57
+ "migrations": 58
 }

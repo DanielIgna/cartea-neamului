@@ -1380,3 +1380,35 @@ export const noticeDismissal = pgTable("notice_dismissal", {
   at: timestamp("at").notNull().defaultNow(),
   times: integer("times").notNull().default(1),
 }, (t) => [primaryKey({ name: "notice_dismissal_pk", columns: [t.userId, t.notice] })]);
+
+/* ---------- Asistentul de creare a arborelui (Daniel, 2026-12-03) ---------- */
+// Unde a rămas fiecare om în asistent, pe fiecare arbore: pasul (1–4), spița aleasă („tata” / „mama”) și răspunsuri scurte.
+export const asistentSesiune = pgTable("asistent_sesiune", {
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  treeId: uuid("tree_id").notNull().references(() => tree.id, { onDelete: "cascade" }),
+  step: integer("step").notNull().default(1),
+  focus: text("focus").notNull().default("tata"),
+  answers: jsonb("answers").notNull().default({}),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (t) => [primaryKey({ name: "asistent_sesiune_pk", columns: [t.userId, t.treeId] })]);
+
+// Pistele de verificat (Etapa 2): o sugestie rămâne „de-verificat” până o confirmă familia sau un document.
+// Stări: de-verificat / confirmat-familie / confirmat-document / nu-se-potriveste. `proposed` = persoana propusă (ciornă).
+export const pista = pgTable("pista", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  treeId: uuid("tree_id").notNull().references(() => tree.id, { onDelete: "cascade" }),
+  personId: uuid("person_id").references(() => person.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  text: text("text").notNull(),
+  status: text("status").notNull().default("de-verificat"),
+  rule: text("rule"),
+  proposed: jsonb("proposed"),
+  documentId: uuid("document_id"),
+  memoryId: uuid("memory_id"),
+  createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
+  confirmedBy: text("confirmed_by").references(() => user.id, { onDelete: "set null" }),
+  confirmedAt: timestamp("confirmed_at"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+}, (t) => [index("pista_tree_idx").on(t.treeId, t.status), index("pista_person_idx").on(t.personId)]);

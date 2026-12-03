@@ -479,6 +479,17 @@ export const FUNCTIONS: Fn[] = [
     env: ["RESEND_API_KEY"],
     human: "Daniel pornește emailul din Admin → Autonomie și verifică linkurile surselor.",
   },
+  {
+    key: "asistent-arbore", name: "Asistentul de creare a arborelui", area: "familie", lifecycle: "implementat", risk: "scazut",
+    riskWhy: "Doar citește arborele și conținutul verificat; nu adaugă persoane, nu folosește AI. Deocamdată vizibil doar pentru administratori.",
+    what: "Pagina cu 4 pași (Daniel, 03.12.2026): ce lipsește până la străbunici și foaia de interviu pentru rude, originea numelui și locul spiței din paginile /nume și /localitati (nume necunoscut = „nu avem încă”, notat pentru Admin), apoi piste de verificat și adăugare în arbore (Etapa 2). Proiect: https://claude.ai/artifact/UiwPD3C6d6bYofVFe92dKr",
+    engine: ["src/lib/asistent.ts", "src/lib/asistent-nume.ts", "src/lib/asistent-db.ts", "src/i18n/messages/asistent/ro.ts"],
+    pages: ["/arbore/[id]/asistent", "/arbore/[id]/bun-venit"],
+    tables: ["asistent_sesiune", "pista"],
+    metric: { table: "asistent_sesiune", label: "oameni care l-au deschis" },
+    tests: ["tests/asistent.test.ts"],
+    human: "Daniel îl încearcă pe arborele lui, apoi hotărăște Etapa 2 și pornirea pentru toți.",
+  },
   // Site public
   {
     key: "home", name: "Prima pagină", area: "public", lifecycle: "live", risk: "mediu", riskWhy: "Prima impresie; pozele familiilor doar cu acord.",
