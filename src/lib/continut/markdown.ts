@@ -97,7 +97,7 @@ export function plainText(blocks: Block[]): string {
 export function faqItems(blocks: Block[]): { q: string; a: string }[] {
   const inl = (v: Inline[]) => v.map((x) => x.v).join("").trim();
   const text = (b: Block) => ("items" in b ? b.items.map(inl).join(" ") : b.t === "p" || b.t === "note" ? inl(b.v) : "");
-  const at = blocks.findIndex((b) => b.t === "h2" && /întrebări frecvente|frequently asked questions|domande frequenti|preguntas frecuentes|häufige fragen|questions fréquentes|perguntas frequentes|veelgestelde vragen|gyakori kérdések|שאלות נפוצות/i.test(b.v));
+  const at = blocks.findIndex((b) => b.t === "h2" && /întrebări frecvente|frequently asked questions|domande frequenti|preguntas frecuentes|häufige fragen|questions fréquentes|perguntas frequentes|veelgestelde vragen|gyakori kérdések|שאלות נפוצות|συχνές ερωτήσεις|vanliga frågor|ofte stillede spørgsmål|ofte stilte spørsmål|часті запитання|česta pitanja|често задавани въпроси|sık sorulan sorular/i.test(b.v));
   if (at < 0) return [];
   const out: { q: string; a: string }[] = [];
   let cur: { q: string; a: string[] } | null = null;

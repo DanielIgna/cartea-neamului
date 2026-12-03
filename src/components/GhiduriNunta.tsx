@@ -22,9 +22,18 @@ const GUIDE: Partial<Record<Locale, Item>> = {
   pt: { href: "/ghid/casamento-romeno-tradicoes", label: "Casamento romeno: tradições e conselhos", lang: "pt" },
   nl: { href: "/ghid/roemeense-bruiloft-tradities", label: "Roemeense bruiloft: tradities en tips", lang: "nl" },
   hu: { href: "/ghid/roman-lakodalom-hagyomanyai", label: "Román lakodalom: szokások és tanácsok", lang: "hu" },
+  el: { href: "/ghid/romaniko-gamos-ethima", label: "Ρουμανικός γάμος: έθιμα και συμβουλές", lang: "el" },
+  sv: { href: "/ghid/rumanskt-brollop-traditioner", label: "Rumänskt bröllop: traditioner och råd", lang: "sv" },
+  da: { href: "/ghid/rumaensk-bryllup-traditioner", label: "Rumænsk bryllup: traditioner og råd", lang: "da" },
+  nb: { href: "/ghid/rumensk-bryllup-tradisjoner", label: "Rumensk bryllup: tradisjoner og råd", lang: "nb" },
+  uk: { href: "/ghid/rumunske-vesillia-zvychai", label: "Румунське весілля: звичаї та поради", lang: "uk" },
+  sr: { href: "/ghid/rumunsko-vencanje-obicaji", label: "Rumunsko venčanje: običaji i saveti", lang: "sr" },
+  bg: { href: "/ghid/rumanska-svatba-obichai", label: "Румънска сватба: обичаи и съвети", lang: "bg" },
+  tr: { href: "/ghid/romen-dugunu-gelenekleri", label: "Romen düğünü: gelenekler ve öneriler", lang: "tr" },
+  he: { href: "/ghid/chatuna-romanit-minhagim", label: "חתונה רומנית: מנהגים ועצות", lang: "he" },
 };
 const EN_GUIDE: Item = { href: "/ghid/romanian-wedding-traditions", label: "Romanian wedding traditions", lang: "en" };
-const TITLE: Partial<Record<Locale, string>> = { ro: "Ghiduri pentru nuntă", it: "Per il vostro matrimonio", es: "Para vuestra boda", de: "Für Ihre Hochzeit", fr: "Pour votre mariage", pt: "Para o vosso casamento", nl: "Voor jullie bruiloft", hu: "Az esküvőjükhöz" };
+const TITLE: Partial<Record<Locale, string>> = { ro: "Ghiduri pentru nuntă", it: "Per il vostro matrimonio", es: "Para vuestra boda", de: "Für Ihre Hochzeit", fr: "Pour votre mariage", pt: "Para o vosso casamento", nl: "Voor jullie bruiloft", hu: "Az esküvőjükhöz", el: "Για τον γάμο σας", sv: "Till ert bröllop", da: "Til jeres bryllup", nb: "Til bryllupet deres", uk: "Для вашого весілля", sr: "Za vaše venčanje", bg: "За вашата сватба", tr: "Düğününüz için", he: "לחתונה שלכם" };
 const PACK: Partial<Record<Locale, string>> = {
   it: "Bomboniere: un anno di albero genealogico per ogni famiglia invitata", es: "Detalles de boda: un año de árbol genealógico para cada familia invitada",
   de: "Gastgeschenke: ein Jahr Stammbaum für jede eingeladene Familie", fr: "Cadeaux d'invités : un an d'arbre généalogique pour chaque famille invitée",
