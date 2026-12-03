@@ -2713,6 +2713,13 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .lang-suggest::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--accent-soft)}
 @media (max-width:640px){.lang-suggest{bottom:max(12px, env(safe-area-inset-bottom, 0px))}}
 /* Pachetul de nuntă (/pachet-nunta, 02.12.2026): pagina, formularul și cartonașele de masă 105×74 mm, 8 pe A4 */
+.pn-hero{--pn-pad:18px;overflow:hidden}
+.pn-hero-img{display:block;width:calc(100% + 2*var(--pn-pad,18px));max-width:none;height:auto;margin:calc(-1*var(--pn-pad,18px)) calc(-1*var(--pn-pad,18px)) 16px;border-radius:0;aspect-ratio:1600/750;object-fit:cover}
+@media (max-width:640px){.pn-hero{--pn-pad:14px}.pn-hero-img{aspect-ratio:4/3;object-position:68% 50%}}
+.pn-pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:16px}
+.pn-pics figure{margin:0}
+.pn-pics img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 4px 14px rgba(42,29,23,.12)}
+.pn-pics figcaption{font-size:14px;color:var(--muted);margin-top:6px}
 .pn-demo{margin:18px 0 0;display:flex;flex-direction:column;align-items:center;gap:6px}
 .pn-demo .pn-card{outline:0;border-radius:6px;box-shadow:0 6px 24px rgba(42,29,23,.18);transform:rotate(-1.2deg)}
 @media (max-width:460px){.pn-demo .pn-card{zoom:.82}}
