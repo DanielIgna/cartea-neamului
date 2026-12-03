@@ -54,6 +54,43 @@ describe("organizația după expeditor", () => {
     expect((await orgByEmail(db, "scoalay@yahoo.com"))?.id).toBe(y.id);
     expect(await orgByEmail(db, "altcineva@yahoo.com")).toBeNull();
   });
+  it("un email de la Google nu e al unei asociații cu site pe Google Sites; site-ul propriu se potrivește în continuare", async () => {
+    const db = createDb();
+    await runMigrations(db);
+    await upsertOrg(db, { tip: "asociatie_diaspora", nume: "Romanian American Society Portland", emailOficial: "ras.portland@gmail.com", site: "https://sites.google.com/view/ras-portland" });
+    const p = await upsertOrg(db, { tip: "asociatie_diaspora", nume: "Asociația P", emailOficial: "asociatiap@gmail.com", site: "https://www.asociatia-p.org/contact" });
+    expect(await orgByEmail(db, "no-reply@google.com")).toBeNull();
+    expect(await orgByEmail(db, "google-noreply@google.com")).toBeNull();
+    expect(await orgByEmail(db, "no-reply@accounts.google.com")).toBeNull();
+    expect(await orgByEmail(db, "cineva@sites.google.com")).toBeNull();
+    expect((await orgByEmail(db, "presedinte@asociatia-p.org"))?.id).toBe(p.id);
+    expect(await orgByEmail(db, "noreply@asociatia-p.org")).toBeNull();
+    expect(classifyMessage(msg("g", "Google <no-reply@accounts.google.com>", "Actualizăm setările", "Salut, Daniel! Contul tău Google..."), "Salut")).toBe("automat");
+  });
+});
+
+describe("curățenia din 03.12.2026", () => {
+  it("scoate răspunsul fals de la Google și readuce organizația la „contactat”, fără să atingă răspunsurile adevărate", async () => {
+    const { readFileSync } = await import("node:fs");
+    const db = createDb();
+    await runMigrations(db);
+    const ras = await upsertOrg(db, { tip: "asociatie_diaspora", nume: "RAS Portland", emailOficial: "ras@gmail.com" });
+    const ok = await upsertOrg(db, { tip: "scoala", nume: "Școala Bună", emailOficial: "s@buna.ro" });
+    await db.insert(crmActivities).values([
+      { tip: "email_trimis", organizationId: ras.id, rezumat: "prima scrisoare" },
+      { tip: "raspuns", organizationId: ras.id, externalId: "ingest:gmail:1", rezumat: "Salut, Daniel! Actualizăm setările ... Contul tău Google în zilele următoare." },
+      { tip: "raspuns", organizationId: ok.id, externalId: "ingest:gmail:2", rezumat: "Da, ne interesează." },
+    ]);
+    await db.update(crmOrganizations).set({ status: "a_raspuns" }).where(eq(crmOrganizations.id, ras.id));
+    await db.update(crmOrganizations).set({ status: "interesat" }).where(eq(crmOrganizations.id, ok.id));
+    for (const st of readFileSync("drizzle/0060_crm_raspuns_google.sql", "utf8").split("--> statement-breakpoint")) await db.execute(st);
+    const acts = await db.select().from(crmActivities);
+    expect(acts.map((a) => a.externalId).sort()).toEqual(["ingest:gmail:2", null].sort());
+    const [r] = await db.select().from(crmOrganizations).where(eq(crmOrganizations.id, ras.id));
+    const [o] = await db.select().from(crmOrganizations).where(eq(crmOrganizations.id, ok.id));
+    expect(r.status).toBe("contactat");
+    expect(o.status).toBe("interesat");
+  });
 });
 
 describe("sincronizarea (fără rețea)", () => {

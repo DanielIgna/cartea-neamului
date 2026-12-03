@@ -13,7 +13,7 @@ import { createCipheriv, createDecipheriv, createHash, createHmac, randomBytes, 
 import { sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { appSetting } from "@/db/schema";
-import { classifyReply, cleanEmail, orgByEmail, type ReplyKind } from "./crm";
+import { classifyReply, cleanEmail, isAutomatedSender, orgByEmail, type ReplyKind } from "./crm";
 import { ingestOne } from "./crm-ingest";
 import { SITE_URL } from "./site-url";
 
@@ -137,6 +137,7 @@ export function replyText(raw: string) {
 /** Auto-reply după antete (Auto-Submitted, X-Autoreply, Precedence) sau după subiect; altfel după cuvinte. */
 export function classifyMessage(m: GmailMessage, text: string): ReplyKind {
   const auto = header(m, "Auto-Submitted");
+  if (isAutomatedSender(fromAddress(header(m, "From")))) return "automat";
   if ((auto && auto.toLowerCase() !== "no") || header(m, "X-Autoreply") || header(m, "X-Autorespond") || /^(auto_reply|bulk|junk)$/i.test(header(m, "Precedence") ?? "")) return "automat";
   if (/^(auto|automatic reply|out of office|răspuns automat|raspuns automat|absent)/i.test(header(m, "Subject") ?? "")) return "automat";
   return classifyReply(`${header(m, "Subject") ?? ""}\n${text}`);

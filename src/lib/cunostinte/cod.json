@@ -59,6 +59,7 @@
   "drizzle/0057_pachet_nunta_preturi.sql",
   "drizzle/0058_asistent.sql",
   "drizzle/0059_pista_dovada.sql",
+  "drizzle/0060_crm_raspuns_google.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -745,6 +746,7 @@
   "src/i18n/messages/arhive/nl.ts",
   "src/i18n/messages/arhive/ro.ts",
   "src/i18n/messages/asistent/altele.ts",
+  "src/i18n/messages/asistent/noi.ts",
   "src/i18n/messages/asistent/ro.ts",
   "src/i18n/messages/bg.ts",
   "src/i18n/messages/biserica/de.ts",
@@ -2510,5 +2512,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 59
+ "migrations": 60
 }
