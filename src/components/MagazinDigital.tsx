@@ -1,4 +1,5 @@
 import Link from "next/link";
+import GhiduriNunta from "@/components/GhiduriNunta";
 import JsonLd from "@/components/JsonLd";
 import PozeMari from "@/components/PozeMari";
 import { zoomText } from "@/lib/poze-mari-texte";
@@ -108,6 +109,7 @@ export function CategoryHub({ category, locale, open, models }: { category: NewC
           {models.length > 0 && <ul className="shop-grid">{models.map((m) => <Card key={m.slug} m={m} locale={locale} cta={t.seeModel} />)}</ul>}
           <div className="card"><p className="muted" style={{ margin: 0 }}>{t.moreSoon}</p></div>
           <Details category={category} locale={locale} />
+          {category === "accesorii" && <GhiduriNunta locale={locale} />}
         </>
       )}
     </section>
@@ -266,6 +268,7 @@ export function CategoryProductPage({ category, model, locale, open, payReady, e
           </div>
           {invitation && <SetLink m={invitation} locale={locale} title={t.setInvitation} lead={t.setInvitationLead} cta={t.seeInvitation} />}
           <Details category={category} locale={locale} model={model} />
+          {category === "accesorii" && <GhiduriNunta locale={locale} />}
           {model.images.length > 0 && <PozeMari images={model.images.map(({ src, width, height }) => ({ src, width, height }))} alt={tm.title} locale={locale} />}
           <p className="shop-blessing">{t.blessing}</p>
         </>

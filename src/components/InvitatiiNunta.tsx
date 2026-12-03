@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import JsonLd from "@/components/JsonLd";
 import PozeMari from "@/components/PozeMari";
+import GhiduriNunta from "@/components/GhiduriNunta";
 import { zoomText } from "@/lib/poze-mari-texte";
 import { localizedPath, type Locale } from "@/i18n/locales";
 import { FORMATS, SHOP_PATH, modelPath, modelText, shopPrice, shopText, type ShopModel } from "@/lib/invitatii-nunta";
@@ -94,6 +95,7 @@ export function ShopHub({ locale, open, models }: { locale: Locale; open: boolea
           </ul>}
           <div className="card"><p className="muted" style={{ margin: 0 }}>{t.moreSoon}</p></div>
           <Details locale={locale} />
+          <GhiduriNunta locale={locale} />
         </>
       )}
     </section>
@@ -223,6 +225,7 @@ export function ShopModelPage({ model, locale, open, payReady, error, extra }: {
           </div>
           {extra}
           <Details locale={locale} model={model} />
+          <GhiduriNunta locale={locale} />
           {model.images.length > 0 && <PozeMari images={model.images.map(({ src, width, height }) => ({ src, width, height }))} alt={tm.title} locale={locale} />}
           <p className="shop-blessing">{t.blessing}</p>
         </>

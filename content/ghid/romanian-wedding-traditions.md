@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-12-02
 lang: en
 cuvant: romanian wedding traditions
-related: traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, questions-to-ask-romanian-grandparents, find-ancestors-in-romania, free-romanian-family-tree-template, preserve-immigrant-parents-stories
+related: traditii-de-nunta-pe-regiuni, matrimonio-rumeno-tradizioni, boda-rumana-tradiciones, rumaenische-hochzeit-traditionen, mariage-roumain-traditions, casamento-romeno-tradicoes, roemeense-bruiloft-tradities, roman-lakodalom-hagyomanyai, nunta-in-romania-cu-invitati-din-diaspora, questions-to-ask-romanian-grandparents, find-ancestors-in-romania, free-romanian-family-tree-template, preserve-immigrant-parents-stories
 terms: nas, cuscri, cununie, rudenie-spirituala
 ---
 A Romanian wedding is not a dinner with a dance afterwards. It is a meeting of two families, often two villages, that starts in the afternoon and ends at sunrise. If you are marrying into a Romanian family, planning a wedding with a Romanian partner abroad, or simply invited to one, this guide explains what will happen and why.
