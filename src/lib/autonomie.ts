@@ -565,18 +565,28 @@ async function runArchiveDaily({ db, now }: Ctx): Promise<RunResult> {
 export type LoopStats = { observed: number; findings: number; ran: number; acted: number; pending: number; verified: number; failed: number; paused: number; score: number };
 
 /** Rularea zilnică (sau „Rulează bucla”): scorul, apoi fiecare automatizare pornită și scadentă, apoi scorul din nou. */
-export async function runLoop(db: Db, trigger: "ceas" | "manual", actorId: string | null = null, now = new Date()) {
+/** Cele lente (Wikipedia, Search Console) merg la urmă, ca o rulare lungă să nu le oprească pe celelalte. */
+const SLOW_LAST: AutoKey[] = ["strateg-seo", "google-zilnic", "motor-seo"];
+
+/**
+ * `budgetMs`: după cât timp nu mai începe automatizări noi (le lasă pentru rularea următoare), ca funcția să termine
+ * înainte de limita Vercel și să-și scrie rândul în jurnal. Fără el, o rulare lungă a Motorului SEO tăia bucla la jumătate.
+ */
+export async function runLoop(db: Db, trigger: "ceas" | "manual", actorId: string | null = null, now = new Date(), budgetMs = 200_000) {
+  const t0 = Date.now();
   const before = await autonomyScore(db, now);
   const sw = await automationSwitches(db);
   const last = await lastRuns(db);
   const stats: LoopStats = { observed: before.checks, findings: before.findings, ran: 0, acted: 0, pending: 0, verified: 0, failed: 0, paused: 0, score: before.score };
   const ran: { key: AutoKey; status: string; note: string }[] = [];
-  for (const a of AUTOMATIONS) {
+  const order = [...AUTOMATIONS.filter((a) => !SLOW_LAST.includes(a.key)), ...SLOW_LAST.map((k) => AUTOMATIONS.find((a) => a.key === k)!).filter(Boolean)];
+  for (const a of order) {
     if (!sw[a.key]) continue;
     if (a.ownClock && trigger === "ceas") continue;
     const prev = last.get(a.key)?.last;
     // Manual rulează tot ce e pornit; ceasul doar ce e scadent (sitemap-ul o dată pe săptămână).
     if (trigger === "ceas" && prev && now.getTime() - new Date(prev).getTime() < a.everyDays * DAY - 2 * 3600_000) continue;
+    if (Date.now() - t0 > budgetMs) { ran.push({ key: a.key, status: "amanat", note: "nu mai era timp în rularea asta; rămâne scadentă pentru următoarea" }); continue; }
     const r = await runAutomation(db, a.key, trigger, actorId, now);
     stats.ran++;
     stats.acted += r.acted;
@@ -662,9 +672,9 @@ export async function autonomyScore(db: Db, now = new Date()): Promise<Score> {
     automationSwitches(db), lastRuns(db), securityOverviewOnce(db).catch(() => null), seoSettings(db).catch(() => null), planSettings(db),
     rows(db, sql`with seen as (select coalesce((select (value->>'at')::timestamptz from app_setting where key = ${ERRORS_SEEN_KEY}), 'epoch'::timestamptz) as at)
       select (select count(*) from audit_log, seen where entity = 'eroare' and created_at > seen.at and created_at > now() - interval '1 day') as err1,
-        (select count(*) from audit_log where entity = 'eroare' and created_at > now() - interval '7 days') as err7,
+        (select count(*) from audit_log, seen where entity = 'eroare' and created_at > seen.at and created_at > now() - interval '7 days') as err7,
         (select count(*) from audit_log where entity = 'eroare' and created_at <= now() - interval '7 days' and created_at > now() - interval '14 days') as errprev,
-        (select count(*) from (select entity_id from audit_log where entity = 'eroare' and created_at > now() - interval '7 days' group by entity_id having count(*) >= 3) x) as repeat_routes,
+        (select count(*) from (select entity_id from audit_log, seen where entity = 'eroare' and created_at > seen.at and created_at > now() - interval '7 days' group by entity_id having count(*) >= 3) x) as repeat_routes,
         (select count(*) from problem_report where status = 'nou') as prob_new,
         (select count(*) from problem_report where kind = 'eroare' and status <> 'rezolvat' and created_at < now() - interval '7 days') as bug_old,
         (select count(*) from home_submission where status = 'pending') as photos,
@@ -691,7 +701,9 @@ export async function autonomyScore(db: Db, now = new Date()): Promise<Score> {
     const on = sw[a.key];
     const l = last.get(a.key);
     const fresh = !!l?.last && now.getTime() - new Date(l.last).getTime() < (a.everyDays + (a.ownClock ? 3.5 : 1.5)) * DAY; // cu ceasul ei: și peste weekend
-    const healthy = on && fresh && (l?.status === "ok" || l?.status === "nimic" || l?.status === "asteapta");
+    // „Zilele gratuite se termină” sare intenționat cât e pornit „Din gratuit în plătit” (care trimite el emailul „se încheie azi”).
+    const replaced = a.key === "aminteste-proba" && !!sw.conversie && l?.status === "sarit";
+    const healthy = on && fresh && (l?.status === "ok" || l?.status === "nimic" || l?.status === "asteapta" || replaced);
     const paused = sw.paused?.[a.key];
     const note = !on ? (paused ?? "oprită") : !l?.last ? "pornită, n-a rulat încă" : `${l.status === "eroare" ? "ultima rulare a dat eroare" : "ultima rulare"}: ${l.note ?? ""}`;
     // Cele „cu acordul tău” contează doar dacă sunt pornite; altfel recomandarea spune ce trebuie pentru ele.
