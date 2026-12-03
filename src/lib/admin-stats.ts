@@ -149,9 +149,14 @@ export async function infraStats(db: Db) {
           count(*) filter (where created_at > ${after} and created_at > now() - interval '7 days') as d7
         from audit_log where entity = 'eroare'`),
       rows(db, sql`select created_at, entity_id, action, diff from audit_log where entity = 'eroare' and created_at > ${after} order by created_at desc limit 25`),
+      // Pe pagini (7 zile): fiecare adresă o singură dată, cu de câte ori a dat eroare și ultimul mesaj, ca să nu ascundă o pagină care repetă alte pagini.
+      rows(db, sql`select entity_id, count(*) as c, max(created_at) as last, min(created_at) as first,
+          (array_agg(diff order by created_at desc))[1] as diff
+        from audit_log where entity = 'eroare' and created_at > ${after} and created_at > now() - interval '7 days'
+        group by entity_id order by count(*) desc, max(created_at) desc limit 40`),
     ]);
   });
-  const [[info], { existing, counts }, migrations, [s], [ja], seenAt, [[e], errors], [docs], [tst]] = await Promise.all([
+  const [[info], { existing, counts }, migrations, [s], [ja], seenAt, [[e], errors, byPath], [docs], [tst]] = await Promise.all([
     rows(db, sql`select version() as version, pg_database_size(current_database()) as bytes, current_database() as name`),
     tablesP,
     rows(db, sql`select count(*) as c, max(created_at) as last from drizzle.__drizzle_migrations`)
@@ -175,6 +180,7 @@ export async function infraStats(db: Db) {
     errors: {
       d1: n(shown.d1), d7: n(shown.d7), hidden: n(e.hidden), seenAt: seenAt ? seenAt.toISOString() : null,
       recent: errors.map((r) => ({ at: iso(r.created_at), path: String(r.entity_id), kind: String(r.action), ...(r.diff as { message?: string; digest?: string; method?: string; route?: string } ?? {}) })),
+      byPath: byPath.map((r) => ({ path: String(r.entity_id), count: n(r.c), first: iso(r.first), last: iso(r.last), ...(r.diff as { message?: string; route?: string } ?? {}) })),
     },
     storedFiles: n(docs.files),
     /** Conturile de test din tabelul "user" (demo, @example.com, test-link-*), ca rândul tabelului să se poată citi lângă Oameni. */

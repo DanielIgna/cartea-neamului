@@ -22,7 +22,8 @@ async function weeklySeo(now = new Date()) {
 }
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 60;
+// 300 s (cât permite Vercel cu Fluid compute): Motorul SEO singur poate trece de un minut; bucla nu mai începe altele după 200 s.
+export const maxDuration = 300;
 
 /**
  * Ceasul zilnic al automatizărilor (vercel.json → crons). Vercel trimite singur „Authorization: Bearer CRON_SECRET” când cheia

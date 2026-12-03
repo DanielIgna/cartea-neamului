@@ -74,6 +74,28 @@ export default async function AdminInfra() {
           <Stat label="În ultimele 24 h" value={num(i.errors.d1)} tone={i.errors.d1 ? "bad" : "ok"} />
           <Stat label="În ultimele 7 zile" value={num(i.errors.d7)} />
         </div>
+        {i.errors.byPath.length > 0 && (
+          <>
+            <h3 style={{ marginBottom: 4 }}>Pe pagini, în ultimele 7 zile</h3>
+            <p className="muted" style={{ marginTop: 0 }}>Fiecare pagină o singură dată. Cele cu 3 sau mai multe erori scad scorul din Autonomie → Dezvoltare.</p>
+            <div className="tbl-wrap">
+              <table className="tbl">
+                <thead><tr><th>Pagina</th><th>De câte ori</th><th>Ultima dată (UTC)</th><th>Ultima eroare</th></tr></thead>
+                <tbody>
+                  {i.errors.byPath.map((p) => (
+                    <tr key={p.path}>
+                      <td>{p.path}{p.route && p.route !== p.path ? <small>{p.route}</small> : null}</td>
+                      <td>{num(p.count)}</td>
+                      <td style={{ whiteSpace: "nowrap" }}>{p.last ? day(p.last, true) : ""}</td>
+                      <td><div className="err-msg">{p.message}</div></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h3 style={{ marginBottom: 4 }}>Cele mai noi</h3>
+          </>
+        )}
         {i.errors.recent.length === 0
           ? <p className="muted" style={{ marginBottom: 0 }}>{i.errors.seenAt
             ? `Nicio eroare nouă de când le-ai marcat ca rezolvate (${day(i.errors.seenAt, true)}).`

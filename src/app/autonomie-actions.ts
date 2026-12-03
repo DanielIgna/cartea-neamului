@@ -54,7 +54,9 @@ export async function approveAutomation(_: AutoState, form: FormData): Promise<A
 export async function runLoopNow(_: AutoState): Promise<AutoState> {
   const me = await admin();
   if (!me) return { error: "Nu ai voie aici." };
-  const { stats } = await runLoop(db, "manual", me.id);
+  // Pagina are 60 de secunde; după 35 nu mai pornește altele, ca să apuce să scrie jurnalul și scorul.
+  const { stats, ran } = await runLoop(db, "manual", me.id, new Date(), 35_000);
   done();
-  return { ok: `Am rulat ${stats.ran} automatizări · ${stats.acted} lucruri făcute · ${stats.pending} așteaptă aprobare · scor ${stats.score}.` };
+  const later = ran.filter((r) => r.status === "amanat").length;
+  return { ok: `Am rulat ${stats.ran} automatizări · ${stats.acted} lucruri făcute · ${stats.pending} așteaptă aprobare · scor ${stats.score}.${later ? ` ${later} rămân pentru ceasul de mâine (nu mai era timp).` : ""}` };
 }
