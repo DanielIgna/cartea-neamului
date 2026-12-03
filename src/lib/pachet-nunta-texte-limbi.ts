@@ -16,6 +16,7 @@ export const IT: BundleTexts = {
   heroCta: "Scegliete il pacchetto",
   heroNote: "Un solo pagamento, senza account e senza abbonamento per voi.",
   demo: "Ecco il segnaposto su ogni tavolo (esempio)",
+  pics: ["Il segnaposto con il codice QR sul tavolo degli invitati, tra fiori e flûte di spumante", "L’invitato scansiona il codice e l’albero della sua famiglia è pronto", "Chi non è potuto venire riceve il codice su WhatsApp, ovunque viva"],
   trust: "Pagamento sicuro con carta tramite Stripe · i codici arrivano subito per email · fattura inclusa",
   howTitle: "Come funziona",
   how: [
@@ -166,6 +167,7 @@ export const ES: BundleTexts = {
   heroCta: "Elegid el paquete",
   heroNote: "Un solo pago, sin cuenta y sin suscripción para vosotros.",
   demo: "Así es la tarjeta de cada mesa (ejemplo)",
+  pics: ["La tarjeta de boda con el código QR en la mesa de los invitados, entre flores y copas de cava", "El invitado escanea el código y el árbol de su familia está listo", "Quien no pudo venir recibe el código por WhatsApp, viva donde viva"],
   trust: "Pago seguro con tarjeta a través de Stripe · los códigos llegan al momento por email · con factura",
   howTitle: "Cómo funciona",
   how: [
@@ -316,6 +318,7 @@ export const DE: BundleTexts = {
   heroCta: "Paket wählen",
   heroNote: "Eine einzige Zahlung, kein Konto und kein Abo für Sie.",
   demo: "So sieht die Karte auf jedem Tisch aus (Beispiel)",
+  pics: ["Die Hochzeitskarte mit QR-Code auf dem Gästetisch, neben Blumen und Sektgläsern", "Der Gast scannt den Code und sein Familienstammbaum ist bereit", "Wer nicht kommen konnte, bekommt den Code per WhatsApp, egal wo er wohnt"],
   trust: "Sichere Kartenzahlung über Stripe · die Codes kommen sofort per E-Mail · mit Rechnung",
   howTitle: "So funktioniert es",
   how: [
@@ -466,6 +469,7 @@ export const FR: BundleTexts = {
   heroCta: "Choisir le pack",
   heroNote: "Un seul paiement, sans compte et sans abonnement pour vous.",
   demo: "Voici la carte posée sur chaque table (exemple)",
+  pics: ["La carte de mariage avec son QR code sur la table des invités, entre fleurs et coupes de champagne", "L’invité scanne le code et l’arbre de sa famille est prêt", "Ceux qui n’ont pas pu venir reçoivent le code sur WhatsApp, où qu’ils vivent"],
   trust: "Paiement sécurisé par carte via Stripe · les codes arrivent tout de suite par email · facture incluse",
   howTitle: "Comment ça marche",
   how: [

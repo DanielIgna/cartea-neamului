@@ -37,7 +37,9 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
     <section className="stack pn" style={{ maxWidth: 960, margin: "0 auto" }} data-cat-view="serviciu:pachet-nunta">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="card pn-hero">
-        <div className="section-label" style={{ marginTop: 0 }}>{t.label}</div>
+        {/* Ilustrații făcute de noi (cartonașul real pe masă, scanarea, WhatsApp), ca pagina să arate de la prima privire că e despre nuntă. */}
+        <img className="pn-hero-img" src="/pachet-nunta/cartonas-pe-masa-de-nunta.webp" width={1600} height={750} alt={t.pics[0]} fetchPriority="high" />
+        <div className="section-label">{t.label}</div>
         <h1>{t.h1}</h1>
         <p style={{ fontSize: 18 }}>{t.lead}</p>
         <p style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
@@ -45,7 +47,6 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
           <a className="btn" href="#oferta">{t.offer.title}</a>
           <span className="muted">{t.heroNote}</span>
         </p>
-        <DemoCard locale={locale} couple={t.fCouplePh} caption={t.demo} qr={demoQr} />
       </div>
 
       <div className="card">
@@ -53,6 +54,10 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
         <ol className="pn-steps">
           {t.how.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}
         </ol>
+        <div className="pn-pics">
+          <figure><img src="/pachet-nunta/invitatul-scaneaza-codul-qr.webp" width={1400} height={900} alt={t.pics[1]} loading="lazy" decoding="async" /><figcaption>{t.pics[1]}</figcaption></figure>
+          <figure><img src="/pachet-nunta/codul-trimis-pe-whatsapp.webp" width={1400} height={900} alt={t.pics[2]} loading="lazy" decoding="async" /><figcaption>{t.pics[2]}</figcaption></figure>
+        </div>
       </div>
 
       <div className="pn-two">
@@ -65,6 +70,8 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
           <ul style={{ marginBottom: 0 }}>{t.getList.map((li) => <li key={li}>{li}</li>)}</ul>
         </div>
       </div>
+
+      <DemoCard locale={locale} couple={t.fCouplePh} caption={t.demo} qr={demoQr} />
 
       <div className="card" id="cumpara">
         <h2 style={{ marginTop: 0 }}>{t.buyTitle}</h2>

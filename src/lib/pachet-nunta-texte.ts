@@ -8,7 +8,7 @@ import { DE, ES, FR, IT } from "./pachet-nunta-texte-limbi";
  * Fără limbaj religios. Prețurile nu se scriu de mână aici: vin din setări.
  */
 export type BundleTexts = {
-  metaTitle: string; metaDescription: string; crumb: string; label: string; h1: string; lead: string; heroCta: string; heroNote: string; demo: string; trust: string;
+  metaTitle: string; metaDescription: string; crumb: string; label: string; h1: string; lead: string; pics: [hero: string, scan: string, whatsapp: string]; heroCta: string; heroNote: string; demo: string; trust: string;
   howTitle: string; how: [string, string][];
   guestTitle: string; guestList: string[];
   getTitle: string; getList: string[];
@@ -43,6 +43,7 @@ const RO: BundleTexts = {
   heroCta: "Alege pachetul",
   heroNote: "Plată o singură dată, fără cont și fără abonament pentru voi.",
   demo: "Așa arată cartonașul de pe masă (exemplu)",
+  pics: ["Cartonașul de nuntă cu codul QR, pe masa invitaților, lângă flori și pahare de șampanie", "Invitatul scanează codul de pe cartonaș și arborele familiei lui e gata", "Cine n-a putut veni primește codul pe WhatsApp, oriunde ar fi"],
   trust: "Plată sigură cu cardul prin Stripe · codurile vin imediat pe email · primiți factură",
   howTitle: "Cum funcționează",
   how: [
@@ -196,6 +197,7 @@ const EN: BundleTexts = {
   heroCta: "Choose your package",
   heroNote: "One payment, no account and no subscription for you.",
   demo: "This is the card on each table (example)",
+  pics: ["The wedding table card with its QR code, on the guests’ table next to flowers and champagne glasses", "A guest scans the code on the card and their family tree is ready", "Anyone who couldn’t come gets the code on WhatsApp, wherever they live"],
   trust: "Secure card payment via Stripe · codes arrive by email straight away · invoice included",
   howTitle: "How it works",
   how: [
