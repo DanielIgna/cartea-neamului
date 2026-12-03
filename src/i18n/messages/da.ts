@@ -1,6 +1,7 @@
 import type { Catalog, DeepPartial } from "./ro";
 import { daExtra } from "./noi/da";
 import { daGhidArbore } from "./ghid-arbore/altele";
+import { daAsistent } from "./asistent/noi";
 import { daAbonament } from "./abonament/altele";
 import { daPreturi } from "./preturi/altele";
 import { daCodActivare } from "./cod-activare/altele";
@@ -73,6 +74,7 @@ export const da: DeepPartial<Catalog> = {
     guides: "Guider",
   },
   ...daGhidArbore,
+  ...daAsistent,
   ...daAbonament,
   ...daPreturi,
   ...daCodActivare,

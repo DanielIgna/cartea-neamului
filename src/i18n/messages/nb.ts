@@ -1,6 +1,7 @@
 import type { Catalog, DeepPartial } from "./ro";
 import { nbExtra } from "./noi/nb";
 import { nbGhidArbore } from "./ghid-arbore/altele";
+import { nbAsistent } from "./asistent/noi";
 import { nbAbonament } from "./abonament/altele";
 import { nbPreturi } from "./preturi/altele";
 import { nbCodActivare } from "./cod-activare/altele";
@@ -73,6 +74,7 @@ export const nb: DeepPartial<Catalog> = {
     guides: "Guider",
   },
   ...nbGhidArbore,
+  ...nbAsistent,
   ...nbAbonament,
   ...nbPreturi,
   ...nbCodActivare,

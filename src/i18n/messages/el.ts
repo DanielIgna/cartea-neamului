@@ -1,6 +1,7 @@
 import type { Catalog, DeepPartial } from "./ro";
 import { elExtra } from "./noi/el";
 import { elGhidArbore } from "./ghid-arbore/altele";
+import { elAsistent } from "./asistent/noi";
 import { elAbonament } from "./abonament/altele";
 import { elPreturi } from "./preturi/altele";
 import { elCodActivare } from "./cod-activare/altele";
@@ -73,6 +74,7 @@ export const el: DeepPartial<Catalog> = {
     guides: "Οδηγοί",
   },
   ...elGhidArbore,
+  ...elAsistent,
   ...elAbonament,
   ...elPreturi,
   ...elCodActivare,

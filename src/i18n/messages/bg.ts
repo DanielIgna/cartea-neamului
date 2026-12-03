@@ -1,6 +1,7 @@
 import type { Catalog, DeepPartial } from "./ro";
 import { bgExtra } from "./noi/bg";
 import { bgGhidArbore } from "./ghid-arbore/altele";
+import { bgAsistent } from "./asistent/noi";
 import { bgAbonament } from "./abonament/altele";
 import { bgPreturi } from "./preturi/altele";
 import { bgCodActivare } from "./cod-activare/altele";
@@ -73,6 +74,7 @@ export const bg: DeepPartial<Catalog> = {
     guides: "Ръководства",
   },
   ...bgGhidArbore,
+  ...bgAsistent,
   ...bgAbonament,
   ...bgPreturi,
   ...bgCodActivare,

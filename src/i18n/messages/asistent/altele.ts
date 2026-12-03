@@ -3,13 +3,12 @@ import type { roAsistent } from "./ro";
 
 type A = Widen<typeof roAsistent>;
 
-/** Asistentul arborelui (03.12.2026), în engleză. Celelalte limbi îl primesc la lansare; până atunci îl văd în engleză. */
+/** Asistentul arborelui (03.12.2026), în engleză și în limbile de bază; cele adăugate în noiembrie sunt în noi.ts. */
 export const enGBAsistent: A = {
   Asistent: {
     label: "Tree assistant",
     title: "Let’s grow your tree, step by step",
     intro: "We start from what you know. What you don’t know becomes a question for your family, not a guess: nothing goes into the tree until you confirm it.",
-    beta: "Trial version, visible to administrators only.",
     stepOf: "Step {n} of {total}",
     back: "Back",
     next: "Next",
@@ -61,6 +60,10 @@ export const enGBAsistent: A = {
         g3: "Where are old documents, photos or family letters kept?",
       },
       print: "Print the sheet",
+      pdf: "Download the sheet (PDF)",
+      pdfHint: "In the window that opens, choose “Save as PDF” or print it directly.",
+      pdfPlan: "The interview sheet as a PDF is included in the Family and Premium plans.",
+      pdfUpgrade: "See the plans",
       record: "Record {name}’s answers",
       tip: "Relatives’ memories are precious, but memory can be wrong. Write down who told you each thing.",
     },
@@ -169,11 +172,6 @@ export const enGBAsistent: A = {
       "badge": "to check",
       "badgeText": "Some details about this person come from a lead that is not confirmed yet. Confirm it in the assistant when you know for sure."
     },
-    soon: {
-      title: "Coming in the next stage",
-      s3: "Here you will see the leads to check from steps 1 and 2, each with its label: to check, confirmed by family, confirmed by a document, or doesn’t match. Invited relatives will be able to confirm them.",
-      s4: "Here you will be able to add the people you found to the tree in one click, with their links and the source of the information, then see them in the tree and on the lines.",
-    },
     welcome: {
       title: "Tree assistant",
       text: "It helps you step by step: what is still missing, what to ask your family and where your surname comes from.",
@@ -187,7 +185,6 @@ export const frAsistent: A = {
   "label": "Assistant de l’arbre",
   "title": "Faisons grandir l’arbre, pas à pas",
   "intro": "On part de ce que tu sais. Ce que tu ne sais pas devient une question pour la famille, pas une supposition : rien n’entre dans l’arbre sans ta confirmation.",
-  "beta": "Version d’essai, visible uniquement par les administrateurs.",
   "stepOf": "Étape {n} sur {total}",
   "back": "Retour",
   "next": "Suivant",
@@ -248,6 +245,10 @@ export const frAsistent: A = {
       "g3": "Où sont gardés les vieux papiers, les photos ou les lettres de famille ?"
     },
     "print": "Imprimer la fiche",
+    "pdf": "Télécharger la fiche (PDF)",
+    "pdfHint": "Dans la fenêtre qui s’ouvre, choisissez « Enregistrer au format PDF » ou imprimez directement.",
+    "pdfPlan": "La fiche d’entretien en PDF est incluse dans les formules Famille et Premium.",
+    "pdfUpgrade": "Voir les formules",
     "record": "Enregistrer les réponses de {name}",
     "tip": "Les souvenirs des proches sont précieux, mais la mémoire peut se tromper. Note aussi de qui tu tiens chaque information."
   },
@@ -356,11 +357,6 @@ export const frAsistent: A = {
     "badge": "à vérifier",
     "badgeText": "Certaines informations sur cette personne viennent d’une piste pas encore confirmée. Confirme-la dans l’assistant quand tu en es sûr."
   },
-  "soon": {
-    "title": "Prévu à la prochaine étape",
-    "s3": "Ici apparaîtront les pistes à vérifier des étapes 1 et 2, chacune avec son étiquette : à vérifier, confirmée par la famille, confirmée par un document, ou ne correspond pas. Les proches invités pourront les confirmer.",
-    "s4": "Ici, tu pourras ajouter à l’arbre en un clic les personnes trouvées, avec leurs liens et la source de l’information, puis les voir dans l’arbre et sur les lignées."
-  },
   "welcome": {
     "title": "Assistant de l’arbre",
     "text": "Il t’aide pas à pas : ce qui manque encore, quoi demander à la famille et d’où vient votre nom.",
@@ -374,7 +370,6 @@ export const esAsistent: A = {
   "label": "Asistente del árbol",
   "title": "Hagamos crecer el árbol, paso a paso",
   "intro": "Empezamos por lo que sabes. Lo que no sabes se convierte en una pregunta para la familia, no en una suposición: nada entra en el árbol sin que lo confirmes.",
-  "beta": "Versión de prueba, visible solo para administradores.",
   "stepOf": "Paso {n} de {total}",
   "back": "Atrás",
   "next": "Siguiente",
@@ -435,6 +430,10 @@ export const esAsistent: A = {
       "g3": "¿Dónde se guardan papeles antiguos, fotos o cartas de la familia?"
     },
     "print": "Imprimir la hoja",
+    "pdf": "Descargar la hoja (PDF)",
+    "pdfHint": "En la ventana que se abre, elige “Guardar como PDF” o imprímela directamente.",
+    "pdfPlan": "La hoja de entrevista en PDF está incluida en los planes Familia y Premium.",
+    "pdfUpgrade": "Ver los planes",
     "record": "Grabar las respuestas de {name}",
     "tip": "Los recuerdos de los familiares son valiosos, pero la memoria a veces se equivoca. Anota también quién te contó cada cosa."
   },
@@ -543,11 +542,6 @@ export const esAsistent: A = {
     "badge": "por comprobar",
     "badgeText": "Algunos datos de esta persona vienen de una pista aún no confirmada. Confírmala en el asistente cuando lo sepas seguro."
   },
-  "soon": {
-    "title": "Llega en la próxima etapa",
-    "s3": "Aquí aparecerán las pistas por comprobar de los pasos 1 y 2, cada una con su etiqueta: por comprobar, confirmada por la familia, confirmada por un documento o no coincide. Los familiares invitados podrán confirmarlas.",
-    "s4": "Aquí podrás añadir al árbol con un clic las personas encontradas, con sus vínculos y la fuente de la información, y luego verlas en el árbol y en las líneas."
-  },
   "welcome": {
     "title": "Asistente del árbol",
     "text": "Te ayuda paso a paso: qué falta todavía, qué preguntar en la familia y de dónde viene vuestro apellido.",
@@ -561,7 +555,6 @@ export const itAsistent: A = {
   "label": "Assistente dell’albero",
   "title": "Facciamo crescere l’albero, passo dopo passo",
   "intro": "Partiamo da ciò che sai. Ciò che non sai diventa una domanda per la famiglia, non un’ipotesi: niente entra nell’albero senza la tua conferma.",
-  "beta": "Versione di prova, visibile solo agli amministratori.",
   "stepOf": "Passo {n} di {total}",
   "back": "Indietro",
   "next": "Avanti",
@@ -622,6 +615,10 @@ export const itAsistent: A = {
       "g3": "Dove si conservano vecchi documenti, foto o lettere di famiglia?"
     },
     "print": "Stampa la scheda",
+    "pdf": "Scarica la scheda (PDF)",
+    "pdfHint": "Nella finestra che si apre, scegli “Salva come PDF” o stampala direttamente.",
+    "pdfPlan": "La scheda dell’intervista in PDF è inclusa nei piani Famiglia e Premium.",
+    "pdfUpgrade": "Vedi i piani",
     "record": "Registra le risposte di {name}",
     "tip": "I ricordi dei parenti sono preziosi, ma la memoria a volte sbaglia. Annota anche da chi hai saputo ogni cosa."
   },
@@ -730,11 +727,6 @@ export const itAsistent: A = {
     "badge": "da verificare",
     "badgeText": "Alcuni dati su questa persona vengono da una pista non ancora confermata. Confermala nell’assistente quando ne sei sicuro."
   },
-  "soon": {
-    "title": "In arrivo nella prossima fase",
-    "s3": "Qui compariranno le piste da verificare dei passi 1 e 2, ognuna con la sua etichetta: da verificare, confermata dalla famiglia, confermata da un documento o non corrisponde. I parenti invitati potranno confermarle.",
-    "s4": "Qui potrai aggiungere all’albero con un clic le persone trovate, con i loro legami e la fonte dell’informazione, e poi vederle nell’albero e sulle linee."
-  },
   "welcome": {
     "title": "Assistente dell’albero",
     "text": "Ti aiuta passo dopo passo: cosa manca ancora, cosa chiedere in famiglia e da dove viene il vostro cognome.",
@@ -748,7 +740,6 @@ export const deAsistent: A = {
   "label": "Stammbaum-Assistent",
   "title": "Lass uns den Stammbaum Schritt für Schritt wachsen lassen",
   "intro": "Wir beginnen mit dem, was du weißt. Was du nicht weißt, wird zu einer Frage an die Familie, nicht zu einer Vermutung: Nichts kommt ohne deine Bestätigung in den Stammbaum.",
-  "beta": "Testversion, nur für Administratoren sichtbar.",
   "stepOf": "Schritt {n} von {total}",
   "back": "Zurück",
   "next": "Weiter",
@@ -809,6 +800,10 @@ export const deAsistent: A = {
       "g3": "Wo werden alte Dokumente, Fotos oder Familienbriefe aufbewahrt?"
     },
     "print": "Bogen drucken",
+    "pdf": "Bogen herunterladen (PDF)",
+    "pdfHint": "Wähle im Fenster, das sich öffnet, „Als PDF speichern“ oder drucke ihn direkt.",
+    "pdfPlan": "Der Interviewbogen als PDF ist in den Tarifen Familie und Premium enthalten.",
+    "pdfUpgrade": "Tarife ansehen",
     "record": "Antworten von {name} aufnehmen",
     "tip": "Erinnerungen der Verwandten sind kostbar, aber das Gedächtnis kann sich irren. Notiere auch, von wem du jede Angabe hast."
   },
@@ -917,11 +912,6 @@ export const deAsistent: A = {
     "badge": "zu prüfen",
     "badgeText": "Einige Angaben zu dieser Person stammen aus einer noch nicht bestätigten Spur. Bestätige sie im Assistenten, wenn du dir sicher bist."
   },
-  "soon": {
-    "title": "Kommt in der nächsten Stufe",
-    "s3": "Hier erscheinen die Spuren zum Prüfen aus den Schritten 1 und 2, jede mit ihrem Etikett: zu prüfen, von der Familie bestätigt, durch ein Dokument bestätigt oder passt nicht. Eingeladene Verwandte können sie bestätigen.",
-    "s4": "Hier kannst du die gefundenen Personen mit einem Klick in den Stammbaum aufnehmen, mit ihren Verbindungen und der Quelle der Angabe, und sie dann im Stammbaum und in den Linien sehen."
-  },
   "welcome": {
     "title": "Stammbaum-Assistent",
     "text": "Er hilft dir Schritt für Schritt: was noch fehlt, was du in der Familie fragen kannst und woher euer Name kommt.",
@@ -935,7 +925,6 @@ export const nlAsistent: A = {
   "label": "Stamboomassistent",
   "title": "Laten we de stamboom stap voor stap laten groeien",
   "intro": "We beginnen met wat je weet. Wat je niet weet, wordt een vraag voor de familie, geen gok: niets komt in de stamboom zonder jouw bevestiging.",
-  "beta": "Proefversie, alleen zichtbaar voor beheerders.",
   "stepOf": "Stap {n} van {total}",
   "back": "Terug",
   "next": "Verder",
@@ -996,6 +985,10 @@ export const nlAsistent: A = {
       "g3": "Waar worden oude papieren, foto’s of familiebrieven bewaard?"
     },
     "print": "Blad printen",
+    "pdf": "Het blad downloaden (PDF)",
+    "pdfHint": "Kies in het venster dat opent „Opslaan als PDF” of druk het direct af.",
+    "pdfPlan": "Het interviewblad als PDF zit in de abonnementen Familie en Premium.",
+    "pdfUpgrade": "Abonnementen bekijken",
     "record": "Antwoorden van {name} opnemen",
     "tip": "Herinneringen van familieleden zijn kostbaar, maar het geheugen kan zich vergissen. Noteer ook van wie je elk gegeven hebt."
   },
@@ -1104,11 +1097,6 @@ export const nlAsistent: A = {
     "badge": "te controleren",
     "badgeText": "Sommige gegevens over deze persoon komen uit een spoor dat nog niet is bevestigd. Bevestig het in de assistent zodra je het zeker weet."
   },
-  "soon": {
-    "title": "Komt in de volgende fase",
-    "s3": "Hier verschijnen de sporen om te controleren uit stap 1 en 2, elk met een label: te controleren, bevestigd door familie, bevestigd door een document of klopt niet. Uitgenodigde familieleden kunnen ze bevestigen.",
-    "s4": "Hier kun je de gevonden personen met één klik aan de stamboom toevoegen, met hun banden en de bron van de informatie, en ze daarna in de stamboom en de lijnen zien."
-  },
   "welcome": {
     "title": "Stamboomassistent",
     "text": "Hij helpt je stap voor stap: wat nog ontbreekt, wat je in de familie kunt vragen en waar jullie naam vandaan komt.",
@@ -1122,7 +1110,6 @@ export const huAsistent: A = {
   "label": "Családfa-asszisztens",
   "title": "Építsük a családfát lépésről lépésre",
   "intro": "Abból indulunk ki, amit tudsz. Amit nem tudsz, az kérdés lesz a családnak, nem találgatás: semmi nem kerül a családfába a megerősítésed nélkül.",
-  "beta": "Próbaváltozat, csak az adminisztrátorok látják.",
   "stepOf": "{n}. lépés / {total}",
   "back": "Vissza",
   "next": "Tovább",
@@ -1183,6 +1170,10 @@ export const huAsistent: A = {
       "g3": "Hol őrzik a régi iratokat, fényképeket vagy családi leveleket?"
     },
     "print": "Lap nyomtatása",
+    "pdf": "A lap letöltése (PDF)",
+    "pdfHint": "A megnyíló ablakban válaszd a „Mentés PDF-ként” lehetőséget, vagy nyomtasd ki közvetlenül.",
+    "pdfPlan": "Az interjúlap PDF-ben a Család és a Prémium csomag része.",
+    "pdfUpgrade": "Csomagok megtekintése",
     "record": "{name} válaszainak felvétele",
     "tip": "A rokonok emlékei értékesek, de az emlékezet tévedhet. Jegyezd fel azt is, kitől tudod az egyes dolgokat."
   },
@@ -1291,11 +1282,6 @@ export const huAsistent: A = {
     "badge": "ellenőrizendő",
     "badgeText": "A személy néhány adata még meg nem erősített nyomból származik. Erősítsd meg az asszisztensben, amikor biztosan tudod."
   },
-  "soon": {
-    "title": "A következő szakaszban jön",
-    "s3": "Itt jelennek meg az 1. és 2. lépés ellenőrizendő nyomai, mindegyik a saját címkéjével: ellenőrizendő, a család megerősítette, irat erősítette meg, vagy nem egyezik. A meghívott rokonok is megerősíthetik őket.",
-    "s4": "Itt egy kattintással felveheted a családfába a megtalált személyeket, a kapcsolataikkal és az adat forrásával, majd megnézheted őket a családfában és az ágakon."
-  },
   "welcome": {
     "title": "Családfa-asszisztens",
     "text": "Lépésről lépésre segít: mi hiányzik még, mit kérdezz a családban, és honnan ered a nevetek.",
@@ -1309,7 +1295,6 @@ export const heAsistent: A = {
   "label": "עוזר העץ",
   "title": "בואו נגדל את העץ, צעד אחר צעד",
   "intro": "מתחילים ממה שאתה יודע. מה שלא ידוע הופך לשאלה למשפחה, לא לניחוש: שום דבר לא נכנס לעץ בלי שתאשר.",
-  "beta": "גרסת ניסיון, גלויה למנהלים בלבד.",
   "stepOf": "שלב {n} מתוך {total}",
   "back": "חזרה",
   "next": "הלאה",
@@ -1370,6 +1355,10 @@ export const heAsistent: A = {
       "g3": "איפה שמורים מסמכים ישנים, תמונות או מכתבים משפחתיים?"
     },
     "print": "הדפסת הדף",
+    "pdf": "הורד את הדף (PDF)",
+    "pdfHint": "בחלון שנפתח, בחר „שמור כ־PDF” או הדפס ישירות.",
+    "pdfPlan": "דף הראיון כ־PDF כלול בתוכניות משפחה ופרימיום.",
+    "pdfUpgrade": "צפה בתוכניות",
     "record": "הקלטת התשובות של {name}",
     "tip": "הזיכרונות של הקרובים יקרים, אבל הזיכרון יכול לטעות. רשום גם ממי שמעת כל דבר."
   },
@@ -1477,11 +1466,6 @@ export const heAsistent: A = {
     "errorAdd": "לא הצלחנו להוסיף: {msg}",
     "badge": "לבדיקה",
     "badgeText": "חלק מהפרטים על אדם זה מגיעים מכיוון שעדיין לא אושר. אשר אותו בעוזר כשתדע בוודאות."
-  },
-  "soon": {
-    "title": "יגיע בשלב הבא",
-    "s3": "כאן יופיעו הכיוונים לבדיקה משלבים 1 ו־2, כל אחד עם התווית שלו: לבדיקה, אושר על ידי המשפחה, אושר במסמך, או לא מתאים. קרובים שהוזמנו יוכלו לאשר אותם.",
-    "s4": "כאן תוכל להוסיף לעץ בלחיצה אחת את האנשים שנמצאו, עם הקשרים שלהם ומקור המידע, ואז לראות אותם בעץ ובשושלות."
   },
   "welcome": {
     "title": "עוזר העץ",

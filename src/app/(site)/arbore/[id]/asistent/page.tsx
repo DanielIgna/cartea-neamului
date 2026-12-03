@@ -22,6 +22,8 @@ import { birthOrigins } from "@/lib/origins";
 import { getEntry } from "@/lib/continut/colectii";
 import { getLocale, getT } from "@/i18n/server";
 import PrintButton from "@/components/PrintButton";
+import { userAccess } from "@/lib/plata";
+import { tierOf } from "@/lib/plans";
 
 export const dynamic = "force-dynamic";
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -81,6 +83,10 @@ export default async function AsistentPage({ params, searchParams }: {
     if (step === 1) {
       const gs = goluri(euId, legaturi, oameni);
       const qs = intrebariInterviu(gs);
+      // Foaia de interviu ca PDF: în planurile Familie și Premium (Daniel, 03.12.2026); întrebările rămân pe ecran pentru toți.
+      const { access } = await userAccess(db, me.id);
+      const tier = tierOf(access);
+      const pdfOk = access.kind === "deschis" || access.kind === "mereu" || tier === "familie" || tier === "premium";
       const all = [...oameni.values()];
       const who = peCineSaIntrebe(euId, null, all, st);
       const missing = (keys: ("an" | "loc" | "numeFata")[]) => t("s1.missingList", { list: new Intl.ListFormat(locale, { type: "conjunction" }).format(keys.map((k) => t(`s1.missing.${k}`))) });
@@ -131,8 +137,9 @@ export default async function AsistentPage({ params, searchParams }: {
               <li>{t("interview.general.g3")}</li>
             </ol>
             <p className="muted">{t("interview.tip")}</p>
+            <p className="muted no-print">{pdfOk ? t("interview.pdfHint") : t("interview.pdfPlan")}</p>
             <div className="actions no-print">
-              <PrintButton label={t("interview.print")} />
+              {pdfOk ? <PrintButton label={t("interview.pdf")} /> : <Link className="btn" href="/plata?plan=familie">{t("interview.pdfUpgrade")}</Link>}
               {who && canEdit && <Link className="btn small" href={`${base}/persoana/${who.id}/la-bunici`}>{t("interview.record", { name: who.givenName || name(who) })}</Link>}
             </div>
           </section>
