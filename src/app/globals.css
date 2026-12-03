@@ -2784,3 +2784,19 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .asistent-done{background:var(--accent-soft);padding:10px 12px;border-radius:10px}
 .asistent .error{color:var(--red);margin:4px 0}
 @media (max-width:600px){.asistent-row{grid-template-columns:1fr}}
+
+/* „+ Adaugă persoană” într-o fereastră peste desen (3.12.2026): alegerea rudei și formularul scurt, „Mai multe detalii” strânse. */
+.add-sheet{width:min(600px, calc(100vw - 24px));overflow:auto}
+.add-sheet .add-chooser{margin-top:0}
+.add-sheet .add-chooser .btn{min-height:44px}
+.add-sheet .person-form{margin-top:0 !important}
+.add-anchor{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.add-anchor select{font-size:16px;color:var(--ink)}
+.add-done{margin:0;padding:10px 12px;border-radius:10px;background:var(--surface-2);color:var(--good);font-weight:700}
+.pf-more{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.pf-more summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.pf-more-in{display:grid;gap:12px;margin-top:10px}
+.hg-add{cursor:pointer}
+.hg-add:hover rect,.hg-add:focus-visible rect{fill:var(--accent-soft)}
+@media (max-width:640px){.add-sheet{width:100vw;max-height:92dvh}.add-sheet .add-chooser .btn{flex:1 1 40%}}
+.add-anchor select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}

@@ -90,7 +90,7 @@ export default function TreeScreen(props: Props) {
   // „+ Adaugă persoană” din orice desen (Daniel, 24.11.2026): fișa persoanei alese se deschide cu „Pe cine adaugi?” (sau direct cu formularul).
   const [addFor, setAddFor] = useState<{ id: string; kind?: RelKind } | null>(null);
   const [guideOpen, setGuideOpen] = useState(false);
-  const tg = useTranslations("TreeGuide");
+  const tg = useTranslations("TreeGuide"), tp = useTranslations("Person");
   const router = useRouter();
   const path = usePathname();
   const search = useSearchParams();
@@ -134,7 +134,6 @@ export default function TreeScreen(props: Props) {
     setFull(false);
     setSel({ id });
     setAddFor({ id, kind });
-    requestAnimationFrame(() => requestAnimationFrame(toCard));
   };
   const showCard = (id: string) => { setFull(false); setSel({ id }); requestAnimationFrame(() => requestAnimationFrame(toCard)); };
   const box = useRef<HTMLDivElement>(null);
@@ -391,7 +390,9 @@ export default function TreeScreen(props: Props) {
               ? <TwinTree parts={parts} allBranches={allBranches} people={people} selectedId={selectedId} egoPath={egoPath} onSelectPerson={(id) => setSel({ id })} onCenter={center} />
               : <LineageTree {...lineageProps} allBranches={allBranches} />)}
             {view === "hour" && <Hourglass slots={slots} generations={generations} down={mine} people={people} selectedId={selectedId}
-              onSelectPerson={(id) => setSel({ id })} onSelectSlot={(n) => setSel({ n })} onCenter={center} side={shownSide} />}
+              onSelectPerson={(id) => setSel({ id })} onSelectSlot={(n) => setSel({ n })} onCenter={center} side={shownSide}
+              onAddSlot={canAdd ? (n) => slots[Math.floor(n / 2)] && askAdd(slots[Math.floor(n / 2)].id, n % 2 === 0 ? "father" : "mother") : undefined}
+              addLabels={{ father: tp("addFather"), mother: tp("addMother") }} />}
             {view === "desc" && <DescendantsChart root={lineage} people={people} selectedId={selectedId} onSelectPerson={(id) => setSel({ id })} onCenter={center} focusId={centerId} />}
           </ZoomBox>}
           {full && selectedId && people[selectedId] && (
@@ -502,7 +503,7 @@ export default function TreeScreen(props: Props) {
       </div>
       <aside className="card panel" aria-live="polite">
         {selectedId && people[selectedId]
-          ? <PersonPanel key={selectedId} p={people[selectedId]} {...props} askAdd={addFor?.id === selectedId ? addFor : null} onAsked={() => setAddFor(null)} origin={originOf(selectedId)} originsLoading={origins === null} graph={graph} ego={ego} pairs={pairs} checks={checks} onChecked={checked} onMerged={merged} onSelect={(id) => setSel({ id })} onCenter={center} onChanged={() => router.refresh()} />
+          ? <PersonPanel key={selectedId} p={people[selectedId]} {...props} askAdd={addFor?.id === selectedId ? addFor : null} onAsked={() => setAddFor(null)} onAskAdd={(id) => askAdd(id)} origin={originOf(selectedId)} originsLoading={origins === null} graph={graph} ego={ego} pairs={pairs} checks={checks} onChecked={checked} onMerged={merged} onSelect={(id) => setSel({ id })} onCenter={center} onChanged={() => router.refresh()} />
           : canAdd && "n" in sel && slots[Math.floor(sel.n / 2)]
             ? <PersonForm key={sel.n} mode="add" kind={sel.n % 2 === 0 ? "father" : "mother"} treeId={treeId} anchor={slots[Math.floor(sel.n / 2)]}
                 shareWith={shareFor(graph, people, slots[Math.floor(sel.n / 2)].id, sel.n % 2 === 0 ? "father" : "mother")} onDone={() => router.refresh()} />
@@ -518,6 +519,8 @@ type PanelProps = Props & {
   onSelect: (id: string) => void; onCenter: (id: string) => void; onChanged: () => void; onMerged: (msg: string, keptId: string) => void;
   /** Cerut din „+ Adaugă persoană” sau din ghid: deschide alegerea rudei (sau direct formularul pentru `kind`). */
   askAdd?: { kind?: RelKind } | null; onAsked?: () => void;
+  /** Din fereastra de adăugare: „Lângă cine?” mută adăugarea la altă persoană. */
+  onAskAdd?: (id: string) => void;
 };
 
 /** Pentru „Unește cu altă fișă”: oamenii de același sex care nu sunt rude directe cu persoana, întâi cei care arată la fel, apoi cei cu aceeași inițială. */
@@ -535,17 +538,22 @@ function mergeCandidates(g: Graph, people: Record<string, PersonView>, p: Person
     .sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
 }
 
-function PersonPanel({ p, graph, ego, people, raised, treeId, meId, isEditor, canInvite, canAdd, aiEnabled, storageEnabled, pairs, checks, onChecked, origin, originsLoading, onSelect, onCenter, onChanged, onMerged, archiveSources, archiveDismissed, askAdd, onAsked }: PanelProps) {
+function PersonPanel({ p, graph, ego, people, raised, treeId, meId, isEditor, canInvite, canAdd, aiEnabled, storageEnabled, pairs, checks, onChecked, origin, originsLoading, onSelect, onCenter, onChanged, onMerged, archiveSources, archiveDismissed, askAdd, onAsked, onAskAdd }: PanelProps) {
   const t = useTranslations("Person"), tArch = useTranslations("Archives"), tg = useTranslations("TreeGuide");
   const locale = useLocale();
   const [form, setForm] = useState<"edit" | RelKind | null>(null);
   // „Pe cine adaugi lângă …?”: tată, mamă, soț/soție, copil, frate/soră, sus în fișă.
   const [chooser, setChooser] = useState(false);
+  // „+ Adaugă persoană” (de deasupra desenului, din ghid sau din „+” din clepsidră) deschide o fereastră peste desen, nu fișa din dreapta:
+  // fișa poate fi lungă, iar alegerea ajungea sub marginea ecranului și părea că butonul nu face nimic (Daniel, 3.12.2026).
+  const [sheet, setSheet] = useState(false);
   useEffect(() => {
     if (!askAdd || !canAdd) return;
+    setSheet(true); setDone(null);
     if (askAdd.kind) setForm(askAdd.kind); else { setForm(null); setChooser(true); }
     onAsked?.();
   }, [askAdd, canAdd, onAsked]);
+  const closeSheet = () => { setSheet(false); setForm(null); setChooser(false); };
   // „Am găsit ceva” din cardul arhivelor deschide editarea cu câmpul „Sursa informației” în față.
   const [toSource, setToSource] = useState(false);
   const [done, setDone] = useState<string | null>(null);
@@ -606,13 +614,42 @@ function PersonPanel({ p, graph, ego, people, raised, treeId, meId, isEditor, ca
     else finished(p.discreet ? t("discreetOff", { name: p.givenName }) : t("discreetOn", { name: p.givenName, sex: p.sex }));
   });
 
-  if (form) {
-    return form === "edit"
-      ? <PersonForm mode="edit" treeId={treeId} person={p} focusSource={toSource} onDone={() => { setToSource(false); finished(t("saved")); }} onCancel={() => { setToSource(false); setForm(null); }} />
-      : <PersonForm mode="add" kind={form} treeId={treeId} anchor={p} partners={childPartners} shareWith={shareFor(graph, people, p.id, form)} discreet={discreetFor(form)}
-          lookalikes={lookalikesFor(form)} useExisting={useExistingFor(form)}
-          onDone={(msg) => finished(msg ?? t("added"))} onCancel={() => setForm(null)} />;
-  }
+  const formEl = form && (form === "edit"
+    ? <PersonForm mode="edit" treeId={treeId} person={p} focusSource={toSource} onDone={() => { setToSource(false); finished(t("saved")); }} onCancel={() => { setToSource(false); setForm(null); }} />
+    : <PersonForm key={form} mode="add" kind={form} treeId={treeId} anchor={p} partners={childPartners} shareWith={shareFor(graph, people, p.id, form)} discreet={discreetFor(form)}
+        lookalikes={lookalikesFor(form)} useExisting={useExistingFor(form)} compact={sheet ? tg("moreDetails") : undefined}
+        onDone={(msg) => finished(msg ?? t("added"))} onCancel={() => setForm(null)} />);
+  if (formEl && !sheet) return formEl;
+  const pick = (k: RelKind) => { setChooser(false); setForm(k); };
+  const chooserEl = (
+    <div className="add-chooser" role="group" aria-label={tg("addFor", { name: p.givenName })}>
+      {!sheet && <p style={{ margin: "0 0 8px" }}><b>{tg("addFor", { name: p.givenName })}</b></p>}
+      <div className="actions" style={{ flexWrap: "wrap", marginTop: 0 }}>
+        {!hasFather && <button className="btn" onClick={() => pick("father")}>+ {t("addFather")}</button>}
+        {!hasMother && <button className="btn" onClick={() => pick("mother")}>+ {t("addMother")}</button>}
+        <button className="btn" onClick={() => pick("spouse")}>+ {t("addSpouse")}</button>
+        <button className="btn" onClick={() => pick("child")}>+ {t("addChild")}</button>
+        <button className="btn" onClick={() => pick("sibling")}>+ {t("addSibling")}</button>
+      </div>
+      {!sheet && <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>{tg("addHint")}</p>}
+    </div>
+  );
+  // Cine e în arbore, pentru „Lângă cine?”: întâi persoana din centru, apoi ceilalți după nume.
+  const anchors = sheet ? Object.values(people).filter((x) => !x.discreet).sort((a, b) => (b.id === ego?.id ? 1 : 0) - (a.id === ego?.id ? 1 : 0) || a.name.localeCompare(b.name)) : [];
+  const sheetEl = sheet && (
+    <AddSheet title={tg("addFor", { name: p.givenName })} closeLabel={tg("close")} onClose={closeSheet} onEscape={form ? () => setForm(null) : closeSheet}>
+      {!form && onAskAdd && anchors.length > 1 && (
+        <label className="add-anchor">{tg("nextTo")}
+          <select value={p.id} onChange={(e) => onAskAdd(e.target.value)}>
+            {anchors.map((x) => <option key={x.id} value={x.id}>{x.name}{x.birthYear ? ` (${x.birthYear})` : ""}</option>)}
+          </select>
+        </label>
+      )}
+      {!form && done && <p className="add-done" role="status">✓ {done}</p>}
+      {formEl || chooserEl}
+      {!form && done && <div className="actions" style={{ marginTop: 0 }}><button className="btn primary" onClick={closeSheet}>{tg("finish")}</button></div>}
+    </AddSheet>
+  );
 
   const group = (label: string, list: PersonView[], note?: (x: PersonView, i: number) => string) => list.length > 0 && (
     <div key={label} style={{ display: "contents" }}><dt>{label}</dt><dd>{list.map((x, i) => {
@@ -697,19 +734,8 @@ function PersonPanel({ p, graph, ego, people, raised, treeId, meId, isEditor, ca
           <DeletePerson key={`del${p.id}`} treeId={treeId} p={p} onDeleted={() => { onSelect(ego?.id ?? p.id); finished(t("deleted", { name: p.name, sex: p.sex })); }} />}
         {isEditor && <MergeWith key={`mg${p.id}`} treeId={treeId} p={p} candidates={mergeCandidates(graph, people, p)} onDone={onMerged} />}
       </div>
-      {canAdd && chooser && (
-        <div className="add-chooser" role="group" aria-label={tg("addFor", { name: p.givenName })}>
-          <p style={{ margin: "0 0 8px" }}><b>{tg("addFor", { name: p.givenName })}</b></p>
-          <div className="actions" style={{ flexWrap: "wrap", marginTop: 0 }}>
-            {!hasFather && <button className="btn" onClick={() => { setChooser(false); setForm("father"); }}>+ {t("addFather")}</button>}
-            {!hasMother && <button className="btn" onClick={() => { setChooser(false); setForm("mother"); }}>+ {t("addMother")}</button>}
-            <button className="btn" onClick={() => { setChooser(false); setForm("spouse"); }}>+ {t("addSpouse")}</button>
-            <button className="btn" onClick={() => { setChooser(false); setForm("child"); }}>+ {t("addChild")}</button>
-            <button className="btn" onClick={() => { setChooser(false); setForm("sibling"); }}>+ {t("addSibling")}</button>
-          </div>
-          <p className="muted" style={{ margin: "8px 0 0", fontSize: 13 }}>{tg("addHint")}</p>
-        </div>
-      )}
+      {canAdd && chooser && !sheet && chooserEl}
+      {sheetEl}
       {done && <p className="muted" style={{ fontSize: 14 }}>{done}</p>}
       {aiEnabled && canAdd && !p.living && <BiographySuggest key={`bio-${p.id}`} treeId={treeId} personId={p.id} canSave={isEditor} onSaved={onChanged} />}
 
@@ -823,5 +849,26 @@ function KinByDegree({ graph, people, ego, onSelect }: { graph: Graph; people: R
       )}
       <p className="muted" style={{ fontSize: 13, margin: "8px 0 0" }}>{t("degreeHelp")}</p>
     </div>
+  );
+}
+
+/** Fereastra „Pe cine adaugi lângă …?”: în mijlocul ecranului pe calculator, de jos în sus pe telefon. Esc întâi închide formularul, apoi fereastra. */
+function AddSheet({ title, closeLabel, onClose, onEscape, children }: { title: string; closeLabel: string; onClose: () => void; onEscape: () => void; children: React.ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (d && !d.open) d.showModal?.();
+    return () => { if (d?.open) d.close(); };
+  }, []);
+  return (
+    <dialog ref={ref} className="tree-guide add-sheet" aria-labelledby="add-sheet-title" onCancel={(e) => { e.preventDefault(); onEscape(); }}>
+      <div className="tg-in">
+        <div className="tg-head">
+          <h2 id="add-sheet-title" className="tg-title">{title}</h2>
+          <button type="button" className="tg-x" onClick={onClose} aria-label={closeLabel} title={closeLabel}>✕</button>
+        </div>
+        {children}
+      </div>
+    </dialog>
   );
 }
