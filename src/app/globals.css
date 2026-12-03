@@ -2769,8 +2769,21 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .asistent-expect{background:var(--ochre-soft);padding:10px 12px;border-radius:10px}
 @media (max-width:600px){.asistent-who{columns:1}}
 @media print{.asistent .no-print,.asistent-steps,header,footer,nav{display:none!important}.asistent .card:not(.asistent-interviu):not(.welcome-hero){display:none}}
-.asistent-gaps .actions{margin-top:6px;gap:6px}
+.asistent-gaps .actions{margin-top:6px;gap:6px;align-items:center}
 .asistent-gaps .actions .btn.small{flex:0 0 auto;width:auto;min-height:36px}
+/* Asistentul arborelui, Etapa 2: piste și ciorne */
+.asistent-inline{display:inline-flex;margin:0}
+.asistent-inline .btn.small{width:auto;min-height:36px}
+.asistent-confirm{margin-top:8px}
+.asistent-confirm summary{cursor:pointer;color:var(--accent);font-size:15px}
+.asistent-confirm form,.asistent-form{display:grid;gap:10px;margin-top:8px}
+.asistent-form label,.asistent-confirm label{display:grid;gap:4px;font-size:15px}
+.asistent-form input:not([type=checkbox]),.asistent-form select,.asistent-form textarea,.asistent-confirm input{width:100%;min-width:0}
+.asistent-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.asistent-form label.asistent-check{display:flex;align-items:center;gap:8px}
+.asistent-done{background:var(--accent-soft);padding:10px 12px;border-radius:10px}
+.asistent .error{color:var(--red);margin:4px 0}
+@media (max-width:600px){.asistent-row{grid-template-columns:1fr}}
 
 /* „+ Adaugă persoană” într-o fereastră peste desen (3.12.2026): alegerea rudei și formularul scurt, „Mai multe detalii” strânse. */
 .add-sheet{width:min(600px, calc(100vw - 24px));overflow:auto}

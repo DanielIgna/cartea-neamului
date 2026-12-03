@@ -58,6 +58,7 @@
   "drizzle/0056_pachet_nunta.sql",
   "drizzle/0057_pachet_nunta_preturi.sql",
   "drizzle/0058_asistent.sql",
+  "drizzle/0059_pista_dovada.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -398,6 +399,7 @@
   "src/app/api/vizita/route.ts",
   "src/app/api/zona/route.ts",
   "src/app/apple-icon.png",
+  "src/app/asistent-actions.ts",
   "src/app/autonomie-actions.ts",
   "src/app/calatorie-actions.ts",
   "src/app/card-imagine/[token]/route.tsx",
@@ -606,6 +608,7 @@
   "src/components/admin/SeoImagini.tsx",
   "src/components/admin/charts.tsx",
   "src/components/admin/ui.tsx",
+  "src/components/asistent/AsistentPiste.tsx",
   "src/components/cadouri/GiftPages.tsx",
   "src/components/charts.tsx",
   "src/components/continut/ArticlePages.tsx",
@@ -985,6 +988,7 @@
   "src/lib/arhivare.ts",
   "src/lib/asistent-db.ts",
   "src/lib/asistent-nume.ts",
+  "src/lib/asistent-piste.ts",
   "src/lib/asistent.ts",
   "src/lib/auth-client.ts",
   "src/lib/auth.ts",
@@ -2498,5 +2502,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 58
+ "migrations": 59
 }

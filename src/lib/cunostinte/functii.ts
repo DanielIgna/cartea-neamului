@@ -481,14 +481,14 @@ export const FUNCTIONS: Fn[] = [
   },
   {
     key: "asistent-arbore", name: "Asistentul de creare a arborelui", area: "familie", lifecycle: "implementat", risk: "scazut",
-    riskWhy: "Doar citește arborele și conținutul verificat; nu adaugă persoane, nu folosește AI. Deocamdată vizibil doar pentru administratori.",
-    what: "Pagina cu 4 pași (Daniel, 03.12.2026): ce lipsește până la străbunici și foaia de interviu pentru rude, originea numelui și locul spiței din paginile /nume și /localitati (nume necunoscut = „nu avem încă”, notat pentru Admin), apoi piste de verificat și adăugare în arbore (Etapa 2). Proiect: https://claude.ai/artifact/UiwPD3C6d6bYofVFe92dKr",
-    engine: ["src/lib/asistent.ts", "src/lib/asistent-nume.ts", "src/lib/asistent-db.ts", "src/i18n/messages/asistent/ro.ts"],
+    riskWhy: "Adaugă persoane doar când omul apasă „Adaug în arbore”, prin aceeași funcție ca „+ Adaugă rudă” (drepturi, limita de 30 în perioada gratuită, istoric). Nu folosește AI. Deocamdată vizibil doar pentru administratori.",
+    what: "Pagina cu 4 pași (Daniel, 03.12.2026): ce lipsește până la străbunici și foaia de interviu pentru rude, originea numelui și locul spiței din paginile /nume și /localitati (nume necunoscut = „nu avem încă”, notat pentru Admin), apoi (Etapa 2) piste de verificat cu stări (de verificat / confirmat de familie / confirmat de un act, cu dovada / nu se potrivește) și ciorne de persoane trecute în arbore cu un clic; ce intră neconfirmat primește semnul „de verificat” pe fișă. Proiect: https://claude.ai/artifact/UiwPD3C6d6bYofVFe92dKr",
+    engine: ["src/lib/asistent.ts", "src/lib/asistent-nume.ts", "src/lib/asistent-db.ts", "src/lib/asistent-piste.ts", "src/app/asistent-actions.ts", "src/components/asistent/AsistentPiste.tsx", "src/i18n/messages/asistent/ro.ts"],
     pages: ["/arbore/[id]/asistent", "/arbore/[id]/bun-venit"],
     tables: ["asistent_sesiune", "pista"],
     metric: { table: "asistent_sesiune", label: "oameni care l-au deschis" },
     tests: ["tests/asistent.test.ts"],
-    human: "Daniel îl încearcă pe arborele lui, apoi hotărăște Etapa 2 și pornirea pentru toți.",
+    human: "Daniel îl încearcă pe arborele lui, apoi hotărăște Etapa 3 (ghid, foaia de interviu PDF, Admin) și pornirea pentru toți.",
   },
   // Site public
   {
