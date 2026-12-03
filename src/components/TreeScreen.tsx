@@ -304,6 +304,8 @@ export default function TreeScreen(props: Props) {
           ...(dad ? [{ label: tg("steps.grandparents.father"), primary: true, run: () => askAdd(dad.id, missing(dad)) }] : []),
           ...(mom ? [{ label: tg("steps.grandparents.mother"), primary: !dad, run: () => askAdd(mom.id, missing(mom)) }] : []),
         ] : [] },
+      // Asistentul arborelui (03.12.2026): mai departe de bunici, ce lipsește și ce să întrebi în familie.
+      { key: "asistent", actions: [{ label: tg("steps.asistent.action"), primary: true, run: () => router.push(`/arbore/${treeId}/asistent`) }] },
       { key: "siblings", done: fam.siblings.length > 0, actions: add ? [{ label: tg("steps.siblings.action"), primary: true, run: () => askAdd(ego.id, "sibling") }] : [] },
       { key: "photo", done: !!ego.photoId, actions: [
         ...(add ? [{ label: tg("steps.photo.photo"), primary: true, run: () => showCard(ego.id) }] : []),

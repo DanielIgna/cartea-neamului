@@ -64,8 +64,8 @@ export const FUNCTIONS: Fn[] = [
     tests: ["tests/family.test.ts", "tests/kinship.test.ts", "tests/tree-fold.test.ts"],
   },
   {
-    key: "drum-arbore", name: "Drumul spre arbore și ghidul în 6 pași", area: "familie", lifecycle: "live", risk: "scazut", riskWhy: "Doar butoane și un ghid; adăugarea folosește formularele existente.",
-    what: "„Arborele meu” în meniul de sus (pe telefon, butonul cu copăcel), „+ Adaugă persoană” deasupra oricărui desen și „+ Adaugă rudă” în fișă, ghidul în 6 pași (părinți, bunici, frați, poză și amintire, invitație) deschis singur la prima intrare și oricând din „?”, numele arborelui din „Datele mele” care deschide arborele, cu „Descarcă GEDCOM” separat (Daniel, 24.11.2026). Din 3.12.2026 „+ Adaugă persoană” deschide o fereastră peste desen (pe telefon de jos în sus): „Lângă cine?”, alegerea rudei, formularul scurt cu „Mai multe detalii” strânse și, după salvare, „încă o rudă”; în clepsidră, deasupra celor fără părinți, căsuțe punctate „+ Tată” / „+ Mamă”.",
+    key: "drum-arbore", name: "Drumul spre arbore și ghidul în 7 pași", area: "familie", lifecycle: "live", risk: "scazut", riskWhy: "Doar butoane și un ghid; adăugarea folosește formularele existente.",
+    what: "„Arborele meu” în meniul de sus (pe telefon, butonul cu copăcel), „+ Adaugă persoană” deasupra oricărui desen și „+ Adaugă rudă” în fișă, ghidul în 7 pași (părinți, bunici, „Ce mai lipsește?” spre asistentul arborelui, frați, poză și amintire, invitație) deschis singur la prima intrare și oricând din „?”, numele arborelui din „Datele mele” care deschide arborele, cu „Descarcă GEDCOM” separat (Daniel, 24.11.2026). Din 3.12.2026 „+ Adaugă persoană” deschide o fereastră peste desen (pe telefon de jos în sus): „Lângă cine?”, alegerea rudei, formularul scurt cu „Mai multe detalii” strânse și, după salvare, „încă o rudă”; în clepsidră, deasupra celor fără părinți, căsuțe punctate „+ Tată” / „+ Mamă”.",
     engine: ["src/components/TreeGuide.tsx", "src/components/TreeScreen.tsx", "src/components/PersonForm.tsx", "src/components/lineage-charts.tsx", "src/components/UserMenu.tsx", "src/i18n/messages/ghid-arbore/ro.ts"],
     pages: ["/arbore", "/arbore/[id]", "/datele-mele"],
     tables: ["tree_member"],
@@ -480,15 +480,15 @@ export const FUNCTIONS: Fn[] = [
     human: "Daniel pornește emailul din Admin → Autonomie și verifică linkurile surselor.",
   },
   {
-    key: "asistent-arbore", name: "Asistentul de creare a arborelui", area: "familie", lifecycle: "implementat", risk: "scazut",
-    riskWhy: "Adaugă persoane doar când omul apasă „Adaug în arbore”, prin aceeași funcție ca „+ Adaugă rudă” (drepturi, limita de 30 în perioada gratuită, istoric). Nu folosește AI. Deocamdată vizibil doar pentru administratori.",
-    what: "Pagina cu 4 pași (Daniel, 03.12.2026): ce lipsește până la străbunici și foaia de interviu pentru rude, originea numelui și locul spiței din paginile /nume și /localitati (nume necunoscut = „nu avem încă”, notat pentru Admin), apoi (Etapa 2) piste de verificat cu stări (de verificat / confirmat de familie / confirmat de un act, cu dovada / nu se potrivește) și ciorne de persoane trecute în arbore cu un clic; ce intră neconfirmat primește semnul „de verificat” pe fișă. Proiect: https://claude.ai/artifact/UiwPD3C6d6bYofVFe92dKr",
+    key: "asistent-arbore", name: "Asistentul de creare a arborelui", area: "familie", lifecycle: "live", risk: "scazut",
+    riskWhy: "Adaugă persoane doar când omul apasă „Adaug în arbore”, prin aceeași funcție ca „+ Adaugă rudă” (drepturi, limita de 30 în perioada gratuită, istoric). Nu folosește AI. Deschis pentru toți clienții din 03.12.2026 (Daniel).",
+    what: "Pagina cu 4 pași (Daniel, 03.12.2026): ce lipsește până la străbunici și foaia de interviu pentru rude, originea numelui și locul spiței din paginile /nume și /localitati (nume necunoscut = „nu avem încă”, notat pentru Admin), apoi (Etapa 2) piste de verificat cu stări (de verificat / confirmat de familie / confirmat de un act, cu dovada / nu se potrivește) și ciorne de persoane trecute în arbore cu un clic; ce intră neconfirmat primește semnul „de verificat” pe fișă (semnul duce la pasul 4). Intrări: cardul din „Bun venit”, pasul „Ce mai lipsește?” din ghidul arborelui. Admin → Asistentul arborelui: numărători și numele de familie fără explicație. Proiect: https://claude.ai/artifact/UiwPD3C6d6bYofVFe92dKr",
     engine: ["src/lib/asistent.ts", "src/lib/asistent-nume.ts", "src/lib/asistent-db.ts", "src/lib/asistent-piste.ts", "src/app/asistent-actions.ts", "src/components/asistent/AsistentPiste.tsx", "src/i18n/messages/asistent/ro.ts"],
-    pages: ["/arbore/[id]/asistent", "/arbore/[id]/bun-venit"],
+    pages: ["/arbore/[id]/asistent", "/arbore/[id]/bun-venit", "/admin/asistent"],
     tables: ["asistent_sesiune", "pista"],
     metric: { table: "asistent_sesiune", label: "oameni care l-au deschis" },
     tests: ["tests/asistent.test.ts"],
-    human: "Daniel îl încearcă pe arborele lui, apoi hotărăște Etapa 3 (ghid, foaia de interviu PDF, Admin) și pornirea pentru toți.",
+    human: "Daniel scrie în content/nume numele cele mai cerute din Admin → Asistentul arborelui.",
   },
   // Site public
   {

@@ -5,7 +5,6 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/db";
 import { person, pista, relationship } from "@/db/schema";
 import { can, currentUser, roleIn } from "@/lib/access";
-import { isAdminUser } from "@/lib/admin";
 import { isPlaceholder } from "@/lib/family";
 import { Propusa, cereDovada, isStare, sexPropus, seAdauga, sursaDinPista } from "@/lib/asistent-piste";
 import { pistaDin } from "@/lib/asistent-db";
@@ -13,7 +12,7 @@ import { addRelative, updatePerson } from "./actions";
 
 /**
  * Pistele și ciornele asistentului (Etapa 2, 03.12.2026). Formulare simple: fiecare acțiune scrie un rând și întoarce omul
- * pe pasul lui. Deocamdată doar pentru administratori, ca pagina; după lansare, oricine poate scrie în arbore.
+ * pe pasul lui. Scrie oricine poate adăuga în arbore (contributor sau mai mult).
  * „Adaug în arbore” trece prin addRelative / updatePerson, deci are aceleași verificări și limite ca adăugarea de mână.
  */
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -23,7 +22,7 @@ const back = (treeId: string, pas: number, extra = "") => redirect(`/arbore/${tr
 async function poateScrie(treeId: string) {
   if (!UUID.test(treeId)) return null;
   const me = await currentUser();
-  if (!me || !isAdminUser(me)) return null;
+  if (!me) return null;
   const role = await roleIn(db, treeId, me.id);
   return can(role, "contributor") ? me : null;
 }
