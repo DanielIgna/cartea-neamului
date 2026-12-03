@@ -212,17 +212,56 @@ export async function addActivity(db: Pick<Db, "insert">, a: ActivityInput): Pro
 export const FREE_MAIL_DOMAINS = new Set(["gmail.com", "googlemail.com", "yahoo.com", "yahoo.ro", "ymail.com", "hotmail.com", "outlook.com", "live.com", "msn.com", "icloud.com", "me.com", "aol.com", "gmx.com", "gmx.net", "mail.com", "protonmail.com", "proton.me"]);
 
 /** Organizația după adresa exactă; altfel după domeniu (doar domenii proprii, nu gratuite, și doar dacă e una singură). */
+/**
+ * Site-uri găzduite pe platforme comune (sites.google.com, facebook.com, wixsite.com...): domeniul lor nu e al organizației,
+ * deci un email de la google.com nu e de la o organizație al cărei site e pe sites.google.com (Daniel, 03.12.2026: un email
+ * de la Google despre setările contului a intrat ca „răspuns” al unei asociații cu site pe Google Sites).
+ */
+export const SHARED_HOSTS = new Set([
+  "google.com", "sites.google.com", "goo.gl", "facebook.com", "fb.com", "m.facebook.com", "instagram.com", "linkedin.com", "twitter.com", "x.com",
+  "youtube.com", "tiktok.com", "linktr.ee", "wixsite.com", "wix.com", "blogspot.com", "wordpress.com", "weebly.com", "squarespace.com", "jimdo.com",
+  "jimdofree.com", "webnode.com", "webnode.ro", "business.site", "godaddysites.com", "yolasite.com", "site123.me", "carrd.co", "github.io", "netlify.app",
+  "vercel.app", "eventbrite.com", "meetup.com",
+]);
+/** Expeditori automați (no-reply, notificări, servicii mari): nu sunt niciodată răspunsul unei organizații. */
+const AUTOMATED_LOCAL = /^(no[-_.]?reply|do[-_.]?not[-_.]?reply|donotreply|noreply[-_.].*|.*[-_.]no[-_.]?reply|notifications?|notify|alerts?|mailer[-_.]daemon|postmaster|bounces?|newsletter|automated|system|calendar-notification|drive-shares[-_.].*)$/;
+const AUTOMATED_DOMAINS = ["google.com", "googlemail.com", "facebookmail.com", "linkedin.com", "accounts.google.com", "youtube.com", "apple.com", "microsoft.com",
+  "amazonses.com", "sendgrid.net", "mailchimp.com", "mcsv.net", "stripe.com", "vercel.com", "github.com", "resend.dev", "tiktok.com", "instagram.com", "paypal.com"];
+export function isAutomatedSender(email: string | null | undefined) {
+  const e = cleanEmail(email);
+  if (!e) return false;
+  const [local, domain = ""] = e.split("@");
+  return AUTOMATED_LOCAL.test(local) || AUTOMATED_DOMAINS.some((d) => domain === d || domain.endsWith(`.${d}`));
+}
+/** Gazda unui site, fără „www.” („https://www.scoala.ro/contact” → „scoala.ro”). */
+export function siteHost(site: string | null | undefined) {
+  if (!site?.trim()) return null;
+  try {
+    return new URL(/^https?:\/\//i.test(site.trim()) ? site.trim() : `https://${site.trim()}`).hostname.toLowerCase().replace(/^www\./, "") || null;
+  } catch {
+    return null;
+  }
+}
+const sharedHost = (h: string) => [...SHARED_HOSTS].some((d) => h === d || h.endsWith(`.${d}`));
+
 export async function orgByEmail(db: Pick<Db, "select">, email: string) {
   const e = cleanEmail(email);
   if (!e) return null;
   const [r] = await db.select({ id: crmOrganizations.id, status: crmOrganizations.status }).from(crmOrganizations)
     .where(and(sql`lower(${crmOrganizations.emailOficial}) = ${e}`)).limit(1);
   if (r) return r;
+  if (isAutomatedSender(e)) return null;
   const domain = e.split("@")[1];
-  if (!domain || FREE_MAIL_DOMAINS.has(domain)) return null;
-  const list = await db.select({ id: crmOrganizations.id, status: crmOrganizations.status }).from(crmOrganizations)
-    .where(sql`split_part(lower(${crmOrganizations.emailOficial}), '@', 2) = ${domain} or lower(${crmOrganizations.site}) ~ ${`(^|[/.])${domain.replace(/[.]/g, "\\.")}(/|$)`}`).limit(2);
-  return list.length === 1 ? list[0] : null;
+  if (!domain || FREE_MAIL_DOMAINS.has(domain) || sharedHost(domain)) return null;
+  // Domeniul expeditorului e domeniul propriu al organizației: din adresa ei oficială sau din gazda site-ului (nu de pe o platformă comună).
+  const cand = await db.select({ id: crmOrganizations.id, status: crmOrganizations.status, email: crmOrganizations.emailOficial, site: crmOrganizations.site }).from(crmOrganizations)
+    .where(sql`split_part(lower(${crmOrganizations.emailOficial}), '@', 2) = ${domain} or lower(${crmOrganizations.site}) like ${`%${domain}%`}`).limit(20);
+  const list = cand.filter((o) => {
+    if (cleanEmail(o.email)?.split("@")[1] === domain) return true;
+    const h = siteHost(o.site);
+    return !!h && !sharedHost(h) && (h === domain || domain.endsWith(`.${h}`));
+  });
+  return list.length === 1 ? { id: list[0].id, status: list[0].status } : null;
 }
 
 /* ---------- Răspunsurile: clasificare simplă, după cuvinte (fără nimic ascuns) ---------- */

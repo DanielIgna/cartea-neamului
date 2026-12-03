@@ -94,7 +94,7 @@ export async function ingestOne(db: Db, ev: IngestEvent, now = new Date()): Prom
   }
   // raspuns
   const kind: ReplyKind = isReplyKind(ev.clasificare) ? ev.clasificare : classifyReply(`${ev.subiect ?? ""}\n${ev.rezumat ?? ""}`);
-  const nou = await addActivity(db, { tip: "raspuns", canal: "email", rezumat: ev.rezumat ?? ev.subiect ?? "Răspuns", at, organizationId: orgId, externalId: ext, meta: { clasificare: kind, subiect: ev.subiect ?? null } });
+  const nou = await addActivity(db, { tip: "raspuns", canal: "email", rezumat: ev.rezumat ?? ev.subiect ?? "Răspuns", at, organizationId: orgId, externalId: ext, meta: { clasificare: kind, subiect: ev.subiect ?? null, email: email ?? null } });
   if (nou && kind !== "automat") await markReplied(db, orgId, at);
   if (nou && kind === "interesat") await (await import("./crm-sarcini")).ensureReplyTask(db, orgId, ext, now);
   if (kind === "refuz" || kind === "dezabonare") {

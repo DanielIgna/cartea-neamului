@@ -414,6 +414,13 @@
       "when": 1795009000000,
       "tag": "0059_pista_dovada",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1795010000000,
+      "tag": "0060_crm_raspuns_google",
+      "breakpoints": true
     }
   ]
 }
