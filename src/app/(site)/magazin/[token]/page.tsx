@@ -5,10 +5,16 @@ import {
   CARD_ORIGIN, cardUrl, digitalLeft, giftCardsEnabled, lotLabel, partnerBatches, partnerByToken, partnerCard, pl, recentSoldBy, shareLinks,
 } from "@/lib/carduri-cadou";
 import { portalStats } from "@/lib/parteneri-crm";
+import { BUNDLE_PATH } from "@/lib/pachet-nunta";
+import { bundleOpen, bundleSettings, partnerBundles } from "@/lib/pachet-nunta-server";
 import { portalLogin, portalLogout, portalMarkSold, portalSellDigital, portalSignedIn } from "@/app/carduri-actions";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Carduri cadou · Partener", robots: { index: false, follow: false } };
+export const metadata = { title: "Portal partener · Cartea Neamului", robots: { index: false, follow: false } };
+
+const money = (v: number, cur: string) => new Intl.NumberFormat("ro", { style: "currency", currency: cur.toUpperCase(), maximumFractionDigits: 2 }).format(v);
+const moneyAll = (by: Record<string, number>) => Object.keys(by).length ? Object.entries(by).map(([c, v]) => money(v, c)).join(" + ") : money(0, "ron");
+const day = (d: string) => new Intl.DateTimeFormat("ro", { dateStyle: "medium", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));
 
 const when = (d: Date | null) => d ? new Intl.DateTimeFormat("ro", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Bucharest" }).format(d) : "";
 const lei = (v: number) => `${new Intl.NumberFormat("ro", { maximumFractionDigits: 2 }).format(v)} lei`;
@@ -33,8 +39,10 @@ export default async function Magazin({ params, searchParams }: { params: Promis
   const { r, cod, nr, card, via } = await searchParams;
   const p = await partnerByToken(db, token);
   const wrap = (body: React.ReactNode) => <section className="stack" style={{ maxWidth: 600, margin: "0 auto" }}><div className="card">{body}</div></section>;
-  if (!p || !p.activ || !p.pinHash || !(await giftCardsEnabled(db))) {
-    return wrap(<><h1 style={{ marginTop: 0 }}>Carduri cadou</h1><p>Această pagină nu este disponibilă în acest moment.</p></>);
+  // Portalul servește și partenerii pachetului de nuntă (săli, fotografi), deci e deschis cât timp merge oricare dintre cele două.
+  const [cardsOn, bundleOn] = await Promise.all([giftCardsEnabled(db), bundleSettings(db).then(bundleOpen)]);
+  if (!p || !p.activ || !p.pinHash || (!cardsOn && !bundleOn)) {
+    return wrap(<><h1 style={{ marginTop: 0 }}>Portal partener</h1><p>Această pagină nu este disponibilă în acest moment.</p></>);
   }
   const firma = p.tip === "firma";
   const omul = firma ? "angajatul" : "clientul";
@@ -44,7 +52,7 @@ export default async function Magazin({ params, searchParams }: { params: Promis
     return wrap(
       <>
         <h1 style={{ marginTop: 0 }}>{p.numeMagazin}</h1>
-        <p>Carduri cadou Cartea Neamului. Scrieți PIN-ul primit de la noi ca să vindeți și să trimiteți carduri.</p>
+        <p>Portalul partenerilor Cartea Neamului. Scrieți PIN-ul primit de la noi ca să vedeți ce ați recomandat și ce comision aveți.</p>
         {note}
         <form action={portalLogin} className="form">
           <input type="hidden" name="token" value={token} />
@@ -54,8 +62,52 @@ export default async function Magazin({ params, searchParams }: { params: Promis
       </>,
     );
   }
-  const [recent, batches, left, stats] = await Promise.all([recentSoldBy(db, p.id), partnerBatches(db, p.id), digitalLeft(db, p.id), portalStats(db, p.id)]);
+  const [recent, batches, left, stats, wed] = await Promise.all([recentSoldBy(db, p.id), partnerBatches(db, p.id), digitalLeft(db, p.id), portalStats(db, p.id), partnerBundles(db, p.id)]);
   const printed = batches.filter((b) => !b.digital);
+  // Cardurile cadou apar doar la partenerii care au loturi (magazine, firme) și cât timp vânzarea lor e pornită.
+  const hasCards = cardsOn && batches.length > 0;
+  const bundleLink = p.refCode ? `${CARD_ORIGIN}${BUNDLE_PATH}?p=${encodeURIComponent(p.refCode)}` : null;
+  const bundleQr = bundleLink && bundleOn ? await QRCode.toString(bundleLink, { type: "svg", margin: 0, errorCorrectionLevel: "M", color: { dark: "#2a1d17", light: "#fffdf8" } }) : null;
+  const showWedding = wed.list.length > 0 || (bundleOn && !!bundleLink);
+  const wedding = showWedding && (
+    <>
+      <h2>Pachete de nuntă</h2>
+      <div className="mg-stats">
+        <div><b>{wed.month.count}</b><small>pachete luna asta</small></div>
+        <div><b>{moneyAll(wed.month.commission)}</b><small>comision luna asta</small></div>
+        <div><b>{wed.total.count}</b><small>pachete de la început</small></div>
+        <div><b>{wed.total.families}</b><small>familii care și-au activat codul</small></div>
+        <div><b>{moneyAll(wed.total.commission)}</b><small>comision de la început</small></div>
+      </div>
+      {bundleLink && bundleOn && (
+        <div className="card" style={{ margin: "12px 0" }}>
+          <p style={{ marginTop: 0 }}>Legătura voastră pentru miri. Comenzile făcute prin ea sunt trecute pe voi:</p>
+          <p><a href={bundleLink}><code>{bundleLink}</code></a></p>
+          {bundleQr && <div style={{ width: 160 }} aria-label="Codul QR al legăturii" dangerouslySetInnerHTML={{ __html: bundleQr }} />}
+          <p className="muted" style={{ marginBottom: 0 }}><small>Puneți-o în oferta trimisă mirilor sau tipăriți QR-ul pentru recepție.</small></p>
+        </div>
+      )}
+      {wed.list.length ? (
+        <div style={{ overflowX: "auto" }}>
+          <table className="plain">
+            <thead><tr><th>Comandat</th><th>Nunta</th><th>Coduri</th><th>Activate</th><th>Comision</th></tr></thead>
+            <tbody>
+              {wed.list.map((b) => (
+                <tr key={b.id}>
+                  <td>{when(b.createdAt).split(",")[0]}</td>
+                  <td>{day(b.eventDate)}</td>
+                  <td>{b.size}</td>
+                  <td>{b.used} / {b.size}</td>
+                  <td>{b.commission ? money(b.commission, b.currency) : "–"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <p className="muted">Niciun pachet comandat încă prin legătura voastră.</p>}
+      <p className="muted"><small>Vedeți doar data nunții și cifrele, nu numele sau emailul mirilor și nici codurile invitaților. Comisionul se decontează lunar direct cu noi.</small></p>
+    </>
+  );
   // Ecranul de după vânzare: trimiterea cardului abia vândut (doar un card al acestui partener).
   const sold = card ? await partnerCard(db, p.id, card) : null;
   let share: React.ReactNode = null;
@@ -75,6 +127,9 @@ export default async function Magazin({ params, searchParams }: { params: Promis
       <h1 style={{ marginTop: 0 }}>{p.numeMagazin}</h1>
       {share}
       {note}
+      {wedding}
+      {hasCards && <>
+      <h2>Carduri cadou</h2>
       <div className="mg-stats">
         <div><b>{stats.luna.vandute}</b><small>vândute luna asta</small></div>
         <div><b>{stats.luna.activate}</b><small>activate luna asta</small></div>
@@ -139,7 +194,10 @@ export default async function Magazin({ params, searchParams }: { params: Promis
           ))}
         </ul>
       ) : <p className="muted">Niciun card vândut încă.</p>}
-      <p className="muted"><small>{omul[0].toUpperCase() + omul.slice(1)} activează cardul pe telefon, își face cont și primește abonamentul. Pentru orice problemă, scrieți-ne pe carteaneamului.ro/contact.</small></p>
+      <p className="muted"><small>{omul[0].toUpperCase() + omul.slice(1)} activează cardul pe telefon, își face cont și primește abonamentul.</small></p>
+      </>}
+      {!hasCards && !showWedding && <p>Încă nu aveți nimic de urmărit aici. Scrieți-ne și pornim colaborarea.</p>}
+      <p className="muted"><small>Pentru orice problemă, scrieți-ne pe carteaneamului.ro/contact.</small></p>
       <form action={portalLogout}><input type="hidden" name="token" value={token} /><button className="btn">Ieși</button></form>
     </>,
   );
