@@ -1406,6 +1406,8 @@ export const pista = pgTable("pista", {
   proposed: jsonb("proposed"),
   documentId: uuid("document_id"),
   memoryId: uuid("memory_id"),
+  // De unde vine confirmarea: cine a spus sau ce act (Etapa 2, migrația 0059).
+  dovada: text("dovada"),
   createdBy: text("created_by").references(() => user.id, { onDelete: "set null" }),
   confirmedBy: text("confirmed_by").references(() => user.id, { onDelete: "set null" }),
   confirmedAt: timestamp("confirmed_at"),

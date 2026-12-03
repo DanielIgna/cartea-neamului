@@ -2,9 +2,9 @@
  * Asistentul de creare a arborelui: citirea arborelui (oamenii și legăturile părinte–copil) și sesiunea fiecărui om.
  * Logica e în src/lib/asistent.ts (pură, testată).
  */
-import { and, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import type { Db } from "@/db";
-import { asistentSesiune, person, relationship } from "@/db/schema";
+import { asistentSesiune, person, pista, relationship } from "@/db/schema";
 import { isPlaceholder } from "./family";
 import { isFocus, isStep, type Focus, type Legatura, type Om, type Step } from "./asistent";
 
@@ -37,4 +37,24 @@ export async function sesiune(db: Pick<Db, "select">, userId: string, treeId: st
 export async function salveazaSesiune(db: Pick<Db, "insert">, userId: string, treeId: string, s: Sesiune, now = new Date()) {
   await db.insert(asistentSesiune).values({ userId, treeId, step: s.step, focus: s.focus, updatedAt: now })
     .onConflictDoUpdate({ target: [asistentSesiune.userId, asistentSesiune.treeId], set: { step: s.step, focus: s.focus, updatedAt: now } });
+}
+
+/* ---------- Pistele (Etapa 2) ---------- */
+
+export type PistaRow = typeof pista.$inferSelect;
+
+export async function pisteDinArbore(db: Pick<Db, "select">, treeId: string): Promise<PistaRow[]> {
+  return db.select().from(pista).where(eq(pista.treeId, treeId)).orderBy(desc(pista.createdAt)).limit(200);
+}
+
+/** Câte ciorne încă neconfirmate au trecut această persoană în arbore (semnul „de verificat” din fișă). */
+export async function deVerificatPentru(db: Pick<Db, "select">, treeId: string, personId: string): Promise<number> {
+  const rows = await db.select({ id: pista.id }).from(pista)
+    .where(and(eq(pista.treeId, treeId), eq(pista.personId, personId), eq(pista.kind, "persoana"), inArray(pista.status, ["de-verificat", "nu-se-potriveste"])));
+  return rows.length;
+}
+
+export async function pistaDin(db: Pick<Db, "select">, treeId: string, id: string): Promise<PistaRow | null> {
+  const [r] = await db.select().from(pista).where(and(eq(pista.id, id), eq(pista.treeId, treeId)));
+  return r ?? null;
 }

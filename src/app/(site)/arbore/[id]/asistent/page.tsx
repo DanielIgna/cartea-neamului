@@ -12,7 +12,12 @@ import {
   STEPS, generatie, goluri, intrebariInterviu, isFocus, isStep, loculSpitei, numeleSpitei, parte, peCineSaIntrebe, stramosi,
   type Drum, type Focus, type Om, type Step,
 } from "@/lib/asistent";
-import { oameniDinArbore, salveazaSesiune, sesiune } from "@/lib/asistent-db";
+import { oameniDinArbore, pisteDinArbore, salveazaSesiune, sesiune } from "@/lib/asistent-db";
+import { sugestii } from "@/lib/asistent-piste";
+import { recomanda } from "@/lib/surse-publice";
+import { surse } from "@/lib/surse-publice-db";
+import { personsLeft } from "@/lib/plata";
+import { PasulPatru, PasulTrei } from "@/components/asistent/AsistentPiste";
 import { contextLoc, explicaNume, noteazaNumeCerute, type ExplicatieNume } from "@/lib/asistent-nume";
 import { birthOrigins } from "@/lib/origins";
 import { getEntry } from "@/lib/continut/colectii";
@@ -31,7 +36,7 @@ type T = Awaited<ReturnType<typeof getT<"Asistent">>>;
  * Pasul și spița se țin minte pe om și arbore (asistent_sesiune): fără `?pas=`, omul se întoarce unde a rămas.
  */
 export default async function AsistentPage({ params, searchParams }: {
-  params: Promise<{ id: string }>; searchParams: Promise<{ pas?: string; spita?: string; eu?: string }>;
+  params: Promise<{ id: string }>; searchParams: Promise<{ pas?: string; spita?: string; eu?: string; eroare?: string; pista?: string; msg?: string; ancora?: string; leg?: string; adaugat?: string }>;
 }) {
   const { id } = await params;
   const sp = await searchParams;
@@ -193,13 +198,22 @@ export default async function AsistentPage({ params, searchParams }: {
         </>
       );
     } else {
-      body = (
-        <section className="card">
-          <h3>{t(step === 3 ? "steps.s3" : "steps.s4")}</h3>
-          <span className="chip priv">{t("soon.title")}</span>
-          <p>{t(step === 3 ? "soon.s3" : "soon.s4")}</p>
-        </section>
-      );
+      // Pașii 3 și 4 (Etapa 2): pistele familiei și ciornele, din tabelul `pista`.
+      const piste = await pisteDinArbore(db, id);
+      const err = { code: sp.eroare, pista: sp.pista, msg: sp.msg };
+      const common = { t, treeId: id, canEdit, base, locale, name, rel: (d: Drum) => relLabel(t, d), piste, oameni, err };
+      if (step === 3) {
+        const urmarite = new Set(piste.map((p) => p.rule).filter((r): r is string => !!r));
+        const loc = loculSpitei(st, focus);
+        const origin = loc ? (await birthOrigins(db, id))[loc.om.id] : undefined;
+        const surseLoc = origin ? recomanda(await surse(db), origin, 3).map((x) => ({ id: x.id, nume: x.nume, url: x.url })) : [];
+        body = <PasulTrei {...common} sugestii={sugestii(goluri(euId, legaturi, oameni), urmarite)} surse={surseLoc}
+          numeSpita={numeleSpitei(st, focus).spita.join(", ")} loc={loc?.om.birthPlace ?? null} />;
+      } else {
+        const ancore = st.filter((x) => !x.om.placeholder).map((x) => ({ id: x.om.id, label: `${name(x.om)} (${relLabel(t, x.drum)})` }));
+        const room = await personsLeft(db, id, me.id);
+        body = <PasulPatru {...common} ancore={ancore} prefill={{ anchor: sp.ancora, kind: sp.leg }} room={room} adaugat={sp.adaugat} />;
+      }
     }
   }
 

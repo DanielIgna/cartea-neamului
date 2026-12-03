@@ -254,6 +254,14 @@ const ADDITIVE = [
     "tree_id" uuid NOT NULL REFERENCES "tree"("id") ON DELETE CASCADE, "step" integer DEFAULT 1 NOT NULL, "focus" text DEFAULT 'tata' NOT NULL,
     "answers" jsonb DEFAULT '{}'::jsonb NOT NULL, "created_at" timestamp DEFAULT now() NOT NULL, "updated_at" timestamp DEFAULT now() NOT NULL,
     CONSTRAINT "asistent_sesiune_pk" PRIMARY KEY ("user_id", "tree_id"))`,
+  // Pistele asistentului (migrațiile 0058 și 0059).
+  sql`CREATE TABLE IF NOT EXISTS "pista" ("id" uuid PRIMARY KEY DEFAULT gen_random_uuid() NOT NULL,
+    "tree_id" uuid NOT NULL REFERENCES "tree"("id") ON DELETE CASCADE, "person_id" uuid REFERENCES "person"("id") ON DELETE CASCADE,
+    "kind" text NOT NULL, "text" text NOT NULL, "status" text DEFAULT 'de-verificat' NOT NULL, "rule" text, "proposed" jsonb,
+    "document_id" uuid, "memory_id" uuid, "created_by" text REFERENCES "user"("id") ON DELETE SET NULL,
+    "confirmed_by" text REFERENCES "user"("id") ON DELETE SET NULL, "confirmed_at" timestamp,
+    "created_at" timestamp DEFAULT now() NOT NULL, "updated_at" timestamp DEFAULT now() NOT NULL)`,
+  sql`ALTER TABLE "pista" ADD COLUMN IF NOT EXISTS "dovada" text`,
 ];
 
 export async function applySchema(target: Db) {

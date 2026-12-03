@@ -21,6 +21,7 @@ import MemoryBox from "@/components/MemoryBox";
 import { hasConsent } from "@/lib/consent";
 import PageIntl from "@/i18n/PageIntl";
 import { getLocale, getT } from "@/i18n/server";
+import { deVerificatPentru } from "@/lib/asistent-db";
 import { degreeWord, kinLabel } from "@/lib/kin-words";
 import ProfileRelatives from "@/components/ProfileRelatives";
 import { closeFamily, closeKinIds, mayEdit, shareIds, type RelKind } from "@/lib/relatives";
@@ -102,6 +103,8 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
   const film = buildFilm(data.people, pid, cf, [...lada.own, ...lada.about], (x) => years(x, locale) || null);
   const proposals = (await mySubmissions(db, me.id)).filter((s) => !!s.documentId && Object.values(data.people).some((x) => x.documents.some((d) => d.id === s.documentId)));
   const tf = await getT("Film", locale);
+  // Asistentul arborelui (Etapa 2): o pistă încă neconfirmată legată de această persoană lasă un semn discret.
+  const [deVerificat, ta] = await Promise.all([deVerificatPentru(db, id, pid), getT("Asistent", locale)]);
   const toc: [string, string][] = [["despre", tf("nav.about")], ["film", tf("nav.film")], ...(p.living || lada.own.length ? [["lada", tf("nav.lada")] as [string, string]] : []), ["album", tf("nav.album")], ["familia", tf("nav.family")]];
   const group = (title: string, ids: string[]) => ids.length > 0 && (
     <>
@@ -137,6 +140,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             <div className="chips">
               {p.living ? <span className="chip priv">{tp("chipLiving")}</span> : <span className="chip">{t("chipMemory")}</span>}
               {p.claimed && <span className="chip ok">{tp("chipClaimed")}</span>}
+              {deVerificat > 0 && <span className="chip priv" title={ta("ciorne.badgeText")}>{ta("ciorne.badge")}</span>}
               {p.occupation && <span className="chip">{p.occupation}</span>}
             </div>
             {kin && <div className="kin">{t.rich("forYou", { kin: kinLabel(kin.term, kin.sex, locale), b: (c) => <b>{c}</b> })}{kin.degree ? ` · ${t("degree", { degree: degreeWord(kin.degree, locale) })}` : ""}</div>}
