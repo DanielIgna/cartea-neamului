@@ -44,6 +44,11 @@ export const enGBGhidArbore: G = {
         text: "Brothers and sisters are linked to the same parents automatically and appear next to you in the chart.",
         action: "Add a brother or sister",
       },
+      asistent: {
+        title: "What is still missing?",
+        text: "The assistant shows what is missing up to your great-grandparents, what to ask your family and where your surname comes from. Nothing goes into the tree without your confirmation.",
+        action: "Open the assistant",
+      },
       photo: {
         title: "A photo and a memory",
         text: "An old photo brings the tree to life. In the <b>memory chest</b> you write down a story or a grandmother’s saying, or record someone’s voice.",
@@ -98,6 +103,11 @@ export const frGhidArbore: G = {
         title: "Ajouter les frères et sœurs",
         text: "Les frères et sœurs sont reliés automatiquement aux mêmes parents et apparaissent à côté de vous dans le dessin.",
         action: "Ajouter un frère ou une sœur",
+      },
+      asistent: {
+        title: "Que manque-t-il encore ?",
+        text: "L’assistant montre ce qui manque jusqu’aux arrière-grands-parents, quoi demander à la famille et d’où vient votre nom. Rien n’entre dans l’arbre sans ta confirmation.",
+        action: "Ouvrir l’assistant",
       },
       photo: {
         title: "Une photo et un souvenir",
@@ -154,6 +164,11 @@ export const esGhidArbore: G = {
         text: "Los hermanos y hermanas se unen solos a los mismos padres y aparecen a tu lado en el dibujo.",
         action: "Añadir un hermano o una hermana",
       },
+      asistent: {
+        title: "¿Qué falta todavía?",
+        text: "El asistente muestra lo que falta hasta los bisabuelos, qué preguntar a la familia y de dónde viene vuestro apellido. Nada entra en el árbol sin que lo confirmes.",
+        action: "Abrir el asistente",
+      },
       photo: {
         title: "Una foto y un recuerdo",
         text: "Una foto antigua da vida al árbol. En el <b>baúl de los recuerdos</b> escribes una historia, un dicho de la abuela o grabas la voz de alguien.",
@@ -208,6 +223,11 @@ export const nlGhidArbore: G = {
         title: "Voeg je broers en zussen toe",
         text: "Broers en zussen worden vanzelf aan dezelfde ouders gekoppeld en staan naast je in de tekening.",
         action: "Broer of zus toevoegen",
+      },
+      asistent: {
+        title: "Wat ontbreekt er nog?",
+        text: "De assistent laat zien wat er ontbreekt tot je overgrootouders, wat je de familie kunt vragen en waar jullie naam vandaan komt. Niets komt in de stamboom zonder jouw bevestiging.",
+        action: "Assistent openen",
       },
       photo: {
         title: "Een foto en een herinnering",
@@ -264,6 +284,11 @@ export const deGhidArbore: G = {
         text: "Brüder und Schwestern werden automatisch mit denselben Eltern verbunden und erscheinen neben dir in der Zeichnung.",
         action: "Bruder oder Schwester hinzufügen",
       },
+      asistent: {
+        title: "Was fehlt noch?",
+        text: "Der Assistent zeigt, was bis zu den Urgroßeltern fehlt, was du die Familie fragen kannst und woher euer Name kommt. Nichts kommt ohne deine Bestätigung in den Stammbaum.",
+        action: "Assistent öffnen",
+      },
       photo: {
         title: "Ein Foto und eine Erinnerung",
         text: "Ein altes Foto macht den Stammbaum lebendig. In der <b>Erinnerungstruhe</b> schreibst du eine Geschichte oder einen Spruch der Großmutter auf oder nimmst eine Stimme auf.",
@@ -318,6 +343,11 @@ export const itGhidArbore: G = {
         title: "Aggiungi fratelli e sorelle",
         text: "Fratelli e sorelle si collegano da soli agli stessi genitori e compaiono accanto a te nel disegno.",
         action: "Aggiungi un fratello o una sorella",
+      },
+      asistent: {
+        title: "Che cosa manca ancora?",
+        text: "L’assistente mostra che cosa manca fino ai bisnonni, che cosa chiedere in famiglia e da dove viene il vostro cognome. Niente entra nell’albero senza la tua conferma.",
+        action: "Apri l’assistente",
       },
       photo: {
         title: "Una foto e un ricordo",
@@ -374,6 +404,11 @@ export const huGhidArbore: G = {
         text: "A testvérek maguktól ugyanazokhoz a szülőkhöz kapcsolódnak, és melletted jelennek meg a rajzon.",
         action: "Testvér hozzáadása",
       },
+      asistent: {
+        title: "Mi hiányzik még?",
+        text: "Az asszisztens megmutatja, mi hiányzik a dédszülőkig, mit kérdezz a családtól, és honnan ered a nevetek. Semmi nem kerül a családfába a megerősítésed nélkül.",
+        action: "Asszisztens megnyitása",
+      },
       photo: {
         title: "Egy fénykép és egy emlék",
         text: "Egy régi fénykép életre kelti a családfát. Az <b>emlékládában</b> leírhatsz egy történetet, a nagymama egy mondását, vagy felveheted valakinek a hangját.",
@@ -428,6 +463,11 @@ export const heGhidArbore: G = {
         title: "הוסיפו אחים ואחיות",
         text: "אחים ואחיות מתחברים מעצמם לאותם הורים ומופיעים לצדכם בשרטוט.",
         action: "הוספת אח או אחות",
+      },
+      asistent: {
+        title: "מה עוד חסר?",
+        text: "העוזר מראה מה חסר עד לסבי הסבים, מה לשאול במשפחה ומאיפה מגיע שם המשפחה שלכם. שום דבר לא נכנס לעץ בלי שתאשר.",
+        action: "פתח את העוזר",
       },
       photo: {
         title: "תמונה וזיכרון",
@@ -484,6 +524,11 @@ export const ptGhidArbore: G = {
         text: "Os irmãos e irmãs ligam-se sozinhos aos mesmos pais e aparecem ao teu lado no desenho.",
         action: "Adicionar um irmão ou uma irmã",
       },
+      asistent: {
+        title: "O que ainda falta?",
+        text: "O assistente mostra o que falta até aos bisavós, o que perguntar à família e de onde vem o vosso apelido. Nada entra na árvore sem a tua confirmação.",
+        action: "Abrir o assistente",
+      },
       photo: {
         title: "Uma fotografia e uma memória",
         text: "Uma fotografia antiga dá vida à árvore. Na <b>arca das memórias</b> escreves uma história, um ditado da avó ou gravas a voz de alguém.",
@@ -538,6 +583,11 @@ export const elGhidArbore: G = {
         title: "Πρόσθεσε τα αδέλφια",
         text: "Τα αδέλφια συνδέονται αυτόματα με τους ίδιους γονείς και εμφανίζονται δίπλα σου στο σχέδιο.",
         action: "Προσθήκη αδελφού ή αδελφής",
+      },
+      asistent: {
+        title: "Τι λείπει ακόμα;",
+        text: "Ο βοηθός δείχνει τι λείπει μέχρι τους προπαππούδες, τι να ρωτήσεις στην οικογένεια και από πού προέρχεται το επώνυμό σας. Τίποτα δεν μπαίνει στο δέντρο χωρίς την επιβεβαίωσή σου.",
+        action: "Άνοιγμα του βοηθού",
       },
       photo: {
         title: "Μια φωτογραφία και μια ανάμνηση",
@@ -594,6 +644,11 @@ export const svGhidArbore: G = {
         text: "Bröder och systrar kopplas automatiskt till samma föräldrar och visas bredvid dig i teckningen.",
         action: "Lägg till en bror eller syster",
       },
+      asistent: {
+        title: "Vad saknas fortfarande?",
+        text: "Assistenten visar vad som saknas fram till gammelföräldrarna, vad du kan fråga släkten och var ert efternamn kommer ifrån. Inget hamnar i trädet utan att du bekräftar det.",
+        action: "Öppna assistenten",
+      },
       photo: {
         title: "Ett foto och ett minne",
         text: "Ett gammalt foto gör trädet levande. I <b>minneskistan</b> skriver du en händelse eller ett talesätt från mormor, eller spelar in någons röst.",
@@ -648,6 +703,11 @@ export const daGhidArbore: G = {
         title: "Tilføj dine søskende",
         text: "Brødre og søstre knyttes automatisk til de samme forældre og vises ved siden af dig i tegningen.",
         action: "Tilføj en bror eller søster",
+      },
+      asistent: {
+        title: "Hvad mangler der stadig?",
+        text: "Assistenten viser, hvad der mangler op til oldeforældrene, hvad du kan spørge familien om, og hvor jeres efternavn kommer fra. Intet kommer i træet, uden at du bekræfter det.",
+        action: "Åbn assistenten",
       },
       photo: {
         title: "Et foto og et minde",
@@ -704,6 +764,11 @@ export const nbGhidArbore: G = {
         text: "Brødre og søstre knyttes automatisk til de samme foreldrene og vises ved siden av deg i tegningen.",
         action: "Legg til en bror eller søster",
       },
+      asistent: {
+        title: "Hva mangler fortsatt?",
+        text: "Assistenten viser hva som mangler opp til oldeforeldrene, hva du kan spørre familien om og hvor etternavnet deres kommer fra. Ingenting havner i treet uten at du bekrefter det.",
+        action: "Åpne assistenten",
+      },
       photo: {
         title: "Et bilde og et minne",
         text: "Et gammelt bilde gjør treet levende. I <b>minnekisten</b> skriver du en historie eller et ordtak fra bestemor, eller tar opp noens stemme.",
@@ -758,6 +823,11 @@ export const ukGhidArbore: G = {
         title: "Додай братів і сестер",
         text: "Брати й сестри самі пов’язуються з тими самими батьками й з’являються поруч із тобою на малюнку.",
         action: "Додати брата чи сестру",
+      },
+      asistent: {
+        title: "Чого ще бракує?",
+        text: "Помічник показує, чого бракує до прадідів, про що запитати в родині й звідки походить ваше прізвище. Ніщо не потрапляє в дерево без твого підтвердження.",
+        action: "Відкрити помічника",
       },
       photo: {
         title: "Фото і спогад",
@@ -814,6 +884,11 @@ export const srGhidArbore: G = {
         text: "Braća i sestre se sami povezuju sa istim roditeljima i pojavljuju se pored tebe na crtežu.",
         action: "Dodaj brata ili sestru",
       },
+      asistent: {
+        title: "Šta još nedostaje?",
+        text: "Asistent pokazuje šta nedostaje do pradedova, šta da pitaš u porodici i odakle potiče vaše prezime. Ništa ne ulazi u stablo bez tvoje potvrde.",
+        action: "Otvori asistenta",
+      },
       photo: {
         title: "Fotografija i uspomena",
         text: "Stara fotografija oživljava stablo. U <b>škrinji uspomena</b> zapisuješ priču ili bakinu izreku, ili snimaš nečiji glas.",
@@ -869,6 +944,11 @@ export const bgGhidArbore: G = {
         text: "Братята и сестрите се свързват сами със същите родители и се появяват до теб в рисунката.",
         action: "Добави брат или сестра",
       },
+      asistent: {
+        title: "Какво още липсва?",
+        text: "Асистентът показва какво липсва до прадядовците, какво да попиташ в семейството и откъде идва фамилията ви. Нищо не влиза в дървото без твое потвърждение.",
+        action: "Отвори асистента",
+      },
       photo: {
         title: "Снимка и спомен",
         text: "Една стара снимка съживява дървото. В <b>сандъка със спомени</b> записваш история или поговорка на баба, или записваш нечий глас.",
@@ -923,6 +1003,11 @@ export const trGhidArbore: G = {
         title: "Kardeşlerini ekle",
         text: "Erkek ve kız kardeşler aynı anne babaya kendiliğinden bağlanır ve çizimde yanında görünür.",
         action: "Kardeş ekle",
+      },
+      asistent: {
+        title: "Daha ne eksik?",
+        text: "Asistan, büyük dedelerine kadar neyin eksik olduğunu, ailene ne sorabileceğini ve soyadınızın nereden geldiğini gösterir. Senin onayın olmadan ağaca hiçbir şey girmez.",
+        action: "Asistanı aç",
       },
       photo: {
         title: "Bir fotoğraf ve bir anı",

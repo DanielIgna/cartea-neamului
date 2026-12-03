@@ -140,7 +140,7 @@ export default async function ProfilePage({ params, searchParams }: { params: Pr
             <div className="chips">
               {p.living ? <span className="chip priv">{tp("chipLiving")}</span> : <span className="chip">{t("chipMemory")}</span>}
               {p.claimed && <span className="chip ok">{tp("chipClaimed")}</span>}
-              {deVerificat > 0 && <span className="chip priv" title={ta("ciorne.badgeText")}>{ta("ciorne.badge")}</span>}
+              {deVerificat > 0 && <Link className="chip priv" href={`/arbore/${id}/asistent?pas=4`} title={ta("ciorne.badgeText")}>{ta("ciorne.badge")}</Link>}
               {p.occupation && <span className="chip">{p.occupation}</span>}
             </div>
             {kin && <div className="kin">{t.rich("forYou", { kin: kinLabel(kin.term, kin.sex, locale), b: (c) => <b>{c}</b> })}{kin.degree ? ` · ${t("degree", { degree: degreeWord(kin.degree, locale) })}` : ""}</div>}

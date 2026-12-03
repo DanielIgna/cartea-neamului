@@ -6,7 +6,6 @@ import type { ReactNode } from "react";
 import { db } from "@/db";
 import { tree } from "@/db/schema";
 import { can, requireUser, roleIn } from "@/lib/access";
-import { isAdminUser } from "@/lib/admin";
 import { ensureSchema } from "@/lib/bootstrap";
 import {
   STEPS, generatie, goluri, intrebariInterviu, isFocus, isStep, loculSpitei, numeleSpitei, parte, peCineSaIntrebe, stramosi,
@@ -42,8 +41,6 @@ export default async function AsistentPage({ params, searchParams }: {
   const sp = await searchParams;
   if (!UUID.test(id)) notFound();
   const me = await requireUser(`/arbore/${id}/asistent`);
-  // Etapa 1: doar pentru administratori, ca Daniel să-l încerce pe arborele lui înainte să-l vadă toată lumea.
-  if (!isAdminUser(me)) notFound();
   await ensureSchema();
   const role = await roleIn(db, id, me.id);
   if (!role) notFound();
@@ -223,7 +220,6 @@ export default async function AsistentPage({ params, searchParams }: {
         <div className="section-label" style={{ marginTop: 0 }}>{t("label")} · {tr.name}</div>
         <h2>{t("title")}</h2>
         <p>{t("intro")}</p>
-        <p className="muted">{t("beta")}</p>
       </section>
       <nav className="asistent-steps no-print" aria-label={t("label")}>
         <ol>

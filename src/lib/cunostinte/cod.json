@@ -164,6 +164,7 @@
   "src/app/(site)/admin/analiza/csv/route.ts",
   "src/app/(site)/admin/analiza/page.tsx",
   "src/app/(site)/admin/arhiva/page.tsx",
+  "src/app/(site)/admin/asistent/page.tsx",
   "src/app/(site)/admin/autonomie/page.tsx",
   "src/app/(site)/admin/business/page.tsx",
   "src/app/(site)/admin/calendar/page.tsx",
@@ -1471,6 +1472,10 @@
   },
   {
    "path": "/admin/arhiva",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/asistent",
    "kind": "pagina"
   },
   {

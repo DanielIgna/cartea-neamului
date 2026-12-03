@@ -3,11 +3,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslations } from "use-intl";
 
 /** Un pas al ghidului: ce scrie, dacă e deja făcut și ce butoane are (fiecare închide ghidul și duce omul unde trebuie). */
-export type StepKey = "open" | "parents" | "grandparents" | "siblings" | "photo" | "invite";
+export type StepKey = "open" | "parents" | "grandparents" | "siblings" | "asistent" | "photo" | "invite";
 export type GuideStep = { key: StepKey; done?: boolean; actions?: { label: string; run: () => void; primary?: boolean }[]; note?: string };
 
 /**
- * Ghidul arborelui (Daniel, 24.11.2026): 6 pași scurți, de la „deschide arborele” la „invită o rudă”. Se deschide singur la
+ * Ghidul arborelui (Daniel, 24.11.2026): 7 pași scurți (din 3.12.2026 și „Ce mai lipsește?”, spre asistent), de la „deschide arborele” la „invită o rudă”. Se deschide singur la
  * prima intrare în arbore (ținut minte în browser, pe cont) și oricând din butonul „?” de lângă desen.
  * Nu vine peste altă fereastră deschisă (de pildă ultima zi gratuită): așteaptă intrarea următoare.
  */

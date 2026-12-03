@@ -42,6 +42,11 @@ export const roGhidArbore = {
         text: "Frații și surorile se leagă singuri de aceiași părinți și apar în desen lângă tine.",
         action: "Adaugă un frate sau o soră",
       },
+      asistent: {
+        title: "Ce mai lipsește?",
+        text: "Asistentul arată ce lipsește până la străbunici, ce să întrebi în familie și de unde vine numele vostru. Nimic nu intră în arbore fără să confirmi tu.",
+        action: "Deschide asistentul",
+      },
       photo: {
         title: "O poză și o amintire",
         text: "O poză veche face arborele viu. În <b>lada cu amintiri</b> scrii o întâmplare, o vorbă a bunicii sau înregistrezi glasul cuiva.",
