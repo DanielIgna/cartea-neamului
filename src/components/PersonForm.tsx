@@ -23,12 +23,15 @@ type Props =
       /** Oamenii deja trecuți care ar putea fi chiar persoana pe care o adaugi (ca să nu apară de două ori) și, la mamă/tată, cum o legi pe cea existentă. */
       lookalikes?: PersonView[]; useExisting?: (x: PersonView) => Promise<string | null>;
       onDone: (msg?: string) => void; onCancel?: () => void;
+      /** În fereastra „+ Adaugă persoană”: întâi doar ce contează (nume, naștere, în viață), restul strâns sub acest titlu („Mai multe detalii”). */
+      compact?: string;
     }
   | { mode: "edit"; treeId: string; person: PersonView; onDone: () => void; onCancel?: () => void; /** deschis din „Am găsit ceva”: cursorul la „Sursa informației” */ focusSource?: boolean };
 
 /** Un singur formular pentru „adaugă o rudă” și „editează fișa”: date, locuri, ce se știe despre persoană și note. */
 export default function PersonForm(props: Props) {
   const t = useTranslations("PersonForm"), ta = useTranslations("Archives"), locale = useLocale();
+  const compact = props.mode === "add" ? props.compact : undefined;
   const focusSource = props.mode === "edit" && !!props.focusSource;
   // Țările din care vin cel mai des familiile din România, scrise în limba omului; se poate scrie oricare alta.
   const countries = Object.keys(COUNTRY_NAMES).map((cc) => countryName(cc, locale)), romania = countryName("RO", locale);
@@ -60,7 +63,7 @@ export default function PersonForm(props: Props) {
     if (!f) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const src = focusSource ? f.querySelector<HTMLInputElement>("input[name=infoSource]") : null;
-    (src ?? f).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: src ? "center" : "start" });
+    if (!(props.mode === "add" && props.compact)) (src ?? f).scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: src ? "center" : "start" });
     (src ?? f.querySelector<HTMLInputElement>("input:not([type=hidden]), select, textarea"))?.focus({ preventScroll: true });
   }, []);
   return (
@@ -109,7 +112,6 @@ export default function PersonForm(props: Props) {
           <label>{t("country")}<input name="deathCountry" list="tari" defaultValue={p?.deathCountry ?? romania} /></label>
         </div>
       )}
-      <label>{t("occupation")}<input name="occupation" defaultValue={p?.occupation ?? ""} placeholder={t("occupationPlaceholder")} /></label>
       {kind === "child" && props.mode === "add" && !!props.partners?.length && (
         <label>{t("otherParent")}
           <select name="otherParentId" defaultValue={props.partners[0].id}>
@@ -134,12 +136,30 @@ export default function PersonForm(props: Props) {
           <small className="muted">{t("shareHint")}</small>
         </fieldset>
       )}
-      <label>{p ? t("aboutName", { name: p.givenName }) : t("aboutNew")}
-        <textarea name="biography" defaultValue={p?.biography ?? ""} placeholder={t("bioPlaceholder")} />
-      </label>
-      <label>{t("notes")}
-        <textarea name="notes" defaultValue={p?.notes ?? ""} placeholder={t("notesPlaceholder")} style={{ minHeight: 60 }} />
-      </label>
+      {compact ? (
+        <details className="pf-more">
+          <summary>{compact}</summary>
+          <div className="pf-more-in">
+          <label>{t("occupation")}<input name="occupation" defaultValue={p?.occupation ?? ""} placeholder={t("occupationPlaceholder")} /></label>
+          <label>{p ? t("aboutName", { name: p.givenName }) : t("aboutNew")}
+            <textarea name="biography" defaultValue={p?.biography ?? ""} placeholder={t("bioPlaceholder")} />
+          </label>
+          <label>{t("notes")}
+            <textarea name="notes" defaultValue={p?.notes ?? ""} placeholder={t("notesPlaceholder")} style={{ minHeight: 60 }} />
+          </label>
+          </div>
+        </details>
+      ) : (
+        <>
+        <label>{t("occupation")}<input name="occupation" defaultValue={p?.occupation ?? ""} placeholder={t("occupationPlaceholder")} /></label>
+        <label>{p ? t("aboutName", { name: p.givenName }) : t("aboutNew")}
+          <textarea name="biography" defaultValue={p?.biography ?? ""} placeholder={t("bioPlaceholder")} />
+        </label>
+        <label>{t("notes")}
+          <textarea name="notes" defaultValue={p?.notes ?? ""} placeholder={t("notesPlaceholder")} style={{ minHeight: 60 }} />
+        </label>
+        </>
+      )}
       {p && (
         <div className="row info-source-field">
           <label>{ta("sourceLabel")}<input name="infoSource" maxLength={500} defaultValue={p.infoSource ?? ""} placeholder={ta("sourcePlaceholder")} /></label>

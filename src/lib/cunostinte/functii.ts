@@ -65,8 +65,8 @@ export const FUNCTIONS: Fn[] = [
   },
   {
     key: "drum-arbore", name: "Drumul spre arbore și ghidul în 6 pași", area: "familie", lifecycle: "live", risk: "scazut", riskWhy: "Doar butoane și un ghid; adăugarea folosește formularele existente.",
-    what: "„Arborele meu” în meniul de sus (pe telefon, butonul cu copăcel), „+ Adaugă persoană” deasupra oricărui desen și „+ Adaugă rudă” în fișă, ghidul în 6 pași (părinți, bunici, frați, poză și amintire, invitație) deschis singur la prima intrare și oricând din „?”, numele arborelui din „Datele mele” care deschide arborele, cu „Descarcă GEDCOM” separat (Daniel, 24.11.2026).",
-    engine: ["src/components/TreeGuide.tsx", "src/components/TreeScreen.tsx", "src/components/UserMenu.tsx", "src/i18n/messages/ghid-arbore/ro.ts"],
+    what: "„Arborele meu” în meniul de sus (pe telefon, butonul cu copăcel), „+ Adaugă persoană” deasupra oricărui desen și „+ Adaugă rudă” în fișă, ghidul în 6 pași (părinți, bunici, frați, poză și amintire, invitație) deschis singur la prima intrare și oricând din „?”, numele arborelui din „Datele mele” care deschide arborele, cu „Descarcă GEDCOM” separat (Daniel, 24.11.2026). Din 3.12.2026 „+ Adaugă persoană” deschide o fereastră peste desen (pe telefon de jos în sus): „Lângă cine?”, alegerea rudei, formularul scurt cu „Mai multe detalii” strânse și, după salvare, „încă o rudă”; în clepsidră, deasupra celor fără părinți, căsuțe punctate „+ Tată” / „+ Mamă”.",
+    engine: ["src/components/TreeGuide.tsx", "src/components/TreeScreen.tsx", "src/components/PersonForm.tsx", "src/components/lineage-charts.tsx", "src/components/UserMenu.tsx", "src/i18n/messages/ghid-arbore/ro.ts"],
     pages: ["/arbore", "/arbore/[id]", "/datele-mele"],
     tables: ["tree_member"],
   },
