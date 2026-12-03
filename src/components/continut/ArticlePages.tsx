@@ -1,3 +1,4 @@
+import type { Locale } from "@/i18n/locales";
 import Link from "next/link";
 import SiteSearch from "@/components/continut/SiteSearch";
 import { BYLINE, ORG, pageCardUrl } from "@/lib/seo/organizatie";
@@ -40,7 +41,7 @@ const HUB = {
   },
 } as const;
 
-const DAY = (d: Date, lang: GuideLang = "ro") => d.toLocaleDateString({ ro: "ro-RO", en: "en-US", it: "it-IT", es: "es-ES", de: "de-DE", fr: "fr-FR", he: "he-IL" }[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const DAY = (d: Date, lang: GuideLang = "ro") => d.toLocaleDateString({ ro: "ro-RO", en: "en-US", it: "it-IT", es: "es-ES", de: "de-DE", fr: "fr-FR", he: "he-IL", pt: "pt-PT", nl: "nl-NL", hu: "hu-HU" }[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** Etichetele paginii unui ghid în engleză (ghidurile pentru SUA și Canada, 19.11.2026); restul ghidurilor sunt în română. */
 const EN = {
@@ -81,10 +82,29 @@ const HE: typeof EN = {
   toc: "תוכן העניינים", terms: "מונחים ברומנית במדריך", related: "מדריכים נוספים", all: "→ כל המדריכים",
   ctaTitle: "התחילו את אילן היוחסין של המשפחה", ctaText: "7 הימים הראשונים בחינם, בלי כרטיס אשראי. הוסיפו הורים, סבים וסבתות, והמשפחה בישראל וברומניה תשלים את מה שהיא יודעת.",
 };
-const LABELS: Record<Exclude<GuideLang, "ro">, typeof EN> = { en: EN, it: IT, es: ES, de: DE, fr: FR, he: HE };
-const HTML_LANG: Record<GuideLang, string> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he" };
-const OG: Record<Exclude<GuideLang, "ro">, string> = { en: "en_US", it: "it_IT", es: "es_ES", de: "de_DE", fr: "fr_FR", he: "he_IL" };
-const ZONE_LOCALE: Record<GuideLang, "ro" | "en-US" | "it" | "es" | "de" | "fr" | "he"> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he" };
+/** Portugheză, neerlandeză și maghiară (03.12.2026, ghidurile de nuntă pentru diaspora din Portugalia, Țările de Jos, Belgia și Ungaria). */
+const PT: typeof EN = {
+  label: (cat: string) => `Guia · ${cat === "Diaspora" ? "Raízes romenas" : cat}`,
+  byline: (d: string, m: number) => `Pela equipa da Cartea Neamului · atualizado a ${d} · cerca de ${m} ${m === 1 ? "minuto" : "minutos"} de leitura`,
+  toc: "Índice", terms: "Termos romenos neste guia", related: "Guias relacionados", all: "← Todos os guias",
+  ctaTitle: "Comece a árvore da sua família", ctaText: "Os primeiros 7 dias são gratuitos, sem cartão. Acrescente pais e avós: os familiares em Portugal e na Roménia completam o que sabem.",
+};
+const NL: typeof EN = {
+  label: (cat: string) => `Gids · ${cat === "Diaspora" ? "Roemeense roots" : cat}`,
+  byline: (d: string, m: number) => `Door het team van Cartea Neamului · bijgewerkt op ${d} · ongeveer ${m} ${m === 1 ? "minuut" : "minuten"} lezen`,
+  toc: "Inhoud", terms: "Roemeense begrippen in deze gids", related: "Verwante gidsen", all: "← Alle gidsen",
+  ctaTitle: "Begin de stamboom van je familie", ctaText: "De eerste 7 dagen zijn gratis, zonder kaart. Voeg ouders en grootouders toe: familie in Nederland, België en Roemenië vult aan wat ze weten.",
+};
+const HU: typeof EN = {
+  label: (cat: string) => `Útmutató · ${cat === "Diaspora" ? "Romániai gyökerek" : cat}`,
+  byline: (d: string, m: number) => `A Cartea Neamului csapatától · frissítve: ${d} · kb. ${m} perc olvasás`,
+  toc: "Tartalom", terms: "Román kifejezések ebben az útmutatóban", related: "Kapcsolódó útmutatók", all: "← Összes útmutató",
+  ctaTitle: "Kezdje el a családfáját", ctaText: "Az első 7 nap ingyenes, bankkártya nélkül. Adja hozzá a szüleit és nagyszüleit: a rokonok Magyarországon és Romániában kiegészítik, amit tudnak.",
+};
+const LABELS: Record<Exclude<GuideLang, "ro">, typeof EN> = { en: EN, it: IT, es: ES, de: DE, fr: FR, he: HE, pt: PT, nl: NL, hu: HU };
+const HTML_LANG: Record<GuideLang, string> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu" };
+const OG: Record<Exclude<GuideLang, "ro">, string> = { en: "en_US", it: "it_IT", es: "es_ES", de: "de_DE", fr: "fr_FR", he: "he_IL", pt: "pt_PT", nl: "nl_NL", hu: "hu_HU" };
+const ZONE_LOCALE: Record<GuideLang, Locale> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu" };
 
 const PUBLISHER = ORG;
 
