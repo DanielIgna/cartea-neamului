@@ -1,6 +1,7 @@
 import type { Catalog, DeepPartial } from "./ro";
 import { ukExtra } from "./noi/uk";
 import { ukGhidArbore } from "./ghid-arbore/altele";
+import { ukAsistent } from "./asistent/noi";
 import { ukAbonament } from "./abonament/altele";
 import { ukPreturi } from "./preturi/altele";
 import { ukCodActivare } from "./cod-activare/altele";
@@ -73,6 +74,7 @@ export const uk: DeepPartial<Catalog> = {
     guides: "Посібники",
   },
   ...ukGhidArbore,
+  ...ukAsistent,
   ...ukAbonament,
   ...ukPreturi,
   ...ukCodActivare,

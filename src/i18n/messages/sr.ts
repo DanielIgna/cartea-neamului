@@ -1,6 +1,7 @@
 import type { Catalog, DeepPartial } from "./ro";
 import { srExtra } from "./noi/sr";
 import { srGhidArbore } from "./ghid-arbore/altele";
+import { srAsistent } from "./asistent/noi";
 import { srAbonament } from "./abonament/altele";
 import { srPreturi } from "./preturi/altele";
 import { srCodActivare } from "./cod-activare/altele";
@@ -73,6 +74,7 @@ export const sr: DeepPartial<Catalog> = {
     guides: "Vodiči",
   },
   ...srGhidArbore,
+  ...srAsistent,
   ...srAbonament,
   ...srPreturi,
   ...srCodActivare,
