@@ -400,6 +400,13 @@
       "when": 1795007000000,
       "tag": "0057_pachet_nunta_preturi",
       "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1795008000000,
+      "tag": "0058_asistent",
+      "breakpoints": true
     }
   ]
 }

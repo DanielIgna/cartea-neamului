@@ -23,6 +23,7 @@ import { hePastrare } from "./pastrare/he";
 import { heSecuritate } from "./securitate/he";
 import { heEmailuri } from "./emailuri/he";
 import { heGhidArbore } from "./ghid-arbore/altele";
+import { heAsistent } from "./asistent/altele";
 import { heAbonament } from "./abonament/altele";
 import { hePreturi } from "./preturi/altele";
 import { heCodActivare } from "./cod-activare/altele";
@@ -98,6 +99,7 @@ export const he: Catalog = {
     guides: "מדריכים",
   },
   ...heGhidArbore,
+  ...heAsistent,
   ...heAbonament,
   ...hePreturi,
   ...heCodActivare,

@@ -8,6 +8,7 @@ import { isPlaceholder } from "@/lib/family";
 import InstallApp from "@/components/InstallApp";
 import InvitePanel from "@/components/InvitePanel";
 import { getT } from "@/i18n/server";
+import { isAdminUser } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -33,6 +34,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ id: st
   const name = (p: (typeof people)[number]) => [p.given, p.surname].filter(Boolean).join(" ");
   const base = `/arbore/${id}`;
   const tr = await getT("Welcome");
+  const ta = await getT("Asistent");
 
   return (
     <div className="welcome">
@@ -65,6 +67,14 @@ export default async function WelcomePage({ params }: { params: Promise<{ id: st
         )}
 
         <div className="stack">
+          {/* Asistentul arborelui (03.12.2026): deocamdată doar pentru administratori (Etapa 1). */}
+          {isAdminUser(me) && (
+            <section className="card">
+              <h3>{ta("welcome.title")}</h3>
+              <p className="muted">{ta("welcome.text")}</p>
+              <div className="actions"><Link className="btn primary" href={`${base}/asistent`}>{ta("welcome.button")}</Link></div>
+            </section>
+          )}
           {mine && (
             <section className="card">
               <h3>{tr("mineTitle")}</h3>

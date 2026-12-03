@@ -23,6 +23,7 @@ import { nlPastrare } from "./pastrare/nl";
 import { nlSecuritate } from "./securitate/nl";
 import { nlEmailuri } from "./emailuri/nl";
 import { nlGhidArbore } from "./ghid-arbore/altele";
+import { nlAsistent } from "./asistent/altele";
 import { nlAbonament } from "./abonament/altele";
 import { nlPreturi } from "./preturi/altele";
 import { nlCodActivare } from "./cod-activare/altele";
@@ -94,6 +95,7 @@ export const nl: Catalog = {
     guides: "Gidsen",
   },
   ...nlGhidArbore,
+  ...nlAsistent,
   ...nlAbonament,
   ...nlPreturi,
   ...nlCodActivare,

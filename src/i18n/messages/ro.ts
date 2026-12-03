@@ -36,6 +36,7 @@ import { roAbonament } from "./abonament/ro";
 import { roPreturi } from "./preturi/ro";
 import { roCodActivare } from "./cod-activare/ro";
 import { roOferte } from "./oferte/ro";
+import { roAsistent } from "./asistent/ro";
 
 export const ro = {
   Meta: {
@@ -104,6 +105,7 @@ export const ro = {
     guides: "Ghiduri",
   },
   ...roGhidArbore,
+  ...roAsistent,
   ...roAbonament,
   ...roPreturi,
   ...roCodActivare,

@@ -23,6 +23,7 @@ import { huPastrare } from "./pastrare/hu";
 import { huSecuritate } from "./securitate/hu";
 import { huEmailuri } from "./emailuri/hu";
 import { huGhidArbore } from "./ghid-arbore/altele";
+import { huAsistent } from "./asistent/altele";
 import { huAbonament } from "./abonament/altele";
 import { huPreturi } from "./preturi/altele";
 import { huCodActivare } from "./cod-activare/altele";
@@ -94,6 +95,7 @@ export const hu: Catalog = {
     guides: "Útmutatók",
   },
   ...huGhidArbore,
+  ...huAsistent,
   ...huAbonament,
   ...huPreturi,
   ...huCodActivare,

@@ -249,6 +249,11 @@ const ADDITIVE = [
   sql`CREATE INDEX IF NOT EXISTS "catalog_event_day_idx" ON "catalog_event" ("day","type")`,
   sql`CREATE TABLE IF NOT EXISTS "catalog_stats_day" ("day" date NOT NULL, "item_ref" text NOT NULL, "views" integer DEFAULT 0 NOT NULL, "list_views" integer DEFAULT 0 NOT NULL, "saves" integer DEFAULT 0 NOT NULL, "checkouts" integer DEFAULT 0 NOT NULL, "purchases" integer DEFAULT 0 NOT NULL, "outbound" integer DEFAULT 0 NOT NULL, "leads" integer DEFAULT 0 NOT NULL, "visitors" integer DEFAULT 0 NOT NULL, CONSTRAINT "catalog_stats_day_pk" PRIMARY KEY("day","item_ref"))`,
   sql`CREATE TABLE IF NOT EXISTS "search_stats_day" ("day" date NOT NULL, "query" text NOT NULL, "searches" integer DEFAULT 0 NOT NULL, "zero" integer DEFAULT 0 NOT NULL, CONSTRAINT "search_stats_day_pk" PRIMARY KEY("day","query"))`,
+  // Asistentul de creare a arborelui (migrația 0058): pagina asistentului citește și scrie sesiunea.
+  sql`CREATE TABLE IF NOT EXISTS "asistent_sesiune" ("user_id" text NOT NULL REFERENCES "user"("id") ON DELETE CASCADE,
+    "tree_id" uuid NOT NULL REFERENCES "tree"("id") ON DELETE CASCADE, "step" integer DEFAULT 1 NOT NULL, "focus" text DEFAULT 'tata' NOT NULL,
+    "answers" jsonb DEFAULT '{}'::jsonb NOT NULL, "created_at" timestamp DEFAULT now() NOT NULL, "updated_at" timestamp DEFAULT now() NOT NULL,
+    CONSTRAINT "asistent_sesiune_pk" PRIMARY KEY ("user_id", "tree_id"))`,
 ];
 
 export async function applySchema(target: Db) {

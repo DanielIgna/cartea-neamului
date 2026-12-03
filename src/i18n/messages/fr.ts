@@ -23,6 +23,7 @@ import { frPastrare } from "./pastrare/fr";
 import { frSecuritate } from "./securitate/fr";
 import { frEmailuri } from "./emailuri/fr";
 import { frGhidArbore } from "./ghid-arbore/altele";
+import { frAsistent } from "./asistent/altele";
 import { frAbonament } from "./abonament/altele";
 import { frPreturi } from "./preturi/altele";
 import { frCodActivare } from "./cod-activare/altele";
@@ -94,6 +95,7 @@ export const fr: Catalog = {
     guides: "Guides",
   },
   ...frGhidArbore,
+  ...frAsistent,
   ...frAbonament,
   ...frPreturi,
   ...frCodActivare,
