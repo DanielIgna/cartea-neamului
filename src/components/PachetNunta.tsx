@@ -37,7 +37,9 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
     <section className="stack pn" style={{ maxWidth: 960, margin: "0 auto" }} data-cat-view="serviciu:pachet-nunta">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <div className="card pn-hero">
-        <div className="section-label" style={{ marginTop: 0 }}>{t.label}</div>
+        {/* Ilustrații făcute de noi (cartonașul real pe masă, scanarea, WhatsApp), ca pagina să arate de la prima privire că e despre nuntă. */}
+        <img className="pn-hero-img" src="/pachet-nunta/cartonas-pe-masa-de-nunta.webp" width={1600} height={750} alt={t.pics[0]} fetchPriority="high" />
+        <div className="section-label">{t.label}</div>
         <h1>{t.h1}</h1>
         <p style={{ fontSize: 18 }}>{t.lead}</p>
         <p style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
@@ -45,7 +47,6 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
           <a className="btn" href="#oferta">{t.offer.title}</a>
           <span className="muted">{t.heroNote}</span>
         </p>
-        <DemoCard locale={locale} couple={t.fCouplePh} caption={t.demo} qr={demoQr} />
       </div>
 
       <div className="card">
@@ -53,6 +54,10 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
         <ol className="pn-steps">
           {t.how.map(([h, d]) => <li key={h}><b>{h}</b><span>{d}</span></li>)}
         </ol>
+        <div className="pn-pics">
+          <figure><img src="/pachet-nunta/invitatul-scaneaza-codul-qr.webp" width={1400} height={900} alt={t.pics[1]} loading="lazy" decoding="async" /><figcaption>{t.pics[1]}</figcaption></figure>
+          <figure><img src="/pachet-nunta/codul-trimis-pe-whatsapp.webp" width={1400} height={900} alt={t.pics[2]} loading="lazy" decoding="async" /><figcaption>{t.pics[2]}</figcaption></figure>
+        </div>
       </div>
 
       <div className="pn-two">
@@ -65,6 +70,8 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
           <ul style={{ marginBottom: 0 }}>{t.getList.map((li) => <li key={li}>{li}</li>)}</ul>
         </div>
       </div>
+
+      <DemoCard locale={locale} couple={t.fCouplePh} caption={t.demo} qr={demoQr} />
 
       <div className="card" id="cumpara">
         <h2 style={{ marginTop: 0 }}>{t.buyTitle}</h2>
@@ -163,7 +170,7 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
         {ro ? (
           <p style={{ marginBottom: 0 }}>Mai multe idei: <Link href="/ghid/marturii-de-nunta">Mărturii de nuntă: idei de cadouri pentru nuntași</Link> · <Link href="/ghid/calendarul-nuntii">Calendarul nunții</Link> · <Link href="/ghid/lista-de-invitati-pe-familii">Lista de invitați pe familii</Link> · <Link href="/ghid/traditii-de-nunta-pe-regiuni">Tradiții de nuntă pe regiuni</Link> · <Link href="/ghid/nunta-in-romania-cu-invitati-din-diaspora">Nunta în România pentru mirii din diaspora</Link> · <Link href="/ghid/ai-primit-un-cod-la-nunta">Ai primit un cod la nuntă?</Link></p>
         ) : (
-          <p style={{ marginBottom: 0 }}>{({ it: "Da leggere", es: "Para leer", de: "Zum Lesen", fr: "À lire" } as Record<string, string>)[locale] ?? "More"}: <Link href="/ghid/romanian-wedding-traditions">Romanian wedding traditions</Link> · <Link href="/ghid/matrimonio-rumeno-tradizioni" lang="it">Matrimonio rumeno</Link> · <Link href="/ghid/boda-rumana-tradiciones" lang="es">Boda rumana</Link> · <Link href="/ghid/rumaenische-hochzeit-traditionen" lang="de">Rumänische Hochzeit</Link> · <Link href="/ghid/mariage-roumain-traditions" lang="fr">Mariage roumain</Link> · <Link href="/ghid/casamento-romeno-tradicoes" lang="pt">Casamento romeno</Link> · <Link href="/ghid/roemeense-bruiloft-tradities" lang="nl">Roemeense bruiloft</Link> · <Link href="/ghid/roman-lakodalom-hagyomanyai" lang="hu">Román lakodalom</Link></p>
+          <p style={{ marginBottom: 0 }}>{({ it: "Da leggere", es: "Para leer", de: "Zum Lesen", fr: "À lire" } as Record<string, string>)[locale] ?? "More"}: <Link href="/ghid/romanian-wedding-traditions">Romanian wedding traditions</Link> · <Link href="/ghid/matrimonio-rumeno-tradizioni" lang="it">Matrimonio rumeno</Link> · <Link href="/ghid/boda-rumana-tradiciones" lang="es">Boda rumana</Link> · <Link href="/ghid/rumaenische-hochzeit-traditionen" lang="de">Rumänische Hochzeit</Link> · <Link href="/ghid/mariage-roumain-traditions" lang="fr">Mariage roumain</Link> · <Link href="/ghid/casamento-romeno-tradicoes" lang="pt">Casamento romeno</Link> · <Link href="/ghid/roemeense-bruiloft-tradities" lang="nl">Roemeense bruiloft</Link> · <Link href="/ghid/roman-lakodalom-hagyomanyai" lang="hu">Román lakodalom</Link> · <Link href="/ghid/romaniko-gamos-ethima" lang="el">Ρουμανικός γάμος</Link> · <Link href="/ghid/rumanskt-brollop-traditioner" lang="sv">Rumänskt bröllop</Link> · <Link href="/ghid/rumaensk-bryllup-traditioner" lang="da">Rumænsk bryllup</Link> · <Link href="/ghid/rumensk-bryllup-tradisjoner" lang="nb">Rumensk bryllup</Link> · <Link href="/ghid/rumunske-vesillia-zvychai" lang="uk">Румунське весілля</Link> · <Link href="/ghid/rumunsko-vencanje-obicaji" lang="sr">Rumunsko venčanje</Link> · <Link href="/ghid/rumanska-svatba-obichai" lang="bg">Румънска сватба</Link> · <Link href="/ghid/romen-dugunu-gelenekleri" lang="tr">Romen düğünü</Link> · <Link href="/ghid/chatuna-romanit-minhagim" lang="he">חתונה רומנית</Link></p>
         )}
       </div>
     </section>

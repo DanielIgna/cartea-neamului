@@ -41,7 +41,7 @@ const HUB = {
   },
 } as const;
 
-const DAY = (d: Date, lang: GuideLang = "ro") => d.toLocaleDateString({ ro: "ro-RO", en: "en-US", it: "it-IT", es: "es-ES", de: "de-DE", fr: "fr-FR", he: "he-IL", pt: "pt-PT", nl: "nl-NL", hu: "hu-HU" }[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const DAY = (d: Date, lang: GuideLang = "ro") => d.toLocaleDateString({ ro: "ro-RO", en: "en-US", it: "it-IT", es: "es-ES", de: "de-DE", fr: "fr-FR", he: "he-IL", pt: "pt-PT", nl: "nl-NL", hu: "hu-HU", el: "el-GR", sv: "sv-SE", da: "da-DK", nb: "nb-NO", uk: "uk-UA", sr: "sr-Latn-RS", bg: "bg-BG", tr: "tr-TR" }[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 /** Etichetele paginii unui ghid în engleză (ghidurile pentru SUA și Canada, 19.11.2026); restul ghidurilor sunt în română. */
 const EN = {
@@ -101,10 +101,59 @@ const HU: typeof EN = {
   toc: "Tartalom", terms: "Román kifejezések ebben az útmutatóban", related: "Kapcsolódó útmutatók", all: "← Összes útmutató",
   ctaTitle: "Kezdje el a családfáját", ctaText: "Az első 7 nap ingyenes, bankkártya nélkül. Adja hozzá a szüleit és nagyszüleit: a rokonok Magyarországon és Romániában kiegészítik, amit tudnak.",
 };
-const LABELS: Record<Exclude<GuideLang, "ro">, typeof EN> = { en: EN, it: IT, es: ES, de: DE, fr: FR, he: HE, pt: PT, nl: NL, hu: HU };
-const HTML_LANG: Record<GuideLang, string> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu" };
-const OG: Record<Exclude<GuideLang, "ro">, string> = { en: "en_US", it: "it_IT", es: "es_ES", de: "de_DE", fr: "fr_FR", he: "he_IL", pt: "pt_PT", nl: "nl_NL", hu: "hu_HU" };
-const ZONE_LOCALE: Record<GuideLang, Locale> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu" };
+/** Celelalte limbi ale site-ului (Daniel, 03.12.2026: „fă-le în toate limbile”), pentru ghidurile de nuntă. */
+const EL: typeof EN = {
+  label: (cat: string) => `Οδηγός · ${cat === "Diaspora" ? "Ρουμανικές ρίζες" : cat}`,
+  byline: (d: string, m: number) => `Από την ομάδα του Cartea Neamului · ενημέρωση ${d} · περίπου ${m} λεπτά ανάγνωσης`,
+  toc: "Περιεχόμενα", terms: "Ρουμανικοί όροι σε αυτόν τον οδηγό", related: "Σχετικοί οδηγοί", all: "← Όλοι οι οδηγοί",
+  ctaTitle: "Ξεκινήστε το οικογενειακό σας δέντρο", ctaText: "Οι πρώτες 7 ημέρες είναι δωρεάν, χωρίς κάρτα. Προσθέστε γονείς και παππούδες: οι συγγενείς στην Ελλάδα και στη Ρουμανία συμπληρώνουν ό,τι ξέρουν.",
+};
+const SV: typeof EN = {
+  label: (cat: string) => `Guide · ${cat === "Diaspora" ? "Rumänska rötter" : cat}`,
+  byline: (d: string, m: number) => `Av teamet bakom Cartea Neamului · uppdaterad ${d} · cirka ${m} min läsning`,
+  toc: "Innehåll", terms: "Rumänska begrepp i guiden", related: "Relaterade guider", all: "← Alla guider",
+  ctaTitle: "Börja släktträdet för din familj", ctaText: "De första 7 dagarna är gratis, utan kort. Lägg till föräldrar och mor- och farföräldrar: släkten i Sverige och Rumänien fyller i det de vet.",
+};
+const DA: typeof EN = {
+  label: (cat: string) => `Guide · ${cat === "Diaspora" ? "Rumænske rødder" : cat}`,
+  byline: (d: string, m: number) => `Af holdet bag Cartea Neamului · opdateret ${d} · cirka ${m} min. læsning`,
+  toc: "Indhold", terms: "Rumænske begreber i guiden", related: "Relaterede guider", all: "← Alle guider",
+  ctaTitle: "Begynd din families stamtræ", ctaText: "De første 7 dage er gratis, uden kort. Tilføj forældre og bedsteforældre: familien i Danmark og Rumænien udfylder det, de ved.",
+};
+const NB: typeof EN = {
+  label: (cat: string) => `Guide · ${cat === "Diaspora" ? "Rumenske røtter" : cat}`,
+  byline: (d: string, m: number) => `Fra teamet bak Cartea Neamului · oppdatert ${d} · cirka ${m} min lesing`,
+  toc: "Innhold", terms: "Rumenske begreper i guiden", related: "Relaterte guider", all: "← Alle guider",
+  ctaTitle: "Start slektstreet til familien din", ctaText: "De første 7 dagene er gratis, uten kort. Legg til foreldre og besteforeldre: familien i Norge og Romania fyller ut det de vet.",
+};
+const UK: typeof EN = {
+  label: (cat: string) => `Посібник · ${cat === "Diaspora" ? "Румунське коріння" : cat}`,
+  byline: (d: string, m: number) => `Від команди Cartea Neamului · оновлено ${d} · приблизно ${m} хв читання`,
+  toc: "Зміст", terms: "Румунські терміни в цьому посібнику", related: "Схожі посібники", all: "← Усі посібники",
+  ctaTitle: "Почніть родовід своєї родини", ctaText: "Перші 7 днів безкоштовні, без картки. Додайте батьків і дідусів та бабусь: родичі в Україні та Румунії доповнять те, що знають.",
+};
+const SR: typeof EN = {
+  label: (cat: string) => `Vodič · ${cat === "Diaspora" ? "Rumunski koreni" : cat}`,
+  byline: (d: string, m: number) => `Od tima Cartea Neamului · ažurirano ${d} · oko ${m} min čitanja`,
+  toc: "Sadržaj", terms: "Rumunski pojmovi u ovom vodiču", related: "Srodni vodiči", all: "← Svi vodiči",
+  ctaTitle: "Započnite porodično stablo", ctaText: "Prvih 7 dana je besplatno, bez kartice. Dodajte roditelje, babe i dede: rodbina u Srbiji i Rumuniji dopunjuje ono što zna.",
+};
+const BG: typeof EN = {
+  label: (cat: string) => `Наръчник · ${cat === "Diaspora" ? "Румънски корени" : cat}`,
+  byline: (d: string, m: number) => `От екипа на Cartea Neamului · обновено ${d} · около ${m} мин четене`,
+  toc: "Съдържание", terms: "Румънски термини в този наръчник", related: "Свързани наръчници", all: "← Всички наръчници",
+  ctaTitle: "Започнете родословното дърво на семейството", ctaText: "Първите 7 дни са безплатни, без карта. Добавете родители, баби и дядовци: роднините в България и Румъния допълват каквото знаят.",
+};
+const TR: typeof EN = {
+  label: (cat: string) => `Rehber · ${cat === "Diaspora" ? "Romen kökleri" : cat}`,
+  byline: (d: string, m: number) => `Cartea Neamului ekibinden · ${d} tarihinde güncellendi · yaklaşık ${m} dakikalık okuma`,
+  toc: "İçindekiler", terms: "Bu rehberdeki Romence terimler", related: "İlgili rehberler", all: "← Tüm rehberler",
+  ctaTitle: "Ailenizin soy ağacını başlatın", ctaText: "İlk 7 gün ücretsiz, kart gerekmez. Anne baba ve büyükanne büyükbabaları ekleyin: Türkiye ve Romanya’daki akrabalar bildiklerini tamamlar.",
+};
+const LABELS: Record<Exclude<GuideLang, "ro">, typeof EN> = { en: EN, it: IT, es: ES, de: DE, fr: FR, he: HE, pt: PT, nl: NL, hu: HU, el: EL, sv: SV, da: DA, nb: NB, uk: UK, sr: SR, bg: BG, tr: TR };
+const HTML_LANG: Record<GuideLang, string> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu", el: "el", sv: "sv", da: "da", nb: "nb", uk: "uk", sr: "sr-Latn", bg: "bg", tr: "tr" };
+const OG: Record<Exclude<GuideLang, "ro">, string> = { en: "en_US", it: "it_IT", es: "es_ES", de: "de_DE", fr: "fr_FR", he: "he_IL", pt: "pt_PT", nl: "nl_NL", hu: "hu_HU", el: "el_GR", sv: "sv_SE", da: "da_DK", nb: "nb_NO", uk: "uk_UA", sr: "sr_RS", bg: "bg_BG", tr: "tr_TR" };
+const ZONE_LOCALE: Record<GuideLang, Locale> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu", el: "el", sv: "sv", da: "da", nb: "nb", uk: "uk", sr: "sr", bg: "bg", tr: "tr" };
 
 const PUBLISHER = ORG;
 
