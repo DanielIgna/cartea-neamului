@@ -9,7 +9,7 @@ import {
 } from "@/lib/pachet-nunta";
 import { bundleText } from "@/lib/pachet-nunta-texte";
 import {
-  bundleByToken, bundleCodes, bundleEvent, bundlePaidFromSession, fulfilBundle, manageToken, parseBundleForm, recentBundles, updateBundle,
+  bundleByToken, bundleCodes, bundleEvent, bundlePaidFromSession, fulfilBundle, manageToken, parseBundleForm, partnerBundles, recentBundles, updateBundle,
   type BundlePaid,
 } from "@/lib/pachet-nunta-server";
 
@@ -141,6 +141,17 @@ describe("pachetul de nuntă: în baza de date", () => {
     expect(await updateBundle(db, after, f, NOW)).toBe("data");
     const [count] = await db.select().from(weddingBundle);
     expect(count.eventDate).toBe("2027-07-01");
+  });
+
+  it("portalul partenerului: doar pachetele lui, cu activări și comision, fără emailul sau numele mirilor", async () => {
+    const w = await partnerBundles(db, partnerId, NOW);
+    expect(w.list).toHaveLength(1);
+    expect(w.list[0]).toMatchObject({ size: 25, used: 1, commission: 33.8, currency: "ron" });
+    expect(w.list[0]).not.toHaveProperty("email");
+    expect(w.list[0]).not.toHaveProperty("couple");
+    expect(w.month).toEqual({ count: 1, commission: { ron: 33.8 } });
+    expect(w.total).toEqual({ count: 1, families: 1, commission: { ron: 33.8 } });
+    expect((await partnerBundles(db, "00000000-0000-0000-0000-000000000000", NOW)).list).toEqual([]);
   });
 });
 

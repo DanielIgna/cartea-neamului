@@ -1,4 +1,5 @@
 "use server";
+import { bundleOpen, bundleSettings } from "@/lib/pachet-nunta-server";
 import { revalidatePath } from "next/cache";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -141,7 +142,8 @@ const cookieName = (token: string) => `cn-magazin-${token.slice(0, 12)}`;
 export async function portalLogin(form: FormData) {
   const token = String(form.get("token") ?? "");
   const p = await partnerByToken(db, token);
-  if (!p || !p.activ || !(await giftCardsEnabled(db))) redirect(`/magazin/${encodeURIComponent(token)}`);
+  // Login-ul merge și când doar pachetul de nuntă e pornit (portalul sălilor și fotografilor); vânzarea cardurilor rămâne păzită separat.
+  if (!p || !p.activ || !((await giftCardsEnabled(db)) || bundleOpen(await bundleSettings(db)))) redirect(`/magazin/${encodeURIComponent(token)}`);
   const ip = clientIp(await headers()) ?? "necunoscut";
   const who = [fingerprint("pin", `${token}|${ip}`)];
   if ((await attemptsLastHour(db, who)) >= ATTEMPTS_PER_HOUR) redirect(`/magazin/${token}?r=prea_multe`);

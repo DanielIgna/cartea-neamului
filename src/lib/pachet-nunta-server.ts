@@ -277,3 +277,33 @@ export async function recentBundles(db: Pick<Db, "select">, limit = 200) {
 }
 
 export { activareUrl };
+
+/**
+ * Pachetele de nuntă aduse de un partener (sală, fotograf), pentru portalul lui cu PIN (/magazin/<token>). Doar ce-i trebuie
+ * pentru decont: data nunții, mărimea, câte coduri s-au activat, suma și comisionul. Fără emailul mirilor, fără numele lor și
+ * fără coduri (pe acelea le au doar mirii, pe linkul lor privat).
+ */
+export async function partnerBundles(db: Pick<Db, "select">, partnerId: string, now = new Date()) {
+  // Fără join, drizzle nu pune numele tabelului în fața coloanelor; „id” ar fi citit din activation_code, deci îl scriem întreg.
+  const used = sql<number>`(select count(*)::int from ${activationCode} where ${activationCode.bundleId} = "wedding_bundle"."id" and ${activationCode.status} = 'folosit')`;
+  const rows = await db.select({
+    id: weddingBundle.id, size: weddingBundle.size, amount: weddingBundle.amount, currency: weddingBundle.currency, eventDate: weddingBundle.eventDate,
+    codesExpireAt: weddingBundle.codesExpireAt, createdAt: weddingBundle.createdAt, commissionPct: weddingBundle.commissionPct, used,
+  }).from(weddingBundle).where(eq(weddingBundle.partnerId, partnerId)).orderBy(desc(weddingBundle.createdAt)).limit(500);
+  const list = rows.map((r) => ({
+    ...r, used: Number(r.used), currency: r.currency.toLowerCase(),
+    commission: r.commissionPct ? Math.round((r.amount * Number(r.commissionPct)) / 100) / 100 : 0,
+  }));
+  const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
+  const sum = (xs: typeof list) => {
+    const by: Record<string, number> = {};
+    for (const x of xs) by[x.currency] = Math.round(((by[x.currency] ?? 0) + x.commission) * 100) / 100;
+    return by;
+  };
+  const month = list.filter((x) => x.createdAt >= monthStart);
+  return {
+    list,
+    month: { count: month.length, commission: sum(month) },
+    total: { count: list.length, families: list.reduce((n, x) => n + x.used, 0), commission: sum(list) },
+  };
+}
