@@ -9,7 +9,7 @@ import {
   isDealProduct, isDealStage, isOrgStatus,
 } from "@/lib/crm";
 import {
-  VOLUME_TIERS, crmCounts, dealList, orgList, pendingApprovals, recentDecisions, suppressionList, todayList, volumeDiscount, volumeValue, whatsappLink,
+  ORG_STATUS_GROUPS, VOLUME_TIERS, crmCounts, dealList, orgList, pendingApprovals, recentDecisions, suppressionList, todayList, volumeDiscount, volumeValue, whatsappLink,
   type TodayItem,
 } from "@/lib/crm-admin";
 import { IMPORT_KINDS } from "@/lib/crm-import";
@@ -26,6 +26,7 @@ import { crmOrganizations, school as schoolT, schoolCode as schoolCodeT } from "
 import { ignoreDupAction, mergeAction } from "@/app/crm-actions";
 import { DUP_LABEL, EXPORTS, auditList, findDuplicates, mergePreview } from "@/lib/crm-curatenie";
 import { alertsFor, crmHealth } from "@/lib/crm-sanatate";
+import { CRM_LISTS, crmList, isCrmList, type CrmListKind } from "@/lib/crm-liste";
 import { contactMonths, funnel, templateStats } from "@/lib/crm-rapoarte";
 import { closeTaskAction, gmailSyncAction, gmailUnlinkAction } from "@/app/crm-actions";
 import { GMAIL_CALLBACK, GMAIL_INBOX, gmailClient, gmailState } from "@/lib/crm-gmail";
@@ -59,7 +60,7 @@ const srcUrl = (src: string | null) => (src ? `${SITE_URL}/?src=${src}` : null);
 export default async function Crm({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   await requireAdmin("/admin/crm");
   const q = await searchParams;
-  const tab: Tab = TABS.some((t) => t.key === q.t) ? (q.t as Tab) : "azi";
+  const tab: Tab | "lista" = q.t === "lista" ? "lista" : TABS.some((t) => t.key === q.t) ? (q.t as Tab) : "azi";
   await refreshIfStale(db).catch((e) => console.error("crm: scorurile nu s-au recalculat", e));
   const counts = await crmCounts(db);
   return (
@@ -67,14 +68,15 @@ export default async function Crm({ searchParams }: { searchParams: Promise<Reco
       <AdminNav active="crm" />
       {q.ok && <p className="cc-ok" role="status">{q.ok}</p>}
       <div className="stats">
-        <Stat label="Organizații" value={num(counts.orgs)} hint={`${num(counts.scoli)} școli · ${num(counts.firme)} firme · ${num(counts.presa)} presă · ${num(counts.magazine)} magazine`} />
-        <Stat label="Emailuri trimise (30 z)" value={num(counts.trimise30)} hint={`${num(counts.raspunsuri30)} răspunsuri`} />
-        <Stat label="Calde" value={num(counts.calde)} hint={`au răspuns, interesate sau în discuție · ${num(counts.clienti)} clienți/parteneri`} />
-        <Stat label="Aprobări în așteptare" value={num(counts.aprobari)} tone={counts.aprobari ? "warn" : "ok"} hint={`${num(counts.suprimate)} pe lista „nu contacta”`} />
+        <Stat href="/admin/crm?t=organizatii" label="Organizații" value={num(counts.orgs)} hint={`${num(counts.scoli)} școli · ${num(counts.firme)} firme · ${num(counts.presa)} presă · ${num(counts.magazine)} magazine`} />
+        <Stat href="/admin/crm?t=lista&ce=trimise" label="Emailuri trimise (30 z)" value={num(counts.trimise30)} hint={`${num(counts.raspunsuri30)} răspunsuri`} />
+        <Stat href="/admin/crm?t=organizatii&status=calde" label="Calde" value={num(counts.calde)} hint={`au răspuns, interesate sau în discuție · ${num(counts.clienti)} clienți/parteneri`} />
+        <Stat href="/admin/crm?t=aprobari" label="Aprobări în așteptare" value={num(counts.aprobari)} tone={counts.aprobari ? "warn" : "ok"} hint={`${num(counts.suprimate)} pe lista „nu contacta”`} />
       </div>
       <nav className="crm-tabs" aria-label="Părțile CRM-ului">
         {TABS.map((t) => <Link key={t.key} href={`/admin/crm?t=${t.key}`} aria-current={t.key === tab ? "page" : undefined}>{t.label}{t.key === "aprobari" && counts.aprobari ? <small> {counts.aprobari}</small> : null}</Link>)}
       </nav>
+      {tab === "lista" && <CrmListView kind={q.ce} />}
       {tab === "azi" && <Today />}
       {tab === "organizatii" && <Orgs q={q} />}
       {tab === "pipeline" && <Pipeline />}
@@ -160,7 +162,7 @@ async function Orgs({ q, fixed }: { q: Record<string, string | undefined>; fixed
           {!fixed && (
             <select name="tip" defaultValue={q.tip ?? ""} aria-label="Tipul"><option value="">Toate tipurile</option>{ORG_TYPES.map((k) => <option key={k} value={k}>{ORG_TYPE_LABEL[k]}</option>)}</select>
           )}
-          <select name="status" defaultValue={q.status ?? ""} aria-label="Statusul"><option value="">Toate statusurile</option>{ORG_STATUSES.map((k) => <option key={k} value={k}>{ORG_STATUS_LABEL[k]}</option>)}</select>
+          <select name="status" defaultValue={q.status ?? ""} aria-label="Statusul"><option value="">Toate statusurile</option>{Object.entries(ORG_STATUS_GROUPS).map(([k, g]) => <option key={k} value={k}>{g.label}</option>)}{ORG_STATUSES.map((k) => <option key={k} value={k}>{ORG_STATUS_LABEL[k]}</option>)}</select>
           <select name="judet" defaultValue={q.judet ?? ""} aria-label="Județul"><option value="">Toate județele</option>{Object.entries(COUNTIES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
           <input name="tara" defaultValue={q.tara ?? ""} placeholder="Țara (RO, IT...)" aria-label="Țara" style={{ width: 120 }} />
           <input name="q" defaultValue={q.q ?? ""} placeholder="Caută nume, email, localitate" aria-label="Caută" />
@@ -633,11 +635,11 @@ async function Health() {
       {alerts.length > 0 && <div className="card" style={{ borderColor: "var(--warn, #b45309)" }}><b>De văzut:</b><ul style={{ marginBottom: 0 }}>{alerts.map((a) => <li key={a.key}>{a.text}</li>)}</ul></div>}
       <div className="card">
         <div className="stats">
-          <Stat label="Emailuri de campanie azi" value={`${num(h.sentToday)} / ${num(h.cap)}`} tone={h.sentToday >= h.cap ? "warn" : undefined} />
-          <Stat label="Nelivrate (30 de zile)" value={`${h.bounce.rate}%`} hint={`${h.bounce.bounced} din ${h.bounce.sent}`} tone={h.bounce.high ? "bad" : undefined} />
-          <Stat label="Răspunsuri necitite" value={num(h.unread)} hint="fără nimic făcut după ele" tone={h.unread ? "warn" : undefined} />
-          <Stat label="Opriri „nu contacta” (24 h)" value={num(h.blocked)} tone={h.blocked ? "warn" : undefined} />
-          <Stat label="Erori (24 h)" value={num(h.errors.length)} tone={h.errors.length ? "bad" : undefined} />
+          <Stat href="/admin/crm?t=lista&ce=campanie-azi" label="Emailuri de campanie azi" value={`${num(h.sentToday)} / ${num(h.cap)}`} tone={h.sentToday >= h.cap ? "warn" : undefined} />
+          <Stat href="/admin/crm?t=lista&ce=nelivrate" label="Nelivrate (30 de zile)" value={`${h.bounce.rate}%`} hint={`${h.bounce.bounced} din ${h.bounce.sent}`} tone={h.bounce.high ? "bad" : undefined} />
+          <Stat href="/admin/crm?t=lista&ce=necitite" label="Răspunsuri necitite" value={num(h.unread)} hint="fără nimic făcut după ele" tone={h.unread ? "warn" : undefined} />
+          <Stat href="/admin/crm?t=lista&ce=oprite" label="Opriri „nu contacta” (24 h)" value={num(h.blocked)} tone={h.blocked ? "warn" : undefined} />
+          <Stat href="/admin/crm?t=sanatate#erori-crm" label="Erori (24 h)" value={num(h.errors.length)} tone={h.errors.length ? "bad" : undefined} />
         </div>
       </div>
       <div className="card">
@@ -656,7 +658,7 @@ async function Health() {
           </table>
         </div>
         <p className="muted" style={{ marginBottom: 0 }}>Le pornești sau oprești din <Link href="/admin/autonomie">Autonomie</Link>. Alertele pe email: „CRM: alerte pe email”.</p>
-        {h.errors.length > 0 && <ul>{h.errors.map((e, i) => <li key={i}><small>{day(e.at, true)}</small> {AUTOMATIONS.find((a) => a.key === e.key)?.label ?? e.key}: {e.note}</li>)}</ul>}
+        {h.errors.length > 0 && <ul id="erori-crm">{h.errors.map((e, i) => <li key={i}><small>{day(e.at, true)}</small> {AUTOMATIONS.find((a) => a.key === e.key)?.label ?? e.key}: {e.note}</li>)}</ul>}
       </div>
       <div className="card stack">
         <h2 style={{ margin: 0 }}>Evenimentele de email (livrat, deschis, nelivrat)</h2>
@@ -682,6 +684,42 @@ async function Health() {
         <p className="muted" style={{ margin: 0 }}>Se citesc doar mesajele de la organizațiile din CRM (adresa exactă sau domeniul lor propriu). Restul inbox-ului nu se păstrează nicăieri. Nu se trimite nimic din Gmail.</p>
       </div>
     </>
+  );
+}
+
+/** Lista din spatele unei cifre de sus (Daniel, 03.12.2026): ce e numărat, cu textul răspunsului și linkul spre fișa organizației. */
+async function CrmListView({ kind }: { kind?: string }) {
+  const k: CrmListKind = isCrmList(kind) ? kind : "necitite";
+  const list = await crmList(db, k);
+  const meta = CRM_LISTS[k];
+  const back = k === "trimise" || k === "raspunsuri" ? "/admin/crm" : "/admin/crm?t=sanatate";
+  return (
+    <div className="card">
+      <p style={{ marginTop: 0 }}><Link href={back}>← Înapoi</Link></p>
+      <nav className="crm-tabs" aria-label="Listele" style={{ marginBottom: 12 }}>
+        {(Object.keys(CRM_LISTS) as CrmListKind[]).map((x) => <Link key={x} href={`/admin/crm?t=lista&ce=${x}`} aria-current={x === k ? "page" : undefined}>{CRM_LISTS[x].label}</Link>)}
+      </nav>
+      <h2 style={{ marginTop: 0 }}>{meta.label}: {num(list.length)}</h2>
+      {k === "necitite" && list.length > 0 && <p className="muted">Răspunsurile din ultimele 14 zile după care nu s-a mai făcut nimic. Deschizi fișa, răspunzi sau treci o notă în istoric și dispare de aici.</p>}
+      {list.length ? (
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>Când</th><th>Organizația</th><th>Ce</th><th>Text</th><th></th></tr></thead>
+            <tbody>
+              {list.map((r) => (
+                <tr key={r.id}>
+                  <td className="tight">{day(r.at.toISOString(), true)}</td>
+                  <td>{r.orgId ? <Link href={`/admin/crm/org/${r.orgId}`}><b>{r.org}</b></Link> : "—"}{r.email && <small>{r.email}</small>}</td>
+                  <td className="tight">{r.what && <span className="pill">{r.what}</span>}</td>
+                  <td style={{ whiteSpace: "pre-wrap" }}>{r.text}</td>
+                  <td className="tight">{r.orgId && <Link className="btn" href={`/admin/crm/org/${r.orgId}`}>Deschide fișa</Link>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <p className="muted" style={{ marginBottom: 0 }}>{meta.empty}</p>}
+    </div>
   );
 }
 
