@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ALL_ADMIN_ITEMS } from "@/lib/admin-menu";
 import { cereDe } from "@/lib/ro-words";
 import type { Access, Plan } from "@/lib/plans";
@@ -77,14 +78,18 @@ export function HBars({ data, total, label, format = num, noPct = false }: { dat
   );
 }
 
-export function Stat({ label, value, hint, tone }: { label: string; value: React.ReactNode; hint?: React.ReactNode; tone?: "ok" | "warn" | "bad" }) {
-  return (
-    <div className={`stat${tone ? ` ${tone}` : ""}`}>
+/** Un cartonaș cu o cifră. Cu `href`, tot cartonașul e un link spre lista din spatele cifrei. */
+export function Stat({ label, value, hint, tone, href }: { label: string; value: React.ReactNode; hint?: React.ReactNode; tone?: "ok" | "warn" | "bad"; href?: string }) {
+  const cls = `stat${tone ? ` ${tone}` : ""}${href ? " stat-link" : ""}`;
+  const body = (
+    <>
       <div className="stat-label">{label}</div>
       <div className="stat-value">{value}</div>
       {hint != null && <div className="stat-hint">{hint}</div>}
-    </div>
+      {href && <div className="stat-go" aria-hidden="true">Vezi lista →</div>}
+    </>
   );
+  return href ? <Link href={href} className={cls}>{body}</Link> : <div className={cls}>{body}</div>;
 }
 
 export function Status({ ok, warn, children }: { ok: boolean; warn?: boolean; children: React.ReactNode }) {

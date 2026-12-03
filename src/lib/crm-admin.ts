@@ -2,7 +2,7 @@
  * Ce citește și schimbă pagina Admin → CRM (src/app/(site)/admin/crm): lista „Azi”, organizațiile cu fișa lor, pipeline-ul,
  * coada de aprobări și lista „nu contacta”. Toate cifrele scot conturile de test (realUserSql).
  */
-import { and, desc, eq, sql, type SQL } from "drizzle-orm";
+import { and, desc, eq, inArray, sql, type SQL } from "drizzle-orm";
 import type { Db } from "@/db";
 import { crmActivities, crmApprovals, crmContacts, crmDeals, crmOrganizations, crmSuppression } from "@/db/schema";
 import {
@@ -42,10 +42,17 @@ export async function accountsBySrc(db: Db): Promise<Map<string, { accounts: num
 export type OrgFilter = { tip?: string; status?: string; judet?: string; tara?: string; q?: string; sort?: string };
 export type OrgRow = typeof crmOrganizations.$inferSelect & { activities: number; lastAt: Date | null; src: string | null; accounts: number; trees: number; paid: number; prioritate: number };
 
+/** Grupurile din cartonașele de sus ale CRM-ului (aceeași regulă ca în crmCounts), ca filtru în lista de organizații. */
+export const ORG_STATUS_GROUPS = {
+  calde: { label: "Calde (au răspuns, interesate, în discuție)", statuses: ["a_raspuns", "interesat", "in_discutie"] },
+  clienti: { label: "Clienți și parteneri", statuses: ["client", "partener"] },
+} as const;
+
 export async function orgList(db: Db, f: OrgFilter = {}, limit = 500): Promise<OrgRow[]> {
   const where: SQL[] = [];
   if (isOrgType(f.tip)) where.push(eq(crmOrganizations.tip, f.tip));
   if (isOrgStatus(f.status)) where.push(eq(crmOrganizations.status, f.status));
+  else if (f.status && f.status in ORG_STATUS_GROUPS) where.push(inArray(crmOrganizations.status, [...ORG_STATUS_GROUPS[f.status as keyof typeof ORG_STATUS_GROUPS].statuses]));
   if (f.judet) where.push(eq(crmOrganizations.judet, f.judet));
   if (f.tara) where.push(eq(crmOrganizations.tara, f.tara));
   if (f.q?.trim()) {
