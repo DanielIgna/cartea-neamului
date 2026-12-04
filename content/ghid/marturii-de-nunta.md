@@ -1,9 +1,9 @@
 ---
 title: Mărturii de nuntă: idei de cadouri pentru nuntași
-seo: Mărturii de nuntă: idei de cadouri pentru nuntași
+seo: Mărturii de nuntă la preț bun: idei utile pentru nuntași
 description: Idei de mărturii de nuntă și cadouri pentru nuntași care nu ajung în sertar: ce se poartă, cât costă, cum le alegi și cum le dai invitaților din diaspora.
 category: Poze, documente și amintiri
-updated: 2026-12-02
+updated: 2026-12-04
 related: traditii-de-nunta-pe-regiuni, calendarul-nuntii, lista-de-invitati-pe-familii, nunta-in-romania-cu-invitati-din-diaspora, reuniune-de-familie, arborele-familiei-la-masa-de-sarbatori, cadou-pentru-bunicii-care-au-tot, cum-implici-familia
 terms: arbore-genealogic, spita-neamului
 ---
@@ -49,3 +49,17 @@ Mărturia digitală merge bine și lângă una mică, de pus pe masă: o cutiuț
 ## Restul pregătirilor
 
 Mărturiile se aleg de obicei odată cu invitațiile și cu decorul meselor. Un plan lună de lună găsiți în [calendarul nunții](/ghid/calendarul-nuntii), iar pentru socoteala pe familii, ghidul [lista de invitați pe familii](/ghid/lista-de-invitati-pe-familii). Dacă sunteți la pasul acesta, găsiți [invitații de nuntă de printat](/invitatii-nunta) și [accesorii de nuntă potrivite cu ele](/accesorii-nunta). Iar dacă la nuntă se strâng rude care nu s-au mai văzut de ani buni, profitați: e momentul bun să notați cine cu cine se înrudește, înainte să se piardă.
+
+## Întrebări frecvente
+
+### Cum găsesc mărturii de nuntă la preț bun?
+
+Socotește pe familii, nu pe persoane: o mărturie pentru fiecare familie de la masă ajunge, iar numărul scade mult. Comandă din timp, ca să nu plătești livrare urgentă, și alege ceva care nu se strică și nu se aruncă. O mărturie digitală nu are transport, nu se sparge și ajunge și la cei care n-au putut veni; [pachetul de nuntă](/pachet-nunta) are prețul scris pe pagină, pe numărul de familii.
+
+### Câte mărturii îmi trebuie?
+
+Câte una pentru fiecare familie sau pereche de invitați, plus câteva în plus pentru nași, părinți și pentru invitații veniți în ultimul moment. Lista pe familii din ghidul [lista de invitați pe familii](/ghid/lista-de-invitati-pe-familii) îți dă numărul exact.
+
+### Ce mărturii merg pentru invitații din diaspora?
+
+Ceva ușor de dus în bagaj sau, mai simplu, ceva digital, pe care îl primesc pe telefon. Invitații din străinătate se bucură mult de lucrurile care îi leagă de casă: o poză de familie, un obiect cu motive populare sau arborele neamului, pe care îl pot completa și de acolo.

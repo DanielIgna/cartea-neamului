@@ -465,7 +465,7 @@ const OCAZII: GiftPage[] = [
 const DESTINATARI: GiftPage[] = [
   {
     slug: "pentru-bunici", kind: "destinatar", name: "Pentru bunici",
-    title: "Cadou pentru bunici: povestea și glasul lor, păstrate",
+    title: "Idei de cadouri pentru bunici: povestea și glasul lor",
     description: "Cadou pentru bunici care au tot: un an în care își pun neamul, pozele vechi și glasul în arborele familiei, pentru nepoți și strănepoți.",
     h1: "Cadou pentru bunici care „au tot”",
     lead: "Bunicii spun mereu că nu le trebuie nimic. Au dreptate: le trebuie timp cu voi și cineva care să le asculte poveștile. Darul acesta le dă pe amândouă.",
@@ -891,7 +891,9 @@ const EXTRA: Record<string, { h2: string; p: string[]; faq?: Faq }> = {
     p: [
       "Bunicii știu lucruri pe care nu le mai știe nimeni: porecla străbunicului, de ce s-a mutat familia dintr-un sat în altul, cine a murit în război și unde e îngropat. Uneori știu și unde sunt actele vechi: în pod, într-o ladă, la un văr.",
       "Toate acestea pot fi scrise lângă oamenii despre care vorbesc. Pe site găsiți și un ghid cu întrebări pentru bunici și unul despre cum le înregistrați glasul, ca prima discuție să meargă ușor.",
+      "Alte idei de cadouri pentru bunici, care merg bine împreună cu arborele: pozele vechi scanate și puse într-un album cu nume și ani, un calendar cu fotografii din familie, rețetele bunicii scrise într-un caiet, o excursie cu ei în satul în care s-au născut sau arborele tipărit și pus în ramă. Toate pornesc de la același lucru: timp petrecut cu ei și poveștile lor păstrate.",
     ],
+    faq: { q: "Ce cadou să le iau bunicilor de Crăciun?", a: "Ceva care se folosește împreună cu ei: un album cu pozele lor vechi, o seară de povești înregistrate sau un an în arborele familiei, în care nepoții scriu ce povestesc ei. Darurile de felul acesta rămân și după sărbători." },
   },
   "pentru-bunica": {
     h2: "Ce știe doar bunica",

@@ -1,7 +1,8 @@
 ---
 title: Chirilica românească
+seo: Alfabetul chirilic românesc: până când s-a folosit
 description: Alfabetul chirilic românesc: cum se scria româna până în secolul al XIX-lea și ce înseamnă pentru citirea actelor vechi.
-updated: 2026-11-27
+updated: 2026-12-04
 alt: alfabetul chirilic, slove
 terms: alfabetul-de-tranzitie, paleografie
 related: scrierea-chirilica-romaneasca, cum-citesti-scrisul-de-mana-vechi
@@ -19,3 +20,17 @@ Până în secolul al XIX-lea, româna s-a scris de obicei cu **alfabetul chiril
 ## Unde și când
 
 A fost scrierea obișnuită a românei în Moldova și Țara Românească până la trecerea la alfabetul latin (1860–1862) și în multe registre ortodoxe din Transilvania până spre 1860. Registrele parohiale din anii 1830–1860 din Vechiul Regat sunt aproape toate în chirilică.
+
+## Întrebări frecvente
+
+### Până când s-a scris româna cu litere chirilice?
+
+În Moldova și Țara Românească, până la trecerea oficială la alfabetul latin, între 1860 și 1862. În Basarabia, în anii sovietici, româna s-a scris din nou cu chirilice, până în 1989, când Republica Moldova a revenit la alfabetul latin.
+
+### Chirilica românească e aceeași cu alfabetul rusesc?
+
+Nu. Literele seamănă, dar unele se citesc altfel și câteva există doar în română, ca „ꙟ” pentru „în” sau „î” la început de cuvânt. Lista completă, literă cu literă, e în ghidul [Scrierea chirilică românească](/ghid/scrierea-chirilica-romaneasca).
+
+### Cum citesc un nume scris cu chirilice într-un registru vechi?
+
+Ia-l literă cu literă după tabelul din ghid, apoi caută forma de azi a numelui. Ajută mult să știi deja satul și numele din familie: un „Попа” se citește repede „Popa” când știi că așa se numea familia.

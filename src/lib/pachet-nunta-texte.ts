@@ -34,7 +34,7 @@ export type BundleTexts = {
 };
 
 const RO: BundleTexts = {
-  metaTitle: "Mărturii de nuntă: cadou pentru nuntași | Cartea Neamului",
+  metaTitle: "Mărturii de nuntă la preț bun, utile pentru nuntași | Cartea Neamului",
   metaDescription: "Mărturii de nuntă originale: fiecare familie de nuntași primește un an în Cartea Neamului, cu arborele ei. Cartonașe cu QR de printat și pe WhatsApp.",
   crumb: "Pachet de nuntă",
   label: "Mărturii de nuntă · darul mirilor pentru invitați",
