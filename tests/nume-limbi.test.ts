@@ -24,6 +24,16 @@ describe("numele de familie în alte limbi", () => {
     }
   });
 
+  it("celelalte limbi au câte cel puțin 10 nume, iar nicio limbă nu vorbește de ADN, moarte, carte tipărită sau reduceri", () => {
+    const banned = /\b(DNA|ADN|funeral|burial|grave|died|death|deaths|printed book|discount|morti|morte|muerte|muertos|Tod|Tode|gestorben|décès|mort|morts|overlijden|overleden|død|døde|begravelse)\b/i;
+    for (const l of NAME_LANGS) {
+      const all = loadTranslations(l);
+      if (l !== "en") expect(Object.keys(all).length, l).toBeGreaterThanOrEqual(10);
+      for (const [slug, t] of Object.entries(all)) expect([t.meaning, t.note ?? "", ...(t.story ?? [])].join(" "), `${l}/${slug}`).not.toMatch(banned);
+      expect(JSON.stringify({ ...NAME_UI[l], title: null }), l).not.toMatch(banned);
+    }
+  });
+
   it("o traducere există doar pentru o limbă cu textele comune", () => {
     for (const l of NAME_LANGS) if (!NAME_UI[l]) expect(Object.keys(loadTranslations(l)).length, l).toBe(0);
   });
