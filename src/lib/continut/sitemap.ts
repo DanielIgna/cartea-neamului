@@ -88,7 +88,9 @@ function languagesGroup(): SitemapGroup {
  * statele și provinciile fără text propriu nu intră.
  */
 function diasporaGroups(): SitemapGroup[] {
-  return HUB_LANGS.map((lang) => ({
+  // Și limbile în care e scrisă doar câte o pagină, fără pagina principală (de pildă /nl/diaspora/istoria-romanilor-din-olanda, 04.12.2026).
+  const langs = [...new Set([...HUB_LANGS, ...diasporaEntries().flatMap((e) => e.langs)])];
+  return langs.map((lang) => ({
     name: `diaspora-${lang}`, label: `Diaspora (${lang})`,
     urls: diasporaEntries().filter((e) => e.indexable && e.langs.includes(lang)).flatMap((e) => LOCALES_OF[lang].map((loc): SitemapUrl => ({
       path: localizedPath(e.path, loc), lastModified: DIASPORA_UPDATED, changeFrequency: "monthly",

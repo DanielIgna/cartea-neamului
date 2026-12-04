@@ -1,7 +1,8 @@
 ---
 title: Grad de rudenie
+seo: Grad de rudenie: rudele de gradul I, II, III, IV (schemă)
 description: Cum se numără gradele de rudenie: linie dreaptă și colaterală, câte grade sunt între frați, veri primari și unchi. Explicat pe scurt, pentru arbore.
-updated: 2026-11-26
+updated: 2026-12-04
 alt: grade de rudenie, gradul de rudenie
 terms: rudenie-colaterala, ascendent, descendent, afinitate
 related: grade-de-rudenie
@@ -14,6 +15,15 @@ related: grade-de-rudenie
 Așa se numără și în Codul civil român. Rudele soțului sau soției nu sunt rude de sânge, ci afini; vezi [afinitate](/glosar/afinitate). Exemple și tabel în ghidul [Gradele de rudenie](/ghid/grade-de-rudenie).
 
 ![Schema gradelor de rudenie: tata 1, bunic 2, frate 2, unchi 3, văr primar 4, unchi mare 4, vărul părintelui 5, văr de-al doilea 6](/imagini/grade-de-rudenie-schema.svg "Gradul de rudenie față de tine, pentru rudele cele mai des căutate")
+
+## Rudele de gradul I, II, III și IV
+
+- **Gradul I**: părinții și copiii.
+- **Gradul II**: bunicii, nepoții de copil și frații.
+- **Gradul III**: străbunicii, strănepoții, unchii, mătușile și nepoții de frate.
+- **Gradul IV**: verii primari, frații bunicilor (unchii mari) și nepoții de nepot de frate.
+
+Cumnații, socrii, ginerele și nora nu sunt în această listă: sunt rude prin alianță, cu același grad ca ruda soțului sau soției. Socrul e afin de gradul I, cumnatul afin de gradul II (vezi [cumnat](/unelte/rudenie/cumnat)).
 
 ## Cum apare într-un act
 
@@ -36,3 +46,11 @@ Frații sunt rude de gradul II: urci la părinte (1) și cobori la frate (2). Ve
 ### De ce verii primari apar în gradul al doilea în registrele catolice?
 
 Pentru că numărătoarea canonică, folosită în registrele bisericești vechi, numără doar generațiile de pe o singură ramură până la strămoșul comun. Numărătoarea civilă, din Codul civil, le adună pe amândouă.
+
+### Ce grad de rudenie este cumnatul?
+
+Cumnatul nu e rudă de sânge, ci afin de gradul II: fratele soției e rudă de gradul II cu ea, deci afin de același grad cu tine. La fel soțul surorii tale.
+
+### Până la ce grad se moștenește?
+
+Din lege moștenesc soțul supraviețuitor și rudele de sânge până la gradul IV inclusiv, adică până la verii primari. Afinii nu moștenesc decât prin testament.
