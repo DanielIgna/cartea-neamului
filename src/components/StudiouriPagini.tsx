@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { canonicalUrl, webPageJsonLd } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site-url";
-import { IRENES_WORLD, PARTNER_CATEGORIES, STUDIO_DESIGN_CONSENT, type PartnerCategory, DESIGN_PATH_STUDIO, STORY_PATH, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { ABSOLVIRE_PATH, ORAS_PATH, IRENES_WORLD, PARTNER_CATEGORIES, STUDIO_DESIGN_CONSENT, type PartnerCategory, DESIGN_PATH_STUDIO, STORY_PATH, ZONE_PATH, videoLd, HUB_TEXT, SECTOR5, SECTOR5_FAQ, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_TEXT, SECTOR5_VIDEOS, STUDIO_CONSENT, STUDIO_HUB, STUDIO_KINDS, sector5JsonLd, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 import StudioForm from "@/components/StudioForm";
 import type { StudioArticle } from "@/lib/studiouri-articole";
 
@@ -125,6 +125,7 @@ export function Sector5Page() {
           <Link className="btn" href={DESIGN_PATH_STUDIO}>{t.designCta}</Link>
           <Link className="btn" href={STORY_PATH}>{t.storyCta}</Link>
         </p>
+        <p style={{ marginBottom: 0 }}><Link href={ORAS_PATH}>Sânnicolau Mare cu copiii: ce vizitezi într-o zi</Link> · <Link href={ABSOLVIRE_PATH}>Poze de absolvire și poza clasei</Link></p>
       </div>
     </section>
   );
@@ -198,6 +199,8 @@ export function StudiosHubPage({ kind, category }: { kind?: string; category?: s
           <li><Link href={STORY_PATH}>Sector 5 și Cartea Neamului: cum ajunge poza în arborele familiei</Link></li>
           <li><Link href={ZONE_PATH}>Studio foto tematic în zona Timișoara–Arad</Link></li>
           <li><Link href={DESIGN_PATH_STUDIO}>Design tematic și amenajare pentru spații de joacă și studiouri foto</Link></li>
+          <li><Link href={ORAS_PATH}>Sânnicolau Mare cu copiii: ce vizitezi într-o zi</Link></li>
+          <li><Link href={ABSOLVIRE_PATH}>Poze de absolvire și poza clasei: idei și organizare</Link></li>
         </ul>
       </div>
       <div className="card" id="formular">

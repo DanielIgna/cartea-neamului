@@ -23,6 +23,9 @@ export const STORY_PATH = "/studiouri-partenere/sector-5-si-cartea-neamului";
 export const PENSIUNI_PATH = "/studiouri-partenere/pensiuni-colt-foto-de-familie";
 export const SALI_PATH = "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie";
 export const FOTOGRAFI_PATH = "/studiouri-partenere/fotografi-nunti-botezuri-familie";
+/** Paginile locale din jurul Sector 5 (Daniel, 04.12.2026: „mai multe pagini bogate legate de Sector 5”), în src/lib/studiouri-articole.ts. */
+export const ORAS_PATH = "/studiouri-partenere/sannicolau-mare-cu-copiii";
+export const ABSOLVIRE_PATH = "/studiouri-partenere/poze-de-absolvire-si-poza-clasei";
 /** Irene's World Interior Design Studio: partenerul care face calea A (design 3D și implementare); tot Daniel, altă identitate. */
 export const IRENES_WORLD = { name: "Irene's World Interior Design Studio", url: "https://www.facebook.com/profile.php?id=100047348265209" };
 
