@@ -19,6 +19,19 @@ export const POPULAR_LINKS: { href: string; label: string }[] = [
 ];
 
 /**
+ * Nunta și cadourile (Daniel, 04.12.2026: „indexează pentru miri, mărturiile la prețuri bune”, și cadourile de sărbători):
+ * paginile de nuntă erau „descoperite, neindexate”, iar o legătură din subsolul fiecărei pagini în română le dă greutate.
+ */
+export const SHOP_FOOTER: { href: string; label: string }[] = [
+  { href: "/pachet-nunta", label: "Mărturii de nuntă" },
+  { href: "/invitatii-nunta", label: "Invitații de nuntă" },
+  { href: "/accesorii-nunta", label: "Accesorii de nuntă" },
+  { href: "/ghid/marturii-de-nunta", label: "Idei de mărturii" },
+  { href: "/cadou-de-sarbatori", label: "Cadou de Crăciun" },
+  { href: "/cadouri/pentru-bunici", label: "Cadouri pentru bunici" },
+];
+
+/**
  * Țările cu cei mai mulți români (01.12.2026), legate din subsolul fiecărei pagini în română și engleză: paginile de diaspora
  * primeau puține legături interne, iar Google le lăsa „descoperite, neindexate”. Câte o legătură de pe toate paginile site-ului
  * îi arată lui Google că sunt pagini importante.
