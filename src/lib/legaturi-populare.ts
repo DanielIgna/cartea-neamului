@@ -16,6 +16,7 @@ export const POPULAR_LINKS: { href: string; label: string }[] = [
   { href: "/glosar/clacas", label: "Clăcașii" },
   { href: "/ghid/carte-cu-arborele-genealogic", label: "Cartea familiei" },
   { href: "/ghid/nasterea-lui-isus-in-evanghelii", label: "Povestea Nașterii" },
+  { href: "/ghid/traditii-de-craciun-romanesti", label: "Tradiții de Crăciun" },
 ];
 
 /**
