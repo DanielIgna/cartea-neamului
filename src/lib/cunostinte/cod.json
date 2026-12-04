@@ -1124,6 +1124,7 @@
   "src/lib/diaspora/orase.ts",
   "src/lib/diaspora/tari.ts",
   "src/lib/diaspora/teme-cadou.ts",
+  "src/lib/diaspora/teme-nume.ts",
   "src/lib/diaspora/teme.ts",
   "src/lib/diaspora/tipuri.ts",
   "src/lib/diaspora/ui.ts",

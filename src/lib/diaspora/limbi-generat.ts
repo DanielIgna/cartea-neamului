@@ -59,6 +59,7 @@ export const DIASPORA_LANGS: Record<string, string> = {
   "/diaspora/cadou-de-craciun-din-canada": "en fr ro",
   "/diaspora/cadou-de-craciun-din-marea-britanie": "en ro",
   "/diaspora/cadou-de-craciun-din-elvetia": "de fr ro en",
+  "/diaspora/romanian-surnames-explained": "en",
   "/diaspora/statele-unite/alabama": "en ro",
   "/diaspora/statele-unite/alaska": "en ro",
   "/diaspora/statele-unite/arizona": "en ro",

@@ -76,6 +76,13 @@ export type Theme = {
   gift?: { country: string };
   /** Întrebările frecvente ale paginii (se văd și intră în FAQPage). */
   faq?: Partial<Record<Lang, Faq[]>>;
+  /**
+   * Ghidul numelor de familie (/en/diaspora/romanian-surnames-explained, 04.12.2026): numele cu pagină tradusă în limba
+   * paginii (src/lib/continut/nume-limbi.ts), arătate ca legături, plus blocul cu terminațiile.
+   */
+  surnames?: string[];
+  /** Pagina apare în listele hubului și ale altor pagini doar în limbile ei (ca să nu schimbe paginile în alte limbi). */
+  ownLangOnly?: boolean;
 };
 
 /** O misiune a României: ambasadă, secția ei consulară, consulat general sau consulat (doar din surse oficiale). */

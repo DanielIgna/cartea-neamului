@@ -18,6 +18,10 @@ import { UI, XUI } from "@/lib/diaspora/ui";
 import { autoFaq } from "@/lib/diaspora/faq-auto";
 import { EXTRA, VERIFIED_ON } from "@/lib/diaspora/extins";
 import { unstable_cache } from "next/cache";
+import { getName, type Surname } from "@/lib/continut/nume";
+import { isNameLang, translationOf, type NameLang } from "@/lib/continut/nume-limbi";
+import { NAME_UI } from "@/lib/continut/nume-limbi-ui";
+import { EndingsBlock } from "@/components/continut/NamePagesIntl";
 import { db } from "@/db";
 import { DEFAULT_SETTINGS, PLANS_TAG, planSettings, tierPrice, yearPrice, type PlanSettings } from "@/lib/plans";
 import { giftThemeOf } from "@/lib/diaspora/teme-cadou";
@@ -287,7 +291,7 @@ function Hub({ l, href }: { l: Lang; href: Href }) {
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{u.themes}</h2>
         <ul className="hub-list">
-          {THEMES.map((t) => <li key={t.slug}><Link href={href(entryOf(themePath(t)))}>{tx(t.name, l)}</Link><br /><span className="muted">{tx(t.description, l)}</span></li>)}
+          {THEMES.filter((t) => !t.ownLangOnly || t.langs.includes(l)).map((t) => <li key={t.slug}><Link href={href(entryOf(themePath(t)))}>{tx(t.name, l)}</Link><br /><span className="muted">{tx(t.description, l)}</span></li>)}
         </ul>
       </div>
     </>
@@ -354,7 +358,7 @@ function CountryBody({ c, l, href }: { c: Country; l: Lang; href: Href }) {
   const cities = l === "he" && c.citiesHe ? c.citiesHe : c.cities;
   const key = keyOfCountry(c);
   const regions = key ? regionsOf(key) : [];
-  const themes = THEMES.filter((t) => t.related.includes(c.slug));
+  const themes = THEMES.filter((t) => t.related.includes(c.slug) && (!t.ownLangOnly || t.langs.includes(l)));
   return (
     <>
       <div className="card">
@@ -459,6 +463,19 @@ function GiftHero({ t, l, locale, plans }: { t: Theme; l: Lang; locale: Locale; 
   );
 }
 
+/** Numele explicate pe ghidul numelor de familie, cu legături spre paginile lor în limba ghidului. */
+function SurnameLinks({ slugs, lang, locale }: { slugs: string[]; lang: NameLang; locale: Locale }) {
+  const names = slugs.map((s) => getName(s)).filter((n): n is Surname => !!n && !!translationOf(n.slug, lang));
+  if (!names.length) return null;
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>{NAME_UI[lang]!.hubCrumb}</h2>
+      <div className="chips">{names.map((n) => <Link key={n.slug} className="chip" href={localizedPath(`/nume/${n.slug}`, locale)}>{n.name}</Link>)}</div>
+      <p className="muted small" style={{ marginBottom: 0 }}><Link href={localizedPath("/nume", locale)}>{NAME_UI[lang]!.allNames} →</Link></p>
+    </div>
+  );
+}
+
 function ThemeBody({ t, l, href, locale, plans }: { t: Theme; l: Lang; href: Href; locale: Locale; plans: PlanSettings }) {
   const u = UI[l];
   const body = t.body[l] ?? t.body.en ?? [];
@@ -513,13 +530,15 @@ function ThemeBody({ t, l, href, locale, plans }: { t: Theme; l: Lang; href: Hre
           {s.p.map((p) => <p key={p.slice(0, 40)}>{p}</p>)}
         </div>
       ))}
+      {t.surnames && isNameLang(l) && <SurnameLinks slugs={t.surnames} lang={l} locale={locale} />}
+      {t.surnames && isNameLang(l) && <EndingsBlock lang={l} />}
       <Guides slugs={t.guides} l={l} />
       <Sources l={l} links={[...t.records, ...ROMANIA_LINKS.slice(0, 2)]} title={u.sources} />
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{u.related}</h2>
         <ul className="hub-list">
           {t.related.map((slug) => COUNTRIES.find((c) => c.slug === slug)).filter(Boolean).map((c) => <li key={c!.slug}><Link href={href(entryOf(countryPath(c!)))}>{c!.flag} {tx(c!.name, l)}</Link></li>)}
-          {THEMES.filter((x) => x !== t && !x.gift).map((x) => <li key={x.slug}><Link href={href(entryOf(themePath(x)))}>{tx(x.name, l)}</Link></li>)}
+          {THEMES.filter((x) => x !== t && !x.gift && (!x.ownLangOnly || x.langs.includes(l))).map((x) => <li key={x.slug}><Link href={href(entryOf(themePath(x)))}>{tx(x.name, l)}</Link></li>)}
         </ul>
       </div>
     </>
