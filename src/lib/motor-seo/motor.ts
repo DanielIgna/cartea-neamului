@@ -20,9 +20,10 @@ import { fetchWiki, hasFacts, wikiLines, type WikiFacts } from "./wikipedia";
  * Acum în coadă: comunele, orașele și municipiile. Numele și diaspora vin în etapele următoare, pe aceeași coadă.
  */
 
-export type EngineSettings = { perDay: number; min: number; max: number; autoRamp: boolean; lastRamp: string | null; lastRate: number | null };
+/** `stopped`: oprit de mână din Admin (Daniel, 04.12.2026: „oprit până revin afișările” după căderea din Google). Implicit oprit. */
+export type EngineSettings = { perDay: number; min: number; max: number; autoRamp: boolean; lastRamp: string | null; lastRate: number | null; stopped: boolean };
 export const ENGINE_KEY = "motor-seo";
-export const DEFAULTS: EngineSettings = { perDay: 50, min: 20, max: 200, autoRamp: true, lastRamp: null, lastRate: null };
+export const DEFAULTS: EngineSettings = { perDay: 50, min: 20, max: 200, autoRamp: true, lastRamp: null, lastRate: null, stopped: true };
 export const STATUS_LABEL: Record<string, string> = { asteptare: "în așteptare", generat: "generată", publicat: "publicată", noindex: "noindex" };
 
 export async function engineSettings(db: Pick<Db, "select">): Promise<EngineSettings> {
@@ -32,7 +33,7 @@ export async function engineSettings(db: Pick<Db, "select">): Promise<EngineSett
   const max = Math.min(500, Math.max(1, n(v.max, DEFAULTS.max)));
   const min = Math.min(max, Math.max(1, n(v.min, DEFAULTS.min)));
   return { perDay: Math.min(max, Math.max(min, n(v.perDay, DEFAULTS.perDay))), min, max, autoRamp: v.autoRamp !== false,
-    lastRamp: typeof v.lastRamp === "string" ? v.lastRamp : null, lastRate: typeof v.lastRate === "number" ? v.lastRate : null };
+    lastRamp: typeof v.lastRamp === "string" ? v.lastRamp : null, lastRate: typeof v.lastRate === "number" ? v.lastRate : null, stopped: v.stopped !== false };
 }
 export async function saveEngineSettings(db: Pick<Db, "insert">, s: EngineSettings, by: string | null, now = new Date()) {
   await db.insert(appSetting).values({ key: ENGINE_KEY, value: s, updatedBy: by, updatedAt: now })
@@ -205,7 +206,7 @@ export async function runDaily(db: Db, now = new Date()) {
   const added = await syncQueue(db, now);
   // Pauză (01.12.2026): cât timp Google indexează sub 35% din comunele verificate, nu mai publicăm altele noi; paginile multe
   // și neindexate trag în jos tot site-ul. Verificarea continuă zilnic și motorul pornește singur când rata urcă.
-  const paused = enginePaused(s);
+  const paused = s.stopped || enginePaused(s);
   const items = paused ? [] : await runBatch(db, { limit: s.perDay, now });
   const published = items.filter((i) => i.status === "publicat" && i.kind === "c").length;
   const held = items.filter((i) => i.status === "noindex").length;
@@ -223,7 +224,7 @@ export async function runDaily(db: Db, now = new Date()) {
   const idx = await checkIndexing(db, now).catch((e) => ({ checked: 0, rate: null as number | null, sample: 0, note: e instanceof Error ? e.message : String(e) }));
   const pace = nextPace(s, idx.rate, (idx as { sample?: number }).sample ?? 0);
   if (pace.perDay !== s.perDay || idx.rate != null) await saveEngineSettings(db, { ...s, perDay: pace.perDay, lastRate: idx.rate, lastRamp: pace.why ?? s.lastRamp }, null, now);
-  return { added, published, held, waiting, enriched: items.filter((i) => i.kind !== "c").length, rate: idx.rate, pace, note: `${paused ? `pauză: doar ${s.lastRate}% indexate (sub ${PAUSE_BELOW}%) · ` : ""}${published} comune publicate, ${held} ținute noindex${waiting ? `, ${waiting} amânate (Wikipedia)` : ""}${sitemapNote} · ${idx.note}` };
+  return { added, published, held, waiting, enriched: items.filter((i) => i.kind !== "c").length, rate: idx.rate, pace, note: `${s.stopped ? "oprit din Admin: nu publică sate noi · " : paused ? `pauză: doar ${s.lastRate}% indexate (sub ${PAUSE_BELOW}%) · ` : ""}${published} comune publicate, ${held} ținute noindex${waiting ? `, ${waiting} amânate (Wikipedia)` : ""}${sitemapNote} · ${idx.note}` };
 }
 
 /* ------------------------------ Pentru Admin ------------------------------ */
