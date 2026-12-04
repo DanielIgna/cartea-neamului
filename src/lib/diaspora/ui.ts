@@ -339,7 +339,7 @@ const hu: Ui = {
 const nl: Ui = {
   hubTitle: "Roemenen in het buitenland: je stamboom, waar je ook woont", diaspora: "Diaspora", home: "Home",
   hubLead: "Voor Roemenen die buiten Roemenië wonen en voor iedereen met Roemeense wortels: de geschiedenis van de gemeenschap waar je woont, hoe je Roemeense akten krijgt zonder te reizen, welke archieven er zijn en hoe je samen met familie in Roemenië je stamboom maakt.",
-  hubDescription: "Emigratiegeschiedenis, Roemeense akten aanvragen vanuit het buitenland en archieven: een gids voor families met Roemeense wortels in Europa en Noord-Amerika.",
+  hubDescription: "Emigratiegeschiedenis, Roemeense akten aanvragen vanuit het buitenland en archieven: gids voor families met Roemeense wortels in Europa en Noord-Amerika.",
   countries: "Europa en Israël", america: "Verenigde Staten", canada: "Canada", themes: "Speciale pagina's", states: "Staten", provinces: "Provincies en territoria", cities: "Grote steden", regions: "Regio's en provincies",
   history: "Hoe Roemenen hier kwamen", where: "Waar ze wonen", docs: "Roemeense akten, aangevraagd vanuit hier", records: "Archieven en registers hier",
   community: "Gemeenschappen en verenigingen", steps: "Stap voor stap: je stamboom, van ver weg", related: "Zie ook", otherLangs: "Deze pagina in andere talen",

@@ -227,6 +227,29 @@ function Extra({ c, l, where, part }: { c: Country; l: Lang; where: string; part
   );
 }
 
+/** Primele legături pe hub, pentru cititorii unei limbi care are puține pagini proprii. */
+type Featured = { title: string; items: { path: string; label: string; note: string }[] };
+const FEATURED: Partial<Record<Lang, Featured>> = {
+  nl: {
+    title: "Voor Roemenen in Nederland en België",
+    items: [
+      { path: "/diaspora/istoria-romanilor-din-olanda", label: "Roemenen in Nederland: hoe de gemeenschap ontstond", note: "De solidariteit van 1989, studenten en specialisten, de groei na 2014 en de akten die je nodig hebt." },
+      { path: "/diaspora/olanda", label: "Nederland: Roemeense akten, archieven en je stamboom", note: "Hoe je vanuit Nederland Roemeense akten aanvraagt en welke archieven je gebruikt (in het Engels)." },
+      { path: "/diaspora/belgia", label: "België: Roemeense akten, archieven en je stamboom", note: "Hetzelfde voor families in België (in het Engels)." },
+    ],
+  },
+};
+function Featured({ f, href }: { f: Featured; href: Href }) {
+  return (
+    <div className="card">
+      <h2 style={{ marginTop: 0 }}>{f.title}</h2>
+      <ul className="hub-list">
+        {f.items.map((i) => <li key={i.path}><Link href={href(entryOf(i.path))}>{i.label}</Link><br /><span className="muted">{i.note}</span></li>)}
+      </ul>
+    </div>
+  );
+}
+
 function Hub({ l, href }: { l: Lang; href: Href }) {
   const u = UI[l];
   const country = (c: Country) => entryOf(countryPath(c));
@@ -246,6 +269,7 @@ function Hub({ l, href }: { l: Lang; href: Href }) {
         <h1 style={{ marginTop: 0 }}>{u.hubTitle}</h1>
         <p style={{ marginBottom: 0 }}>{u.hubLead}</p>
       </div>
+      {FEATURED[l] && <Featured f={FEATURED[l]!} href={href} />}
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{u.countries}</h2>
         <ul className="hub-list hub-cols">
@@ -294,6 +318,12 @@ function Hub({ l, href }: { l: Lang; href: Href }) {
           {THEMES.filter((t) => !t.ownLangOnly || t.langs.includes(l)).map((t) => <li key={t.slug}><Link href={href(entryOf(themePath(t)))}>{tx(t.name, l)}</Link><br /><span className="muted">{tx(t.description, l)}</span></li>)}
         </ul>
       </div>
+      {isNameLang(l) && NAME_UI[l] && (
+        <div className="card">
+          <h2 style={{ marginTop: 0 }}><Link href={namesHref(l)}>{NAME_UI[l]!.hubH1}</Link></h2>
+          <p style={{ marginBottom: 0 }}>{NAME_UI[l]!.hubDescription}</p>
+        </div>
+      )}
     </>
   );
 }
@@ -339,6 +369,9 @@ function Docs({ l, where, eu, icr }: { l: Lang; where: string; eu: boolean; icr:
   );
 }
 
+/** Pagina cu nume de familie în limba paginii, dacă există; altfel cea românească. */
+const namesHref = (l: Lang) => (isNameLang(l) && NAME_UI[l] ? localizedPath("/nume", LOCALES_OF[l][0]) : "/nume");
+
 function Steps({ l }: { l: Lang }) {
   const u = UI[l];
   return (
@@ -346,7 +379,7 @@ function Steps({ l }: { l: Lang }) {
       <h2 style={{ marginTop: 0 }}>{u.steps}</h2>
       <ol>{u.genealogySteps.map((s) => <li key={s.slice(0, 40)}>{s}</li>)}</ol>
       <p className="muted" style={{ marginBottom: 0 }}>
-        <Link href="/localitati">{u.localities}</Link> · <Link href="/nume">{u.names}</Link> · <Link href="/ghid">{u.guides}</Link>
+        <Link href="/localitati">{u.localities}</Link> · <Link href={namesHref(l)}>{u.names}</Link> · <Link href="/ghid">{u.guides}</Link>
       </p>
     </div>
   );

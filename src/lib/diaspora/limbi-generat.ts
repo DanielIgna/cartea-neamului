@@ -1,7 +1,7 @@
 // Fișier generat de scripts/diaspora-limbi.ts. Nu-l schimba de mână.
 /** Limbile în care e scrisă fiecare pagină de diaspora (adresa fără prefix de limbă → limbile, despărțite prin spațiu). */
 export const DIASPORA_LANGS: Record<string, string> = {
-  "/diaspora": "ro en it es de fr he hu pt el sv da nb uk sr bg tr",
+  "/diaspora": "ro en it es de fr he hu pt el sv da nb nl uk sr bg tr",
   "/diaspora/italia": "it ro en",
   "/diaspora/spania": "es ro en",
   "/diaspora/germania": "de ro en",

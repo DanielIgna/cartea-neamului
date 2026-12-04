@@ -9,7 +9,7 @@ import type { Country } from "../tipuri";
 export const OCEANIA_COUNTRIES: Country[] = [
   {
     slug: "australia", code: "AU", flag: "🇦🇺", langs: ["en", "ro"], eu: false, icr: null,
-    name: { ro: "Australia", en: "Australia" },
+    name: { ro: "Australia", en: "Australia", nl: "Australië" },
     where: { ro: "în Australia", en: "in Australia" },
     size: {
       ro: "peste 28.000 de australieni cu origine română, dintre care peste 15.000 născuți în România (recensământul din 2021)",
@@ -42,7 +42,7 @@ export const OCEANIA_COUNTRIES: Country[] = [
   },
   {
     slug: "noua-zeelanda", code: "NZ", flag: "🇳🇿", langs: ["en", "ro"], eu: false, icr: null,
-    name: { ro: "Noua Zeelandă", en: "New Zealand" },
+    name: { ro: "Noua Zeelandă", en: "New Zealand", nl: "Nieuw-Zeeland" },
     where: { ro: "în Noua Zeelandă", en: "in New Zealand" },
     size: {
       ro: "în jur de 2.300 de oameni născuți în România (recensământul din 2018)",
