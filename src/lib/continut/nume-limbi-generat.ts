@@ -1,0 +1,36 @@
+// Fișier generat de scripts/nume-limbi.ts. Nu-l schimba de mână.
+/** Limbile (în afară de română) în care e tradusă fiecare pagină de nume: slug → limbile, despărțite prin spațiu. */
+export const NAME_PAGE_LANGS: Record<string, string> = {
+  "barbu": "en",
+  "constantin": "en",
+  "cristea": "en",
+  "diaconu": "en",
+  "dinu": "en",
+  "dobre": "en",
+  "dumitru": "en",
+  "ene": "en",
+  "florea": "en",
+  "georgescu": "en",
+  "gheorghe": "en",
+  "ilie": "en",
+  "ionescu": "en",
+  "lazar": "en",
+  "marin": "en",
+  "matei": "en",
+  "mihai": "en",
+  "moldovan": "en",
+  "munteanu": "en",
+  "nistor": "en",
+  "pop": "en",
+  "popa": "en",
+  "popescu": "en",
+  "radu": "en",
+  "rus": "en",
+  "sandu": "en",
+  "stan": "en",
+  "stoica": "en",
+  "toma": "en",
+  "tudor": "en",
+};
+/** Limbile în care există hubul /<limba>/nume (măcar un nume tradus). */
+export const NAME_HUB_LANGS = "en";

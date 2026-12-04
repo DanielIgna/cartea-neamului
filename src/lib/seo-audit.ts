@@ -5,6 +5,8 @@ import { LANGUAGE_NAMES, LOCALES, localizedPath, splitLocalePath } from "@/i18n/
 import { PRIVATE_PREFIXES, PUBLIC_PAGES, TRANSLATED_PAGES, pageLocales } from "./public-pages";
 import { loadCollection } from "./continut/colectii";
 import { loadNames } from "./continut/nume";
+import { NAME_LANGS, intlIndexable, intlNameDescription, namesIn, translationOf } from "./continut/nume-limbi";
+import { NAME_UI } from "./continut/nume-limbi-ui";
 import { nameDescription, nameQuality, nameTitle } from "./continut/nume-extra";
 import { countyPath, isCapital, loadCounties, seatPath } from "./continut/localitati";
 import { NAME_MIN_WORDS, nameGate, nameOwnWords, uatGate } from "./continut/prag";
@@ -53,6 +55,17 @@ export function auditPages(published: Map<string, Date> = new Map()): AuditPage[
     const gate = nameGate(n);
     const q = nameQuality(n);
     push({ path: `/nume/${n.slug}`, title: nameTitle(n), description: nameDescription(n), words: nameOwnWords(n), indexable: !gate, gate, category: null, quality: { own: q.own, commonPct: q.commonPct, score: q.score, meetsTarget: q.meetsTarget } });
+  }
+  // Numele traduse (/en/nume, /en/nume/popescu…; 04.12.2026).
+  for (const l of NAME_LANGS) {
+    const list = namesIn(l);
+    if (!list.length) continue;
+    const loc = l === "en" ? "en-GB" : l;
+    push({ path: localizedPath("/nume", loc), title: NAME_UI[l]!.hubTitle, description: NAME_UI[l]!.hubDescription, words: null, indexable: true, gate: null, category: "hub" });
+    for (const n of list) {
+      const ok = intlIndexable(translationOf(n.slug, l)!);
+      push({ path: localizedPath(`/nume/${n.slug}`, loc), title: NAME_UI[l]!.title(n.name), description: intlNameDescription(n, l), words: null, indexable: ok, gate: ok ? null : "traducere prea scurtă", category: null });
+    }
   }
   push({ path: "/localitati", title: "Localități", description: null, words: null, indexable: true, gate: null, category: "hub" });
   for (const c of loadCounties()) {

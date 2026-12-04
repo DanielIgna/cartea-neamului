@@ -17,11 +17,11 @@ export default function CtaArbore({ title = "Începe arborele familiei tale", te
 /**
  * Îndemnul de sus (17.11.2026, mobil): butonul principal vizibil fără derulare, imediat sub datele paginii. Cel de jos rămâne.
  */
-export function CtaSus({ label = "Începe arborele gratuit", src }: { label?: string; src?: string }) {
+export function CtaSus({ label = "Începe arborele gratuit", src, note = "7 zile gratuite, fără card" }: { label?: string; src?: string; note?: string }) {
   return (
     <p className="cta-top">
       <Link className="btn primary" href={signupHref(src)}>{label} →</Link>
-      <small className="muted">7 zile gratuite, fără card</small>
+      <small className="muted">{note}</small>
     </p>
   );
 }
