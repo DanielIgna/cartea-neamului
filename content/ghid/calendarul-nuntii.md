@@ -33,7 +33,7 @@ Ce înseamnă asta pentru voi:
 
 ## Cu 10–11 luni înainte
 
-- Rezervați **fotograful** și **videograful**. Cei buni au sâmbetele de vară ocupate cu un an înainte.
+- Rezervați **fotograful** și **videograful**. Cei buni au sâmbetele de vară ocupate cu un an înainte. Vedeți și pagina pentru [fotografi de nuntă și familie](/studiouri-partenere/fotografi-nunti-botezuri-familie).
 - Rezervați **formația** sau DJ-ul.
 - Dacă unii invitați vin din străinătate, trimiteți-le un mesaj scurt cu data („save the date”), ca să-și ia bilete din timp.
 
