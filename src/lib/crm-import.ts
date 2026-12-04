@@ -311,18 +311,17 @@ export async function seedUnirePressOnce(db: Db, csv: string, drafts: Record<str
  * adrese publice (src/data/crm-presa-diaspora.csv, cu pagina pe care sunt scrise), fiecare cu un email scris pentru ea
  * (src/data/crm-presa-diaspora-mesaje.json) care propune pagina țării lor drept resursă. Pleacă doar cu „Trimite acum”; 21 de zile.
  */
-export async function seedDiasporaPressOnce(db: Db, csv: string, drafts: Record<string, { subiect: string; text: string }>, now = new Date()): Promise<string> {
-  const MARK = "crm_presa_diaspora_2026_12_04";
+export async function seedDiasporaPressOnce(db: Db, csv: string, drafts: Record<string, { subiect: string; text: string }>, now = new Date(), MARK = "crm_presa_diaspora_2026_12_04", kind: "presa_lista" | "genealogie_lista" = "presa_lista"): Promise<string> {
   const [seen] = await db.select({ key: appSetting.key }).from(appSetting).where(eq(appSetting.key, MARK));
   if (seen) return "deja";
-  const noi = (await importCsv(db, "presa_lista", csv, null, now)).orgsNew;
+  const noi = (await importCsv(db, kind, csv, null, now)).orgsNew;
   const { queueApproval } = await import("./crm-admin");
   let n = 0;
   for (const [email, d] of Object.entries(drafts)) {
     const [org] = await db.select({ id: crmOrganizations.id, nume: crmOrganizations.nume }).from(crmOrganizations).where(eq(crmOrganizations.emailOficial, email)).limit(1);
     if (!org) continue;
     const id = await queueApproval(db, {
-      tipActiune: "email_linkuri", risc: "MEDIUM", organizationId: org.id, dedupeKey: `diaspora-presa-1:${email}`, hours: 21 * 24,
+      tipActiune: "email_linkuri", risc: "MEDIUM", organizationId: org.id, dedupeKey: `${MARK}:${email}`, hours: 21 * 24,
       motiv: `Propunere de resursă pentru românii din străinătate, scrisă pentru ${org.nume}. Citește, schimbă ce vrei, apoi „Trimite acum”.`,
       payload: { destinatar: email, subiect: d.subiect, text: d.text, replyTo: "contact@carteaneamului.ro" },
     }, now);

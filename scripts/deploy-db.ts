@@ -92,6 +92,8 @@ try {
 try { console.log(`deploy-db: ciornele Sector 5 (Irene's World): ${await fixStudioDraftsDesignOnce(db, JSON.parse(readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: corectarea ciornelor Sector 5 a eșuat", e); }
 // Presa și comunitățile din diaspora (Daniel, 04.12.2026): câte un email în Aprobări. Nimic nu pleacă fără „Trimite acum”.
 try { console.log(`deploy-db: presa din diaspora: ${await seedDiasporaPressOnce(db, readFileSync("src/data/crm-presa-diaspora.csv", "utf8"), JSON.parse(readFileSync("src/data/crm-presa-diaspora-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: presa din diaspora a eșuat", e); }
+// Organizațiile românilor din SUA (04.12.2026, runda 8): câte un email în engleză în Aprobări. Nimic nu pleacă fără „Trimite acum”.
+try { console.log(`deploy-db: organizații din SUA: ${await seedDiasporaPressOnce(db, readFileSync("src/data/crm-linkuri-diaspora-sua.csv", "utf8"), JSON.parse(readFileSync("src/data/crm-linkuri-diaspora-sua-mesaje.json", "utf8")), new Date(), "crm_linkuri_diaspora_sua_2026_12_04", "genealogie_lista")}`); } catch (e) { console.error("deploy-db: organizațiile din SUA au eșuat", e); }
 // Parteneri noi (Daniel, 02.12.2026): pensiuni, săli de evenimente și fotografi, cu câte un email în Aprobări. Nimic nu pleacă fără „Trimite acum”.
 try {
   console.log(`deploy-db: pensiuni, săli și fotografi în CRM: ${await seedPartnerTargetsOnce(db, [
