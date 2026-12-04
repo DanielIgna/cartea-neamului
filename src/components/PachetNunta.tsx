@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { digitalOfferExtras } from "@/lib/seo/oferta-digitala";
 import { localizedPath, type Locale } from "@/i18n/locales";
 import { webPageJsonLd, canonicalUrl } from "@/lib/page-metadata";
 import { BUNDLE_PATH, BUNDLE_SIZES, CARD_CHOICES, CARD_TEXT, bundlePrice, cardChoiceLabel, type BundleSettings, type CardLang } from "@/lib/pachet-nunta";
@@ -26,7 +27,7 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
     "@type": "Product", name: t.crumb, description: t.metaDescription, brand: { "@type": "Brand", name: "Cartea Neamului" },
     offers: BUNDLE_SIZES.map((n) => {
       const p = bundlePrice(settings, n, locale);
-      return { "@type": "Offer", name: t.codes.replace("{n}", String(n)), price: p.value, priceCurrency: p.currency.toUpperCase(), availability: "https://schema.org/InStock", url: canonicalUrl(own(BUNDLE_PATH)) };
+      return { "@type": "Offer", name: t.codes.replace("{n}", String(n)), price: p.value, priceCurrency: p.currency.toUpperCase(), availability: "https://schema.org/InStock", url: canonicalUrl(own(BUNDLE_PATH)), ...digitalOfferExtras(p.currency.toUpperCase()) };
     }),
   }, {
     "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
