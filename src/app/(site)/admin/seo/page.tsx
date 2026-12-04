@@ -886,7 +886,7 @@ async function Engine({ sp, href }: { sp: SP; href: (o: Partial<SP>) => string }
       {rate != null && rate < 50 && <div className="card" style={{ borderColor: "var(--red)" }}><b>Google ia mai puțin de jumătate din pagini.</b> Ritmul a scăzut singur la jumătate; merită îmbogățite paginile înainte de a publica mai multe.</div>}
       <div className="card">
         <h3 style={{ marginTop: 0 }}>Ritmul</h3>
-        <SeoEngineForm perDay={settings.perDay} min={settings.min} max={settings.max} autoRamp={settings.autoRamp} />
+        <SeoEngineForm perDay={settings.perDay} min={settings.min} max={settings.max} autoRamp={settings.autoRamp} stopped={settings.stopped} />
         {settings.lastRamp && <p className="muted small" style={{ marginBottom: 0 }}>Ultima schimbare: {settings.lastRamp}</p>}
       </div>
       {stats && stats.perDay.length > 0 && (

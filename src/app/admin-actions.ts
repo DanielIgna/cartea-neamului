@@ -309,7 +309,7 @@ export async function saveSeoEngine(_: AdminFormState, form: FormData): Promise<
   const max = Math.min(500, n("max", cur.max));
   const min = Math.min(max, n("min", cur.min));
   const perDay = Math.min(max, Math.max(min, n("perDay", cur.perDay)));
-  await saveEngineSettings(db, { ...cur, perDay, min, max, autoRamp: form.get("autoRamp") === "on" }, me.id);
+  await saveEngineSettings(db, { ...cur, perDay, min, max, autoRamp: form.get("autoRamp") === "on", stopped: form.get("stopped") === "on" }, me.id);
   revalidatePath("/admin/seo");
-  return { ok: `Salvat: ${perDay} pagini pe zi (între ${min} și ${max}).` };
+  return { ok: form.get("stopped") === "on" ? "Salvat: motorul e oprit, nu publică sate noi." : `Salvat: ${perDay} pagini pe zi (între ${min} și ${max}).` };
 }

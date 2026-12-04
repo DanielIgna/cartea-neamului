@@ -72,10 +72,11 @@ export function IndexNowButton() {
 }
 
 /** Admin → SEO → Motor: ritmul de publicare. */
-export function SeoEngineForm({ perDay, min, max, autoRamp }: { perDay: number; min: number; max: number; autoRamp: boolean }) {
+export function SeoEngineForm({ perDay, min, max, autoRamp, stopped }: { perDay: number; min: number; max: number; autoRamp: boolean; stopped: boolean }) {
   const [state, action, pending] = useActionState<AdminFormState, FormData>(saveSeoEngine, null);
   return (
     <form action={action} className="form" style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "flex-end" }}>
+      <label style={{ display: "flex", gap: 8, alignItems: "center", width: "100%" }}><input type="checkbox" name="stopped" defaultChecked={stopped} style={{ width: "auto" }} /> <strong>Motor oprit</strong> (nu publică sate noi; debifează și salvează ca să-l repornești)</label>
       <label>Pagini pe zi<input name="perDay" type="number" min={1} max={500} defaultValue={perDay} style={{ width: 100 }} /></label>
       <label>Cel puțin<input name="min" type="number" min={1} max={500} defaultValue={min} style={{ width: 100 }} /></label>
       <label>Cel mult<input name="max" type="number" min={1} max={500} defaultValue={max} style={{ width: 100 }} /></label>
