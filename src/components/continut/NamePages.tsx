@@ -23,6 +23,11 @@ import { canonicalUrl, publicPageMetadata } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site-url";
 import ShareCard from "@/components/continut/ShareCard";
 import { growthSettings } from "@/lib/crestere";
+import UntranslatedSection from "@/components/UntranslatedNote";
+import { getLocale } from "@/i18n/server";
+import { LANGUAGE_NAMES, localizedPath } from "@/i18n/locales";
+import { langsOf, nameLangOf, nameLocales, namesIn, translationOf } from "@/lib/continut/nume-limbi";
+import { IntlNamePage, IntlNamesHub, hubLocales, intlHubMetadata, intlNameMetadata } from "@/components/continut/NamePagesIntl";
 
 /** Paginile /nume (hubul) și /nume/<slug>; le folosesc și variantele gata făcute din app/(public)/pub/[v]/nume. */
 const HUB = {
@@ -31,20 +36,28 @@ const HUB = {
   description: "Originea, semnificația și răspândirea numelor de familie românești, de la Pop și Popescu la Todea, cu sfaturi de căutare în arhive.",
 };
 
-export function namesHubMetadata(page: number): Metadata {
+export async function namesHubMetadata(page: number): Promise<Metadata> {
+  // /en/nume…: hubul numelor traduse (src/components/continut/NamePagesIntl.tsx).
+  const locale = await getLocale();
+  const lang = nameLangOf(locale);
+  if (lang && page <= 1 && namesIn(lang).length) return intlHubMetadata(lang, locale);
   const pages = paginate(loadNames(), page).pages;
   if (page > pages) notFound();
-  if (page <= 1) return publicPageMetadata(HUB);
+  if (page <= 1) return publicPageMetadata({ ...HUB, locale, locales: hubLocales() });
   return publicPageMetadata({ path: pageHref(HUB.path, page), title: HUB.title.replace(" | ", ` – pagina ${page} | `), description: `${HUB.description} Pagina ${page} din ${pages}.` });
 }
 
-export function NamesHub({ page }: { page: number }) {
+export async function NamesHub({ page }: { page: number }) {
+  const locale = await getLocale();
+  const lang = nameLangOf(locale);
+  if (lang && page <= 1 && namesIn(lang).length) return <IntlNamesHub lang={lang} locale={locale} />;
   const all = loadNames();
   const p = paginate(all, page);
   if (p.outOfRange) notFound();
   const letters = [...new Set(p.items.map((n) => n.name[0].toUpperCase()))];
+  // Doar paginile în română au nota „încă netradusă” (cele traduse au ieșit mai sus).
   return (
-    <section className="stack content-page" lang="ro">
+    <UntranslatedSection><section className="stack content-page" lang="ro">
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "CollectionPage", name: "Nume de familie românești", description: HUB.description,
         url: canonicalUrl(pageHref(HUB.path, p.page)), inLanguage: "ro", isPartOf: { "@type": "WebSite", name: "Cartea Neamului", url: SITE_URL },
@@ -54,7 +67,7 @@ export function NamesHub({ page }: { page: number }) {
       <div className="card">
         <h1 style={{ marginTop: 0 }}>Nume de familie românești</h1>
         <p>De unde vin numele noastre de familie, ce înseamnă, unde sunt mai des întâlnite și cum le cauți în arhive. Multe s-au născut din prenumele unui strămoș, dintr-o meserie, dintr-o poreclă sau din locul de unde a venit familia.</p>
-        <p className="muted" style={{ marginBottom: 0 }}>{all.length} de nume · vezi și <Link href="/ghid/nume-schimbate-si-variante">variantele de scriere în acte</Link>, <Link href="/glosar/patronimic">patronimicul</Link>, <Link href="/localitati">arhivele pe județe</Link></p>
+        <p className="muted" style={{ marginBottom: 0 }}>{all.length} de nume · vezi și <Link href="/ghid/nume-schimbate-si-variante">variantele de scriere în acte</Link>, <Link href="/glosar/patronimic">patronimicul</Link>, <Link href="/localitati">arhivele pe județe</Link>{hubLocales().some((l) => l === "en-GB") && <> · <Link href={localizedPath(HUB.path, "en-GB")} hrefLang="en" lang="en">Romanian surnames in English</Link></>}</p>
         <SiteSearch placeholder="Caută un nume de familie" />
         <CtaSus src="nume" />
       </div>
@@ -72,15 +85,20 @@ export function NamesHub({ page }: { page: number }) {
         <Pager base={HUB.path} page={p.page} pages={p.pages} />
       </HubSearch>
       <CtaArbore src="nume" />
-    </section>
+    </section></UntranslatedSection>
   );
 }
 
 
-export function nameMetadata(slug: string): Metadata {
+export async function nameMetadata(slug: string): Promise<Metadata> {
   const n = getName(slug);
   if (!n) notFound();
-  const meta = publicPageMetadata({ path: `/nume/${n.slug}`, title: nameTitle(n), description: nameDescription(n), image: { url: `/api/card?nume=${n.slug}`, alt: `Numele de familie ${n.name}` } });
+  // În limba paginii, dacă numele e tradus în ea (/en/nume/popescu); altfel pagina românească, cu hreflang spre traduceri.
+  const locale = await getLocale();
+  const lang = nameLangOf(locale);
+  const t = lang ? translationOf(n.slug, lang) : null;
+  if (lang && t) return intlNameMetadata(n, t, lang, locale);
+  const meta = publicPageMetadata({ path: `/nume/${n.slug}`, title: nameTitle(n), description: nameDescription(n), image: { url: `/api/card?nume=${n.slug}`, alt: `Numele de familie ${n.name}` }, locale, locales: nameLocales(langsOf(n.slug)) });
   // Sub pragul de conținut propriu: deschisă oamenilor, dar nu în Google (src/lib/continut/prag.ts).
   return nameGate(n) ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
@@ -88,14 +106,20 @@ export function nameMetadata(slug: string): Metadata {
 export async function NamePage({ slug }: { slug: string }) {
   const n = getName(slug);
   if (!n) notFound();
+  const locale = await getLocale();
+  const lang = nameLangOf(locale);
+  const tr = lang ? translationOf(n.slug, lang) : null;
+  if (lang && tr) return <IntlNamePage n={n} t={tr} lang={lang} locale={locale} />;
   const t = nameText(n);
+  const other = langsOf(n.slug);
   const [stat, growth] = await Promise.all([surnamePublicStat(db, n.name), growthSettings(db)]);
   const related = relatedNames(n);
   const guides = [...new Set([...nameRegionGuides(n), ...t.guides])].slice(0, 5).map((g) => getEntry("ghid", g)).filter((g) => !!g);
   const faq = nameFaq(n);
   const path = `/nume/${n.slug}`;
+  // Doar paginile în română au nota „încă netradusă” (cele traduse au ieșit mai sus).
   return (
-    <section className="stack content-page" lang="ro">
+    <UntranslatedSection><section className="stack content-page" lang="ro">
       <JsonLd data={{
         "@context": "https://schema.org", "@type": "Article", headline: `Numele de familie ${n.name}`, description: nameDescription(n),
         url: canonicalUrl(path), mainEntityOfPage: canonicalUrl(path), inLanguage: "ro", about: { "@type": "Thing", name: `${n.name} (nume de familie)` },
@@ -113,6 +137,7 @@ export async function NamePage({ slug }: { slug: string }) {
           {stat && <div><b>În Cartea Neamului</b>peste {stat.personsAtLeast} de persoane, în {stat.trees} arbori</div>}
         </div>
         <CtaSus src={`nume-${n.slug}`} label={`Începe arborele familiei ${n.name}`} />
+        {other.length > 0 && <p className="muted small">Pagina și în: {other.map((l, i) => { const loc = l === "en" ? "en-GB" : l; return <span key={l}>{i ? ", " : ""}<Link href={localizedPath(path, loc)} hrefLang={l} lang={l}>{LANGUAGE_NAMES[loc].replace(/ \(.*\)$/, "")}</Link></span>; })}</p>}
         <h2>Originea și semnificația</h2>
         <p>{renderEm(t.origin)}</p>
         <p>{t.kindText}</p>
@@ -157,7 +182,7 @@ export async function NamePage({ slug }: { slug: string }) {
         text={`Știai de unde vine numele ${n.name}? Uite ce înseamnă și unde găsești actele familiei:`} />}
       <CtaArbore src={`nume-${n.slug}`} title={`Începe arborele familiei ${n.name}`} text="Primele 7 zile sunt gratuite, fără card. Adaugi părinții și bunicii, iar rudele pot completa ce știu ele." />
       <p className="muted small" style={{ textAlign: "center" }}><Link href="/nume">← Toate numele de familie</Link></p>
-    </section>
+    </section></UntranslatedSection>
   );
 }
 

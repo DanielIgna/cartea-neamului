@@ -1,6 +1,7 @@
-import UntranslatedSection from "@/components/UntranslatedNote";
-
-/** Secțiunea e încă doar în română: în altă limbă se arată cu o notă (src/components/UntranslatedNote.tsx). */
+/**
+ * Nota „pagina e încă doar în română” o pun acum paginile românești înseși (src/components/continut/NamePages.tsx), pentru că
+ * numele traduse (/en/nume/popescu, 04.12.2026) nu o mai au.
+ */
 export default function SectionLayout({ children }: { children: React.ReactNode }) {
-  return <UntranslatedSection>{children}</UntranslatedSection>;
+  return children;
 }

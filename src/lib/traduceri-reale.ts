@@ -4,13 +4,15 @@ import { sectionOf } from "@/lib/public-sections";
 import { DIASPORA_LANGS } from "@/lib/diaspora/limbi-generat";
 import { LANG_OF } from "@/lib/diaspora/tipuri";
 import { isCategoryProductPath, isModelPath } from "@/lib/invitatii-nunta";
+import { NAME_HUB_LANGS, NAME_PAGE_LANGS } from "@/lib/continut/nume-limbi-generat";
 
 /**
  * În ce limbi are o pagină publică text adevărat (planul SEO, 18.11.2026, punctul 4). Fișier fără importuri de pe server:
  * îl folosesc middleware.ts (o adresă pe o limbă fără traducere trimite cu 308 la pagina cu text) și selectorul de limbă.
  * - paginile principale traduse (PUBLIC_PAGES fără `roOnly`): toate limbile;
  * - diaspora: limbile în care e scrisă fiecare pagină;
- * - restul (ghiduri, glosar, nume, localități, genealogie, paginile `roOnly`): doar româna.
+ * - numele de familie: româna plus limbile în care e tradus numele (src/lib/continut/nume-limbi.ts, 04.12.2026);
+ * - restul (ghiduri, glosar, celelalte nume, localități, genealogie, paginile `roOnly`): doar româna.
  */
 const PAGES = new Map(PUBLIC_PAGES.map((p) => [p.path, new Set<Locale>(pageLocales(p.path))]));
 
@@ -25,6 +27,12 @@ export function realLocales(path: string): ReadonlySet<Locale> {
   if (sectionOf(path) === "diaspora") {
     const langs = DIASPORA_LANGS[path]?.split(" ") ?? ["ro"];
     return new Set(LOCALES.filter((l) => l === "ro" ? langs.includes("ro") : !!LANG_OF[l] && langs.includes(LANG_OF[l]!)));
+  }
+  // /nume și /nume/<slug>: româna, plus limbile traduse (lista generată de scripts/nume-limbi.ts).
+  const name = /^\/nume(?:\/([a-z0-9-]+))?$/.exec(path);
+  if (name) {
+    const langs = (name[1] ? NAME_PAGE_LANGS[name[1]] ?? "" : NAME_HUB_LANGS).split(" ").filter(Boolean);
+    if (langs.length) return new Set(LOCALES.filter((l) => l === "ro" || (!!LANG_OF[l] && langs.includes(LANG_OF[l]!))));
   }
   return new Set<Locale>(["ro"]);
 }

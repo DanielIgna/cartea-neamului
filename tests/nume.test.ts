@@ -1,5 +1,5 @@
 import { nameGate } from "@/lib/continut/prag";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { createDb, type Db } from "@/db";
 import { runMigrations } from "@/db/migrate";
 import { person, tree, user } from "@/db/schema";
@@ -9,6 +9,9 @@ import { MIN_PERSONS, MIN_TREES, publicStat, surnameTotals } from "@/lib/continu
 import { nameMetadata, namesHubMetadata } from "@/components/continut/NamePages";
 import { REGIONS } from "@/lib/continut/regiuni";
 import { sitemapGroups, mainSitemapXml } from "@/lib/continut/sitemap";
+
+// Limba paginii (getLocale citește cookie-urile, care nu există în teste): româna.
+vi.mock("@/i18n/server", async (orig) => ({ ...(await orig<typeof import("@/i18n/server")>()), getLocale: async () => "ro" }));
 
 const names = loadNames();
 
@@ -25,8 +28,8 @@ describe("numele de familie (content/nume/nume.json)", () => {
     for (const must of ["Popa", "Pop", "Popescu", "Radu", "Ionescu", "Todea"]) expect(names.some((n) => n.name === must), must).toBe(true);
   });
 
-  it("titlul, descrierea și adresa canonică sunt unice pe fiecare pagină", () => {
-    const metas = [namesHubMetadata(1), namesHubMetadata(2), ...names.map((n) => nameMetadata(n.slug))];
+  it("titlul, descrierea și adresa canonică sunt unice pe fiecare pagină", async () => {
+    const metas = await Promise.all([namesHubMetadata(1), namesHubMetadata(2), ...names.map((n) => nameMetadata(n.slug))]);
     const titles = metas.map((m) => String(m.title));
     expect(new Set(titles).size).toBe(titles.length);
     expect(new Set(metas.map((m) => String(m.description))).size).toBe(metas.length);

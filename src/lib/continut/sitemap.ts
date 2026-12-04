@@ -7,6 +7,7 @@ import { lastUpdated, loadCollection } from "@/lib/continut/colectii";
 import { images } from "@/lib/continut/markdown";
 import { LOGO_PNG } from "@/lib/seo/organizatie";
 import { NAMES_UPDATED, loadNames } from "@/lib/continut/nume";
+import { NAME_LANGS, NAME_TRANSLATIONS_UPDATED, intlIndexable, langsOf, nameLocales, namesIn, translationOf } from "@/lib/continut/nume-limbi";
 import { nameGate, uatGate } from "@/lib/continut/prag";
 import { UATS_UPDATED, loadUats, uatPath } from "@/lib/continut/uat";
 import { GEN_CITIES, GEN_HUB, GEN_MIN_WORDS, GEN_UPDATED, genCityPath, genWords } from "@/lib/genealogie-orase";
@@ -99,6 +100,17 @@ function diasporaGroups(): SitemapGroup[] {
   })).filter((g) => g.urls.length);
 }
 
+/** Limbile hubului /nume: toate limbile cu măcar un nume tradus. */
+const hubLangs = () => NAME_LANGS.filter((l) => namesIn(l).length);
+
+/** hreflang pentru o pagină de nume tradusă (nimic dacă e doar în română). */
+function nameAlternates(path: string, langs: readonly (typeof NAME_LANGS)[number][]): Pick<SitemapUrl, "alternates"> {
+  if (!langs.length) return {};
+  const a: Record<string, string> = Object.fromEntries(nameLocales(langs).map((l) => [l, localizedPath(path, l)]));
+  a["x-default"] = path;
+  return { alternates: withRegionalHreflang(a) };
+}
+
 /**
  * `published`: comunele publicate de motorul SEO (adresa → data ultimei schimbări), citite din bază de rutele sitemap-ului.
  * Fără el (teste, Centrul SEO), comunele nu apar: intră doar cele publicate.
@@ -119,8 +131,16 @@ export function rawGroups(published: Map<string, Date> = new Map(), shop: Sitema
     {
       name: "nume", label: "Nume de familie",
       urls: [
-        { path: "/nume", lastModified: NAMES_UPDATED, changeFrequency: "weekly", priority: 0.6 },
-        ...loadNames().filter((n) => !nameGate(n)).map((n): SitemapUrl => ({ path: `/nume/${n.slug}`, lastModified: NAMES_UPDATED, changeFrequency: "monthly", priority: 0.4 })),
+        { path: "/nume", lastModified: NAMES_UPDATED, changeFrequency: "weekly", priority: 0.6, ...nameAlternates("/nume", hubLangs()) },
+        ...loadNames().filter((n) => !nameGate(n)).map((n): SitemapUrl => ({ path: `/nume/${n.slug}`, lastModified: NAMES_UPDATED, changeFrequency: "monthly", priority: 0.4, ...nameAlternates(`/nume/${n.slug}`, langsOf(n.slug)) })),
+        // Numele traduse (/en/nume, /en/nume/popescu…; 04.12.2026), fiecare cu toate limbile lui (hreflang), româna „x-default”.
+        ...NAME_LANGS.filter((l) => namesIn(l).length).flatMap((l): SitemapUrl[] => [
+          { path: localizedPath("/nume", l === "en" ? "en-GB" : l), lastModified: NAME_TRANSLATIONS_UPDATED, changeFrequency: "weekly", priority: 0.6, ...nameAlternates("/nume", hubLangs()) },
+          ...namesIn(l).filter((n) => intlIndexable(translationOf(n.slug, l)!)).map((n): SitemapUrl => ({
+            path: localizedPath(`/nume/${n.slug}`, l === "en" ? "en-GB" : l), lastModified: NAME_TRANSLATIONS_UPDATED, changeFrequency: "monthly", priority: 0.4,
+            ...nameAlternates(`/nume/${n.slug}`, langsOf(n.slug)),
+          })),
+        ]),
       ],
     },
     {

@@ -5,12 +5,13 @@ import { canonicalUrl } from "@/lib/page-metadata";
 export type Crumb = { name: string; path: string };
 
 /** Firul de pagini de deasupra titlului (Acasă › Ghiduri › …), plus același fir pentru Google (BreadcrumbList). */
-export default function Breadcrumbs({ items }: { items: Crumb[] }) {
-  const all = [{ name: "Acasă", path: "/" }, ...items];
+/** `home` și `label`: pentru paginile în alte limbi („Home”, /en); fără ele, ca până acum („Acasă”, /). */
+export default function Breadcrumbs({ items, home = { name: "Acasă", path: "/" }, label = "Unde ești" }: { items: Crumb[]; home?: Crumb; label?: string }) {
+  const all = [home, ...items];
   return (
     <>
       <JsonLd data={breadcrumbJsonLd(all)} />
-      <nav className="crumbs" aria-label="Unde ești">
+      <nav className="crumbs" aria-label={label}>
         <ol>
           {all.map((c, i) => (
             <li key={c.path}>

@@ -50,7 +50,7 @@ describe("redirecturi spre adresa principală, fără www", () => {
 
 describe("pagini fără traducere pe alte limbi: 308 spre pagina cu text", () => {
   it("ghiduri, glosar, nume, localități, genealogie: doar româna", () => {
-    for (const p of ["/en/nume", "/en/nume/clucer", "/en/ghid", "/fr/glosar/catagrafie", "/de/localitati/cluj/cluj-napoca", "/it/genealogie/regiune/banat"]) {
+    for (const p of ["/en/nume/clucer", "/en/ghid", "/fr/glosar/catagrafie", "/de/localitati/cluj/cluj-napoca", "/it/genealogie/regiune/banat"]) {
       const r = visit(p);
       expect(r.status, p).toBe(308);
       expect(r.location).toBe(`https://carteaneamului.ro${p.replace(/^\/[a-z]{2}(-[a-z]{2})?/, "")}`);
@@ -84,7 +84,8 @@ describe("pagini fără traducere pe alte limbi: 308 spre pagina cu text", () =>
   });
 
   it("selectorul de limbă duce doar spre traduceri care există", () => {
-    expect(pathForLocale("/nume/pop", "en-GB")).toBe("/nume/pop");
+    expect(pathForLocale("/nume/clucer", "en-GB")).toBe("/nume/clucer");
+    expect(pathForLocale("/nume/pop", "en-GB")).toBe("/en/nume/pop");
     expect(pathForLocale("/contact", "it")).toBe("/it/contact");
     expect(pathForLocale("/diaspora/italia", "it")).toBe("/it/diaspora/italia");
     expect(pathForLocale("/diaspora/italia", "hu")).toBe("/diaspora/italia");

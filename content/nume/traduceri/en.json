@@ -1,0 +1,221 @@
+{
+  "_despre": "Traducerea în engleză a paginilor /nume/<slug> (Daniel, 04.12.2026): doar meaning, note și story, traduse din content/nume/nume.json, fără nimic adăugat. Restul paginii (regiuni, variante, terminații) se compune din src/lib/continut/nume-limbi.ts.",
+  "nume": {
+    "popescu": {
+      "meaning": "Formed from *popă* (an old Romanian word for priest) and the suffix *-escu*: “the priest’s”, a descendant of a priest.",
+      "note": "It is one of the most common surnames in Romania, with most families in the south.",
+      "story": [
+        "Popescu is usually considered the most widespread surname in Romania. The reason is simple: almost every village in Wallachia had its own priest, and his descendants were known as “the priest’s people”. When, in the 19th century, the state required everyone to have a fixed surname in official records, a great many children and grandchildren of priests were registered as Popescu.",
+        "This means that two Popescu families from different counties are almost certainly not related. The name alone is not enough to find your family: you need the village, your grandparents’ first names and the years they lived. In the tax censuses of 1831 and 1838 (*catagrafii*), priests and their families often appear with the note “priest” or “sons of a priest”, which can help you find the generation where the name began."
+      ]
+    },
+    "popa": {
+      "meaning": "From the word *popă*, meaning priest. At first the name showed that a man was a priest or a priest’s son.",
+      "note": "It is one of the most common surnames in Romania.",
+      "story": [
+        "Popa is the form of *popă* with the Romanian definite article, and it is found in every region, from Dobruja to Bihor. Unlike Popescu, which settled mainly in the south, and Pop, which dominates in Transylvania, Popa has no particular home region, which makes the search harder if you don’t know the village of origin.",
+        "Sometimes the same man is written Popa in one record and Popescu or Pop in another, depending on the clerk. If you can’t find an ancestor, try all three forms, plus Popovici in Moldavia and Bukovina. In parish registers, a priest’s son often appears as “son of the priest”, a valuable clue for the older generations."
+      ]
+    },
+    "pop": {
+      "meaning": "The form of *popă* (priest) without the article: “the priest’s”, the son or descendant of a priest.",
+      "note": "In Hungarian records it very often appears as *Pap*, and in German ones as *Popp*.",
+      "story": [
+        "In the villages of Transylvania, Maramureș and Crișana, Pop is among the most common names. Orthodox and Greek Catholic priests were often priests’ sons themselves, and the office passed from father to son in the same parish, sometimes for several generations. The name became fixed in their families and then spread through children who married into other villages.",
+        "Because ten unrelated Pop families can live in the same village, the villagers and even the registers told them apart by nickname: Pop a lui Toader (Toader’s Pop), Pop Gavrilă, Pop de pe Vale (Pop from the valley). Look for these nicknames in church records and ask the older relatives what your family was called. In the Hungarian civil registers of 1895 to 1918 the name is most often written Pap."
+      ]
+    },
+    "ionescu": {
+      "meaning": "Formed from the first name *Ion* (John) and the suffix *-escu*, which means “of”, “from the family of”: the descendants of Ion.",
+      "story": [
+        "For centuries Ion was the most ordinary man’s name among Romanians, so the surname made from it, Ionescu, became one of the most common in the south of the country. The *-escu* form spread mainly after the middle of the 19th century, when people began to be recorded with stable surnames.",
+        "Before that, a man might appear as “Ion sin Ion” (Ion son of Ion) or “Gheorghe al lui Ion” (Ion’s Gheorghe), and his son could be called Ionescu, Ionașcu or Ioniță, depending on what the village called him. That is why an Ionescu family may have a different name in older records. In France and other countries the name also appears as Ionesco, spelled as it sounds."
+      ]
+    },
+    "radu": {
+      "meaning": "From the first name *Radu*, borne by an ancestor: at first the children were known as “Radu’s”, and the name then stayed with the family.",
+      "story": [
+        "Radu is an old Romanian first name, also borne by princes of Wallachia, from Radu the Great to Radu Șerban. Its popularity in the villages meant that in many places children were known as “Radu’s”, and that is where the surname came from.",
+        "Because Radu is still a very common first name today, in records it can be hard to tell apart from the surname, especially when the order is reversed (Radu Ion or Ion Radu). Look carefully at the columns of the register: in official records after 1900 the surname is usually written first. Rădulescu, Răducanu and Rădoi come from the same first name."
+      ]
+    },
+    "dumitru": {
+      "meaning": "From the first name *Dumitru*, borne by an ancestor: at first the children were known as “Dumitru’s”, and the name then stayed with the family.",
+      "story": [
+        "Dumitru is the Romanian form of the Greek name Dimitrios, linked to Saint Demetrius, whose feast falls on 26 October. In the villages of the past his day marked the end of the shepherds’ year, when flocks came down from the mountains and accounts were settled, so the name was much loved.",
+        "It gave names such as Dumitrescu, Dumitrașcu, Dumitriu, Dumitrache and, in Transylvania, Dumitraș. In records written in the Cyrillic alphabet it may appear as Dimitrie, and in Hungarian ones as Demeter. Before concluding that an ancestor is missing from a register, think of all these variants of his first name."
+      ]
+    },
+    "stan": {
+      "meaning": "From the first name *Stan*, borne by an ancestor: at first the children were known as “Stan’s”, and the name then stayed with the family.",
+      "story": [
+        "Stan is a short and very old first name, common above all in the villages of Muntenia and Oltenia. It is thought to come from Slavic names such as Stanislav or Stanimir, shortened in everyday speech, but the exact link cannot be proved for any particular family.",
+        "Many other surnames grew out of the same first name: Stănescu, Stanciu, Stănică, Stănilă, Stancu, Stăncioiu. Members of one family can appear under several of these forms from one generation to the next. When you look for a Stan in the 1838 census, try the derived forms too, and remember that the clerk may have written the name as he heard it."
+      ]
+    },
+    "stoica": {
+      "meaning": "From the first name *Stoica*, borne by an ancestor: at first the children were known as “Stoica’s”, and the name then stayed with the family.",
+      "story": [
+        "Stoica is an old first name of Slavic origin, linked by most researchers to the idea of someone who “stands”, meaning steady and resilient. It is said to have been given to boys as a wish for a long life. In Muntenia and Oltenia it then became the surname of a Stoica’s descendants.",
+        "Stoicescu, Stoicea, Stoican and Stoichiță come from the same root. If you find a “Stoica sin Radu” (Stoica son of Radu) in a census, his son may later appear as Radu Stoica or Stoicescu, depending on how the name settled. That is why it pays to follow the family through the parents’ first names, not just the surname."
+      ]
+    },
+    "gheorghe": {
+      "meaning": "From the first name *Gheorghe* (George), borne by an ancestor: at first the children were known as “Gheorghe’s”, and the name then stayed with the family.",
+      "story": [
+        "Gheorghe, after Saint George, celebrated on 23 April, is one of the most common Romanian first names. His day opened the shepherds’ year, when the flocks went up into the mountains, and the name was given very often to boys in every region.",
+        "As a surname, Gheorghe is common especially in the south, and there are many related forms: Gheorghiu, Georgescu, Gheorghiță, Ghiță, Gheorghișor. In Hungarian records it appears as György, in German ones as Georg, and in Cyrillic it may be abbreviated. When an ancestor seems to vanish from a register, check whether he was written under one of these forms.",
+        "Especially in the south, the nickname given by the village (Gheorghe al Floricăi, “Florica’s Gheorghe”, or Gheorghe Cârnu, “snub-nosed Gheorghe”) sometimes replaced the surname in the records. Ask the oldest relatives what the family was called, because the nickname can be the key to an old register."
+      ]
+    },
+    "matei": {
+      "meaning": "From the first name *Matei* (Matthew), borne by an ancestor: at first the children were known as “Matei’s”, and the name then stayed with the family.",
+      "story": [
+        "Matei comes from the apostle Matthew and was also the name of Matei Basarab, prince of Wallachia in the 17th century. In Moldavia and Transylvania the first name was just as well known, and the descendants of a Matei came to carry his name as their surname.",
+        "In Hungarian registers it appears as Máté, in Latin ones as Matthaeus, and in Moldavia forms such as Mateiu or Mătieș also arose. Mateescu and Mateiaș come from the same first name. A Matei family from Transylvania may therefore be written Máté in the civil records of 1895 to 1918, without this meaning that it was of Hungarian origin."
+      ]
+    },
+    "rus": {
+      "meaning": "From the name of a people, *rus* (Ruthenian): it was given to a man who came from there, to one who had ties with them, or to one nicknamed that way.",
+      "note": "In Hungarian registers the name may appear translated as *Orosz*.",
+      "story": [
+        "In Maramureș and northern Transylvania, the word *rus* usually meant the Ruthenians, the Ukrainian-speaking people of the villages at the foot of the Carpathians, not the Russians of today. A man who came from such a village, or who also spoke their language, could be called Rus by his neighbours, and the name then stayed with the family.",
+        "This does not mean that a Rus family today necessarily has Ruthenian ancestors: after generations, the name only shows an old connection or a nickname. For your research, keep in mind that mixed villages often had shared Greek Catholic parishes for Romanians and Ruthenians, and the registers may be written in Latin, in Hungarian or in Cyrillic letters."
+      ]
+    },
+    "munteanu": {
+      "meaning": "It shows where the family came from: *munte* (mountain), so someone from the mountains, or someone from Wallachia (*Muntenia*). A man who came “from the mountains” was given this name by the people of his new village.",
+      "note": "In Transylvania and Moldavia, *muntean* could mean either a man from Wallachia or a man from the mountains."
+    },
+    "marin": {
+      "meaning": "From the first name *Marin*, borne by an ancestor: at first the children were known as “Marin’s”, and the name then stayed with the family.",
+      "story": [
+        "Marin is a much-loved first name in the villages of the Danube plain, especially in Teleorman, Olt, Dâmbovița and Ilfov. It became the surname of a Marin’s descendants, and in the same area it gave rise to Marinescu, Mărinică and Marinache.",
+        "Because so many men were called Marin, villages needed nicknames to tell them apart, and some of these became surnames too. If your grandparents came from the south and were called Marin, start with the civil registers kept by the town hall of the commune, which begin in 1865, and then look at the censuses for older generations."
+      ]
+    },
+    "tudor": {
+      "meaning": "From the first name *Tudor*, borne by an ancestor: at first the children were known as “Tudor’s”, and the name then stayed with the family.",
+      "story": [
+        "Tudor is one of the Romanian forms of the Greek name Theodoros, alongside Toader and Teodor. The first name was known in every village, and the feast of Saint Theodore, at the start of Lent, had folk customs with horses and races. Tudor Vladimirescu, leader of the 1821 uprising, made the name known throughout Wallachia.",
+        "Tudorache, Tudorică, Tudose, Toderaș and Teodorescu come from the same first name. In Moldavia and Bukovina the form Toader is more common, and in Banat Todor appears. In old records all of these can be forms of the same name, so a Tudor family may be written with any of them."
+      ]
+    },
+    "moldovan": {
+      "meaning": "It shows where the family came from: *Moldova* (Moldavia). A man who came “from Moldavia” was given this name by the people of his new village.",
+      "note": "The form without *-u* is typical of Transylvania; in Hungarian registers it appears as *Moldován*.",
+      "story": [
+        "Moldovan is a typically Transylvanian name: it was given to a man who had come “from Moldavia” across the mountains, as a shepherd, a trader or a runaway. Moves across the Carpathians were frequent in both directions, and the name keeps the memory of a journey made by an ancestor centuries ago.",
+        "This does not mean that today’s Moldovan families are Moldavians: after generations they are as Transylvanian as all their neighbours. In Hungarian registers the name appears as Moldován, and in Latin ones as Moldovan or Moldvai. The form Moldoveanu is used mostly in the south and in Moldavia itself."
+      ]
+    },
+    "cristea": {
+      "meaning": "From the first name *Cristea* (Hristea, Cristian), borne by an ancestor: at first the children were known as “Cristea’s”, and the name then stayed with the family.",
+      "story": [
+        "Cristea is an old first name, also found as Hristea or Cristian. It was common in Wallachia and in Transylvania, where the surnames Cristea, Cristescu and Cristian grew out of an ancestor called Cristea.",
+        "In records written in Cyrillic the name could start with an H (Hristea), and in Hungarian ones it could be Kriszta or Kristea. Because the forms are so different, a Cristea family can appear in the registers under several names. Compare records by parents, date and village, not by the exact spelling of the name."
+      ]
+    },
+    "diaconu": {
+      "meaning": "From *diacon* (deacon), a church minister, or “the deacon’s”.",
+      "story": [
+        "Diaconu is the name of the descendants of a deacon, a church minister who assisted the priest. In Transylvania the same word also gave the form Deac, and in Muntenia Diaconescu. Families with church ministers are usually better documented, because they appear in clergy censuses and parish lists. If one of your ancestors was a deacon, also look in the archives of the diocese the village belonged to. The forms Diacon and Diaconu can alternate even in the records of the same person."
+      ]
+    },
+    "constantin": {
+      "meaning": "From the first name *Constantin*, borne by an ancestor: at first the children were known as “Constantin’s”, and the name then stayed with the family.",
+      "story": [
+        "Constantin was a highly valued first name among Romanians, after the emperor Constantine the Great, celebrated together with his mother Helena on 21 May. Many princes and boyars bore it, and from them the name came down to the villages, where it was shortened to Costin, Costache, Dinu or Costică.",
+        "As a surname, Constantin is found everywhere, and descendants may also carry Constantinescu, Costea or Costache. In old registers written in Cyrillic it may be abbreviated, with a mark above the letters, so check twice any line that seems to contain only a few letters."
+      ]
+    },
+    "dinu": {
+      "meaning": "From the first name *Dinu*, borne by an ancestor: at first the children were known as “Dinu’s”, and the name then stayed with the family.",
+      "story": [
+        "Dinu is a short form of Constantin, through Costandin and Dinu, used mainly in Muntenia and Oltenia. From an ancestor with this name came the surname Dinu, and further on Dinescu, Dinică and Dinuță.",
+        "Because Dinu is a short form, the same man may be recorded as Constantin in official documents. If an ancestor the family remembers as Dinu does not appear in a register, look for him under the full name and by his parents. In the south, the civil registers of the town halls begin in 1865, and the oldest ones are kept by the National Archives."
+      ]
+    },
+    "florea": {
+      "meaning": "From a nickname, *floare* (flower), or from the first name Florea.",
+      "story": [
+        "Florea can have two origins: an old man’s first name (Florea, Florian) or a nickname linked to the word *floare*, flower. The first name Florea was common in the lowland and hill villages of Muntenia and Oltenia, where it also gave the name Florescu.",
+        "For a particular family, it is impossible to say for sure which of the two origins is the right one without records. If you find a man with the first name Florea in an old register, it is a clue that the family name comes from him. Also look for the form Florian, frequent in Banat and Transylvania."
+      ]
+    },
+    "georgescu": {
+      "meaning": "Formed from the first name *George* and the suffix *-escu*, which means “of”, “from the family of”: the descendants of George.",
+      "story": [
+        "Georgescu is the *-escu* form of the first name George, more “town-like” than Gheorghe. It spread mainly in Muntenia, sometimes when a man called Gheorghe moved to a town or took up an official post and chose a more elegant surname.",
+        "That is why a Georgescu family may have the name Gheorghe, Gheorghiu or even another name in older generations, depending on what the village called them. When you climb the tree, don’t stop at the surname: follow the parents’ first names, the place and the years, because the name could change from one generation to the next."
+      ]
+    },
+    "ilie": {
+      "meaning": "From the first name *Ilie* (Elijah), borne by an ancestor: at first the children were known as “Ilie’s”, and the name then stayed with the family.",
+      "story": [
+        "Ilie comes from the prophet Elijah, whose feast on 20 July was one of the best-known days of the village calendar, associated with thunder and rain. The first name was very widespread, and it gave the surnames Ilie, Iliescu, Ilieș and Iliuță.",
+        "In Transylvania the form Ilieș is more common, and in Hungarian registers it appears as Illyés. In Moldavia you also find Iliuță, or Ilioaia for the wife of an Ilie. If you find a woman named after her husband (Ilioaia, for example), it is an old village custom, not a separate surname."
+      ]
+    },
+    "lazar": {
+      "meaning": "From the first name *Lazăr* (Lazarus), borne by an ancestor: at first the children were known as “Lazăr’s”, and the name then stayed with the family.",
+      "story": [
+        "Lazăr is an old first name, known in the villages mainly through Lazarus Saturday, the day before Palm Sunday, when in some areas children went from house to house singing a song called “Lăzărelul”. The name was also borne by Gheorghe Lazăr, who in 1818 opened in Bucharest the first higher school teaching in Romanian.",
+        "As a surname, Lazăr is found all over the country, with forms such as Lăzărescu, Lazarovici and Lăzăroiu. In Banat and Transylvania it also appears in the Hungarian spelling Lázár, and without diacritics as Lazar, a form often used in records abroad. Look for all these forms when you follow a Lazăr family from one generation to the next."
+      ]
+    },
+    "mihai": {
+      "meaning": "From the first name *Mihai* (Michael), borne by an ancestor: at first the children were known as “Mihai’s”, and the name then stayed with the family.",
+      "story": [
+        "Mihai is the Romanian form of Mihail, linked to the Archangel Michael, celebrated on 8 November. Prince Michael the Brave (Mihai Viteazul), who briefly united Wallachia, Transylvania and Moldavia in 1600, made the name even more loved, and in the following centuries many village children were given it.",
+        "The descendants of a Mihai received the surname Mihai or forms such as Mihăilescu, Mihăiță, Mihalache and Mihălcescu. In Transylvania Mihali also appears, and in Hungarian registers the form Mihály. If an ancestor seems to have a different surname from his children, check whether the children’s name doesn’t come from his own first name.",
+        "When you can’t find a Mihai in an old register, also check the form Mihail, often used by priests, and Mihu, frequent in Transylvania. All three can refer to the same man; the difference lies only with whoever wrote the record."
+      ]
+    },
+    "nistor": {
+      "meaning": "From the first name *Nistor*, borne by an ancestor: at first the children were known as “Nistor’s”, and the name then stayed with the family.",
+      "story": [
+        "Nistor is the Romanian form of the Greek name Nestor. It was a well-known first name mainly in Moldavia, Bukovina and Transylvania, and the descendants of those who bore it received the surname Nistor, Nistorescu or Nistoroaia, the last being the name given to the wife of a Nistor.",
+        "In Bukovina, under Austrian rule between 1775 and 1918, the registers were kept by the parishes and may be written in Romanian, German or Latin, and the name may appear as Nestor. When you look for a Nistor family, try both forms and compare the records by parents and village.",
+        "In Transylvania Nistor can be both a surname and a first name, sometimes for the same man. The order in the register matters: in Hungarian records the surname is written first, so “Nistor Ion” means Ion of the Nistor family."
+      ]
+    },
+    "sandu": {
+      "meaning": "From the first name *Sandu* (Alexandru, Alexander), borne by an ancestor: at first the children were known as “Sandu’s”, and the name then stayed with the family.",
+      "story": [
+        "Sandu is the short, popular form of Alexandru, a first name borne by many princes, from Alexander the Good to Alexandru Ioan Cuza. In the villages, Alexandru was usually called Sandu, and his descendants kept this form as their surname.",
+        "The same man may appear as Alexandru in one record and as Sandu in another, so it is worth searching for both. In Transylvania the matching first name is the Hungarian Sándor, and the surname Sandor can be either Romanian or Hungarian. Related forms are Săndulescu, Sănducu and Săndică."
+      ]
+    },
+    "toma": {
+      "meaning": "From the first name *Toma* (Thomas), borne by an ancestor: at first the children were known as “Toma’s”, and the name then stayed with the family.",
+      "story": [
+        "Toma comes from the apostle Thomas and is found as a first name and as a surname in every region. It was borne by people of every station, from peasants to boyars, and it gave rise to names such as Tomescu, Tomșa, Tomuța or Tomoiagă.",
+        "In Transylvania it appears as Tamás in Hungarian registers and as Thomas in Latin ones. For a Toma family, check whether the surname was originally the first name of the father or grandfather. If an old record mentions an “Ion al lui Toma” (Toma’s Ion), you have probably found the generation where the name began.",
+        "In Moldavia you also find the form Tomozei, and in Banat Tomici, with the Serbian ending. If a branch of the family moved from one region to another, the name may have changed its form with the move."
+      ]
+    },
+    "barbu": {
+      "meaning": "From a nickname, *barbă* (beard), given to a bearded man; it can also come from the first name Barbu.",
+      "story": [
+        "Barbu was a first name borne by boyars too, for example Barbu Craiovescu, a great boyar of Oltenia around 1500. In the villages, however, the name could also come from a nickname given to a man with a beard. Both paths led to the surname Barbu, common especially in the south.",
+        "Related forms are Bărbulescu, Bărbuceanu and Barbul. If you find an ancestor recorded with the first name Barbu, you can look for his children under the name Bărbulescu. Because the name was also carried by boyar families, it does not mean that a Barbu family today descends from them: only records can show that."
+      ]
+    },
+    "dobre": {
+      "meaning": "From the first name *Dobre*, borne by an ancestor: at first the children were known as “Dobre’s”, and the name then stayed with the family.",
+      "story": [
+        "Dobre comes from a Slavic word meaning “good”. As a first name it was common in the villages of Muntenia and Oltenia, and a Dobre’s descendants received his name, or forms such as Dobrescu, Dobrică, Dobrin and Dobroiu.",
+        "Because the root was so familiar, it also appears in place names, for example the villages of Dobreni or Dobrești. If you find a village with such a name near your family’s village, it does not necessarily mean there is a connection, but it is a lead worth checking in the parish registers."
+      ]
+    },
+    "ene": {
+      "meaning": "From the first name *Ene*, borne by an ancestor: at first the children were known as “Ene’s”, and the name then stayed with the family.",
+      "story": [
+        "Ene is considered a popular form of a first name, related to Enache and Enea, very common in the Wallachian plain and in Dobruja. It became the surname of an Ene’s descendants, and Enescu, Enache and Enuță come from it.",
+        "Being a very short name, it is easy to confuse in a handwritten register with other names or with an abbreviation. Always check the parents and the date, not just the name. For families from Dobruja, Romanian civil records begin after 1878, so older generations have to be looked for in the places the settlers came from.",
+        "If a grandfather is written Ene on his identity card but the villagers called him something else, record both names in the tree. Old family nicknames are often more stable than the names written in records and lead more quickly to the right branch."
+      ]
+    }
+  }
+}
