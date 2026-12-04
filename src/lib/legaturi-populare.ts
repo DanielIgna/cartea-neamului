@@ -30,6 +30,10 @@ export const SHOP_FOOTER: { href: string; label: string }[] = [
   { href: "/ghid/marturii-de-nunta", label: "Idei de mărturii" },
   { href: "/cadou-de-sarbatori", label: "Cadou de Crăciun" },
   { href: "/cadouri/pentru-bunici", label: "Cadouri pentru bunici" },
+  // 04.12.2026: paginile studiourilor partenere erau „descoperite, neindexate”, fără nicio pagină care să le trimită.
+  { href: "/studiouri-partenere/sector-5-sannicolau-mare", label: "Studio foto Sector 5 (Timiș)" },
+  { href: "/studiouri-partenere/fotografi-nunti-botezuri-familie", label: "Fotografi de nuntă" },
+  { href: "/studiouri-partenere", label: "Studiouri partenere" },
 ];
 
 /**

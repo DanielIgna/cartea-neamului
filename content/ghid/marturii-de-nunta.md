@@ -48,7 +48,7 @@ Mărturia digitală merge bine și lângă una mică, de pus pe masă: o cutiuț
 
 ## Restul pregătirilor
 
-Mărturiile se aleg de obicei odată cu invitațiile și cu decorul meselor. Un plan lună de lună găsiți în [calendarul nunții](/ghid/calendarul-nuntii), iar pentru socoteala pe familii, ghidul [lista de invitați pe familii](/ghid/lista-de-invitati-pe-familii). Dacă sunteți la pasul acesta, găsiți [invitații de nuntă de printat](/invitatii-nunta) și [accesorii de nuntă potrivite cu ele](/accesorii-nunta). Iar dacă la nuntă se strâng rude care nu s-au mai văzut de ani buni, profitați: e momentul bun să notați cine cu cine se înrudește, înainte să se piardă.
+Mărturiile se aleg de obicei odată cu invitațiile și cu decorul meselor. Un plan lună de lună găsiți în [calendarul nunții](/ghid/calendarul-nuntii), iar pentru socoteala pe familii, ghidul [lista de invitați pe familii](/ghid/lista-de-invitati-pe-familii). Dacă sunteți la pasul acesta, găsiți [invitații de nuntă de printat](/invitatii-nunta) și [accesorii de nuntă potrivite cu ele](/accesorii-nunta). Pentru pozele de familie de la nuntă, vedeți și pagina pentru [fotografi de nuntă și familie](/studiouri-partenere/fotografi-nunti-botezuri-familie) și [colțul foto de familie pentru săli de evenimente](/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie). Iar dacă la nuntă se strâng rude care nu s-au mai văzut de ani buni, profitați: e momentul bun să notați cine cu cine se înrudește, înainte să se piardă.
 
 ## Întrebări frecvente
 
