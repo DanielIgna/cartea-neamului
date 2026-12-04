@@ -146,7 +146,9 @@
   "src/app/(public)/pub/[v]/studiouri-partenere/fotografi-nunti-botezuri-familie/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/pensiuni-colt-foto-de-familie/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/poze-de-absolvire-si-poza-clasei/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie/page.tsx",
+  "src/app/(public)/pub/[v]/studiouri-partenere/sannicolau-mare-cu-copiii/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/sector-5-si-cartea-neamului/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
@@ -333,7 +335,9 @@
   "src/app/(site)/studiouri-partenere/fotografi-nunti-botezuri-familie/page.tsx",
   "src/app/(site)/studiouri-partenere/page.tsx",
   "src/app/(site)/studiouri-partenere/pensiuni-colt-foto-de-familie/page.tsx",
+  "src/app/(site)/studiouri-partenere/poze-de-absolvire-si-poza-clasei/page.tsx",
   "src/app/(site)/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie/page.tsx",
+  "src/app/(site)/studiouri-partenere/sannicolau-mare-cu-copiii/page.tsx",
   "src/app/(site)/studiouri-partenere/sector-5-sannicolau-mare/page.tsx",
   "src/app/(site)/studiouri-partenere/sector-5-si-cartea-neamului/page.tsx",
   "src/app/(site)/studiouri-partenere/studio-foto-tematic-timisoara-arad/page.tsx",
@@ -643,12 +647,16 @@
   "src/data/crm-fotografi-2026-12.csv",
   "src/data/crm-gradinite-tm-ar.csv",
   "src/data/crm-linkuri-biblioteci.csv",
+  "src/data/crm-linkuri-diaspora-sua-mesaje.json",
+  "src/data/crm-linkuri-diaspora-sua.csv",
   "src/data/crm-linkuri-genealogie.csv",
   "src/data/crm-linkuri-mesaje.json",
   "src/data/crm-magazine-mesaje.json",
   "src/data/crm-magazine.csv",
   "src/data/crm-parteneri-2026-12-mesaje.json",
   "src/data/crm-pensiuni-2026-12.csv",
+  "src/data/crm-presa-diaspora-mesaje.json",
+  "src/data/crm-presa-diaspora.csv",
   "src/data/crm-presa-mesaje.json",
   "src/data/crm-presa-unire-mesaje.json",
   "src/data/crm-presa-unire.csv",
@@ -1234,6 +1242,7 @@
   "src/lib/seo/home-faq.ts",
   "src/lib/seo/indexnow.ts",
   "src/lib/seo/legaturi.ts",
+  "src/lib/seo/oferta-digitala.ts",
   "src/lib/seo/organizatie.ts",
   "src/lib/seo/plan-indexare.ts",
   "src/lib/seo/quality.ts",
@@ -2331,7 +2340,15 @@
    "kind": "pagina"
   },
   {
+   "path": "/studiouri-partenere/poze-de-absolvire-si-poza-clasei",
+   "kind": "pagina"
+  },
+  {
    "path": "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie",
+   "kind": "pagina"
+  },
+  {
+   "path": "/studiouri-partenere/sannicolau-mare-cu-copiii",
    "kind": "pagina"
   },
   {

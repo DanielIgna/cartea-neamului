@@ -38,6 +38,8 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   { path: "/studiouri-partenere/pensiuni-colt-foto-de-familie", label: "Pensiuni și locuri de vacanță", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie", label: "Săli de evenimente", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   { path: "/studiouri-partenere/fotografi-nunti-botezuri-familie", label: "Fotografi și videografi", priority: 0.5, changeFrequency: "monthly", roOnly: true },
+  { path: "/studiouri-partenere/sannicolau-mare-cu-copiii", label: "Sânnicolau Mare cu copiii", priority: 0.5, changeFrequency: "monthly", roOnly: true },
+  { path: "/studiouri-partenere/poze-de-absolvire-si-poza-clasei", label: "Poze de absolvire și poza clasei", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   // Pachetul de nuntă, darul mirilor pentru invitați (Daniel, 02.12.2026): în română și engleză (vezi NOT_YET_TRANSLATED).
   { path: "/pachet-nunta", label: "Mărturii de nuntă: cadou pentru nuntași", priority: 0.7, changeFrequency: "monthly" },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },

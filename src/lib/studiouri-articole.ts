@@ -6,7 +6,7 @@
  * Peste tot „Sector 5 Sânnicolau Mare, jud. Timiș”, ca să nu fie confundat cu Sectorul 5 din București. Fără limbaj religios,
  * fără prețuri scrise de mână.
  */
-import { FOTOGRAFI_PATH, PENSIUNI_PATH, SALI_PATH, STORY_PATH, DESIGN_PATH_STUDIO, SECTOR5, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_VIDEOS, STUDIO_HUB, ZONE_PATH, type StudioImg, type StudioVideo } from "@/lib/studiouri";
+import { ABSOLVIRE_PATH, ORAS_PATH, FOTOGRAFI_PATH, PENSIUNI_PATH, SALI_PATH, STORY_PATH, DESIGN_PATH_STUDIO, SECTOR5, SECTOR5_IMAGES, SECTOR5_PATH, SECTOR5_VIDEOS, STUDIO_HUB, ZONE_PATH, type StudioImg, type StudioVideo } from "@/lib/studiouri";
 
 export type ArticleSection = { h2: string; paras?: string[]; list?: string[]; links?: { href: string; label: string }[] };
 export type StudioArticle = {
@@ -46,7 +46,7 @@ export const ZONE_ARTICLE: StudioArticle = {
         "Sânnicolau Mare este cel mai vestic oraș al României, în nord-vestul județului Timiș. Din Timișoara și din Arad se ajunge cu mașina în aproximativ o oră; din Jimbolia, Lovrin, Periam, Cenad sau Pecica, în mai puțin.",
         `Studioul e pe ${SECTOR5.street}, în Sânnicolau Mare. Pe pagina studioului găsești harta, telefonul și site-ul Sector 5, unde întrebi direct de program și de rezervări.`,
       ],
-      links: [{ href: SECTOR5_PATH, label: "Pagina Sector 5 Sânnicolau Mare, cu harta și toate pozele" }],
+      links: [{ href: SECTOR5_PATH, label: "Pagina Sector 5 Sânnicolau Mare, cu harta și toate pozele" }, { href: ORAS_PATH, label: "Sânnicolau Mare cu copiii: ce vizitezi într-o zi" }],
     },
     {
       h2: "Localitățile din jur",
@@ -228,7 +228,7 @@ export const STORY_ARTICLE: StudioArticle = {
         "O grupă de grădiniță sau o clasă care vine la Sector 5 pleacă cu o poză de final de an diferită de cea de pe holul școlii. Iar dacă părinții o pun în Cartea Neamului, poza nu se pierde odată cu grupul de mesagerie al clasei.",
         "Sânnicolau Mare este la aproximativ o oră de Timișoara și de Arad. Am scris separat cum se ajunge și ce se poate face acolo.",
       ],
-      links: [{ href: ZONE_PATH, label: "Studio foto tematic în zona Timișoara–Arad" }],
+      links: [{ href: ZONE_PATH, label: "Studio foto tematic în zona Timișoara–Arad" }, { href: ABSOLVIRE_PATH, label: "Poze de absolvire și poza clasei: idei și organizare" }],
     },
     {
       h2: "Primul dintr-o rețea",
@@ -440,7 +440,171 @@ export const FOTOGRAFI_ARTICLE: StudioArticle = {
   ],
 };
 
-export const STUDIO_ARTICLES = [ZONE_ARTICLE, DESIGN_ARTICLE, STORY_ARTICLE, PENSIUNI_ARTICLE, SALI_ARTICLE, FOTOGRAFI_ARTICLE];
+/* ---------- Paginile locale din jurul Sector 5 (Daniel, 04.12.2026: „câteva pagini bogate și bine făcute”) ---------- */
+
+export const ORAS_ARTICLE: StudioArticle = {
+  path: ORAS_PATH,
+  crumb: "Sânnicolau Mare cu copiii",
+  metaTitle: "Sânnicolau Mare cu copiii: ce vizitezi într-o zi",
+  metaDescription: "O zi în Sânnicolau Mare (Timiș) cu familia: Castelul Nákó și Béla Bartók, povestea tezaurului de aur, Cenadul de lângă și poza de familie la Sector 5.",
+  label: "Banat · Sânnicolau Mare, jud. Timiș",
+  h1: "Sânnicolau Mare cu copiii: ce vizitezi într-o zi și unde faci poza de familie",
+  lead: [
+    "Sânnicolau Mare este cel mai vestic oraș al României, în nord-vestul județului Timiș, aproape de granița cu Ungaria și cu Serbia. E un oraș mic, dar cu o istorie mare pentru dimensiunea lui: aici s-a născut compozitorul Béla Bartók, aici a fost găsit unul dintre cele mai cunoscute tezaure de aur din Europa, iar în centru stă un castel din secolul al XIX-lea.",
+    "Mai jos găsești ce poți vedea într-o zi cu copiii, câteva povești de spus pe drum și locul unde puteți face o poză de familie altfel decât de obicei: Sector 5, un spațiu tematic amenajat ca o navă spațială. Nu e Sectorul 5 din București, ci un loc din Sânnicolau Mare.",
+  ],
+  hero: img("fatada"),
+  sections: [
+    {
+      h2: "Castelul Nákó, în centrul orașului",
+      paras: [
+        "Castelul Nákó a fost ridicat în 1864 pentru contele Kálmán Nákó, după planurile arhitectului Miklós Ybl, cel care a proiectat și Opera din Budapesta. Familia Nákó a avut mult pământ în jurul orașului și a lăsat în urmă clădirea care e azi cea mai cunoscută din Sânnicolau Mare.",
+        "Astăzi castelul este centru cultural și muzeu, cu o expoziție dedicată lui Béla Bartók. Pentru copii, e un bun prilej să vadă cum arăta o casă boierească din Banat și să afle că un compozitor ascultat în toată lumea s-a născut chiar în orașul acesta.",
+      ],
+    },
+    {
+      h2: "Béla Bartók, copilul din Sânnicolau Mare",
+      paras: [
+        "Béla Bartók s-a născut la Sânnicolau Mare pe 25 martie 1881, pe vremea când orașul se numea Nagyszentmiklós și făcea parte din Austro-Ungaria. A devenit unul dintre cei mai importanți compozitori ai secolului XX și a strâns mii de cântece populare, multe dintre ele românești, din satele Transilvaniei și Banatului.",
+        "Copiii pot asculta înainte de drum câteva dintre Dansurile populare românești ale lui Bartók: sunt scurte, vesele și pornesc chiar de la melodii culese din sate. E un fel simplu de a le arăta că muzica bunicilor a ajuns în sălile de concert din lume.",
+      ],
+    },
+    {
+      h2: "Povestea tezaurului de aur",
+      paras: [
+        "În 1799, la Sânnicolau Mare a fost găsit un tezaur de 23 de vase de aur, cunoscut în lume după numele maghiar al orașului, tezaurul de la Nagyszentmiklós. Vasele sunt foarte vechi, din primul mileniu, iar originalul se află astăzi la Viena.",
+        "Povestea e bună pentru copii: un om care lucra pământul a dat peste o comoară. Pentru adulți, e un semn că locurile acestea au fost locuite de foarte mult timp, de oameni și popoare care au venit și au plecat.",
+      ],
+    },
+    {
+      h2: "Cenad, satul de lângă",
+      paras: [
+        "Foarte aproape de Sânnicolau Mare, spre graniță, este Cenad, una dintre cele mai vechi așezări din Banat. În Evul Mediu, locul era cunoscut ca Morisena și a fost un centru important al regiunii. Pentru familiile cu copii mai mari, e o oprire scurtă care leagă ziua de istoria Banatului.",
+      ],
+    },
+    {
+      h2: "Un oraș cu multe neamuri",
+      paras: [
+        "Ca tot Banatul, Sânnicolau Mare a fost locuit împreună de români, maghiari, germani (șvabi), sârbi și alte neamuri. Asta se vede în numele de familie din acte, în registrele vechi scrise în mai multe limbi și în poveștile bunicilor.",
+        "Dacă familia ta are rădăcini aici, merită să cauți în registrele parohiale și de stare civilă ale orașului și ale satelor din jur. Pentru familiile de șvabi bănățeni am scris un ghid separat.",
+      ],
+      links: [
+        { href: "/localitati/timis/sannicolau-mare", label: "Sânnicolau Mare: date despre oraș și satele lui" },
+        { href: "/ghid/svabii-banateni-genealogie", label: "Șvabii bănățeni: cum le cauți rădăcinile" },
+      ],
+    },
+    {
+      h2: "Poza de familie la Sector 5",
+      paras: [
+        `La Sector 5, pe ${SECTOR5.street}, copiii intră într-o navă spațială: un tavan cu cer înstelat, trei uși cu inscripțiile Misiune, Medicina și Armura, o punte de comandă cu fereastră spre Pământ și un perete de stâncă cu mușchi și ferigi. E un decor bun pentru o poză cu toată familia, inclusiv cu bunicii.`,
+        "Locul a fost gândit de Irene's World Interior Design Studio. Pentru program și rezervări vorbești direct cu echipa Sector 5; datele lor sunt pe pagina studioului.",
+      ],
+      links: [
+        { href: SECTOR5_PATH, label: "Sector 5 Sânnicolau Mare: poze, videouri, adresă și hartă" },
+        { href: STORY_PATH, label: "Cum ajunge poza de la Sector 5 în arborele familiei" },
+      ],
+    },
+    {
+      h2: "O zi bine împărțită",
+      list: [
+        "dimineața: Castelul Nákó și expoziția despre Béla Bartók;",
+        "la prânz: o plimbare prin centrul orașului și povestea tezaurului de aur, spusă pe drum;",
+        "după-amiaza: poza de familie la Sector 5;",
+        "seara, acasă: puneți pozele în arborele familiei, la fiecare persoană din ele, cu data și locul.",
+      ],
+    },
+  ],
+  images: ["fatada-copac", "puntea-de-comanda", "sala-usi"].map(img),
+  videos: SECTOR5_VIDEOS.filter((v) => v.src.includes("intrarea")),
+  faq: [
+    { q: "Ce poți vizita în Sânnicolau Mare?", a: "Castelul Nákó, cu expoziția despre Béla Bartók, centrul orașului și, foarte aproape, satul Cenad. Pentru o poză de familie într-un decor neobișnuit, Sector 5, amenajat ca o navă spațială." },
+    { q: "Unde s-a născut Béla Bartók?", a: "La Sânnicolau Mare, în județul Timiș, pe 25 martie 1881, când orașul se numea Nagyszentmiklós." },
+    { q: "Unde este tezaurul de la Sânnicolau Mare?", a: "Cele 23 de vase de aur găsite în 1799 se află astăzi la Viena." },
+    { q: "Sector 5 este în București?", a: "Nu. Sector 5 este un spațiu tematic din Sânnicolau Mare, județul Timiș, fără legătură cu Sectorul 5 al Bucureștiului." },
+    { q: "Cât durează drumul din Timișoara sau Arad?", a: "Cu mașina, aproximativ o oră din fiecare." },
+  ],
+  cta: [
+    { href: SECTOR5_PATH, label: "Vezi Sector 5 Sânnicolau Mare" },
+    { href: ZONE_PATH, label: "Studio foto tematic în zona Timișoara–Arad" },
+  ],
+};
+
+export const ABSOLVIRE_ARTICLE: StudioArticle = {
+  path: ABSOLVIRE_PATH,
+  crumb: "Poze de absolvire și poza clasei",
+  metaTitle: "Poze de absolvire și poza clasei: idei și organizare",
+  metaDescription: "Idei pentru poza de absolvire la grădiniță, clasa a IV-a, a VIII-a și a XII-a: decor, organizare, acordul părinților și cum nu se pierde poza peste ani.",
+  label: "Școli și grădinițe · Timiș, Arad și toată țara",
+  h1: "Poze de absolvire și poza clasei: idei pentru grădiniță, clasa a IV-a, a VIII-a și a XII-a",
+  lead: [
+    "Poza clasei e una dintre puținele fotografii pe care le păstrează aproape fiecare familie. O găsești în albumele bunicilor, cu băncile de lemn și uniformele de atunci, și o vei găsi și peste 40 de ani în arborele familiei, dacă e bine păstrată.",
+    "Mai jos găsești idei pentru poza de absolvire la fiecare etapă, sfaturi de organizare pentru educatoare, învățători și părinți și un exemplu de decor tematic din vestul țării: Sector 5 din Sânnicolau Mare, județul Timiș, amenajat ca o navă spațială.",
+  ],
+  hero: img("usile-misiune-medicina-armura"),
+  sections: [
+    {
+      h2: "Idei pe etape",
+      list: [
+        "grădinița: copiii mici stau greu locului, așa că un decor care îi face curioși (o navă, o pădure, un castel) ajută mai mult decât orice pozare; pozele „în joacă” ies de obicei cele mai frumoase;",
+        "clasa a IV-a: sfârșitul ciclului primar și despărțirea de învățătoare; o poză de grup cu ea în mijloc și una în care fiecare copil ține un cartonaș cu ce vrea să devină;",
+        "clasa a VIII-a: copiii sunt deja adolescenți și vor ceva care să nu pară „de copii mici”; un decor cu poveste (spațiu, viitor, misiune) le dă un motiv să se joace fără să se simtă ridicoli;",
+        "clasa a XII-a: tabloul de absolvire rămâne, dar poza de grup făcută într-un loc ales de ei spune mai mult despre generația lor.",
+      ],
+    },
+    {
+      h2: "Cum o organizezi fără stres",
+      list: [
+        "alegeți data din timp, de preferat înainte de serbare, ca să nu se suprapună cu examenele;",
+        "cereți acordul scris al părinților pentru poze, mai ales dacă pozele vor fi puse pe rețele sau pe site-ul școlii;",
+        "faceți o listă cu numele copiilor în ordinea în care stau în poză: peste ani, lista asta valorează cât poza;",
+        "pregătiți două variante: o poză de grup „cuminte” și una liberă, în joacă;",
+        "stabiliți dinainte cum ajung pozele la părinți, ca să nu rămână doar în telefonul cuiva.",
+      ],
+    },
+    {
+      h2: "Un decor tematic: exemplul Sector 5",
+      paras: [
+        "La Sector 5, în Sânnicolau Mare, o clasă sau o grupă de grădiniță intră într-o navă spațială: trei uși cu inscripțiile Misiune, Medicina și Armura, o punte de comandă cu fereastră spre Pământ, hublouri luminate și un perete de stâncă cu mușchi și ferigi. Pentru copii, ziua devine o misiune; pentru părinți, rămâne o poză pe care nu o mai are nimeni.",
+        "Locul e la aproximativ o oră de Timișoara și de Arad și aproape de Jimbolia, Lovrin, Periam, Cenad și Pecica. Pentru program și rezervări pentru grupuri vorbiți direct cu echipa Sector 5.",
+      ],
+      links: [
+        { href: SECTOR5_PATH, label: "Sector 5 Sânnicolau Mare: poze, videouri și adresă" },
+        { href: ZONE_PATH, label: "Studio foto tematic în zona Timișoara–Arad" },
+      ],
+    },
+    {
+      h2: "Ca poza clasei să nu se piardă",
+      paras: [
+        "Grupul de mesagerie al clasei se închide, telefoanele se schimbă, iar peste 20 de ani nimeni nu mai știe unde e poza. Ajută să o puneți într-un loc în care rămâne lângă oamenii din ea.",
+        "Pe Cartea Neamului, părinții pot pune poza în arborele familiei, la copilul lor, cu data, școala și numele învățătoarei. Iar dacă bunicii au și ei poza lor de clasă, de acum 50 sau 60 de ani, o pot pune alături: copiii văd cum arăta școala atunci.",
+      ],
+      links: [
+        { href: "/scoala/clasa-4", label: "Arborele genealogic pentru clasa a IV-a: model și pași" },
+        { href: "/ghid/cum-datezi-o-fotografie-veche", label: "Cum datezi o fotografie veche de clasă" },
+      ],
+    },
+    {
+      h2: "Pentru educatoare și învățători",
+      paras: [
+        "Poza de final de an se poate lega ușor de o temă de la clasă: copiii fac acasă un mic arbore al familiei, cu părinții și bunicii, iar la final se pozează împreună cu arborii lor. Așa poza de grup are și o poveste a fiecărui copil.",
+      ],
+    },
+  ],
+  images: ["sala-usi", "panou-de-comanda", "peretele-de-stanca"].map(img),
+  videos: SECTOR5_VIDEOS.filter((v) => v.src.includes("de-la-concept-la-interior")),
+  faq: [
+    { q: "Când e bine să faci poza de absolvire?", a: "Cu două-trei săptămâni înainte de serbare sau de festivitate, ca pozele să fie gata pentru ziua aceea și să nu se suprapună cu examenele." },
+    { q: "E nevoie de acordul părinților pentru poza clasei?", a: "Da, e bine să existe acordul scris al părinților, mai ales dacă pozele ajung pe rețele sau pe site-ul școlii." },
+    { q: "Unde găsim un decor tematic pentru poza clasei în Timiș sau Arad?", a: "Un exemplu este Sector 5 din Sânnicolau Mare, județul Timiș, amenajat ca o navă spațială, la aproximativ o oră de Timișoara și de Arad." },
+    { q: "Cum păstrăm poza clasei peste ani?", a: "Puneți-o într-un loc unde stă lângă numele copiilor: de exemplu în arborele familiei pe Cartea Neamului, cu data, școala și lista celor din poză." },
+  ],
+  cta: [
+    { href: SECTOR5_PATH, label: "Vezi Sector 5 Sânnicolau Mare" },
+    { href: "/intrare?mod=cont-nou", label: "Începe arborele familiei" },
+  ],
+};
+
+export const STUDIO_ARTICLES = [ZONE_ARTICLE, DESIGN_ARTICLE, STORY_ARTICLE, PENSIUNI_ARTICLE, SALI_ARTICLE, FOTOGRAFI_ARTICLE, ORAS_ARTICLE, ABSOLVIRE_ARTICLE];
 
 /** Pozele și videourile paginilor studiourilor, pentru sitemap (image:image și video:video). */
 export function studioSitemapMedia(path: string): { images?: string[]; videos?: { thumb: string; title: string; description: string; content: string; seconds: number }[] } {
