@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { visitSource } from "@/components/SourceTracker";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "use-intl";
@@ -112,12 +113,23 @@ function inAppBrowser(): "android" | "ios" | null {
   return /Android/i.test(ua) ? "android" : "ios";
 }
 
+/** Adresa paginii, cu eticheta ?src= a vizitei dacă lipsește, ca sursa să nu se piardă în Chrome/Safari (Daniel, 04.12.2026). */
+function withSource(href: string): string {
+  const src = visitSource();
+  if (!src) return href;
+  const u = new URL(href);
+  if (!u.searchParams.has("src")) u.searchParams.set("src", src);
+  return u.toString();
+}
+
 /** În locul butonului Google, într-un browser din aplicație: pe Android un buton care deschide pagina în Chrome, altfel legătura de copiat. */
 function InAppNotice({ kind }: { kind: "android" | "ios" }) {
   const t = useTranslations("AuthForm");
   const [copied, setCopied] = useState(false);
-  const here = typeof window === "undefined" ? "" : window.location.href;
+  const here = typeof window === "undefined" ? "" : withSource(window.location.href);
   const chrome = here ? `intent://${here.replace(/^https?:\/\//, "")}#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(here)};end` : "";
+  // Pe iPhone omul alege „Deschide în browser” din meniul aplicației, care ia adresa din bară: o punem și acolo cu ?src=.
+  useEffect(() => { if (here && here !== window.location.href) window.history.replaceState(window.history.state, "", here); }, [here]);
   async function copy() {
     try { await navigator.clipboard.writeText(here); setCopied(true); } catch { window.prompt("", here); }
   }

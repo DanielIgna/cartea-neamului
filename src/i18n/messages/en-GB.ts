@@ -33,8 +33,9 @@ import { enGBAsistent } from "./asistent/altele";
 export const enGB: Catalog = {
   Meta: {
     appName: "The Family Book",
-    homeTitle: "Online family tree | The Family Book",
-    description: "Build your family tree online with your relatives. Keep old photos, stories and your grandparents’ voices, and turn them into your family book as a PDF.",
+    // /en pentru familiile din diaspora (Daniel, 04.12.2026).
+    homeTitle: "Romanian family tree for families abroad | Cartea Neamului",
+    description: "Build your Romanian family tree together with your parents and grandparents. Keep old photos and stories and turn them into your family book (PDF).",
   },
   Layout: {
     untranslated: "This page isn’t available in your language yet. For now, you’re seeing it in Romanian.",

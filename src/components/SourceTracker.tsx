@@ -2,7 +2,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import {
-  CHOICE_COOKIE, CHOICE_EVENT, FIRST_COOKIE, LAST_COOKIE, SOURCE_COOKIE_DAYS, analyticsAllowed, encodeTouch, hasSignal, readCookie, touchFromUrl, type Touch,
+  CHOICE_COOKIE, CHOICE_EVENT, FIRST_COOKIE, decodeTouch, LAST_COOKIE, SOURCE_COOKIE_DAYS, analyticsAllowed, encodeTouch, hasSignal, readCookie, touchFromUrl, type Touch,
 } from "@/lib/sursa-shared";
 
 /**
@@ -13,6 +13,16 @@ import {
  */
 let pending: Touch | null = null;
 let firstLoad = true;
+/** Eticheta ?src= văzută în această vizită (doar în memoria paginii, fără cookie). */
+let visitSrc: string | null = null;
+
+/**
+ * Eticheta ?src= a vizitei, ca s-o ducem mai departe în linkul „Deschide în Chrome” / „Copiază linkul” din browserele aplicațiilor
+ * (TikTok, Instagram), unde Google nu lasă intrarea (Daniel, 04.12.2026). Stă doar în adresă, nu se scrie nicăieri fără acord.
+ */
+export function visitSource(): string | null {
+  return visitSrc ?? decodeTouch(readCookie(document.cookie, LAST_COOKIE))?.s ?? null;
+}
 
 const secure = () => (location.protocol === "https:" ? "; secure" : "");
 const set = (name: string, value: string) => { document.cookie = `${name}=${value}; path=/; max-age=${SOURCE_COOKIE_DAYS * 86_400}; samesite=lax${secure()}`; };
@@ -40,6 +50,7 @@ export default function SourceTracker() {
     const touch = touchFromUrl(window.location.search, window.location.pathname, firstLoad ? document.referrer || null : null, window.location.host);
     // Prima pagină a vizitei contează mereu (și „direct”); paginile următoare, doar dacă au un link cu sursă.
     if (firstLoad || hasSignal(touch)) pending = touch;
+    if (touch.s) visitSrc = touch.s;
     firstLoad = false;
     flush();
   }, [pathname]);

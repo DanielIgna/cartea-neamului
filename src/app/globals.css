@@ -2803,3 +2803,12 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .hg-add:hover rect,.hg-add:focus-visible rect{fill:var(--accent-soft)}
 @media (max-width:640px){.add-sheet{width:100vw;max-height:92dvh}.add-sheet .add-chooser .btn{flex:1 1 40%}}
 .add-anchor select{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);min-height:44px}
+/* Blocul pentru tinerii din diaspora, doar pe /en (src/components/TineriDiaspora.tsx, 04.12.2026). */
+.lp-tineri h2{font-size:clamp(27px,3.6vw,44px);line-height:1.1}
+.lp-tineri.lp-paper{padding-block:clamp(56px,7vw,96px)}
+.lp-tineri .lp-steps{margin-top:24px}
+.lp-words{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:14px 0 26px}
+.lp-words>div{background:var(--l-card);border:1px solid var(--l-line);border-radius:12px;padding:14px 16px}
+.lp-words dt{font-family:var(--display);font-size:22px;font-style:italic;color:var(--l-ink)}
+.lp-words dd{margin:4px 0 0;color:var(--l-muted);line-height:1.45}
+.lp-tineri.lp-light{padding-block:clamp(56px,7vw,96px)}.lp-tineri .lp-head{margin-bottom:0}
