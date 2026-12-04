@@ -2,7 +2,7 @@
 title: Prenume
 seo: Prenume: ce este? Numele de botez, nu cel de familie
 description: Prenumele e numele de botez (Ion, Maria), nu numele de familie (Popescu). Cum apare în actele vechi: forme populare, latinizate sau maghiarizate.
-updated: 2026-11-25
+updated: 2026-12-04
 published: 2026-11-18
 alt: nume de botez
 terms: patronimic, porecla
@@ -48,6 +48,10 @@ Același strămoș poate apărea sub mai multe forme. Iată câteva perechi des 
 ### Ce este prenumele?
 
 Prenumele este numele dat la naștere sau la botez, care deosebește o persoană de ceilalți membri ai familiei. În acte stă înaintea numelui de familie sau, în actele maghiare, după el.
+
+### Prenumele este numele de familie?
+
+Nu. Prenumele e numele mic, de botez (Ion, Maria), iar numele de familie e cel moștenit (Popescu, Moldovan). Într-un formular, la „prenume” scrii Ion, la „nume” scrii Popescu. Dacă ai două prenume, de exemplu Ana-Maria, le scrii pe amândouă la prenume.
 
 ### Cum găsesc pe cineva dacă știu doar porecla sau prenumele?
 

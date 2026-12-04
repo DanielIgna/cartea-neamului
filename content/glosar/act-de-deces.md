@@ -1,7 +1,8 @@
 ---
 title: Act de deces
+seo: Act de deces: ce conține și cum ceri un duplicat
 description: Actul de deces: ce date conține, cât de sigure sunt și cum te ajută să găsești nașterea și părinții unui strămoș. Explicat pe scurt, pentru arbore.
-updated: 2026-11-18
+updated: 2026-12-04
 alt: certificat de deces
 terms: stare-civila, registru-de-stare-civila, piatra-funerara, certificat-de-mostenitor
 related: cum-ceri-un-act-de-stare-civila, cum-folosesti-pietrele-funerare
@@ -27,3 +28,13 @@ Când nu găsești actul, încearcă [pietrele funerare](/glosar/piatra-funerara
 ## Unde și când
 
 Decesele civile se notează din 1865 în Vechiul Regat și din 1895 în Transilvania; înainte, sunt în registrele parohiale de înmormântați. Actele mai noi de 75 de ani rămân la primărie, cele mai vechi trec la Arhivele Naționale.
+
+## Întrebări frecvente
+
+### Cum obțin un duplicat al certificatului de deces?
+
+Îl ceri la serviciul de stare civilă al primăriei unde a fost înregistrat decesul, cu actul tău de identitate și un act care arată că ești rudă (de obicei certificatul tău de naștere). Unele primării primesc cererea și prin împuternicit. Din străinătate, cererea se face prin consulatul României. Pașii sunt în ghidul [cum ceri un act de stare civilă](/ghid/cum-ceri-un-act-de-stare-civila).
+
+### Actul de deces și certificatul de deces sunt același lucru?
+
+Nu chiar. Actul de deces e înregistrarea din registrul primăriei; certificatul de deces e hârtia eliberată familiei pe baza lui. Când certificatul s-a pierdut, actul rămâne în registru, iar din el se scoate duplicatul.

@@ -13,7 +13,7 @@ import { testBatchOnce, testDigitalOnce } from "../src/lib/carduri-cadou";
 import { probaOnce } from "../src/lib/coduri-activare-proba";
 import { startActivationOnce, startGoogleOnce, startSeoEngineOnce } from "../src/lib/autonomie";
 import { readFileSync } from "node:fs";
-import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce, fixStudioDraftsDesignOnce, seedPartnerTargetsOnce } from "../src/lib/crm-import";
+import { seedPressDraftsOnce, seedPressOnce, seedShopDraftsOnce, seedShopsOnce, fixShopDraftPricesOnce, seedLinkTargetsOnce, seedUnirePressOnce, seedStudioTargetsOnce, fixStudioDraftsDesignOnce, seedPartnerTargetsOnce, seedDiasporaPressOnce } from "../src/lib/crm-import";
 import { fixIgnaTodea, fixCurtuliMaiden, fixAncaSimona } from "../src/lib/corectura-igna-todea";
 
 if (!process.env.DATABASE_URL) {
@@ -90,6 +90,8 @@ try {
 } catch (e) { console.error("deploy-db: lista de parteneri pentru Sector 5 a eșuat", e); }
 // Designul Sector 5 e al Irene's World (Daniel, 02.12.2026): ciornele netrimise primesc textul corectat.
 try { console.log(`deploy-db: ciornele Sector 5 (Irene's World): ${await fixStudioDraftsDesignOnce(db, JSON.parse(readFileSync("src/data/crm-studiouri-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: corectarea ciornelor Sector 5 a eșuat", e); }
+// Presa și comunitățile din diaspora (Daniel, 04.12.2026): câte un email în Aprobări. Nimic nu pleacă fără „Trimite acum”.
+try { console.log(`deploy-db: presa din diaspora: ${await seedDiasporaPressOnce(db, readFileSync("src/data/crm-presa-diaspora.csv", "utf8"), JSON.parse(readFileSync("src/data/crm-presa-diaspora-mesaje.json", "utf8")))}`); } catch (e) { console.error("deploy-db: presa din diaspora a eșuat", e); }
 // Parteneri noi (Daniel, 02.12.2026): pensiuni, săli de evenimente și fotografi, cu câte un email în Aprobări. Nimic nu pleacă fără „Trimite acum”.
 try {
   console.log(`deploy-db: pensiuni, săli și fotografi în CRM: ${await seedPartnerTargetsOnce(db, [

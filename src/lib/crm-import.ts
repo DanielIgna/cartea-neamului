@@ -307,6 +307,32 @@ export async function seedUnirePressOnce(db: Db, csv: string, drafts: Record<str
 }
 
 /**
+ * Presa și comunitățile românilor din străinătate (Daniel, 04.12.2026: „construim SEO în continuare pentru diaspora”). Patru
+ * adrese publice (src/data/crm-presa-diaspora.csv, cu pagina pe care sunt scrise), fiecare cu un email scris pentru ea
+ * (src/data/crm-presa-diaspora-mesaje.json) care propune pagina țării lor drept resursă. Pleacă doar cu „Trimite acum”; 21 de zile.
+ */
+export async function seedDiasporaPressOnce(db: Db, csv: string, drafts: Record<string, { subiect: string; text: string }>, now = new Date()): Promise<string> {
+  const MARK = "crm_presa_diaspora_2026_12_04";
+  const [seen] = await db.select({ key: appSetting.key }).from(appSetting).where(eq(appSetting.key, MARK));
+  if (seen) return "deja";
+  const noi = (await importCsv(db, "presa_lista", csv, null, now)).orgsNew;
+  const { queueApproval } = await import("./crm-admin");
+  let n = 0;
+  for (const [email, d] of Object.entries(drafts)) {
+    const [org] = await db.select({ id: crmOrganizations.id, nume: crmOrganizations.nume }).from(crmOrganizations).where(eq(crmOrganizations.emailOficial, email)).limit(1);
+    if (!org) continue;
+    const id = await queueApproval(db, {
+      tipActiune: "email_linkuri", risc: "MEDIUM", organizationId: org.id, dedupeKey: `diaspora-presa-1:${email}`, hours: 21 * 24,
+      motiv: `Propunere de resursă pentru românii din străinătate, scrisă pentru ${org.nume}. Citește, schimbă ce vrei, apoi „Trimite acum”.`,
+      payload: { destinatar: email, subiect: d.subiect, text: d.text, replyTo: "contact@carteaneamului.ro" },
+    }, now);
+    if (id) n++;
+  }
+  await db.insert(appSetting).values({ key: MARK, value: { at: now.toISOString(), noi, ciorne: n }, updatedAt: now }).onConflictDoNothing();
+  return `${noi} redacții noi, ${n} emailuri pentru diaspora în Aprobări`;
+}
+
+/**
  * Primii parteneri pentru Sector 5 (Daniel, 02.12.2026: „da” la emailurile către spații de joacă, studiouri foto și grădinițe din
  * Timișoara și Arad). Lista (src/data/crm-studiouri-tm-ar.csv, crm-gradinite-tm-ar.csv) are doar adrese publice, cu pagina pe care
  * sunt scrise. Câte un email scris pentru fiecare (src/data/crm-studiouri-mesaje.json) stă în Aprobări 21 de zile; nu pleacă nimic

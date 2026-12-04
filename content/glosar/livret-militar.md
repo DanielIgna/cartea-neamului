@@ -1,8 +1,8 @@
 ---
 title: Livret militar
-seo: Livret militar: ce este, ce scrie în el și unde îl găsești
+seo: Livret militar: ce este, ce scrie în el, cum obții duplicat
 description: Livretul militar e carnetul celui care a făcut armata: părinți, unitate, grad, campanii. Cum îl citești și unde găsești livretul unui bunic soldat.
-updated: 2026-11-25
+updated: 2026-12-04
 published: 2026-11-18
 alt: carnet militar, livret
 terms: matricola-militara, carnet-de-munca
@@ -49,6 +49,14 @@ Cauți direct registrul matricol, după numele, data și locul nașterii lui. Aj
 ### Bunicul era din Transilvania și a luptat înainte de 1918. Unde caut?
 
 Românii din Transilvania, Banat și Bucovina au slujit până în 1918 în armata austro-ungară. Foile lor matricole (în germană, *Grundbuchblätter*) se caută în arhivele statelor de după 1918 și la Arhiva de Război din Viena, iar formularele sunt în germană.
+
+### Livret militar și carnet militar: e același lucru?
+
+Da. „Carnet militar” e numele din vorbire, „livret militar” cel din acte. Pentru cei de dinainte de 1918 din Transilvania și Bucovina vei găsi și cuvântul german *Militärpass*.
+
+### Mi-am pierdut livretul militar. Cum obțin altul?
+
+Livretele de azi le eliberează structurile militare de care ține domiciliul, adică centrul militar județean sau de sector. Acolo se cere un duplicat, de obicei cu actul de identitate și o cerere; întreabă înainte ce alte acte cer, pentru că regulile se pot schimba. Pentru un bunic care nu mai trăiește nu se face duplicat: ceri copia din registrul matricol, ca mai sus.
 
 ### Cine poate cere copia registrului matricol?
 

@@ -2,7 +2,7 @@
 title: Cuscri
 seo: Cuscri sau cuscrii? Ce înseamnă și cine sunt cuscrii
 description: Cuscrii sunt părinții mirelui și ai miresei, unii față de alții. Ce înseamnă cuscru și cuscră, ce rudenie e cuscria și cum o vezi în actele vechi.
-updated: 2026-11-26
+updated: 2026-12-04
 alt: cuscru, cuscră, cuscrie
 terms: afinitate, cununie, nas
 related: grade-de-rudenie, nasii-si-rudenia-spirituala
@@ -26,6 +26,10 @@ Legătura dintre cuscri e aceeași în toată țara; legea nu le dă un grad de 
 ### Ce înseamnă cuscru și cuscră?
 
 Cuscrul e tatăl unuia dintre soți, iar cuscra e mama lui, privite din partea celeilalte familii. Tatăl mirelui îi spune tatălui miresei „cuscre”, iar mamele își spun „cuscră”.
+
+### Se scrie cuscri sau cuscrii?
+
+Amândouă sunt corecte, dar nu înseamnă același lucru gramatical: „cuscri” e forma fără articol („au venit doi cuscri”), iar „cuscrii” e forma cu articol („cuscrii au venit la nuntă”). La feminin: cuscră, cuscre, cuscrele.
 
 ### Cuscrii sunt rude?
 
