@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { digitalOfferExtras } from "@/lib/seo/oferta-digitala";
 import GhiduriNunta from "@/components/GhiduriNunta";
 import JsonLd from "@/components/JsonLd";
 import PozeMari from "@/components/PozeMari";
@@ -45,6 +46,7 @@ export function categoryProductLd(m: ShopModel, locale: Locale) {
       "@type": "Offer", url: own(modelPath(m), locale), price: p.value.toFixed(2), priceCurrency: p.currency.toUpperCase(),
       availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: "Cartea Neamului", url: SITE_URL },
+      ...digitalOfferExtras(p.currency.toUpperCase()),
     },
   };
 }
