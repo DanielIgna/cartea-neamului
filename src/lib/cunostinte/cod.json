@@ -120,6 +120,7 @@
   "src/app/(public)/pub/[v]/glosar/page.tsx",
   "src/app/(public)/pub/[v]/invitatii-nunta/[slug]/page.tsx",
   "src/app/(public)/pub/[v]/invitatii-nunta/page.tsx",
+  "src/app/(public)/pub/[v]/istoria-neamului/page.tsx",
   "src/app/(public)/pub/[v]/istoria-umanitatii/al-doilea-razboi-mondial/page.tsx",
   "src/app/(public)/pub/[v]/istoria-umanitatii/anii-interbelici/page.tsx",
   "src/app/(public)/pub/[v]/istoria-umanitatii/crize/page.tsx",
@@ -285,6 +286,7 @@
   "src/app/(site)/invitatii-nunta/gata/page.tsx",
   "src/app/(site)/invitatii-nunta/page.tsx",
   "src/app/(site)/invitatii/page.tsx",
+  "src/app/(site)/istoria-neamului/page.tsx",
   "src/app/(site)/istoria-umanitatii/al-doilea-razboi-mondial/page.tsx",
   "src/app/(site)/istoria-umanitatii/anii-interbelici/page.tsx",
   "src/app/(site)/istoria-umanitatii/crize/page.tsx",
@@ -627,6 +629,7 @@
   "src/components/continut/GenealogieOrase.tsx",
   "src/components/continut/GenealogieRegiuni.tsx",
   "src/components/continut/HubSearch.tsx",
+  "src/components/continut/IstoriaNeamului.tsx",
   "src/components/continut/IstorieArticle.tsx",
   "src/components/continut/LocalityPages.tsx",
   "src/components/continut/NamePages.tsx",
@@ -1172,6 +1175,7 @@
   "src/lib/istorie/file.ts",
   "src/lib/istorie/gripa-spaniola.ts",
   "src/lib/istorie/interbelic.ts",
+  "src/lib/istorie/istoria-neamului.ts",
   "src/lib/istorie/primul-razboi.ts",
   "src/lib/istorie/tip.ts",
   "src/lib/istorie/tiparul-istoriei.ts",
@@ -1365,6 +1369,7 @@
   "tests/invitatii.test.ts",
   "tests/invitations.test.ts",
   "tests/istoria-bisericii.test.ts",
+  "tests/istoria-neamului.test.ts",
   "tests/join.test.ts",
   "tests/kin-words.test.ts",
   "tests/kinship.test.ts",
@@ -2145,6 +2150,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/istoria-neamului",
+   "kind": "pagina"
+  },
+  {
    "path": "/istoria-umanitatii",
    "kind": "pagina"
   },
@@ -2473,6 +2482,7 @@
   "tests/invitatii.test.ts",
   "tests/invitations.test.ts",
   "tests/istoria-bisericii.test.ts",
+  "tests/istoria-neamului.test.ts",
   "tests/join.test.ts",
   "tests/kin-words.test.ts",
   "tests/kinship.test.ts",
