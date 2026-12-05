@@ -182,6 +182,8 @@ Formarea unui popor (etnogeneza) nu are o zi de naștere. Istoricii vorbesc desp
 
 Românii apar în izvoarele scrise sub numele pe care li l-au dat vecinii: **vlahi** sau **valahi**. Un cronicar bizantin pomenește „vlahi drumeți” în Balcani pe la anul 976. Cronica maghiară a lui Anonymus (pe la 1200) vorbește despre voievozii Gelu, Glad și Menumorut din Transilvania, Banat și Crișana, iar Diploma cavalerilor ioaniți din 1247 pomenește cnezate și voievodate românești în Oltenia și sudul Carpaților, ale lui Ioan, Farcaș, Litovoi și Seneslau. Ei înșiși își spuneau **rumâni** sau **români**, de la romanus.
 
+> **Știai că** „rumân” nu înseamnă „om fără pământ”? „Rumân” și „român” sunt același cuvânt, din latinescul romanus. Cum s-a ajuns de aici la numele **România** (prima dată într-o carte din 1816) și de unde vine mitul, citești în ghidul [Cum a apărut numele România și ce înseamnă „român” și „rumân”](/ghid/de-unde-vine-numele-romania).
+
 ### Ce a adus influența slavă
 
 Din contactul cu slavii au rămas în română multe cuvinte de zi cu zi: **a iubi**, **prieten**, **nevastă**, **drag**, **a citi**, **sfânt**, **duh**, **rai**, **iad**, **slavă**, dar și multe nume de locuri (Bistrița, Târnava, Prahova, Ialomița). Mai important pentru genealogie: din secolele X–XI până în secolul al XVII-lea, **slavona** a fost limba bisericii și a cancelariilor domnești din Țara Românească și Moldova, așa cum latina era limba învățaților în Apus. Oamenii vorbeau românește, dar scriau în slavonă, cu litere chirilice.
@@ -387,6 +389,7 @@ export const LEGATE: { href: string; text: string }[] = [
   { href: "/genealogii-vechi", text: "Genealogii vechi, de la Adam la Hristos" },
   { href: "/libertatea-de-a-crede", text: "Libertatea de a crede: istoria Bisericii și a Bibliei în română" },
   { href: "/genealogie", text: "Genealogie pe regiuni, județe și orașe" },
+  { href: "/ghid/de-unde-vine-numele-romania", text: "Cum a apărut numele România și ce înseamnă „rumân”" },
   { href: "/ghid/scrierea-chirilica-romaneasca", text: "Cum citești scrierea chirilică românească" },
   { href: "/ghid/registrele-de-stare-civila", text: "Registrele de stare civilă" },
   { href: "/surse-publice", text: "Unde îți cauți strămoșii gratuit" },
