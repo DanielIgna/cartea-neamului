@@ -28,7 +28,7 @@ Documentele cu rumâni sunt foarte vechi și sunt publicate în mare parte în c
 
 ### Rumân și român înseamnă același lucru?
 
-Au aceeași origine, dar în actele vechi „rumân” înseamnă un statut social, țăranul dependent. „Român” ca nume de popor e alt sens al aceluiași cuvânt.
+Au aceeași origine, dar în actele vechi „rumân” înseamnă un statut social, țăranul dependent. „Român” ca nume de popor e alt sens al aceluiași cuvânt. Povestea completă, cu mitul „omului fără pământ”, e în ghidul [Cum a apărut numele România](/ghid/de-unde-vine-numele-romania).
 
 ### Care e diferența dintre rumân și iobag?
 
