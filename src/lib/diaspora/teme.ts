@@ -1,5 +1,6 @@
 import type { Theme } from "./tipuri";
 import { APPROVED_THEMES } from "./ciorne";
+import { NAME_GUIDE_THEMES } from "./teme-nume";
 import { GIFT_THEMES } from "./teme-cadou";
 
 /**
@@ -297,6 +298,6 @@ const BASE: Theme[] = [
 ];
 
 /** Paginile speciale publicate: cele de bază și ciornele aprobate. */
-export const THEMES: Theme[] = [...BASE, ...APPROVED_THEMES, ...GIFT_THEMES];
+export const THEMES: Theme[] = [...BASE, ...APPROVED_THEMES, ...GIFT_THEMES, ...NAME_GUIDE_THEMES];
 
 export const getTheme = (slug: string) => THEMES.find((t) => t.slug === slug) ?? null;

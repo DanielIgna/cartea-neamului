@@ -19,7 +19,7 @@ export const ROMANIA_LINKS = withNewRomania(ROMANIA);
 const BASE: Country[] = [
   {
     slug: "italia", code: "IT", flag: "🇮🇹", langs: ["it", "ro", "en"], eu: true, icr: { ro: "Roma și Veneția", en: "Rome and Venice", it: "Roma e Venezia" },
-    name: { ro: "Italia", en: "Italy", it: "Italia" },
+    name: { ro: "Italia", en: "Italy", it: "Italia", nl: "Italië" },
     where: { ro: "în Italia", en: "in Italy", it: "in Italia" },
     size: { ro: "în jur de un milion de cetățeni români, cea mai mare comunitate străină din Italia", en: "around one million Romanian citizens, the largest foreign community in Italy", it: "circa un milione di cittadini romeni, la più grande comunità straniera in Italia" },
     cities: ["Roma", "Milano", "Torino", "Padova", "Bologna", "Verona"],
@@ -43,7 +43,7 @@ const BASE: Country[] = [
   },
   {
     slug: "spania", code: "ES", flag: "🇪🇸", langs: ["es", "ro", "en"], eu: true, icr: { ro: "Madrid", en: "Madrid", es: "Madrid" },
-    name: { ro: "Spania", en: "Spain", es: "España" },
+    name: { ro: "Spania", en: "Spain", es: "España", nl: "Spanje" },
     where: { ro: "în Spania", en: "in Spain", es: "en España" },
     size: { ro: "peste o jumătate de milion de cetățeni români, una dintre cele mai mari comunități străine din Spania", en: "over half a million Romanian citizens, one of the largest foreign communities in Spain", es: "más de medio millón de ciudadanos rumanos, una de las mayores comunidades extranjeras de España" },
     cities: ["Madrid (Coslada, Alcalá de Henares, Arganda del Rey)", "Castellón de la Plana", "Valencia", "Barcelona", "Zaragoza", "Almería"],
@@ -67,7 +67,7 @@ const BASE: Country[] = [
   },
   {
     slug: "germania", code: "DE", flag: "🇩🇪", langs: ["de", "ro", "en"], eu: true, icr: { ro: "Berlin", en: "Berlin", de: "Berlin" },
-    name: { ro: "Germania", en: "Germany", de: "Deutschland" },
+    name: { ro: "Germania", en: "Germany", de: "Deutschland", nl: "Duitsland" },
     where: { ro: "în Germania", en: "in Germany", de: "in Deutschland" },
     size: { ro: "peste 800.000 de cetățeni români, plus sute de mii de sași și șvabi plecați din România înainte", en: "over 800,000 Romanian citizens, plus hundreds of thousands of Saxons and Swabians who left Romania earlier", de: "über 800.000 rumänische Staatsbürger, dazu Hunderttausende Siebenbürger Sachsen und Banater Schwaben, die früher aus Rumänien kamen" },
     cities: ["München", "Nürnberg", "Stuttgart", "Frankfurt am Main", "Berlin", "Köln"],
@@ -92,7 +92,7 @@ const BASE: Country[] = [
   },
   {
     slug: "marea-britanie", code: "GB", flag: "🇬🇧", langs: ["en", "ro"], eu: false, icr: { ro: "Londra", en: "London" },
-    name: { ro: "Marea Britanie", en: "United Kingdom" },
+    name: { ro: "Marea Britanie", en: "United Kingdom", nl: "Verenigd Koninkrijk" },
     where: { ro: "în Marea Britanie", en: "in the UK" },
     size: { ro: "sute de mii de români; peste un milion de cereri românești la statutul de rezident după Brexit", en: "hundreds of thousands of Romanians; over a million Romanian applications to the EU Settlement Scheme", },
     cities: ["London (Harrow, Brent, Enfield, Newham)", "Birmingham", "Manchester", "Leicester", "Peterborough", "Glasgow"],
@@ -112,7 +112,7 @@ const BASE: Country[] = [
   },
   {
     slug: "franta", code: "FR", flag: "🇫🇷", langs: ["fr", "ro", "en"], eu: true, icr: { ro: "Paris", en: "Paris", fr: "Paris" },
-    name: { ro: "Franța", en: "France", fr: "France" },
+    name: { ro: "Franța", en: "France", fr: "France", nl: "Frankrijk" },
     where: { ro: "în Franța", en: "in France", fr: "en France" },
     size: null,
     cities: ["Paris / Île-de-France", "Lyon", "Marseille", "Toulouse", "Strasbourg", "Nice"],
@@ -136,7 +136,7 @@ const BASE: Country[] = [
   },
   {
     slug: "austria", code: "AT", flag: "🇦🇹", langs: ["de", "ro", "en"], eu: true, icr: { ro: "Viena", en: "Vienna", de: "Wien" },
-    name: { ro: "Austria", en: "Austria", de: "Österreich" },
+    name: { ro: "Austria", en: "Austria", de: "Österreich", nl: "Oostenrijk" },
     where: { ro: "în Austria", en: "in Austria", de: "in Österreich" },
     size: { ro: "peste 100.000 de cetățeni români, una dintre cele mai mari comunități străine din Austria", en: "over 100,000 Romanian citizens, one of the largest foreign communities in Austria", de: "über 100.000 rumänische Staatsbürger, eine der größten ausländischen Gemeinschaften in Österreich" },
     cities: ["Wien", "Linz", "Graz", "Salzburg", "Innsbruck"],
@@ -160,7 +160,7 @@ const BASE: Country[] = [
   },
   {
     slug: "belgia", code: "BE", flag: "🇧🇪", langs: ["fr", "ro", "en"], eu: true, icr: { ro: "Bruxelles", en: "Brussels", fr: "Bruxelles" },
-    name: { ro: "Belgia", en: "Belgium", fr: "Belgique" },
+    name: { ro: "Belgia", en: "Belgium", fr: "Belgique", nl: "België" },
     where: { ro: "în Belgia", en: "in Belgium", fr: "en Belgique" },
     size: { ro: "zeci de mii de cetățeni români, mai ales în regiunea Bruxelles", en: "tens of thousands of Romanian citizens, mostly in the Brussels region", fr: "des dizaines de milliers de citoyens roumains, surtout dans la région bruxelloise" },
     cities: ["Bruxelles / Brussel", "Antwerpen", "Liège", "Gent", "Charleroi"],
@@ -184,7 +184,7 @@ const BASE: Country[] = [
   },
   {
     slug: "irlanda", code: "IE", flag: "🇮🇪", langs: ["en", "ro"], eu: true, icr: null,
-    name: { ro: "Irlanda", en: "Ireland" },
+    name: { ro: "Irlanda", en: "Ireland", nl: "Ierland" },
     where: { ro: "în Irlanda", en: "in Ireland" },
     size: { ro: "zeci de mii de români", en: "tens of thousands of Romanians" },
     cities: ["Dublin", "Cork", "Galway", "Limerick"],
@@ -204,7 +204,7 @@ const BASE: Country[] = [
   },
   {
     slug: "olanda", code: "NL", flag: "🇳🇱", langs: ["en", "ro"], eu: true, icr: null,
-    name: { ro: "Țările de Jos", en: "Netherlands" },
+    name: { ro: "Țările de Jos", en: "Netherlands", nl: "Nederland" },
     where: { ro: "în Țările de Jos", en: "in the Netherlands" },
     size: null,
     cities: ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven"],
@@ -225,7 +225,7 @@ const BASE: Country[] = [
   },
   {
     slug: "portugalia", code: "PT", flag: "🇵🇹", langs: ["ro", "en"], eu: true, icr: { ro: "Lisabona", en: "Lisbon" },
-    name: { ro: "Portugalia", en: "Portugal" },
+    name: { ro: "Portugalia", en: "Portugal", nl: "Portugal" },
     where: { ro: "în Portugalia", en: "in Portugal" },
     size: { ro: "zeci de mii de români", en: "tens of thousands of Romanians" },
     cities: ["Lisboa", "Porto", "Setúbal", "Faro", "Leiria"],
@@ -245,7 +245,7 @@ const BASE: Country[] = [
   },
   {
     slug: "suedia", code: "SE", flag: "🇸🇪", langs: ["en", "ro"], eu: true, icr: { ro: "Stockholm", en: "Stockholm" },
-    name: { ro: "Suedia", en: "Sweden" },
+    name: { ro: "Suedia", en: "Sweden", nl: "Zweden" },
     where: { ro: "în Suedia", en: "in Sweden" },
     size: null,
     cities: ["Stockholm", "Göteborg", "Malmö", "Uppsala"],
@@ -265,7 +265,7 @@ const BASE: Country[] = [
   },
   {
     slug: "danemarca", code: "DK", flag: "🇩🇰", langs: ["en", "ro"], eu: true, icr: null,
-    name: { ro: "Danemarca", en: "Denmark" },
+    name: { ro: "Danemarca", en: "Denmark", nl: "Denemarken" },
     where: { ro: "în Danemarca", en: "in Denmark" },
     size: null,
     cities: ["København", "Aarhus", "Odense", "Aalborg"],
@@ -285,7 +285,7 @@ const BASE: Country[] = [
   },
   {
     slug: "elvetia", code: "CH", flag: "🇨🇭", langs: ["de", "fr", "ro", "en"], eu: false, icr: null,
-    name: { ro: "Elveția", en: "Switzerland", de: "Schweiz", fr: "Suisse" },
+    name: { ro: "Elveția", en: "Switzerland", de: "Schweiz", fr: "Suisse", nl: "Zwitserland" },
     where: { ro: "în Elveția", en: "in Switzerland", de: "in der Schweiz", fr: "en Suisse" },
     size: null,
     cities: ["Zürich", "Genève", "Basel", "Lausanne", "Bern"],
@@ -311,7 +311,7 @@ const BASE: Country[] = [
   },
   {
     slug: "grecia", code: "GR", flag: "🇬🇷", langs: ["en", "ro"], eu: true, icr: null,
-    name: { ro: "Grecia", en: "Greece" },
+    name: { ro: "Grecia", en: "Greece", nl: "Griekenland" },
     where: { ro: "în Grecia", en: "in Greece" },
     size: null,
     cities: ["Athens", "Thessaloniki", "Larissa", "Heraklion"],
@@ -329,7 +329,7 @@ const BASE: Country[] = [
   },
   {
     slug: "cipru", code: "CY", flag: "🇨🇾", langs: ["en", "ro"], eu: true, icr: null,
-    name: { ro: "Cipru", en: "Cyprus" },
+    name: { ro: "Cipru", en: "Cyprus", nl: "Cyprus" },
     where: { ro: "în Cipru", en: "in Cyprus" },
     size: null,
     cities: ["Nicosia", "Limassol", "Larnaca", "Paphos"],
@@ -347,7 +347,7 @@ const BASE: Country[] = [
   },
   {
     slug: "israel", code: "IL", flag: "🇮🇱", langs: ["he", "ro", "en"], eu: false, icr: { ro: "Tel Aviv", en: "Tel Aviv", he: "תל אביב" },
-    name: { ro: "Israel", en: "Israel", he: "ישראל" },
+    name: { ro: "Israel", en: "Israel", he: "ישראל", nl: "Israël" },
     where: { ro: "în Israel", en: "in Israel", he: "בישראל" },
     size: { ro: "sute de mii de israelieni născuți în România sau cu părinți și bunici de acolo", en: "hundreds of thousands of Israelis born in Romania or with parents and grandparents from there", he: "מאות אלפי ישראלים שנולדו ברומניה או שהוריהם וסביהם באו משם" },
     cities: ["Tel Aviv", "Haifa", "Jerusalem", "Beersheba", "Ashdod", "Netanya"], citiesHe: ["תל אביב", "חיפה", "ירושלים", "באר שבע", "אשדוד", "נתניה"],
@@ -372,7 +372,7 @@ const BASE: Country[] = [
   },
   {
     slug: "statele-unite", code: "US", flag: "🇺🇸", langs: ["en", "ro"], eu: false, icr: { ro: "New York", en: "New York" },
-    name: { ro: "Statele Unite", en: "United States" },
+    name: { ro: "Statele Unite", en: "United States", nl: "Verenigde Staten" },
     where: { ro: "în Statele Unite", en: "in the United States" },
     size: { ro: "câteva sute de mii de americani își declară originea română", en: "several hundred thousand Americans report Romanian ancestry" },
     cities: ["New York", "Chicago", "Los Angeles", "Detroit", "Cleveland", "Sacramento"],
@@ -394,7 +394,7 @@ const BASE: Country[] = [
   },
   {
     slug: "canada", code: "CA", flag: "🇨🇦", langs: ["en", "fr", "ro"], eu: false, icr: null,
-    name: { ro: "Canada", en: "Canada", fr: "Canada" },
+    name: { ro: "Canada", en: "Canada", fr: "Canada", nl: "Canada" },
     where: { ro: "în Canada", en: "in Canada", fr: "au Canada" },
     size: { ro: "în jur de un sfert de milion de canadieni își declară originea română", en: "around a quarter of a million Canadians report Romanian ancestry", fr: "environ un quart de million de Canadiens déclarent des origines roumaines" },
     cities: ["Toronto", "Montréal", "Vancouver", "Calgary", "Edmonton", "Ottawa"],

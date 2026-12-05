@@ -1,0 +1,79 @@
+{
+  "_despre": "Traduction française des pages /nume/<slug> (04.12.2026) : uniquement meaning, note et story, traduits de content/nume/nume.json, sans ajout.",
+  "nume": {
+    "popescu": {
+      "meaning": "Formé de *popă* (ancien mot roumain pour « prêtre ») et du suffixe *-escu* : « celui du prêtre », c’est-à-dire descendant d’un prêtre.",
+      "note": "C’est l’un des noms de famille les plus répandus en Roumanie, avec la plupart des familles dans le sud.",
+      "story": [
+        "Popescu est généralement considéré comme le nom de famille le plus répandu de Roumanie. L’explication est simple : presque chaque village de Valachie avait son prêtre, et ses descendants étaient appelés « ceux du prêtre ». Quand, au XIXe siècle, l’État a exigé que chacun ait un nom de famille fixe dans les actes, un très grand nombre d’enfants et de petits-enfants de prêtres ont été inscrits sous le nom de Popescu.",
+        "Cela veut dire que deux familles Popescu de départements différents ne sont presque certainement pas parentes. Le nom seul ne suffit pas pour retrouver ta famille : il te faut le village, les prénoms de tes grands-parents et les années où ils ont vécu. Dans les recensements fiscaux de 1831 et 1838 (*catagrafii*), les prêtres et leurs familles apparaissent souvent avec la mention « prêtre » ou « fils de prêtre », ce qui peut t’aider à trouver la génération où le nom est né."
+      ]
+    },
+    "popa": {
+      "meaning": "Du mot *popă*, qui veut dire prêtre. Au départ, le nom indiquait que l’homme était prêtre ou fils de prêtre.",
+      "note": "C’est l’un des noms de famille les plus répandus en Roumanie.",
+      "story": [
+        "Popa est la forme de *popă* avec l’article défini roumain, et on la trouve dans toutes les régions, de la Dobroudja au Bihor. Contrairement à Popescu, qui s’est fixé surtout dans le sud, et à Pop, qui domine en Transylvanie, Popa n’a pas de région d’origine précise, ce qui rend la recherche plus difficile si l’on ne connaît pas le village.",
+        "Parfois, le même homme est inscrit Popa dans un acte et Popescu ou Pop dans un autre, selon le fonctionnaire. Si tu ne trouves pas un ancêtre, essaie les trois formes, ainsi que Popovici en Moldavie et en Bucovine. Dans les registres paroissiaux, le fils du prêtre apparaît souvent comme « fils du prêtre », un indice précieux pour les générations anciennes."
+      ]
+    },
+    "pop": {
+      "meaning": "La forme sans article de *popă* (prêtre) : « celui du prêtre », le fils ou le descendant d’un prêtre.",
+      "note": "Dans les registres hongrois, il apparaît très souvent sous la forme *Pap*, et dans les registres allemands sous la forme *Popp*.",
+      "story": [
+        "Dans les villages de Transylvanie, du Maramureș et de la Crișana, Pop est l’un des noms les plus fréquents. Les prêtres orthodoxes et gréco-catholiques étaient souvent eux-mêmes fils de prêtres, et la charge passait de père en fils dans la même paroisse, parfois pendant plusieurs générations. Le nom s’est ainsi fixé dans leurs familles, puis s’est répandu par les enfants qui se mariaient dans d’autres villages.",
+        "Comme dix familles Pop sans lien entre elles peuvent vivre dans le même village, les habitants et même les registres les distinguaient par un surnom : Pop a lui Toader (« le Pop de Toader »), Pop Gavrilă, Pop de pe Vale (« le Pop de la vallée »). Cherche ces surnoms dans les actes de l’église et demande aux plus âgés comment on appelait ta famille. Dans les registres d’état civil hongrois de 1895 à 1918, le nom est le plus souvent écrit Pap."
+      ]
+    },
+    "ionescu": {
+      "meaning": "Formé du prénom *Ion* (Jean) et du suffixe *-escu*, qui signifie « de », « de la famille de » : les descendants de Ion.",
+      "story": [
+        "Pendant des siècles, Ion a été le prénom masculin le plus courant chez les Roumains : le nom de famille qui en est issu, Ionescu, est donc devenu l’un des plus fréquents du sud du pays. La forme en *-escu* s’est répandue surtout à partir du milieu du XIXe siècle, quand les gens ont commencé à être inscrits avec des noms de famille stables.",
+        "Avant cela, un homme pouvait apparaître comme « Ion sin Ion » (Ion fils de Ion) ou « Gheorghe al lui Ion » (Gheorghe, celui de Ion), et son fils pouvait s’appeler Ionescu, Ionașcu ou Ioniță, selon le nom que lui donnait le village. C’est pourquoi une famille Ionescu peut porter un autre nom dans les actes plus anciens. En France et dans d’autres pays, le nom apparaît aussi sous la forme Ionesco, écrite comme elle se prononce."
+      ]
+    },
+    "radu": {
+      "meaning": "Du prénom *Radu*, porté par un ancêtre : au début, on appelait les enfants « ceux de Radu », puis le nom est resté à la famille.",
+      "story": [
+        "Radu est un ancien prénom roumain, porté aussi par des princes de Valachie, de Radu le Grand à Radu Șerban. Sa popularité dans les villages a fait qu’en bien des endroits les enfants étaient connus comme « ceux de Radu », et c’est de là qu’est né le nom de famille.",
+        "Comme Radu est encore aujourd’hui un prénom très courant, il peut être difficile de le distinguer du nom de famille dans les actes, surtout quand l’ordre est inversé (Radu Ion ou Ion Radu). Regarde bien les colonnes du registre : dans les actes officiels après 1900, le nom de famille est généralement écrit en premier. Du même prénom viennent aussi Rădulescu, Răducanu et Rădoi."
+      ]
+    },
+    "dumitru": {
+      "meaning": "Du prénom *Dumitru* (Démètre), porté par un ancêtre : au début, on appelait les enfants « ceux de Dumitru », puis le nom est resté à la famille.",
+      "story": [
+        "Dumitru est la forme roumaine du nom grec Dimitrios, lié à saint Démètre, fêté le 26 octobre. Dans les villages d’autrefois, sa fête marquait la fin de l’année pastorale, quand les bergers redescendaient avec les troupeaux et qu’on réglait les comptes : le prénom était donc très aimé.",
+        "Il a donné des noms comme Dumitrescu, Dumitrașcu, Dumitriu, Dumitrache et, en Transylvanie, Dumitraș. Dans les actes en alphabet cyrillique, il peut apparaître sous la forme Dimitrie, et dans les actes hongrois sous la forme Demeter. Avant de conclure qu’un ancêtre manque dans un registre, pense à toutes ces variantes de son prénom."
+      ]
+    },
+    "stan": {
+      "meaning": "Du prénom *Stan*, porté par un ancêtre : au début, on appelait les enfants « ceux de Stan », puis le nom est resté à la famille.",
+      "story": [
+        "Stan est un prénom court et très ancien, fréquent surtout dans les villages de Munténie et d’Olténie. On pense qu’il vient de noms slaves comme Stanislav ou Stanimir, raccourcis dans la langue de tous les jours, mais le lien exact ne peut pas être prouvé pour une famille donnée.",
+        "Le même prénom a donné beaucoup d’autres noms : Stănescu, Stanciu, Stănică, Stănilă, Stancu, Stăncioiu. Les membres d’une même famille peuvent apparaître, d’une génération à l’autre, sous plusieurs de ces formes. Quand tu cherches un Stan dans le recensement de 1838, essaie aussi les formes dérivées et garde en tête que le fonctionnaire a pu écrire le nom comme il l’entendait."
+      ]
+    },
+    "stoica": {
+      "meaning": "Du prénom *Stoica*, porté par un ancêtre : au début, on appelait les enfants « ceux de Stoica », puis le nom est resté à la famille.",
+      "story": [
+        "Stoica est un ancien prénom d’origine slave, que la plupart des chercheurs rattachent à l’idée de quelqu’un qui « tient debout », solide et constant. On dit qu’on le donnait aux garçons comme un souhait de longue vie. En Munténie et en Olténie, il est ensuite devenu le nom de famille des descendants d’un Stoica.",
+        "De la même racine viennent Stoicescu, Stoicea, Stoican et Stoichiță. Si tu trouves dans un recensement un « Stoica sin Radu » (Stoica fils de Radu), son fils peut apparaître plus tard comme Radu Stoica ou Stoicescu, selon la façon dont le nom s’est fixé. C’est pourquoi il vaut mieux suivre la famille par les prénoms des parents, pas seulement par le nom de famille."
+      ]
+    },
+    "gheorghe": {
+      "meaning": "Du prénom *Gheorghe* (Georges), porté par un ancêtre : au début, on appelait les enfants « ceux de Gheorghe », puis le nom est resté à la famille.",
+      "story": [
+        "Gheorghe, d’après saint Georges, fêté le 23 avril, est l’un des prénoms roumains les plus portés. Sa fête ouvrait l’année pastorale, quand les troupeaux montaient à la montagne, et le prénom était très souvent donné aux garçons dans toutes les régions.",
+        "Comme nom de famille, Gheorghe est fréquent surtout dans le sud, et les formes apparentées sont nombreuses : Gheorghiu, Georgescu, Gheorghiță, Ghiță, Gheorghișor. Dans les actes hongrois, il apparaît sous la forme György, dans les actes allemands sous la forme Georg, et en cyrillique il peut être abrégé. Quand un ancêtre semble disparaître d’un registre, vérifie s’il n’a pas été inscrit sous l’une de ces formes.",
+        "Surtout dans le sud, le surnom donné par le village (Gheorghe al Floricăi, « le Gheorghe de Florica », ou Gheorghe Cârnu, « Gheorghe au nez retroussé ») a parfois remplacé le nom de famille dans les actes. Demande aux plus âgés comment on appelait la famille : le surnom peut être la clé d’un vieux registre."
+      ]
+    },
+    "matei": {
+      "meaning": "Du prénom *Matei* (Matthieu), porté par un ancêtre : au début, on appelait les enfants « ceux de Matei », puis le nom est resté à la famille.",
+      "story": [
+        "Matei vient de l’apôtre Matthieu et c’était aussi le nom de Matei Basarab, prince de Valachie au XVIIe siècle. En Moldavie et en Transylvanie, le prénom était tout aussi connu, et les descendants d’un Matei ont fini par le porter comme nom de famille.",
+        "Dans les registres hongrois, il apparaît sous la forme Máté, dans les registres latins sous la forme Matthaeus, et en Moldavie sont aussi nées des formes comme Mateiu ou Mătieș. Du même prénom viennent Mateescu et Mateiaș. Une famille Matei de Transylvanie peut donc être inscrite Máté dans les registres d’état civil de 1895 à 1918, sans que cela veuille dire qu’elle était d’origine hongroise."
+      ]
+    }
+  }
+}

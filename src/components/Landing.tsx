@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import { TineriPasi, TineriSus } from "@/components/TineriDiaspora";
 import { unstable_cache } from "next/cache";
 import Link from "next/link";
 import { getEntry } from "@/lib/continut/colectii";
@@ -105,6 +106,7 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
   // Desenele și legătura despre Marea Unire, doar în zilele dinaintea lui 1 Decembrie (vezi src/lib/sezon-unire.ts).
   const unire = locale === "ro" && inUnireSeason();
   const lei = locale === "ro";
+  const english = locale === "en-GB" || locale === "en-US";
   const b = (c: React.ReactNode) => <b>{c}</b>;
   const em = (c: React.ReactNode) => <em>{c}</em>;
   // Întrebările frecvente (română și engleză) se văd pe pagină și intră în datele pentru Google, cu prețurile din Admin.
@@ -187,6 +189,10 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
           <li><Icon>{GLOBE}</Icon>{t("trust3", { count: String(LANGUAGE_COUNT) })}</li>
         </ul>
       </section>
+
+      {/* Doar pe /en (Daniel, 04.12.2026): blocul pentru tinerii crescuți în străinătate, cu părinți români (src/components/TineriDiaspora.tsx). */}
+      {english && <TineriSus />}
+      {english && <TineriPasi freeNote={sales ? (s.subs ? tsub("freeNote", { days: String(s.trialDays) }) : t("freeNote", { days: String(s.trialDays) })) : null} />}
 
       {/* Patru generații, în rame albe ca pozele de familie */}
       <section className="lp-band lp-dark" aria-labelledby="lp-gens">
