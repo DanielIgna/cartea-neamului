@@ -9,6 +9,7 @@ import { SHOP_PATH } from "@/lib/invitatii-nunta";
 export const PUBLIC_PAGES: { path: string; label: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly"; roOnly?: boolean }[] = [
   { path: "/", label: "Prima pagină", priority: 1, changeFrequency: "weekly" },
   { path: "/istoria-umanitatii", label: "Istoria umanității", priority: 0.7, changeFrequency: "monthly", roOnly: true },
+  { path: "/istoria-neamului", label: "Istoria Neamului, de la primii creștini până azi", priority: 0.8, changeFrequency: "monthly", roOnly: true },
   { path: "/istoria-umanitatii/crize", label: "Crizele care au schimbat lumea", priority: 0.6, changeFrequency: "monthly", roOnly: true },
   { path: "/istoria-umanitatii/primul-razboi-mondial", label: "Primul Război Mondial (1914–1918)", priority: 0.6, changeFrequency: "monthly", roOnly: true },
   { path: "/istoria-umanitatii/gripa-spaniola", label: "Gripa spaniolă (1918–1920)", priority: 0.6, changeFrequency: "monthly", roOnly: true },

@@ -53,6 +53,7 @@ export function GenealogieRegion({ slug }: { slug: string }) {
           {counties.length > 0 && <div><b>Județe de azi</b>{counties.map((c, i) => <span key={c.slug}>{i ? ", " : ""}<Link href={countyPath(c)}>{isCapital(c) ? "București" : c.name}</Link></span>)}</div>}
         </div>
         <CtaSus src={src} />
+        <p className="small">Istoria regiunii în povestea întregului neam: numele, stăpânirile și limbile actelor, în <Link href={`/istoria-neamului#regiune-${r.slug}`}>Istoria Neamului</Link>.</p>
         {r.body.map((s) => (
           <div key={s.h}>
             <h2>{s.h}</h2>

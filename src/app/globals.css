@@ -2812,3 +2812,19 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .lp-words dt{font-family:var(--display);font-size:22px;font-style:italic;color:var(--l-ink)}
 .lp-words dd{margin:4px 0 0;color:var(--l-muted);line-height:1.45}
 .lp-tineri.lp-light{padding-block:clamp(56px,7vw,96px)}.lp-tineri .lp-head{margin-bottom:0}
+
+/* Istoria Neamului (/istoria-neamului): bara de epoci, casetele practice, exploratorul de regiuni. */
+.in-epoci{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:18px 0}
+.in-epoci a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);text-decoration:none;color:var(--ink);line-height:1.25}
+.in-epoci a:hover{border-color:var(--accent)}
+.in-epoci .in-nr{font-size:12px;font-weight:700;color:var(--accent)}
+.in-practic{margin:18px 0;padding:4px 18px 8px;border-left:4px solid var(--accent);border-radius:12px;background:var(--accent-soft)}
+.in-practic h3{margin-top:12px}
+.in-regiuni{display:grid;gap:8px;margin:12px 0 20px}
+.in-regiuni details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface-2)}
+.in-regiuni summary{cursor:pointer;line-height:1.4}
+.in-regiuni summary .muted{display:block}
+.in-regiuni dl{margin:10px 0 4px}
+.in-regiuni dt{font-weight:700;margin-top:8px}
+.in-regiuni dd{margin:2px 0 0}
+.in-regiuni dd ol{margin:4px 0;padding-left:20px}

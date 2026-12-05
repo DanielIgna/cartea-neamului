@@ -26,6 +26,11 @@ export default function IstoriaUmanitatiiPage() {
         {ARTICOLE.map((a) => <li key={a.slug}><Link href={articolPath(a.slug)}>{a.label}</Link> <span className="muted">{a.short}</span></li>)}
       </ul>
     </section>
+    {/* Pagina pilon despre istoria poporului român (Daniel, 05.12.2026). */}
+    <section className="card" lang="ro" style={{ marginTop: 16 }}>
+      <h2 style={{ marginTop: 0 }}>Istoria Neamului: de la începuturile creștine până azi</h2>
+      <p>Istoria românilor pe epoci, de la primii creștini din Dacia până la diaspora de azi: regiunile istorice și numele lor, de ce limba română a rămas una singură și în ce limbă sunt actele strămoșilor tăi. <Link href="/istoria-neamului">Citește Istoria Neamului</Link></p>
+    </section>
     {/* Povestea Nașterii, din toate Evangheliile (Daniel, 26.11.2026): deschisă tuturor. */}
     <section className="card" lang="ro" style={{ marginTop: 16 }}>
       <h2 style={{ marginTop: 0 }}>Povestea Crăciunului, din Evanghelii</h2>
