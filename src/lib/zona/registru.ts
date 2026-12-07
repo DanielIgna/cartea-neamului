@@ -47,7 +47,7 @@ const CA_CODES: Record<string, string> = {
 /** Ghidurile comune pentru SUA și Canada (doar cele publicate apar). Ghidurile noi pentru America de Nord se adaugă aici. */
 const NORTH_AMERICA_GUIDES = [
   "/ghid/emigrarea-in-america", "/ghid/nume-schimbate-si-variante", "/ghid/intrebari-pentru-bunici", "/ghid/cum-inregistrezi-glasul-bunicilor",
-  "/ghid/trace-romanian-ancestors-from-us-canada", "/ghid/romanian-immigration-waves-us-canada", "/ghid/valurile-de-emigrare-in-america-de-nord",
+  "/ghid/trace-romanian-ancestors-from-us-canada", "/ghid/romanian-immigrant-records-us-canada", "/ghid/romanian-immigration-waves-us-canada", "/ghid/valurile-de-emigrare-in-america-de-nord",
   "/ghid/arbore-genealogic-familie-romania-sua-canada", "/ghid/romanian-surnames-changed-in-america", "/ghid/preserve-immigrant-parents-stories",
   "/ghid/romanian-citizenship-by-descent-documents", "/ghid/questions-to-ask-romanian-grandparents", "/ghid/free-romanian-family-tree-template",
   "/ghid/family-tree-school-project",

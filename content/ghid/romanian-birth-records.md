@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: en
 cuvant: romanian birth records
-related: registrele-de-stare-civila, cum-ceri-un-act-de-stare-civila, certificatul-de-nastere-al-bunicului, acte-romanesti-din-strainatate, romanian-citizenship-by-descent-documents, find-ancestors-in-romania, romanian-church-records
+related: romanian-immigrant-records-us-canada, registrele-de-stare-civila, cum-ceri-un-act-de-stare-civila, certificatul-de-nastere-al-bunicului, acte-romanesti-din-strainatate, romanian-citizenship-by-descent-documents, find-ancestors-in-romania, romanian-church-records
 terms: act-de-nastere, registru-de-stare-civila, registru-parohial, arhivele-nationale, extras-multilingv, apostila
 ---
 A birth record is usually the first Romanian document a family abroad goes looking for. Sometimes it is for a citizenship application, sometimes for a passport, and very often simply because someone wants to know where a grandparent really came from. The good news is that Romania kept birth records for a long time, and most of them still exist. The harder part is knowing **which office holds the record you need**, because that depends on the year and on the region.

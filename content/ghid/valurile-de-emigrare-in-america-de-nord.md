@@ -5,7 +5,7 @@ description: Când au plecat ai tăi peste ocean? Valurile de emigrare spre SUA 
 category: Diaspora
 updated: 2026-11-19
 cuvant: emigrarea românilor în America
-related: emigrarea-in-america, nume-schimbate-si-variante, bucovina-registre-si-arhive, hpdt-registrele-din-transilvania, svabii-banateni-genealogie, dosarul-de-la-securitate-al-bunicului
+related: romanian-immigrant-records-us-canada, emigrarea-in-america, nume-schimbate-si-variante, bucovina-registre-si-arhive, hpdt-registrele-din-transilvania, svabii-banateni-genealogie, dosarul-de-la-securitate-al-bunicului
 terms: lista-de-pasageri, recensamant, registru-parohial, sursa-primara, nume-de-fata, porecla
 ---
 Românii n-au ajuns în America de Nord deodată. Au plecat în valuri, fiecare cu motivele lui, cu regiunile lui de plecare și cu locurile lui de așezare. Dacă știi în ce val au plecat ai tăi, știi și unde să cauți actele, în ce limbă sunt scrise și ce să-i întrebi pe cei bătrâni din familie.

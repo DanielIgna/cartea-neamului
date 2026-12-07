@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-19
 lang: en
 cuvant: romanian immigration to america history
-related: emigrarea-in-america, nume-schimbate-si-variante, bucovina-registre-si-arhive, hpdt-registrele-din-transilvania, svabii-banateni-genealogie, stramosi-evrei-din-romania
+related: romanian-immigrant-records-us-canada, emigrarea-in-america, nume-schimbate-si-variante, bucovina-registre-si-arhive, hpdt-registrele-din-transilvania, svabii-banateni-genealogie, stramosi-evrei-din-romania
 terms: lista-de-pasageri, recensamant, registru-parohial, sursa-primara, matricola, nume-de-fata
 ---
 Romanians did not come to North America all at once. They came in waves, each with its own reasons, its own regions of origin and its own places of settlement. Knowing which wave your family belonged to tells you where to look for records, what language they may be written in, and which questions to ask the older relatives.
