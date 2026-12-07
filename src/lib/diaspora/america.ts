@@ -2,6 +2,7 @@ import type { CountryKey, Region } from "./tipuri";
 import { AMERICA_CITIES, EUROPE_CITIES } from "./orase";
 import { EUROPE_CITIES_2 } from "./orase-2";
 import { MORE } from "./orase-mai-mult";
+import { AMERICA_CITIES_2 } from "./orase-sua-2";
 import { ownWords } from "./extins";
 import { APPROVED_REGIONS } from "./ciorne";
 import { APROBATE } from "./ciorne/aprobate";
@@ -366,6 +367,7 @@ export const REGIONS: Region[] = withNewRegions(withCityLangs([
   }),
   ...CITY_NOTES.map((r) => ({ ...r, notes: { ...r.notes, ro: [...(r.notes.ro ?? []), ...(MORE[r.slug] ?? [])] } })),
   ...AMERICA_CITIES,
+  ...AMERICA_CITIES_2,
   ...EUROPE_CITIES,
   ...EUROPE_CITIES_2,
   ...APPROVED_REGIONS,
