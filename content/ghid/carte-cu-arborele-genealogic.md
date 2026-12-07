@@ -1,9 +1,9 @@
 ---
 title: Carte cu arborele genealogic: cum faci cartea familiei
-seo: Carte cu arborele genealogic: cum faci cartea familiei
-description: Cum faci o carte cu arborele genealogic al familiei: ce pui în ea, în ce ordine, cum o tipărești și cum o faci automat din arborele tău online.
+seo: Carte arbore genealogic: cum faci cartea familiei (PDF)
+description: Carte cu arborele genealogic al familiei: ce pui în ea, în ce ordine, cum o tipărești și cum o primești gata făcută în PDF din arborele tău online.
 category: Poze, documente și amintiri
-updated: 2026-11-26
+updated: 2026-12-07
 related: cum-scrii-povestea-familiei, cadou-pentru-bunicii-care-au-tot, cum-intervievezi-bunicii, cum-datezi-o-fotografie-veche
 terms: spita-neamului, arbore-genealogic, sursa-primara
 ---

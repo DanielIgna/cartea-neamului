@@ -24,7 +24,10 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
   const ld = webPageJsonLd({ path: BUNDLE_PATH, title: t.h1, description: t.metaDescription, crumb: t.crumb, locale });
   const graph = ld["@graph"] as Record<string, unknown>[];
   graph.push({
-    "@type": "Product", name: t.crumb, description: t.metaDescription, brand: { "@type": "Brand", name: "Cartea Neamului" },
+    "@type": "Product", name: t.crumb, description: t.metaDescription,
+    // Google cere „image” la Înregistrările comercianților (Search Console, 07.12.2026): pozele reale din pagină.
+    image: ["cartonas-pe-masa-de-nunta", "invitatul-scaneaza-codul-qr", "codul-trimis-pe-whatsapp"].map((f) => canonicalUrl(`/pachet-nunta/${f}.webp`)),
+    sku: "pachet-nunta", brand: { "@type": "Brand", name: "Cartea Neamului" },
     offers: BUNDLE_SIZES.map((n) => {
       const p = bundlePrice(settings, n, locale);
       return { "@type": "Offer", name: t.codes.replace("{n}", String(n)), price: p.value, priceCurrency: p.currency.toUpperCase(), availability: "https://schema.org/InStock", url: canonicalUrl(own(BUNDLE_PATH)), ...digitalOfferExtras(p.currency.toUpperCase()) };
