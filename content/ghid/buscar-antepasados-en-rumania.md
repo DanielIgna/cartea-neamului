@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: es
 cuvant: buscar antepasados en rumania
-related: find-ancestors-in-romania, hijos-nacidos-en-espana-documentos-rumanos, apellidos-rumanos-significado, cum-afli-satul-de-origine, registrele-de-stare-civila, intrebari-pentru-bunici
+related: find-ancestors-in-romania, tradiciones-navidenas-rumanas, hijos-nacidos-en-espana-documentos-rumanos, apellidos-rumanos-significado, cum-afli-satul-de-origine, registrele-de-stare-civila, intrebari-pentru-bunici
 terms: arhivele-nationale, registru-parohial, registru-de-stare-civila, nume-de-fata, sursa-primara
 ---
 Quizá tus padres llegaron a Madrid o a Castellón a principios de los 2000, quizá la abuela vive todavía en un pueblo de Teleorman o de Dâmbovița, o quizá solo sabes el nombre del bisabuelo. Sea cual sea el punto de partida, el camino para encontrar a tus antepasados en Rumanía es siempre el mismo: **de las personas que recuerdan, al pueblo, y del pueblo al archivo que guarda sus registros.**

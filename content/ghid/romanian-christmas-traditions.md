@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-12-04
 lang: en
 cuvant: romanian christmas traditions
-related: traditii-de-craciun-romanesti, questions-to-ask-romanian-grandparents, preserve-immigrant-parents-stories, colindele-bunicilor, copiii-din-diaspora-si-bunicii-din-romania
+related: traditii-de-craciun-romanesti, traditions-de-noel-roumaines, rumaenische-weihnachtsbraeuche, tradiciones-navidenas-rumanas, tradizioni-natalizie-romene, questions-to-ask-romanian-grandparents, preserve-immigrant-parents-stories, colindele-bunicilor, copiii-din-diaspora-si-bunicii-din-romania
 terms: calendarul-iulian
 ---
 For Romanian families, the weeks between early December and Epiphany are the time of year with the most old customs still alive. Each day had its role in the village: one day for preparing the pig, one evening for the carolers, one morning for the New Year wishes. Many of these customs are still kept today, and families who live in the US, Canada, the UK or elsewhere in Europe often keep them so their children know where they come from.

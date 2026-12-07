@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: fr
 cuvant: retrouver ses ancêtres en roumanie
-related: find-ancestors-in-romania, enfants-nes-en-france-documents-roumains, noms-de-famille-roumains-signification, cum-afli-satul-de-origine, romanian-church-records
+related: find-ancestors-in-romania, traditions-de-noel-roumaines, enfants-nes-en-france-documents-roumains, noms-de-famille-roumains-signification, cum-afli-satul-de-origine, romanian-church-records
 terms: arhivele-nationale, registru-parohial, registru-de-stare-civila, nume-de-fata, sursa-primara
 ---
 Peut-être que vos parents sont arrivés en France après 2007, que votre grand-mère vit encore dans un village de Moldavie, ou que vous ne connaissez que le nom de votre arrière-grand-père. Quel que soit votre point de départ, le chemin vers vos ancêtres en Roumanie est toujours le même : **des personnes qui se souviennent au village, et du village aux archives et à leurs registres.**

@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: de
 cuvant: rumänische nachnamen bedeutung
-related: romanian-surname-meanings, de-unde-vine-numele-tau-de-familie, vorfahren-in-rumaenien-finden, nume-schimbate-si-variante, porecle-si-nume-in-sat
+related: romanian-surname-meanings, rumaenische-weihnachtsbraeuche, de-unde-vine-numele-tau-de-familie, vorfahren-in-rumaenien-finden, nume-schimbate-si-variante, porecle-si-nume-in-sat
 terms: patronimic, porecla, prenume, nume-de-fata
 ---
 Wenn dein Nachname auf **-escu**, **-eanu** oder **-aru** endet, stammt er fast sicher aus Rumänien. Weniger bekannt ist, dass die Endung oft etwas Bestimmtes erzählt: wessen Sohn der erste Namensträger war, aus welcher Gegend er kam oder welchen Beruf er hatte.

@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: fr
 cuvant: noms de famille roumains signification
-related: romanian-surname-meanings, de-unde-vine-numele-tau-de-familie, trouver-ancetres-en-roumanie, nume-schimbate-si-variante, porecle-si-nume-in-sat
+related: romanian-surname-meanings, traditions-de-noel-roumaines, de-unde-vine-numele-tau-de-familie, trouver-ancetres-en-roumanie, nume-schimbate-si-variante, porecle-si-nume-in-sat
 terms: patronimic, porecla, prenume, nume-de-fata
 ---
 Si votre nom se termine par **-escu**, **-eanu** ou **-aru**, il vient presque sûrement de Roumanie. Ce que l'on sait moins, c'est que la terminaison raconte souvent quelque chose : de qui le premier porteur était le fils, de quelle région il venait ou quel métier il faisait.

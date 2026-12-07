@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: es
 cuvant: hijo nacido en españa padres rumanos
-related: acte-romanesti-din-strainatate, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, buscar-antepasados-en-rumania, apellidos-rumanos-significado
+related: acte-romanesti-din-strainatate, tradiciones-navidenas-rumanas, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, buscar-antepasados-en-rumania, apellidos-rumanos-significado
 terms: act-de-nastere, extras-multilingv, apostila, stare-civila, registru-de-stare-civila
 ---
 España tiene una de las mayores comunidades rumanas del mundo, y miles de niños nacen cada año de padres rumanos en Madrid, Castellón, Valencia, Barcelona o Zaragoza. Esos niños tienen dos juegos de documentos: los españoles, que da el Registro Civil enseguida, y los rumanos, que solo llegan si los padres dan un paso más. Esta guía explica ese paso y por qué conviene darlo pronto.
