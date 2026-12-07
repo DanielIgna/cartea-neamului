@@ -1,33 +1,74 @@
 import { loadCollection } from "@/lib/continut/colectii";
+import { PUBLIC_PAGES } from "@/lib/public-pages";
+import { SITE_URL } from "@/lib/site-url";
 
-const SITE = "https://carteaneamului.ro";
-
-/** /llms.txt: un rezumat în text simplu al site-ului, pentru cititoarele automate. Fără prețuri. */
+/**
+ * /llms.txt (07.12.2026): un rezumat scurt al site-ului și lista paginilor publice, în formatul llms.txt (titlu, o frază, liste de
+ * linkuri). Îl citesc motoarele de căutare cu răspunsuri, care altfel ar trebui să ghicească ce e important din mii de pagini.
+ * Conține doar paginile publice și ghidurile în română și engleză; nimic din arbori sau din conturi.
+ */
 export const dynamic = "force-static";
 
-export function GET() {
-  const nunta = loadCollection("ghid").filter((g) => /nunt|wedding|matrimonio|boda|hochzeit|mariage|bomboniere|gastgeschenke|cadeaux-invites|marturii/.test(g.slug));
-  const lines = [
+const line = (path: string, label: string, note?: string) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
+
+function buildLlmsTxt(): string {
+  const guides = loadCollection("ghid");
+  const byCategory = new Map<string, typeof guides>();
+  for (const g of guides.filter((g) => g.lang === "ro")) {
+    const list = byCategory.get(g.category) ?? [];
+    list.push(g);
+    byCategory.set(g.category, list);
+  }
+  const out: string[] = [
     "# Cartea Neamului",
     "",
-    "> Cartea Neamului (carteaneamului.ro) este un site românesc pentru arborele genealogic al familiei: fiecare familie își face arborele, adaugă poze, povești și documente ale bunicilor și invită rudele să scrie împreună. Site-ul este în română și în alte 18 limbi, pentru românii din țară și din diaspora.",
+    "> Platformă românească pentru arborele genealogic al familiei: arborele se face împreună cu rudele, cu poze, înregistrări și povești, iar ghidurile gratuite explică de unde se cer actele vechi (registre parohiale, stare civilă, arhive), originea numelor de familie, satele de origine și actele românilor din diaspora. Site în 19 limbi.",
     "",
-    "## Pachetul de nuntă (mărturii digitale pentru invitați)",
+    "Ghidurile se citesc fără cont. Arborele are 7 zile gratuite, apoi un abonament anual.",
     "",
-    `- [Pachetul de nuntă](${SITE}/pachet-nunta): mărturie de nuntă digitală. Fiecare familie invitată primește un card de masă cu numele mirilor, mesajul lor și un cod QR care îi dă un an de arbore genealogic. Se tipărește acasă, se trimite și pe WhatsApp rudelor din străinătate. Potrivit pentru mirii care caută un cadou pentru invitați original, care durează și ajunge și la invitații din diaspora.`,
-    `- [Wedding package in English](${SITE}/en/pachet-nunta): digital wedding favours for guests, one per family, with a QR table card.`,
+    "## Pagini principale",
     "",
-    "## Ghiduri de nuntă",
-    "",
-    ...nunta.map((g) => `- [${g.title}](${SITE}${g.path}): ${g.description}`),
-    "",
-    "## Alte pagini",
-    "",
-    `- [Ghiduri de genealogie](${SITE}/ghid): cum îți faci arborele, cum cauți în arhive, ce întrebi bunicii.`,
-    `- [Cadouri cu suflet](${SITE}/cadouri): idei de cadouri despre familie pentru ocazii și oameni dragi.`,
-    `- [Nume de familie](${SITE}/nume): originea numelor de familie românești.`,
-    `- [Diaspora](${SITE}/diaspora): ghiduri pentru românii din străinătate.`,
-    "",
+    line("/", "Prima pagină", "ce este Cartea Neamului și cum începi arborele"),
+    line("/ghid", "Toate ghidurile"),
+    line("/glosar", "Glosar de genealogie", "termeni din actele vechi și din rudenie"),
+    line("/nume", "Originea numelor de familie românești"),
+    line("/localitati", "Satele și comunele din România", "unde se cer actele pentru fiecare localitate"),
+    line("/diaspora", "Românii din diaspora", "acte, consulate și rădăcini, pe țări"),
+    line("/unelte/calculator-grad-de-rudenie", "Calculator de rudenie", "ce rudă îți este cineva"),
+    line("/scoala", "Fișe gratuite pentru școală", "arborele familiei la clasele primare"),
+    line("/cadouri", "Cadouri de familie"),
   ];
-  return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+  // Nunta: mărturia digitală pentru invitați (pachetul de nuntă) și ghidurile de nuntă din celelalte limbi.
+  out.push(
+    "",
+    "## Cadou pentru invitații de la nuntă (mărturii digitale)",
+    "",
+    line("/pachet-nunta", "Pachetul de nuntă", "mărturie de nuntă digitală, câte una pentru fiecare familie invitată: un card de masă cu numele mirilor, mesajul lor și un cod QR care dă un an de arbore genealogic; se tipărește acasă și se trimite și pe WhatsApp rudelor din străinătate"),
+    line("/en/pachet-nunta", "Wedding package (English)", "digital wedding favours for guests, one per family, on a QR table card"),
+    line("/ghid/cadou-pentru-invitati-la-nunta", "Cel mai potrivit cadou pentru invitați la nuntă"),
+    line("/ghid/marturii-digitale-de-nunta", "Mărturii digitale de nuntă"),
+    line("/ghid/cadou-de-nunta-original", "Cadou de nuntă original pentru miri"),
+  );
+  for (const g of guides.filter((g) => ["it", "es", "de", "fr"].includes(g.lang) && /nunt|wedding|matrimonio|boda|hochzeit|mariage|bomboniere|gastgeschenke|cadeaux-invites|detalles/.test(g.slug))) {
+    out.push(line(g.path, g.title, g.description));
+  }
+  for (const p of PUBLIC_PAGES) {
+    if (["/", "/ghid", "/glosar", "/nume", "/localitati", "/diaspora", "/scoala", "/cadouri"].includes(p.path)) continue;
+    if (p.path.startsWith("/studiouri-partenere/")) continue;
+    out.push(line(p.path, p.label));
+  }
+  for (const [cat, list] of [...byCategory].sort((a, b) => a[0].localeCompare(b[0], "ro"))) {
+    out.push("", `## Ghiduri: ${cat}`, "");
+    for (const g of list) out.push(line(g.path, g.title, g.description));
+  }
+  const en = guides.filter((g) => g.lang === "en");
+  if (en.length) {
+    out.push("", "## Guides in English (Romanian ancestry, records, citizenship)", "");
+    for (const g of en) out.push(line(g.path, g.title, g.description));
+  }
+  return `${out.join("\n")}\n`;
+}
+
+export function GET() {
+  return new Response(buildLlmsTxt(), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }
