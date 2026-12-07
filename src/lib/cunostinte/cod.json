@@ -456,6 +456,7 @@
   "src/app/lada-actions.ts",
   "src/app/limba-actions.ts",
   "src/app/linkuri-actions.ts",
+  "src/app/llms.txt/route.ts",
   "src/app/manifest.ts",
   "src/app/opengraph-image.alt.txt",
   "src/app/opengraph-image.png",
@@ -1395,6 +1396,7 @@
   "tests/kinship.test.ts",
   "tests/lada.test.ts",
   "tests/limba-detectata.test.ts",
+  "tests/llms-txt.test.ts",
   "tests/localitati-statistici.test.ts",
   "tests/localitati.test.ts",
   "tests/magazin-arbori-copii.test.ts",
@@ -2259,6 +2261,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/llms.txt",
+   "kind": "api"
+  },
+  {
    "path": "/localitati",
    "kind": "pagina"
   },
@@ -2557,6 +2563,7 @@
   "tests/kinship.test.ts",
   "tests/lada.test.ts",
   "tests/limba-detectata.test.ts",
+  "tests/llms-txt.test.ts",
   "tests/localitati-statistici.test.ts",
   "tests/localitati.test.ts",
   "tests/magazin-arbori-copii.test.ts",

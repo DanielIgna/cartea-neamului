@@ -253,6 +253,21 @@ const MANUAL: Keyword[] = [
   row("basarabia registre parohiale", "local", "informational", 3, planned("basarabia-registrele-parohiale"), "de-creat"),
   row("condici catagrafii oltenia", "local", "informational", 3, planned("oltenia-si-muntenia-condici-catagrafii"), "de-creat"),
   row("genealogie pe regiuni", "local", "navigational", 3, "/genealogie"),
+  // Cercetarea din 07.12.2026: grupele mari din jurul genealogiei (prenume, moștenire, urări, membrii familiei în engleză).
+  row("nume vechi românești pentru copii", "familie", "informational", 2, "/ghid/nume-vechi-romanesti-pentru-copii"),
+  row("nume vechi de fete românești", "familie", "informational", 2, "/ghid/nume-vechi-romanesti-pentru-copii"),
+  row("nume vechi de băieți românești", "familie", "informational", 2, "/ghid/nume-vechi-romanesti-pentru-copii"),
+  row("de unde vin prenumele românești", "familie", "informational", 3, "/ghid/de-unde-vin-prenumele-romanesti"),
+  row("moștenirea casei bunicilor", "acte", "informational", 2, "/ghid/mostenirea-casei-bunicilor"),
+  row("acte necesare succesiune casă", "acte", "informational", 2, "/ghid/mostenirea-casei-bunicilor"),
+  row("teren moștenit fără acte", "acte", "informational", 2, "/ghid/teren-mostenit-de-la-bunici-fara-acte"),
+  row("titlul de proprietate al bunicilor", "acte", "informational", 3, "/ghid/teren-mostenit-de-la-bunici-fara-acte"),
+  row("urări de la mulți ani pentru bunica", "familie", "informational", 2, "/ghid/urari-de-la-multi-ani-pentru-bunici"),
+  row("mesaj la mulți ani bunicului", "familie", "informational", 2, "/ghid/urari-de-la-multi-ani-pentru-bunici"),
+  row("urări nunta de aur", "familie", "informational", 2, "/ghid/urari-pentru-nunta-de-aur-si-de-argint"),
+  row("urări nunta de argint", "familie", "informational", 3, "/ghid/urari-pentru-nunta-de-aur-si-de-argint"),
+  row("membrii familiei în engleză", "scoala", "informational", 2, "/ghid/membrii-familiei-in-engleza"),
+  row("cumnat în engleză", "scoala", "informational", 3, "/ghid/membrii-familiei-in-engleza"),
 ];
 
 /** Rândurile făcute din date (nume, județe, orașe, regiuni, cadouri, rude). */
