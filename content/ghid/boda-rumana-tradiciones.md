@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-12-02
 lang: es
 cuvant: boda rumana tradiciones
-related: romanian-wedding-traditions, tradiciones-navidenas-rumanas, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, hijos-nacidos-en-espana-documentos-rumanos, buscar-antepasados-en-rumania, apellidos-rumanos-significado
+related: detalles-de-boda-originales-para-invitados, romanian-wedding-traditions, tradiciones-navidenas-rumanas, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, hijos-nacidos-en-espana-documentos-rumanos, buscar-antepasados-en-rumania, apellidos-rumanos-significado
 terms: nas, cuscri, cununie, act-de-casatorie
 ---
 En España vive una de las comunidades rumanas más grandes del mundo, y cada año se celebran miles de bodas entre rumanos, o entre una rumana y un español, o al revés. Muchas parejas se casan en el juzgado de Castellón, Madrid o Zaragoza y luego celebran la fiesta en Rumanía, en el pueblo de los padres. Si vas a entrar en una familia rumana o estás invitado a una boda rumana, esto es lo que te espera.

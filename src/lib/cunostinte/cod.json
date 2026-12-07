@@ -456,6 +456,7 @@
   "src/app/lada-actions.ts",
   "src/app/limba-actions.ts",
   "src/app/linkuri-actions.ts",
+  "src/app/llms.txt/route.ts",
   "src/app/manifest.ts",
   "src/app/opengraph-image.alt.txt",
   "src/app/opengraph-image.png",
@@ -2258,6 +2259,10 @@
   {
    "path": "/link-spre-noi",
    "kind": "pagina"
+  },
+  {
+   "path": "/llms.txt",
+   "kind": "api"
   },
   {
    "path": "/localitati",

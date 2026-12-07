@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-12-02
 lang: it
 cuvant: matrimonio rumeno tradizioni
-related: romanian-wedding-traditions, tradizioni-natalizie-romene, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, figli-nati-in-italia-documenti-romeni, trovare-antenati-in-romania, cognomi-romeni-significato
+related: bomboniere-originali-per-invitati, romanian-wedding-traditions, tradizioni-natalizie-romene, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, figli-nati-in-italia-documenti-romeni, trovare-antenati-in-romania, cognomi-romeni-significato
 terms: nas, cuscri, cununie, act-de-casatorie
 ---
 In Italia vive la più grande comunità romena all'estero, e ogni anno si celebrano migliaia di matrimoni tra romeni, o tra una romena e un italiano, o viceversa. Molte coppie si sposano in comune a Torino, Roma o Padova e poi fanno la festa in Romania, nel paese dei genitori. Se state per entrare in una famiglia romena, o siete invitati a un matrimonio romeno, ecco cosa vi aspetta.
