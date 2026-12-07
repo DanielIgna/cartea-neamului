@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-19
 lang: en
 cuvant: romanian citizenship by descent
-related: romanian-immigrant-records-us-canada, redobandirea-cetateniei-acte-stramosi, cum-ceri-un-act-de-stare-civila, certificatul-de-nastere-al-bunicului, romanian-surnames-changed-in-america, trace-romanian-ancestors-from-us-canada, cum-afli-satul-de-origine
+related: children-born-in-uk-romanian-documents, romanian-immigrant-records-us-canada, redobandirea-cetateniei-acte-stramosi, cum-ceri-un-act-de-stare-civila, certificatul-de-nastere-al-bunicului, romanian-surnames-changed-in-america, trace-romanian-ancestors-from-us-canada, cum-afli-satul-de-origine
 terms: act-de-nastere, act-de-casatorie, extras-multilingv, apostila, grad-de-rudenie, descendent
 ---
 Many people in the United States and Canada with a Romanian parent, grandparent or great-grandparent ask the same question: can I become a Romanian citizen, and with it a citizen of the European Union? For many families the answer is yes. Romanian law allows people who lost their citizenship through no fault of their own, and their descendants, to regain it.

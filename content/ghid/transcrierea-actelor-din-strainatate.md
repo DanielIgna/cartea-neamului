@@ -4,7 +4,7 @@ seo: Transcriere certificat de naștere din străinătate: pași
 description: Cum transcrii în România certificatul de naștere al copilului născut în străinătate: unde depui, ce acte îți trebuie, termenul de 6 luni și apostila.
 category: Acte și stare civilă
 updated: 2026-11-26
-related: acte-romanesti-din-strainatate, cum-ceri-un-act-de-stare-civila, copiii-din-diaspora-si-bunicii-din-romania, redobandirea-cetateniei-acte-stramosi
+related: children-born-in-uk-romanian-documents, acte-romanesti-din-strainatate, cum-ceri-un-act-de-stare-civila, copiii-din-diaspora-si-bunicii-din-romania, redobandirea-cetateniei-acte-stramosi
 terms: act-de-nastere, apostila, extras-multilingv, stare-civila, registru-de-stare-civila
 ---
 **Transcrierea** înseamnă trecerea în registrele de stare civilă din România a unui act întocmit în străinătate, de obicei certificatul de naștere al unui copil născut acolo. După transcriere, copilul primește certificat de naștere românesc și CNP, iar apoi poate primi pașaport și carte de identitate românească.
