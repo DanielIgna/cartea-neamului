@@ -25,7 +25,8 @@ export default function InvitatieForm({ model, locales, slugLocked, category = "
   model?: ShopModel & { sort?: number }; locales: { code: TextLocale; name: string }[]; slugLocked?: boolean; category?: ShopCategory;
 }) {
   const cat = SHOP_CATEGORIES[category];
-  const what = category === "invitatie" ? "modelul" : category === "accesorii" ? "setul" : "jurnalul";
+  const what = category === "invitatie" ? "modelul" : category === "accesorii" ? "setul" : category === "jurnal" ? "jurnalul" : category === "arbori" ? "pachetul" : "caietul";
+  const noRegion = category === "jurnal" || category === "arbori" || category === "copii";
   const [state, action, pending] = useActionState<SaveState, FormData>(saveProductAction, null);
   const [name, setName] = useState(model?.texts.ro?.name ?? "");
   const [slug, setSlug] = useState(model?.slug ?? "");
@@ -61,9 +62,9 @@ export default function InvitatieForm({ model, locales, slugLocked, category = "
             <small className="muted">{slugLocked ? `Nu se mai schimbă: ${what} are deja fișier sau vânzări.` : `carteaneamului.ro${cat.path}/${slug || "…"}`}{category === "accesorii" && !slugLocked ? " · pune numele regiunii, de pildă „maramures”" : ""}</small>
           </div>
           <div className="field">
-            <label htmlFor="region">Regiunea{category === "jurnal" ? " (opțional)" : ""}</label>
-            <input id="region" name="region" maxLength={80} defaultValue={model?.region ?? ""} placeholder={category === "jurnal" ? "" : "Bucovina"} />
-            {category !== "jurnal" && <small className="muted">Scrisă la fel la invitație și la setul de accesorii (de pildă „Maramureș”), ca să apară „Completează setul” lângă invitație.</small>}
+            <label htmlFor="region">Regiunea{noRegion ? " (opțional)" : ""}</label>
+            <input id="region" name="region" maxLength={80} defaultValue={model?.region ?? ""} placeholder={noRegion ? "" : "Bucovina"} />
+            {!noRegion && <small className="muted">Scrisă la fel la invitație și la setul de accesorii (de pildă „Maramureș”), ca să apară „Completează setul” lângă invitație.</small>}
           </div>
           <div className="field">
             <label htmlFor="priceRon">Preț în lei (pagina în română) *</label>
@@ -82,7 +83,7 @@ export default function InvitatieForm({ model, locales, slugLocked, category = "
         <fieldset className="shopadm-checks">
           <legend>Limbile din fișiere</legend>
           {INVITATION_LANGS.map((l) => (
-            <label key={l} className="check"><input type="checkbox" name="languages" value={l} defaultChecked={model ? model.languages.includes(l) : category === "jurnal" ? l === "ro" || l === "en" : true} /> {LANG_RO[l]}</label>
+            <label key={l} className="check"><input type="checkbox" name="languages" value={l} defaultChecked={model ? model.languages.includes(l) : noRegion ? l === "ro" || l === "en" : true} /> {LANG_RO[l]}</label>
           ))}
         </fieldset>
         <fieldset className="shopadm-checks">
@@ -93,7 +94,7 @@ export default function InvitatieForm({ model, locales, slugLocked, category = "
         </fieldset>
         {Object.keys(cat.parts).length > 0 && (
           <fieldset className="shopadm-checks">
-            <legend>{category === "jurnal" ? "Variantele din fișier" : "Ce conține setul"}</legend>
+            <legend>{category === "jurnal" ? "Variantele din fișier" : category === "accesorii" ? "Ce conține setul" : "Ce conține"}</legend>
             {Object.entries(cat.parts).map(([k, label]) => (
               <label key={k} className="check"><input type="checkbox" name="parts" value={k} defaultChecked={model ? (model.parts ?? []).includes(k) : true} /> {label}</label>
             ))}

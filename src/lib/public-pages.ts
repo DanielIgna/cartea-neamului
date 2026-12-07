@@ -25,6 +25,8 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   // Categoriile noi ale magazinului (Daniel, 28.11.2026): listele, în toate limbile; produsele vin din baza de date, ca invitațiile.
   { path: "/accesorii-nunta", label: "Accesorii nuntă", priority: 0.6, changeFrequency: "weekly" },
   { path: "/jurnale", label: "Jurnale de familie", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/arbori-printabili", label: "Arbori genealogici de completat", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/pentru-copii", label: "Abecedar și fișe pentru copii", priority: 0.5, changeFrequency: "weekly" },
   // Magazinul (Daniel, 27.11.2026): toate produsele și serviciile, cu linkul „Magazin” din antet.
   { path: "/produse", label: "Produse și servicii", priority: 0.7, changeFrequency: "weekly" },
   // „Design by Cartea Neamului” (Daniel, 28.11.2026): pentru cine caută numele după un produs „designed by Cartea Neamului”.
@@ -52,7 +54,7 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
 ];
 
 /** Părțile private: arborii, invitațiile, mesajele, datele cuiva, intrarea în cont, plata și panoul de admin nu au ce căuta în Google. */
-export const PRIVATE_PREFIXES = ["/admin", "/api/", "/invitatie/", "/arbore/", "/arbore-nou", "/primii-pasi", "/scoala-cod/", "/cod/", "/studio/", "/scoala/fisa/", "/datele-mele", "/mesaje", "/a/", "/intrare", "/intrare/eroare", "/plata", "/parteneri/dezabonare", "/dezabonare", "/cadou/", "/activeaza", "/magazin/", "/card/", "/card-imagine/", "/r/", "/widget/", "/invitatii-nunta/gata", "/api/invitatii-nunta/", "/accesorii-nunta/gata", "/jurnale/gata", "/api/magazin/", "/pachet-nunta/gata", "/pachet-nunta/m/", "/api/pachet-nunta/"];
+export const PRIVATE_PREFIXES = ["/admin", "/api/", "/invitatie/", "/arbore/", "/arbore-nou", "/primii-pasi", "/scoala-cod/", "/cod/", "/studio/", "/scoala/fisa/", "/datele-mele", "/mesaje", "/a/", "/intrare", "/intrare/eroare", "/plata", "/parteneri/dezabonare", "/dezabonare", "/cadou/", "/activeaza", "/magazin/", "/card/", "/card-imagine/", "/r/", "/widget/", "/invitatii-nunta/gata", "/api/invitatii-nunta/", "/accesorii-nunta/gata", "/jurnale/gata", "/arbori-printabili/gata", "/pentru-copii/gata", "/api/magazin/", "/pachet-nunta/gata", "/pachet-nunta/m/", "/api/pachet-nunta/"];
 
 /** Paginile din PUBLIC_PAGES care au text în limbile site-ului (toate sau, pentru limbile noi, cele din pageLocales). */
 export const TRANSLATED_PAGES = PUBLIC_PAGES.filter((p) => !p.roOnly);

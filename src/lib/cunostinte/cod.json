@@ -60,6 +60,7 @@
   "drizzle/0058_asistent.sql",
   "drizzle/0059_pista_dovada.sql",
   "drizzle/0060_crm_raspuns_google.sql",
+  "drizzle/0061_produse_noi_magazin.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -92,6 +93,7 @@
   "scripts/nume-limbi.ts",
   "scripts/plan-indexare-md.ts",
   "scripts/proba-motor-seo.ts",
+  "scripts/produse-noi-magazin.py",
   "scripts/rudenie-ciorne-md.ts",
   "scripts/seed.ts",
   "scripts/seo-keywords-csv.ts",
@@ -100,6 +102,8 @@
   "scripts/test-incarcare.ts",
   "src/app/(public)/pub/[v]/accesorii-nunta/[slug]/page.tsx",
   "src/app/(public)/pub/[v]/accesorii-nunta/page.tsx",
+  "src/app/(public)/pub/[v]/arbori-printabili/[slug]/page.tsx",
+  "src/app/(public)/pub/[v]/arbori-printabili/page.tsx",
   "src/app/(public)/pub/[v]/cadou-de-sarbatori/page.tsx",
   "src/app/(public)/pub/[v]/confidentialitate/page.tsx",
   "src/app/(public)/pub/[v]/contact/page.tsx",
@@ -142,6 +146,8 @@
   "src/app/(public)/pub/[v]/pachet-nunta/page.tsx",
   "src/app/(public)/pub/[v]/page.tsx",
   "src/app/(public)/pub/[v]/parteneri/page.tsx",
+  "src/app/(public)/pub/[v]/pentru-copii/[slug]/page.tsx",
+  "src/app/(public)/pub/[v]/pentru-copii/page.tsx",
   "src/app/(public)/pub/[v]/produse/page.tsx",
   "src/app/(public)/pub/[v]/resurse-genealogie/page.tsx",
   "src/app/(public)/pub/[v]/studiouri-partenere/design-tematic-spatii-copii/page.tsx",
@@ -168,6 +174,9 @@
   "src/app/(site)/admin/adn/page.tsx",
   "src/app/(site)/admin/analiza/csv/route.ts",
   "src/app/(site)/admin/analiza/page.tsx",
+  "src/app/(site)/admin/arbori-printabili/[id]/page.tsx",
+  "src/app/(site)/admin/arbori-printabili/nou/page.tsx",
+  "src/app/(site)/admin/arbori-printabili/page.tsx",
   "src/app/(site)/admin/arhiva/page.tsx",
   "src/app/(site)/admin/asistent/page.tsx",
   "src/app/(site)/admin/autonomie/page.tsx",
@@ -217,6 +226,9 @@
   "src/app/(site)/admin/parteneri/[id]/page.tsx",
   "src/app/(site)/admin/parteneri/page.tsx",
   "src/app/(site)/admin/parteneri/raport-lunar.csv/route.ts",
+  "src/app/(site)/admin/pentru-copii/[id]/page.tsx",
+  "src/app/(site)/admin/pentru-copii/nou/page.tsx",
+  "src/app/(site)/admin/pentru-copii/page.tsx",
   "src/app/(site)/admin/poze/page.tsx",
   "src/app/(site)/admin/probleme/page.tsx",
   "src/app/(site)/admin/propuneri/page.tsx",
@@ -246,6 +258,9 @@
   "src/app/(site)/arbore/[id]/widget/page.tsx",
   "src/app/(site)/arbore/page.tsx",
   "src/app/(site)/arborele-meu/page.tsx",
+  "src/app/(site)/arbori-printabili/[slug]/page.tsx",
+  "src/app/(site)/arbori-printabili/gata/page.tsx",
+  "src/app/(site)/arbori-printabili/page.tsx",
   "src/app/(site)/arhiva/page.tsx",
   "src/app/(site)/cadou-de-sarbatori/page.tsx",
   "src/app/(site)/cadou/[cod]/card/page.tsx",
@@ -322,6 +337,9 @@
   "src/app/(site)/parteneri/dezabonare/page.tsx",
   "src/app/(site)/parteneri/page.tsx",
   "src/app/(site)/parteneriate/page.tsx",
+  "src/app/(site)/pentru-copii/[slug]/page.tsx",
+  "src/app/(site)/pentru-copii/gata/page.tsx",
+  "src/app/(site)/pentru-copii/page.tsx",
   "src/app/(site)/plata/page.tsx",
   "src/app/(site)/presa/1-decembrie-2026/page.tsx",
   "src/app/(site)/presa/page.tsx",
@@ -1186,6 +1204,7 @@
   "src/lib/lada.ts",
   "src/lib/legal.ts",
   "src/lib/legaturi-populare.ts",
+  "src/lib/magazin-texte-arbori.ts",
   "src/lib/magazin-texte.ts",
   "src/lib/map-data.ts",
   "src/lib/merge.ts",
@@ -1377,6 +1396,7 @@
   "tests/limba-detectata.test.ts",
   "tests/localitati-statistici.test.ts",
   "tests/localitati.test.ts",
+  "tests/magazin-arbori-copii.test.ts",
   "tests/magazin-categorii.test.ts",
   "tests/merge.test.ts",
   "tests/mesaje-activitate.test.ts",
@@ -1496,6 +1516,18 @@
   {
    "path": "/admin/analiza/csv",
    "kind": "api"
+  },
+  {
+   "path": "/admin/arbori-printabili",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/arbori-printabili/[id]",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/arbori-printabili/nou",
+   "kind": "pagina"
   },
   {
    "path": "/admin/arhiva",
@@ -1668,6 +1700,18 @@
   {
    "path": "/admin/parteneri/raport-lunar.csv",
    "kind": "api"
+  },
+  {
+   "path": "/admin/pentru-copii",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/pentru-copii/[id]",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/pentru-copii/nou",
+   "kind": "pagina"
   },
   {
    "path": "/admin/poze",
@@ -1994,6 +2038,18 @@
    "kind": "pagina"
   },
   {
+   "path": "/arbori-printabili",
+   "kind": "pagina"
+  },
+  {
+   "path": "/arbori-printabili/[slug]",
+   "kind": "pagina"
+  },
+  {
+   "path": "/arbori-printabili/gata",
+   "kind": "pagina"
+  },
+  {
    "path": "/arhiva",
    "kind": "pagina"
   },
@@ -2266,6 +2322,18 @@
    "kind": "pagina"
   },
   {
+   "path": "/pentru-copii",
+   "kind": "pagina"
+  },
+  {
+   "path": "/pentru-copii/[slug]",
+   "kind": "pagina"
+  },
+  {
+   "path": "/pentru-copii/gata",
+   "kind": "pagina"
+  },
+  {
    "path": "/plata",
    "kind": "pagina"
   },
@@ -2490,6 +2558,7 @@
   "tests/limba-detectata.test.ts",
   "tests/localitati-statistici.test.ts",
   "tests/localitati.test.ts",
+  "tests/magazin-arbori-copii.test.ts",
   "tests/magazin-categorii.test.ts",
   "tests/merge.test.ts",
   "tests/mesaje-activitate.test.ts",
@@ -2549,5 +2618,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 60
+ "migrations": 61
 }

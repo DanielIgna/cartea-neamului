@@ -33,7 +33,7 @@ function refreshShop(id?: string, category: ShopCategory = "invitatie") {
   const admin = adminOf(category);
   revalidatePath(admin);
   if (id) revalidatePath(`${admin}/${id}`);
-  const paths = new Set([SHOP_CATEGORIES[category].path, ...(category === "jurnal" ? [] : [SHOP_CATEGORIES.invitatie.path, SHOP_CATEGORIES.accesorii.path])]);
+  const paths = new Set([SHOP_CATEGORIES[category].path, ...(category === "invitatie" || category === "accesorii" ? [SHOP_CATEGORIES.invitatie.path, SHOP_CATEGORIES.accesorii.path] : [])]);
   for (const path of paths) {
     revalidatePath(path);
     revalidatePath(`${path}/[slug]`, "page");

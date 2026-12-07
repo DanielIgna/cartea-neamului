@@ -45,7 +45,7 @@ const SHOWN = 3;
 export default async function Produse({ locale, models, s, more = {} }: {
   locale: Locale; models: ShopModel[]; s: PlanSettings;
   /** Categoriile noi (28.11.2026): accesoriile de nuntă și jurnalele publicate, câte un card fiecare. */
-  more?: { accesorii?: ShopModel[]; jurnal?: ShopModel[] };
+  more?: { accesorii?: ShopModel[]; jurnal?: ShopModel[]; arbori?: ShopModel[]; copii?: ShopModel[] };
 }) {
   const t = shopPageText(locale);
   const lei = locale === "ro";
@@ -61,7 +61,7 @@ export default async function Produse({ locale, models, s, more = {} }: {
       names, href: SHOP_PATH, cta: t.see, noAccount: true, img: models[0].images[0],
     });
   }
-  for (const c of ["accesorii", "jurnal"] as const) {
+  for (const c of ["accesorii", "arbori", "jurnal", "copii"] as const) {
     const list = more[c] ?? [];
     if (!list.length) continue;
     const ct = categoryText(c, locale);
@@ -72,7 +72,7 @@ export default async function Produse({ locale, models, s, more = {} }: {
       names, href: SHOP_CATEGORIES[c].path, cta: t.see, noAccount: true, img: list[0].images[0],
     });
   }
-  const all = [...models, ...(more.accesorii ?? []), ...(more.jurnal ?? [])];
+  const all = [...models, ...(more.accesorii ?? []), ...(more.jurnal ?? []), ...(more.arbori ?? []), ...(more.copii ?? [])];
   const cards = s.on ? await homePlanCards(s, locale) : null;
   if (s.on) {
     const year = (k: "basic" | "familie" | "premium") => fmt(tierPrice(k, true, s));

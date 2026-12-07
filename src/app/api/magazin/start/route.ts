@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   const origin = await siteOrigin();
   const form = await req.formData();
   const c = form.get("category");
-  const category = c === "accesorii" || c === "jurnal" ? c : null;
+  const category = c === "accesorii" || c === "jurnal" || c === "arbori" || c === "copii" ? c : null;
   const l = form.get("locale");
   const locale: Locale = isLocale(l) ? l : "ro";
   if (!category) return Response.redirect(`${origin}${localizedPath("/produse", locale)}`, 303);

@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/locales";
 import { SHOP_TEXT, type ShopText } from "./invitatii-nunta-texte";
+import { ARBORI, COPII } from "./magazin-texte-arbori";
 
 /**
  * Textele categoriilor noi ale magazinului (Daniel, 28.11.2026): „Accesorii nuntă” (/accesorii-nunta) și „Jurnale de familie”
@@ -922,9 +923,9 @@ const SET: Record<TextLocale, SetTexts> = {
 };
 
 /** Toate textele unei categorii noi, pe limbi (pentru teste și amprenta SEO). */
-export const CATEGORY_TEXT = { accesorii: ACCESORII, jurnal: JURNALE, generic: GENERIC, set: SET } as const;
+export const CATEGORY_TEXT = { accesorii: ACCESORII, jurnal: JURNALE, arbori: ARBORI, copii: COPII, generic: GENERIC, set: SET } as const;
 
-export type CategoryText = ShopText & Omit<Cat, keyof ShopText> & SetTexts;
+export type CategoryText = ShopText & Omit<Cat, keyof ShopText> & SetTexts & { fileLangNote?: string; moreTitle?: string };
 
 const key = (l: Locale): TextLocale => (l === "en-US" ? "en-GB" : l);
 
@@ -932,11 +933,11 @@ const key = (l: Locale): TextLocale => (l === "en-US" ? "en-GB" : l);
  * Textele unei categorii în limba dată: cele ale invitațiilor, peste care vin cele ale categoriei. Pentru invitații, exact
  * textele de până acum (plus blocul „Completează setul”).
  */
-export function categoryText(category: "invitatie" | "accesorii" | "jurnal", locale: Locale): CategoryText {
+export function categoryText(category: "invitatie" | "accesorii" | "jurnal" | "arbori" | "copii", locale: Locale): CategoryText {
   const k = key(locale);
   const base = SHOP_TEXT[k] ?? SHOP_TEXT["en-GB"];
   const set = SET[k] ?? SET["en-GB"];
   if (category === "invitatie") return { ...base, ...set, partsLabel: "", parts: {}, prodTitle: "", prodText: "" };
-  const cat = (category === "accesorii" ? ACCESORII : JURNALE);
+  const cat: Record<TextLocale, Cat & { fileLangNote?: string; moreTitle?: string }> = category === "accesorii" ? ACCESORII : category === "jurnal" ? JURNALE : category === "arbori" ? ARBORI : COPII;
   return { ...base, ...(GENERIC[k] ?? GENERIC["en-GB"]), ...(cat[k] ?? cat["en-GB"]), ...set };
 }

@@ -34,7 +34,7 @@ export const SALES = sql`(select id, user_id, kind, amount, currency, promo, cre
   union all select id, null::text as user_id, coalesce(category, 'invitatie') as kind, amount, currency, promo, created_at from shop_order)`;
 
 /** Numele pe înțeles al felului de plată, pentru rapoarte. */
-export const SALE_KIND: Record<string, string> = { an: "plan", carte: "carte PDF", cadou: "an dăruit", pastrare: "Păstrare", invitatie: "invitație de nuntă", accesorii: "accesorii nuntă", jurnal: "jurnal de familie" };
+export const SALE_KIND: Record<string, string> = { an: "plan", carte: "carte PDF", cadou: "an dăruit", pastrare: "Păstrare", invitatie: "invitație de nuntă", accesorii: "accesorii nuntă", jurnal: "jurnal de familie", arbori: "arbori printabili", copii: "fișe pentru copii" };
 
 /** O plată adevărată, cu bani: nu e de test și nu e o carte inclusă (sumă 0). */
 export function realPaymentSql(p = "p"): SQL {

@@ -299,6 +299,6 @@ describe("în baza de date", () => {
     expect(t.mailSubject).not.toMatch(/invita/i);
     expect(t.mailButton).toBe("Descarcă fișierele");
     expect(categoryText("accesorii", "de").partsLabel).toBe("Was das Set enthält");
-    expect(CATEGORY_KEYS).toEqual(["invitatie", "accesorii", "jurnal"]);
+    expect(CATEGORY_KEYS).toEqual(["invitatie", "accesorii", "jurnal", "arbori", "copii"]);
   });
 });

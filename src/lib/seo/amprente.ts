@@ -69,7 +69,7 @@ type Resolver = (p: string) => string | null;
 
 /** Adresele pentru care amprenta n-ar avea de unde citi conținutul (nici regulă de secțiune, nici fișier de pagină): pentru teste. */
 export function unknownSources(paths: string[]): string[] {
-  const known = [/^\/(ghid|glosar|nume|localitati|scoala|cadouri|unelte|genealogie|diaspora|invitatii-nunta|accesorii-nunta|jurnale)\/.+$/];
+  const known = [/^\/(ghid|glosar|nume|localitati|scoala|cadouri|unelte|genealogie|diaspora|invitatii-nunta|accesorii-nunta|jurnale|arbori-printabili|pentru-copii)\/.+$/];
   return paths.map((f) => splitLocalePath(f).path).filter((p) => !known.some((re) => re.test(p)) && !existsSync(path.join(SITE, routeFileOf(p))));
 }
 
@@ -100,6 +100,8 @@ export async function contentFingerprints(paths: string[]): Promise<Map<string, 
   // Accesorii nuntă și jurnale de familie (28.11.2026): textele listelor, la fel.
   records.set("/accesorii-nunta", { t: SHOP_TEXT, c: CATEGORY_TEXT.accesorii, g: CATEGORY_TEXT.generic });
   records.set("/jurnale", { t: SHOP_TEXT, c: CATEGORY_TEXT.jurnal, g: CATEGORY_TEXT.generic });
+  records.set("/arbori-printabili", { t: SHOP_TEXT, c: CATEGORY_TEXT.arbori, g: CATEGORY_TEXT.generic });
+  records.set("/pentru-copii", { t: SHOP_TEXT, c: CATEGORY_TEXT.copii, g: CATEGORY_TEXT.generic });
 
   const hubs: Record<string, string[]> = {
     "/ghid": [...records.keys()].filter((k) => k.startsWith("/ghid/")),
@@ -127,6 +129,8 @@ export async function contentFingerprints(paths: string[]): Promise<Map<string, 
     [/^\/invitatii-nunta\/[^/]+$/, "invitatii-nunta/[slug]/page.tsx"],
     [/^\/accesorii-nunta\/[^/]+$/, "accesorii-nunta/[slug]/page.tsx"],
     [/^\/jurnale\/[^/]+$/, "jurnale/[slug]/page.tsx"],
+    [/^\/arbori-printabili\/[^/]+$/, "arbori-printabili/[slug]/page.tsx"],
+    [/^\/pentru-copii\/[^/]+$/, "pentru-copii/[slug]/page.tsx"],
   ];
 
   const resolve: Resolver = (p) => {

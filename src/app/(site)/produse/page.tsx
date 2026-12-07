@@ -19,14 +19,15 @@ export async function generateMetadata(): Promise<Metadata> {
 
 /** „Produse și servicii”: magazinul site-ului (linkul „Magazin” din antet). */
 export default async function ProdusePage() {
-  const [locale, s, open, openAcc, openJur] = await Promise.all([getLocale(), publicPlanSettings(), shopOpen(db), shopOpen(db, "accesorii"), shopOpen(db, "jurnal")]);
-  const [models, accesorii, jurnal] = await Promise.all([
+  const [locale, s, open, openAcc, openJur, openArb, openCop] = await Promise.all([getLocale(), publicPlanSettings(), shopOpen(db), shopOpen(db, "accesorii"), shopOpen(db, "jurnal"), shopOpen(db, "arbori"), shopOpen(db, "copii")]);
+  const [models, accesorii, jurnal, arbori, copii] = await Promise.all([
     open ? publishedModels(db) : [], openAcc ? publishedModels(db, "accesorii") : [], openJur ? publishedModels(db, "jurnal") : [],
+    openArb ? publishedModels(db, "arbori") : [], openCop ? publishedModels(db, "copii") : [],
   ]);
   // Studiourile partenere (02.12.2026), sub magazin și doar în română: paginile lor sunt doar în română.
   return (
     <>
-      <Produse locale={locale} models={models} s={s} more={{ accesorii, jurnal }} />
+      <Produse locale={locale} models={models} s={s} more={{ accesorii, jurnal, arbori, copii }} />
       {locale === "ro" && <StudiosProductCard />}
     </>
   );
