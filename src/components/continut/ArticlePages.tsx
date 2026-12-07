@@ -215,7 +215,9 @@ export function HubPage({ c, page }: { c: Collection; page: number }) {
 export function entryMetadata(c: Collection, slug: string): Metadata {
   const e = getEntry(c, slug);
   if (!e) notFound();
-  const m = publicPageMetadata({ path: e.path, title: e.seoTitle, description: e.description });
+  const base = publicPageMetadata({ path: e.path, title: e.seoTitle, description: e.description });
+  // Ghidurile sunt articole: og:type=article, cu data publicării și a ultimei actualizări (ca în datele Article).
+  const m = c === "ghid" ? { ...base, openGraph: { ...base.openGraph, type: "article" as const, publishedTime: e.published.toISOString(), modifiedTime: e.updated.toISOString() } } : base;
   // Ghidurile în engleză: previzualizarea linkului spune engleza americană (pentru SUA și Canada).
   return e.lang !== "ro" ? { ...m, openGraph: { ...m.openGraph, locale: OG[e.lang] } } : m;
 }
@@ -291,7 +293,13 @@ export function EntryPage({ c, slug }: { c: Collection; slug: string }) {
       )}
       {/* Pentru cine citește din SUA sau Canada (și, curând, din Europa): pagina zonei lui și ghiduri potrivite. */}
       {c === "ghid" && <ZonaSugestii locale={ZONE_LOCALE[e.lang]} />}
-      {L ? <CtaArbore src={`${c}-${e.slug}`} title={L.ctaTitle} text={L.ctaText} /> : <CtaArbore src={`${c}-${e.slug}`} />}
+      {e.cta ? (
+        <div className="card cta-card">
+          <h2 style={{ marginTop: 0 }}>{e.cta.title}</h2>
+          {e.cta.text && <p>{e.cta.text}</p>}
+          <p className="prose-btns" style={{ marginBottom: 0 }}>{e.cta.buttons.map((b, j) => <Link key={b.href} className={j === 0 ? "btn primary" : "btn"} href={b.href}>{b.v}{j === 0 ? " →" : ""}</Link>)}</p>
+        </div>
+      ) : L ? <CtaArbore src={`${c}-${e.slug}`} title={L.ctaTitle} text={L.ctaText} /> : <CtaArbore src={`${c}-${e.slug}`} />}
       <p className="muted small" style={{ textAlign: "center" }}><Link href={h.path}>{L ? L.all : `← Toate ${c === "ghid" ? "ghidurile" : "termenii din glosar"}`}</Link></p>
     </section>
   );

@@ -26,6 +26,9 @@ export default function Prose({ blocks }: { blocks: Block[] }) {
       case "ul": return <ul key={i}>{b.items.map((it, j) => <li key={j}><Text v={it} /></li>)}</ul>;
       case "ol": return <ol key={i}>{b.items.map((it, j) => <li key={j}><Text v={it} /></li>)}</ol>;
       case "img": return <Figura key={i} src={b.src} alt={b.alt} caption={b.v} />;
+      case "btn": return (
+        <p key={i} className="prose-btns">{b.buttons.map((x, j) => <Link key={j} className={j === 0 ? "btn primary" : "btn"} href={x.href}>{x.v}</Link>)}</p>
+      );
     }
   });
 }
