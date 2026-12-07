@@ -1,7 +1,7 @@
 /**
  * Un Markdown mic, cât ne trebuie pentru ghiduri și glosar (content/ghid/*.md, content/glosar/*.md): antet cu câmpuri
  * („cheie: valoare” între două linii ---), titluri ## și ###, paragrafe, liste cu - sau 1., citat > (o notă pusă în evidență),
- * iar în text **îngroșat**, *cursiv* și [legături](/ghid/…). Fără HTML în text: totul se afișează ca text, deci nimic nu se
+ * iar în text **îngroșat**, *cursiv* și [legături](/ghid/…). Un rând doar cu `[[Text]](/cale)` devine buton (doar adrese interne). Fără HTML în text: totul se afișează ca text, deci nimic nu se
  * poate strecura în pagină.
  */
 export type Inline = { t: "text" | "b" | "i"; v: string } | { t: "a"; v: string; href: string };
@@ -10,7 +10,9 @@ export type Block =
   | { t: "p" | "note"; v: Inline[] }
   | { t: "ul" | "ol"; items: Inline[][] }
   /** Imagine desenată de noi (`![alt](/imagini/x.svg "legendă")`); v = legenda, numărată ca text. */
-  | { t: "img"; src: string; alt: string; v: string };
+  | { t: "img"; src: string; alt: string; v: string }
+  /** Butoane spre pagini ale site-ului, pe un rând singur: `[[Activează codul]](/activare) [[Fă-ți contul]](/intrare)`; primul e principal. */
+  | { t: "btn"; v: string; buttons: { v: string; href: string }[] };
 
 export function slugify(s: string): string {
   return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -60,7 +62,11 @@ export function parseBlocks(body: string): Block[] {
     const line = raw.trim();
     if (!line) { flush(); continue; }
     let m: RegExpExecArray | null;
-    if ((m = /^!\[([^\]]+)\]\((\/[^\s)]+)(?:\s+"([^"]*)")?\)$/.exec(line))) {
+    if (/^(\[\[[^\]]+\]\]\(\/[^\s)]*\)\s*)+$/.test(line)) {
+      flush();
+      const buttons = [...line.matchAll(/\[\[([^\]]+)\]\]\((\/[^\s)]*)\)/g)].map((x) => ({ v: x[1], href: x[2] }));
+      blocks.push({ t: "btn", v: buttons.map((x) => x.v).join(" "), buttons });
+    } else if ((m = /^!\[([^\]]+)\]\((\/[^\s)]+)(?:\s+"([^"]*)")?\)$/.exec(line))) {
       flush();
       blocks.push({ t: "img", alt: m[1], src: m[2], v: m[3] ?? "" });
     } else if ((m = /^(#{2,3})\s+(.*)$/.exec(line))) {
@@ -106,7 +112,7 @@ export function faqItems(blocks: Block[]): { q: string; a: string }[] {
     if (b.t === "h2") break;
     if (b.t === "h3") { push(); cur = { q: b.v, a: [] }; continue; }
     if (b.t === "p" && b.v[0]?.t === "b" && b.v[0].v.trim().endsWith("?")) { push(); cur = { q: b.v[0].v.trim(), a: [inl(b.v.slice(1))].filter(Boolean) }; continue; }
-    if (cur && b.t !== "img") cur.a.push(text(b));
+    if (cur && b.t !== "img" && b.t !== "btn") cur.a.push(text(b));
   }
   push();
   return out.filter((x) => x.q.endsWith("?") && x.a.length >= 20);
@@ -118,5 +124,5 @@ export const images = (blocks: Block[]) => blocks.flatMap((b) => (b.t === "img" 
 /** Toate legăturile din text (ca testele să verifice că duc la pagini care există). */
 export function links(blocks: Block[]): string[] {
   const inl = (v: Inline[]) => v.flatMap((x) => (x.t === "a" ? [x.href] : []));
-  return blocks.flatMap((b) => ("items" in b ? b.items.flatMap(inl) : typeof b.v === "string" ? [] : inl(b.v)));
+  return blocks.flatMap((b) => ("items" in b ? b.items.flatMap(inl) : b.t === "btn" ? b.buttons.map((x) => x.href.split(/[?#]/)[0]) : typeof b.v === "string" ? [] : inl(b.v)));
 }

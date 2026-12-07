@@ -1,24 +1,33 @@
 ---
 title: Ai primit un cod la nuntă? Cum îl activezi și ce faci cu anul tău
-seo: Ai primit un cod Cartea Neamului la nuntă?
+seo: Ai primit un cod la nuntă? Cum îl activezi
 description: Ai primit de la miri un cartonaș cu QR sau un cod pe WhatsApp? Cum îl activezi, ce primește familia ta, cum chemi rudele și ce se întâmplă după un an.
 category: Primii pași
-updated: 2026-12-02
+published: 2026-12-02
+updated: 2026-12-07
 cuvant: cod cartea neamului nunta
 related: cum-incepi-arborele-genealogic, intrebari-pentru-bunici, cum-implici-familia, cum-pastrezi-pozele-vechi, marturii-de-nunta, lista-de-invitati-pe-familii
 terms: arbore-genealogic, spita-neamului, grad-de-rudenie
+ctaTitlu: Activează codul primit la nuntă
+ctaText: Codul îți dă planul Basic, 1 an, gratuit, fără card. Scrie-l pe pagina de activare sau fă-ți întâi contul.
+cta: Activează codul|/activare
+cta2: Fă-ți contul|/intrare?mod=cont-nou&src=ghid-ai-primit-un-cod-la-nunta
 ---
-Dacă ai ajuns aici, probabil ai găsit pe masă, la o nuntă, un cartonaș cu un cod și un QR, sau ai primit de la miri un mesaj pe WhatsApp. E darul lor pentru familia ta: un an întreg în Cartea Neamului, ca să vă faceți arborele familiei, cu pozele și poveștile bunicilor. Nu plătești nimic și nu ai nevoie de card.
+Dacă ai ajuns aici, probabil ai găsit pe masă, la o nuntă, un cartonaș cu un cod și un QR, sau ai primit de la miri un mesaj pe WhatsApp. E darul lor pentru familia ta: **planul Basic, 1 an, gratuit, fără card**, ca să vă faceți arborele familiei, cu pozele și poveștile bunicilor. Nu plătești nimic și nu ai nevoie de card.
+
+![Cartonașul de nuntă cu codul QR al darului de la miri, pe masa invitaților](/pachet-nunta/cartonas-pe-masa-de-nunta.webp "Așa arată cartonașul de pe masă (exemplu)")
 
 Mai jos găsești, pe scurt, cum îl activezi, ce poți face în primele zile și ce se întâmplă după un an.
 
 ## Cum activezi codul
 
-1. **Scanează QR-ul** de pe cartonaș cu camera telefonului sau deschide linkul primit pe WhatsApp. Dacă ai doar codul, deschide în browser carteaneamului.ro/activare și scrie-l acolo.
+1. **Scanează QR-ul** de pe cartonaș cu camera telefonului sau deschide linkul primit pe WhatsApp. Dacă ai doar codul, deschide în browser [carteaneamului.ro/activare](/activare) și scrie-l acolo.
 2. **Fă-ți contul** cu adresa de email. Durează un minut.
 3. Codul se leagă de contul tău și **anul tău începe din ziua activării**, nu din ziua nunții.
 
-Codul are o dată până la care trebuie activat, scrisă pe cartonaș. De obicei sunt câteva luni după nuntă, deci nu te grăbi, dar nici nu-l lăsa în sertar.
+[[Activează codul]](/activare)
+
+Codul se poate activa până la 90 de zile după nuntă; data e scrisă pe cartonaș. Nu te grăbi, dar nici nu-l lăsa în sertar.
 
 Un cod e pentru o familie. Dacă pe masă erau mai multe cartonașe, fiecare familie îl folosește pe al ei.
 
@@ -60,11 +69,15 @@ Nu se reînnoiește nimic de la sine, pentru că nu ți-am cerut niciun card.
 
 Dacă vă pregătiți și voi de nuntă, botez sau o reuniune de familie, găsiți tot pe pagina [pachetului de nuntă](/pachet-nunta): codurile pentru invitați, cartonașele de masă cu QR și mesajele de WhatsApp pentru cei din diaspora.
 
+[[Vezi pachetul de nuntă]](/pachet-nunta)
+
+Ești fotograf sau sală de evenimente? Devino partener: vezi pagina pentru [fotografi de nunți, botezuri și familie](/studiouri-partenere/fotografi-nunti-botezuri-familie) sau pe cea pentru [săli de evenimente](/studiouri-partenere/sali-de-evenimente-colt-foto-de-familie).
+
 ## Întrebări frecvente
 
 ### Trebuie să plătesc ceva ca să activez codul?
 
-Nu. Codul primit la nuntă îți dă un an gratuit, fără card. Mirii au plătit deja darul pentru familia ta.
+Nu. Codul primit la nuntă îți dă planul Basic, 1 an, gratuit, fără card. Mirii au plătit deja darul pentru familia ta.
 
 ### Ce fac dacă am pierdut cartonașul?
 
@@ -72,7 +85,7 @@ Scrie-le mirilor: ei au toate codurile într-o pagină a lor și ți-l pot trimi
 
 ### Ce se întâmplă dacă nu activez codul la timp?
 
-După data scrisă pe cartonaș, codul nu mai poate fi activat. Mirii pot avea coduri rămase nefolosite, așa că merită să-i întrebi.
+Codul se poate activa până la 90 de zile după nuntă, iar data exactă e scrisă pe cartonaș. După ea, codul nu mai poate fi activat. Mirii pot avea coduri rămase nefolosite, așa că merită să-i întrebi.
 
 ### Pot folosi codul pentru familia părinților mei?
 

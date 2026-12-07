@@ -25,6 +25,8 @@ export type Entry = {
   title: string; seoTitle: string; description: string;
   updated: Date; published: Date; related: string[]; terms: string[]; alt: string[]; category: string;
   blocks: Block[]; words: number;
+  /** Îndemnul de la final, dacă ghidul are unul al lui (antet: ctaTitlu, ctaText, cta = „Text|/cale”, cta2 = „Text|/cale”). */
+  cta?: { title: string; text: string; buttons: { v: string; href: string }[] };
   /** Limba textului: „ro” sau „en” (ghidurile pentru americanii și canadienii de origine română). */
   lang: GuideLang;
 };
@@ -36,6 +38,15 @@ const cache = new Map<Collection, Entry[]>();
 function seoTitle(c: Collection, title: string, seo?: string): string {
   if (seo) return seo.endsWith(SUFFIX) ? seo : `${seo}${SUFFIX}`;
   return c === "glosar" ? `${title}: ce înseamnă în genealogie${SUFFIX}` : `${title}${SUFFIX}`;
+}
+
+function ownCta(d: Record<string, string>): Entry["cta"] {
+  const btn = (v?: string) => {
+    const [t, href] = (v ?? "").split("|").map((s) => s.trim());
+    return t && href?.startsWith("/") ? { v: t, href } : null;
+  };
+  const buttons = [btn(d.cta), btn(d.cta2)].filter((b): b is { v: string; href: string } => !!b);
+  return d.ctaTitlu && buttons.length ? { title: d.ctaTitlu, text: d.ctaText ?? "", buttons } : undefined;
 }
 
 export function loadCollection(c: Collection): Entry[] {
@@ -50,6 +61,7 @@ export function loadCollection(c: Collection): Entry[] {
       collection: c, slug, path: `/${c}/${slug}`,
       title: data.title ?? slug, seoTitle: seoTitle(c, data.title ?? slug, data.seo), description: data.description ?? "",
       updated, published: data.published ? new Date(`${data.published}T00:00:00Z`) : updated,
+      cta: ownCta(data),
       related: list(data.related), terms: list(data.terms), alt: list(data.alt), category: data.category ?? "Altele",
       blocks, words: plainText(blocks).split(/\s+/).filter(Boolean).length, lang: (["en", "it", "es", "de", "fr", "he", "pt", "nl", "hu", "el", "sv", "da", "nb", "uk", "sr", "bg", "tr"] as const).find((l) => l === data.lang) ?? "ro",
     };
