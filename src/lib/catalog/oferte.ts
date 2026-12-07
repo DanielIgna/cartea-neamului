@@ -114,7 +114,7 @@ export function builtinOffers(s: PlanSettings, bundle: BundleSettings = DEFAULT_
     "design-tematic": mk("design-tematic", {
       ref: itemRef("serviciu", "design-tematic"), kind: "serviciu", offerType: "serviciu", title: "Design tematic pentru spații de copii și studiouri",
       text: "Concept și implementare pentru spații care vor să devină locuri pentru amintiri de familie: tema, decorul, colțurile de poze.",
-      href: DESIGN_PATH_STUDIO, priceMode: "la_cerere", noAccount: true, tags: ["design", "amenajare", "spatiu tematic"],
+      href: DESIGN_PATH_STUDIO, priceMode: "la_cerere", img: art("design-tematic"), noAccount: true, by: "Irene's World", tags: ["design", "amenajare", "spatiu tematic"],
     }),
     "pachet-nunta": bundle.on ? mk("pachet-nunta", {
       ref: itemRef("serviciu", "pachet-nunta"), kind: "serviciu", offerType: "digital", title: "Mărturii de nuntă: cadou pentru nuntași",
@@ -125,7 +125,7 @@ export function builtinOffers(s: PlanSettings, bundle: BundleSettings = DEFAULT_
     scoala: mk("scoala", {
       ref: itemRef("scoala", "fise"), kind: "scoala", offerType: "digital", title: "Fișe de arbore genealogic pentru școală",
       text: "Fișe gratuite pentru proiectul „arborele familiei”, de printat pentru toată clasa, cu întrebări pentru bunici.",
-      href: "/scoala", price: "gratuit", noAccount: true, tags: ["scoala", "fise", "gratuit"],
+      href: "/scoala", price: "gratuit", img: art("scoala"), noAccount: true, tags: ["scoala", "fise", "gratuit"],
     }),
   };
 }
