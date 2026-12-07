@@ -5,7 +5,7 @@ description: Familia ta e la Cluj, la Chicago și la Toronto? Cum strângi numel
 category: Diaspora
 updated: 2026-11-19
 cuvant: arbore genealogic diaspora America
-related: emigrarea-in-america, cum-implici-familia, cum-inregistrezi-glasul-bunicilor, intrebari-pentru-bunici, cum-afli-satul-de-origine, redobandirea-cetateniei-acte-stramosi
+related: romanian-immigrant-records-us-canada, emigrarea-in-america, cum-implici-familia, cum-inregistrezi-glasul-bunicilor, intrebari-pentru-bunici, cum-afli-satul-de-origine, redobandirea-cetateniei-acte-stramosi
 terms: arbore-genealogic, spita-neamului, nume-de-fata, porecla, act-de-nastere, extras-multilingv
 ---
 În multe familii românești, neamul nu mai stă într-un singur sat. Bunica e la Bistrița, o mătușă la București, un frate în Chicago, o verișoară la Toronto, iar copiii născuți acolo vorbesc româna doar cu bunicii, la telefon. Fiecare știe o bucată din poveste, dar nimeni nu o are întreagă.

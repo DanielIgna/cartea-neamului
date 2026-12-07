@@ -4,7 +4,7 @@ seo: Strămoși emigrați în America: liste de pasageri
 description: Cum găsești un strămoș plecat în America la 1900: liste de pasageri, Ellis Island, acte de naturalizare și cum cauți variantele numelui.
 category: Registre și arhive
 updated: 2026-11-17
-related: nume-schimbate-si-variante, documente-de-familie-din-casa, registrele-evreiesti
+related: romanian-immigrant-records-us-canada, nume-schimbate-si-variante, documente-de-familie-din-casa, registrele-evreiesti
 terms: lista-de-pasageri, sursa-primara
 ---
 La sfârșitul secolului al XIX-lea și începutul secolului XX, mulți oameni din Transilvania, Banat, Bucovina și din alte zone au plecat la muncă în Statele Unite și Canada. Unii s-au întors cu bani pentru pământ, alții au rămas acolo.

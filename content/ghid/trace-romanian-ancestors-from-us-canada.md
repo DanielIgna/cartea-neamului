@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-19
 lang: en
 cuvant: trace romanian ancestry
-related: emigrarea-in-america, cum-afli-satul-de-origine, registre-parohiale-online, hpdt-registrele-din-transilvania, nume-schimbate-si-variante, cum-inregistrezi-glasul-bunicilor
+related: romanian-immigrant-records-us-canada, emigrarea-in-america, cum-afli-satul-de-origine, registre-parohiale-online, hpdt-registrele-din-transilvania, nume-schimbate-si-variante, cum-inregistrezi-glasul-bunicilor
 terms: lista-de-pasageri, porecla, livret-militar, parohie, registru-de-stare-civila, sursa-primara
 ---
 If you are living in the United States or Canada with Romanian roots, you probably know a familiar feeling: life moves fast, holidays come and go over video calls, and the stories of where your family actually came from slowly shrink into a few short anecdotes.

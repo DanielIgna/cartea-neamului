@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-19
 lang: en
 cuvant: preserve grandparents stories
-related: cum-inregistrezi-glasul-bunicilor, intrebari-pentru-bunici, cum-intervievezi-bunicii, emigrarea-in-america, cum-implici-familia, cadou-pentru-bunicii-care-au-tot
+related: children-born-in-uk-romanian-documents, cum-inregistrezi-glasul-bunicilor, intrebari-pentru-bunici, cum-intervievezi-bunicii, emigrarea-in-america, cum-implici-familia, cadou-pentru-bunicii-care-au-tot
 terms: porecla, arbore-genealogic, ascendent, descendent, sursa-primara, genealogie
 ---
 Every immigrant family carries an invisible suitcase. Inside it are the memories of a homeland left behind, the sacrifices made to build a life in a new country, and the quiet resilience that shaped the next generation.

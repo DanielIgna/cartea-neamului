@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-19
 lang: en
 cuvant: questions to ask romanian grandparents
-related: intrebari-pentru-bunici, cum-intervievezi-bunicii, cum-inregistrezi-glasul-bunicilor, preserve-immigrant-parents-stories, porecle-si-nume-in-sat, cum-gasesti-numele-de-fata-al-bunicii
+related: children-born-in-uk-romanian-documents, intrebari-pentru-bunici, cum-intervievezi-bunicii, cum-inregistrezi-glasul-bunicilor, preserve-immigrant-parents-stories, porecle-si-nume-in-sat, cum-gasesti-numele-de-fata-al-bunicii
 terms: porecla, nume-de-fata, prenume, spita-neamului
 ---
 If you grew up in the United States or Canada, your Romanian may be good enough for Sunday lunch but not for a long conversation about your grandmother's childhood. Your grandparents, on the other hand, tell their best stories in Romanian, with the words of their village. This guide gives you forty questions in both languages, so you can ask in Romanian and let them answer the way they speak.

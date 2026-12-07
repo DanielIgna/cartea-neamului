@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: en
 cuvant: find ancestors in romania
-related: trace-romanian-ancestors-from-us-canada, romanian-birth-records, romanian-church-records, romanian-surname-meanings, romanian-village-names-transylvania, cum-afli-satul-de-origine, questions-to-ask-romanian-grandparents, free-romanian-family-tree-template
+related: romanian-immigrant-records-us-canada, trace-romanian-ancestors-from-us-canada, romanian-birth-records, romanian-church-records, romanian-surname-meanings, romanian-village-names-transylvania, cum-afli-satul-de-origine, questions-to-ask-romanian-grandparents, free-romanian-family-tree-template
 terms: arhivele-nationale, registru-parohial, registru-de-stare-civila, recensamant, sursa-primara, nume-de-fata
 ---
 Maybe your parents left Romania in the 1980s, maybe your grandmother came to London in 2010, or maybe all you have is a great-grandfather's name and the word "Transylvania". Whatever your starting point, finding your ancestors in Romania follows the same path: **from the people who remember, to the village, to the archive that holds the village's registers.**
