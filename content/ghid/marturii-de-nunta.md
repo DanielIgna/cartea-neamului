@@ -4,7 +4,7 @@ seo: Mărturii de nuntă la preț bun: idei utile pentru nuntași
 description: Idei de mărturii de nuntă și cadouri pentru nuntași care nu ajung în sertar: ce se poartă, cât costă, cum le alegi și cum le dai invitaților din diaspora.
 category: Poze, documente și amintiri
 updated: 2026-12-04
-related: traditii-de-nunta-pe-regiuni, calendarul-nuntii, lista-de-invitati-pe-familii, nunta-in-romania-cu-invitati-din-diaspora, reuniune-de-familie, arborele-familiei-la-masa-de-sarbatori, cadou-pentru-bunicii-care-au-tot, cum-implici-familia
+related: cadou-pentru-invitati-la-nunta, marturii-digitale-de-nunta, cadou-de-nunta-original, traditii-de-nunta-pe-regiuni, calendarul-nuntii, lista-de-invitati-pe-familii, nunta-in-romania-cu-invitati-din-diaspora, reuniune-de-familie, arborele-familiei-la-masa-de-sarbatori, cadou-pentru-bunicii-care-au-tot, cum-implici-familia
 terms: arbore-genealogic, spita-neamului
 ---
 Mărturia de nuntă e micul dar pe care mirii îl lasă fiecărui invitat, ca mulțumire că a fost alături de ei. La noi are o tradiție lungă: de la batista sau ștergarul de altădată, prinse în piept sau date nașilor și socrilor, până la cutiuțele cu bomboane de pe mesele de azi. Rostul a rămas același: nuntașul pleacă acasă cu ceva care îi amintește de ziua aceea.

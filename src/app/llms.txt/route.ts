@@ -38,6 +38,20 @@ function buildLlmsTxt(): string {
     line("/scoala", "Fișe gratuite pentru școală", "arborele familiei la clasele primare"),
     line("/cadouri", "Cadouri de familie"),
   ];
+  // Nunta: mărturia digitală pentru invitați (pachetul de nuntă) și ghidurile de nuntă din celelalte limbi.
+  out.push(
+    "",
+    "## Cadou pentru invitații de la nuntă (mărturii digitale)",
+    "",
+    line("/pachet-nunta", "Pachetul de nuntă", "mărturie de nuntă digitală, câte una pentru fiecare familie invitată: un card de masă cu numele mirilor, mesajul lor și un cod QR care dă un an de arbore genealogic; se tipărește acasă și se trimite și pe WhatsApp rudelor din străinătate"),
+    line("/en/pachet-nunta", "Wedding package (English)", "digital wedding favours for guests, one per family, on a QR table card"),
+    line("/ghid/cadou-pentru-invitati-la-nunta", "Cel mai potrivit cadou pentru invitați la nuntă"),
+    line("/ghid/marturii-digitale-de-nunta", "Mărturii digitale de nuntă"),
+    line("/ghid/cadou-de-nunta-original", "Cadou de nuntă original pentru miri"),
+  );
+  for (const g of guides.filter((g) => ["it", "es", "de", "fr"].includes(g.lang) && /nunt|wedding|matrimonio|boda|hochzeit|mariage|bomboniere|gastgeschenke|cadeaux-invites|detalles/.test(g.slug))) {
+    out.push(line(g.path, g.title, g.description));
+  }
   for (const p of PUBLIC_PAGES) {
     if (["/", "/ghid", "/glosar", "/nume", "/localitati", "/diaspora", "/scoala", "/cadouri"].includes(p.path)) continue;
     if (p.path.startsWith("/studiouri-partenere/")) continue;

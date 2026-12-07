@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-12-02
 lang: de
 cuvant: rumänische hochzeit bräuche
-related: romanian-wedding-traditions, rumaenische-weihnachtsbraeuche, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, kinder-in-deutschland-geboren-rumaenische-dokumente, vorfahren-in-rumaenien-finden, rumaenische-nachnamen-bedeutung
+related: originelle-gastgeschenke-hochzeit, romanian-wedding-traditions, rumaenische-weihnachtsbraeuche, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, kinder-in-deutschland-geboren-rumaenische-dokumente, vorfahren-in-rumaenien-finden, rumaenische-nachnamen-bedeutung
 terms: nas, cuscri, cununie, act-de-casatorie
 ---
 In Deutschland und Österreich leben Hunderttausende Rumänen, und jedes Jahr wird geheiratet: unter Rumänen, oder eine Rumänin heiratet einen Deutschen, oder umgekehrt. Viele Paare heiraten standesamtlich in München, Stuttgart oder Wien und feiern dann in Rumänien, im Dorf der Eltern. Wenn Sie in eine rumänische Familie einheiraten oder zu einer rumänischen Hochzeit eingeladen sind, erfahren Sie hier, was Sie erwartet.

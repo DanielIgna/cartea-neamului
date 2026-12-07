@@ -12,6 +12,8 @@ const RO: Item[] = [
   { href: "/ghid/traditii-de-nunta-pe-regiuni", label: "Tradiții de nuntă pe regiuni" },
   { href: "/ghid/lista-de-invitati-pe-familii", label: "Lista de invitați pe familii" },
   { href: "/ghid/marturii-de-nunta", label: "Idei de mărturii de nuntă" },
+  { href: "/ghid/cadou-pentru-invitati-la-nunta", label: "Cel mai potrivit cadou pentru invitați" },
+  { href: "/ghid/marturii-digitale-de-nunta", label: "Mărturii digitale de nuntă" },
   { href: "/ghid/nunta-in-romania-cu-invitati-din-diaspora", label: "Nunta în România pentru mirii din diaspora" },
 ];
 const GUIDE: Partial<Record<Locale, Item>> = {
