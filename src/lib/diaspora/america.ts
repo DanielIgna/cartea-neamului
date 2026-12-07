@@ -3,6 +3,7 @@ import { AMERICA_CITIES, EUROPE_CITIES } from "./orase";
 import { EUROPE_CITIES_2 } from "./orase-2";
 import { MORE } from "./orase-mai-mult";
 import { AMERICA_CITIES_2 } from "./orase-sua-2";
+import { EUROPE_CITIES_3 } from "./orase-europa-3";
 import { ownWords } from "./extins";
 import { APPROVED_REGIONS } from "./ciorne";
 import { APROBATE } from "./ciorne/aprobate";
@@ -370,6 +371,7 @@ export const REGIONS: Region[] = withNewRegions(withCityLangs([
   ...AMERICA_CITIES_2,
   ...EUROPE_CITIES,
   ...EUROPE_CITIES_2,
+  ...EUROPE_CITIES_3,
   ...APPROVED_REGIONS,
 ], APROBATE));
 
