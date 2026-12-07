@@ -19,11 +19,14 @@ import { formatPaid } from "@/lib/emailuri";
  * comenzi), pe categoria lor. Aceleași acțiuni și aceleași rute de urcare ca invitațiile.
  */
 type NewCategory = Exclude<ShopCategory, "invitatie">;
-const NAV: Record<NewCategory, string> = { accesorii: "accesorii-nunta", jurnal: "jurnale" };
+const NAV: Record<NewCategory, string> = { accesorii: "accesorii-nunta", jurnal: "jurnale", arbori: "arbori-printabili", copii: "pentru-copii" };
 const ITEM: Record<NewCategory, { one: string; many: string; add: string; art: string }> = {
   accesorii: { one: "set", many: "Seturi", add: "+ Adaugă un set", art: "setul" },
   jurnal: { one: "jurnal", many: "Jurnale", add: "+ Adaugă un jurnal", art: "jurnalul" },
+  arbori: { one: "pachet", many: "Pachete de arbori", add: "+ Adaugă un pachet", art: "pachetul" },
+  copii: { one: "caiet", many: "Caiete pentru copii", add: "+ Adaugă un caiet", art: "caietul" },
 };
+const NEW_TITLE: Record<NewCategory, string> = { accesorii: "Set nou de accesorii", jurnal: "Jurnal nou", arbori: "Pachet nou de arbori", copii: "Caiet nou pentru copii" };
 
 export async function AdminCategoryList({ category, q }: { category: NewCategory; q: Record<string, string | undefined> }) {
   const cat = SHOP_CATEGORIES[category];
@@ -102,7 +105,7 @@ export async function AdminCategoryNew({ category }: { category: NewCategory }) 
       <AdminNav active={NAV[category]} />
       <p><Link href={cat.admin}>← Înapoi la {cat.adminLabel.toLowerCase()}</Link></p>
       <div className="card">
-        <h1 style={{ marginTop: 0 }}>{category === "accesorii" ? "Set nou de accesorii" : "Jurnal nou"}</h1>
+        <h1 style={{ marginTop: 0 }}>{NEW_TITLE[category]}</h1>
         <p className="muted" style={{ marginBottom: 0 }}>Pasul 1: scrie numele, prețul și textele, apoi apasă „Creează {it.art}”. Pasul 2, pe pagina care se deschide: urci {category === "jurnal" ? "PDF-ul (sau un ZIP)" : "ZIP-ul"} și pozele, apoi apeși „Publică”.</p>
       </div>
       <InvitatieForm locales={localeNames(TEXT_LOCALES)} category={category} />

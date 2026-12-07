@@ -290,6 +290,16 @@ export const FUNCTIONS: Fn[] = [
     tests: ["tests/magazin-categorii.test.ts"],
   },
   {
+    key: "magazin-arbori-copii", name: "Arbori printabili și Pentru copii (fără cont)", area: "bani", lifecycle: "implementat", risk: "mediu", riskWhy: "Aceeași livrare plătită prin link ca la invitații; fără coduri de reducere.",
+    what: "Două categorii noi în magazin (Daniel, 07.12.2026), în același tabel shop_product (category = arbori / copii): „Arbori printabili” (/arbori-printabili/<slug>: pachetul de arbori pe 3, 4, 5 generații și fișa familiei; arborii extinși: evantai, circular, arborele copiilor, descendenți) și „Pentru copii” (/pentru-copii/<slug>: abecedarul și fișele „Familia mea”). Pagini în toate limbile, cu nota că fișierele sunt în română și engleză, schema Product, sitemap, carduri în /produse și în momentele catalogului, link în subsol. Produsele (și invitațiile Moldova și cele patru bilingve) au intrat ca ciorne din migrația 0061; Daniel urcă ZIP-ul și pozele din Admin și apasă „Publică”.",
+    engine: ["src/lib/invitatii-nunta.ts", "src/lib/magazin-texte-arbori.ts", "src/lib/magazin-texte.ts", "src/components/MagazinDigital.tsx", "drizzle/0061_produse_noi_magazin.sql", "scripts/produse-noi-magazin.py"],
+    pages: ["/arbori-printabili", "/arbori-printabili/[slug]", "/arbori-printabili/gata", "/pentru-copii", "/pentru-copii/[slug]", "/pentru-copii/gata", "/admin/arbori-printabili", "/admin/arbori-printabili/nou", "/admin/arbori-printabili/[id]", "/admin/pentru-copii", "/admin/pentru-copii/nou", "/admin/pentru-copii/[id]"],
+    tables: ["shop_product", "shop_order", "app_setting"],
+    metric: { table: "shop_order", label: "comenzi" },
+    dashboard: "/admin/arbori-printabili",
+    tests: ["tests/magazin-arbori-copii.test.ts"],
+  },
+  {
     key: "city-partners", name: "City Partners (CRM parteneri)", area: "bani", lifecycle: "live", risk: "mediu", riskWhy: "Comisioane de plătit și conturi trecute pe parteneri.",
     what: "Magazine și firme de la prospect la activ: etape, filtre, județe, istoric de contact, pași cu termen, alertă 30 de zile, legătura de recomandare /r/<cod>, kit de tipar, raport lunar de plată.",
     engine: ["src/lib/parteneri-crm.ts", "src/app/parteneri-crm-actions.ts"],

@@ -38,7 +38,7 @@ export const isModelPath = (p: string) => p.startsWith(`${SHOP_PATH}/`) && isMod
  * adresa ei, pagina de după plată, locul în storage, comutatorul din Admin și felul plății în metadata Stripe. Codurile de reducere
  * merg doar la invitații (produsul fix STRIPE_INVITATII_PRODUCT); celelalte categorii nu primesc câmpul de cod pe pagina Stripe.
  */
-export type ShopCategory = "invitatie" | "accesorii" | "jurnal";
+export type ShopCategory = "invitatie" | "accesorii" | "jurnal" | "arbori" | "copii";
 export type CategoryInfo = {
   key: ShopCategory;
   /** Adresa listei (/accesorii-nunta); produsul e la <path>/<slug>, pagina de după plată la <path>/gata. */
@@ -88,6 +88,21 @@ export const SHOP_CATEGORIES: Record<ShopCategory, CategoryInfo> = {
     parts: { bunica: "Varianta pentru bunica", bunic: "Varianta pentru bunic" },
     promoCodes: false, fileName: (slug) => `jurnal-${slug}`, schemaCategory: "Family journals",
   },
+  // Daniel, 07.12.2026: arbori genealogici de completat (PDF completabil și printabil) și fișe pentru copii (abecedar, „Familia mea”).
+  arbori: {
+    key: "arbori", path: "/arbori-printabili", kind: "arbori-printabili", storage: "magazin/arbori-printabili", admin: "/admin/arbori-printabili",
+    switchKey: "arbori_printabili", adminLabel: "Arbori printabili", adminItem: "pachet", file: "zip",
+    formats: { A4: "A4", Letter: "US Letter", A3: "A3", poster: "Poster 18×24 inch" },
+    parts: { "3-generatii": "Arbore pe 3 generații", "4-generatii": "Arbore pe 4 generații", "5-generatii": "Arbore pe 5 generații", "fisa-familiei": "Fișa familiei", evantai: "Evantai", circular: "Arbore circular", copii: "Arborele copiilor", descendenti: "Arborele descendenților" },
+    promoCodes: false, fileName: (slug) => `arbore-genealogic-${slug}`, schemaCategory: "Printable family tree templates",
+  },
+  copii: {
+    key: "copii", path: "/pentru-copii", kind: "pentru-copii", storage: "magazin/pentru-copii", admin: "/admin/pentru-copii",
+    switchKey: "pentru_copii", adminLabel: "Pentru copii", adminItem: "caiet", file: "zip",
+    formats: { A4: "A4", Letter: "US Letter" },
+    parts: { "familia-mea": "Fișe „Familia mea”", abecedar: "Abecedarul", carduri: "Carduri cu litere" },
+    promoCodes: false, fileName: (slug) => `pentru-copii-${slug}`, schemaCategory: "Printable worksheets for children",
+  },
 };
 export const CATEGORY_KEYS = Object.keys(SHOP_CATEGORIES) as ShopCategory[];
 export const isCategory = (v: unknown): v is ShopCategory => typeof v === "string" && v in SHOP_CATEGORIES;
@@ -97,7 +112,7 @@ export const categoryInfo = (c: unknown): CategoryInfo => SHOP_CATEGORIES[catego
 export const categoryByKind = (kind: unknown): ShopCategory | null => CATEGORY_KEYS.find((c) => SHOP_CATEGORIES[c].kind === kind) ?? null;
 export const doneSlugPath = (c: ShopCategory) => `${SHOP_CATEGORIES[c].path}/gata`;
 /** Adresa unui produs din categoriile noi (/accesorii-nunta/<slug>, /jurnale/<slug>), pentru middleware și sitemap. */
-export const isCategoryProductPath = (p: string) => (["accesorii", "jurnal"] as const).some((c) => {
+export const isCategoryProductPath = (p: string) => (["accesorii", "jurnal", "arbori", "copii"] as const).some((c) => {
   const base = `${SHOP_CATEGORIES[c].path}/`;
   return p.startsWith(base) && isModelSlug(p.slice(base.length));
 });

@@ -112,6 +112,7 @@ export function CategoryHub({ category, locale, open, models }: { category: NewC
           <div className="card"><p className="muted" style={{ margin: 0 }}>{t.moreSoon}</p></div>
           <Details category={category} locale={locale} />
           {category === "accesorii" && <GhiduriNunta locale={locale} />}
+          <MoreLinks category={category} locale={locale} />
         </>
       )}
     </section>
@@ -137,6 +138,7 @@ function Details({ category, locale, model }: { category: NewCategory; locale: L
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{t.getTitle}</h2>
         <ul className="shop-gets">{items.map((g) => <li key={g}>{g}</li>)}</ul>
+        {t.fileLangNote && <p className="shop-filelang" style={{ marginBottom: 0 }}><b>{t.fileLangNote}</b></p>}
       </div>
       <div className="card">
         <h2 style={{ marginTop: 0 }}>{t.stepsTitle}</h2>
@@ -145,6 +147,35 @@ function Details({ category, locale, model }: { category: NewCategory; locale: L
         <p className="muted" style={{ marginBottom: 0 }}>{t.license}</p>
       </div>
     </>
+  );
+}
+
+/** Linkuri interne sub arborii printabili și fișele pentru copii: ghidurile și arborele online (Daniel, 07.12.2026). */
+const MORE_LINKS: Partial<Record<NewCategory, string[]>> = {
+  arbori: ["/ghid/carte-cu-arborele-genealogic", "/ghid/grade-de-rudenie", "/genealogie", "/arborele-meu", "/pentru-copii"],
+  copii: ["/diaspora", "/scoala", "/arbori-printabili", "/arborele-meu"],
+};
+const MORE_LABELS: Record<string, Partial<Record<Locale, string>> & { ro: string; en: string }> = {
+  "/ghid/carte-cu-arborele-genealogic": { ro: "Cartea cu arborele genealogic", en: "A book with your family tree", fr: "Un livre avec votre arbre généalogique", es: "Un libro con tu árbol genealógico", it: "Un libro con il tuo albero genealogico", de: "Ein Buch mit Ihrem Stammbaum" },
+  "/ghid/grade-de-rudenie": { ro: "Gradele de rudenie, pe înțeles", en: "Degrees of kinship explained", fr: "Les degrés de parenté expliqués", es: "Los grados de parentesco, explicados", it: "I gradi di parentela spiegati", de: "Verwandtschaftsgrade einfach erklärt" },
+  "/genealogie": { ro: "Genealogie: de unde începi", en: "Genealogy: where to start", fr: "Généalogie : par où commencer", es: "Genealogía: por dónde empezar", it: "Genealogia: da dove iniziare", de: "Ahnenforschung: wo Sie anfangen" },
+  "/arborele-meu": { ro: "Arborele online, cu poze și povești (7 zile gratuite, fără card)", en: "The online tree, with photos and stories (7 days free, no card)", fr: "L’arbre en ligne, avec photos et histoires (7 jours gratuits, sans carte)", es: "El árbol en línea, con fotos e historias (7 días gratis, sin tarjeta)", it: "L’albero online, con foto e storie (7 giorni gratis, senza carta)", de: "Der Online-Stammbaum mit Fotos und Geschichten (7 Tage gratis, ohne Karte)" },
+  "/pentru-copii": { ro: "Abecedar și fișe „Familia mea” pentru copii", en: "Alphabet book and “My Family” worksheets for kids", fr: "Abécédaire et fiches « Ma famille » pour enfants", es: "Abecedario y fichas «Mi familia» para niños", it: "Abbecedario e schede «La mia famiglia» per bambini", de: "ABC-Heft und Arbeitsblätter „Meine Familie“ für Kinder" },
+  "/arbori-printabili": { ro: "Arbori genealogici de completat", en: "Family tree templates to fill in", fr: "Arbres généalogiques à remplir", es: "Árboles genealógicos para rellenar", it: "Alberi genealogici da compilare", de: "Stammbäume zum Ausfüllen" },
+  "/diaspora": { ro: "Familia din diaspora", en: "Romanian families abroad", fr: "Les familles roumaines à l’étranger", es: "Familias rumanas en el extranjero", it: "Famiglie romene all’estero", de: "Rumänische Familien im Ausland" },
+  "/scoala": { ro: "Arborele familiei la școală", en: "The family tree at school", fr: "L’arbre familial à l’école", es: "El árbol familiar en la escuela", it: "L’albero di famiglia a scuola", de: "Der Familienstammbaum in der Schule" },
+};
+
+function MoreLinks({ category, locale }: { category: NewCategory; locale: Locale }) {
+  const links = MORE_LINKS[category];
+  const t = categoryText(category, locale);
+  if (!links?.length || !t.moreTitle) return null;
+  const label = (h: string) => (locale === "ro" ? MORE_LABELS[h].ro : MORE_LABELS[h][locale] ?? MORE_LABELS[h].en);
+  return (
+    <nav className="card" aria-label={t.moreTitle}>
+      <h2 style={{ marginTop: 0 }}>{t.moreTitle}</h2>
+      <ul style={{ marginBottom: 0 }}>{links.map((h) => <li key={h}><Link href={h}>{label(h)}</Link></li>)}</ul>
+    </nav>
   );
 }
 
@@ -271,6 +302,7 @@ export function CategoryProductPage({ category, model, locale, open, payReady, e
           {invitation && <SetLink m={invitation} locale={locale} title={t.setInvitation} lead={t.setInvitationLead} cta={t.seeInvitation} />}
           <Details category={category} locale={locale} model={model} />
           {category === "accesorii" && <GhiduriNunta locale={locale} />}
+          <MoreLinks category={category} locale={locale} />
           {model.images.length > 0 && <PozeMari images={model.images.map(({ src, width, height }) => ({ src, width, height }))} alt={tm.title} locale={locale} />}
           <p className="shop-blessing">{t.blessing}</p>
         </>
