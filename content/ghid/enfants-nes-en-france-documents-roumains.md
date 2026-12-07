@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: fr
 cuvant: enfant né en france parents roumains
-related: acte-romanesti-din-strainatate, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, trouver-ancetres-en-roumanie, noms-de-famille-roumains-signification
+related: acte-romanesti-din-strainatate, traditions-de-noel-roumaines, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, trouver-ancetres-en-roumanie, noms-de-famille-roumains-signification
 terms: act-de-nastere, extras-multilingv, apostila, stare-civila, registru-de-stare-civila
 ---
 Chaque année, des milliers d'enfants de parents roumains naissent en France, en Belgique ou en Suisse. Ces enfants ont deux sortes de papiers : ceux du pays de naissance, que la mairie délivre tout de suite, et les papiers roumains, qui n'existent que si les parents font une démarche de plus. Ce guide explique cette démarche et pourquoi il vaut mieux la faire tôt.

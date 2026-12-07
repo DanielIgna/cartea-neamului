@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: it
 cuvant: cognomi romeni significato
-related: romanian-surname-meanings, de-unde-vine-numele-tau-de-familie, trovare-antenati-in-romania, nume-schimbate-si-variante, porecle-si-nume-in-sat
+related: romanian-surname-meanings, tradizioni-natalizie-romene, de-unde-vine-numele-tau-de-familie, trovare-antenati-in-romania, nume-schimbate-si-variante, porecle-si-nume-in-sat
 terms: patronimic, porecla, prenume, nume-de-fata
 ---
 Se il tuo cognome finisce in **-escu**, **-eanu** o **-aru**, viene quasi certamente dalla Romania. Molti ragazzi nati in Italia da genitori romeni lo sanno. Meno noto è che la desinenza di un cognome romeno spesso racconta qualcosa di preciso: di chi era figlio il primo che lo portava, da quale regione veniva, o che mestiere faceva.

@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-12-02
 lang: fr
 cuvant: mariage roumain traditions
-related: romanian-wedding-traditions, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, enfants-nes-en-france-documents-roumains, trouver-ancetres-en-roumanie, noms-de-famille-roumains-signification
+related: romanian-wedding-traditions, traditions-de-noel-roumaines, traditii-de-nunta-pe-regiuni, nunta-in-romania-cu-invitati-din-diaspora, enfants-nes-en-france-documents-roumains, trouver-ancetres-en-roumanie, noms-de-famille-roumains-signification
 terms: nas, cuscri, cununie, act-de-casatorie
 ---
 En France, en Belgique et au Canada vivent des centaines de milliers de Roumains, et chaque année on se marie : entre Roumains, ou une Roumaine avec un Français, ou l'inverse. Beaucoup de couples se marient à la mairie à Paris, Lyon ou Bruxelles, puis font la fête en Roumanie, dans le village des parents. Si vous entrez dans une famille roumaine ou si vous êtes invité à un mariage roumain, voici ce qui vous attend.

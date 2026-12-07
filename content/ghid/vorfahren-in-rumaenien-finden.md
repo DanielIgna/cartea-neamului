@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: de
 cuvant: vorfahren in rumänien finden
-related: find-ancestors-in-romania, kinder-in-deutschland-geboren-rumaenische-dokumente, rumaenische-nachnamen-bedeutung, sasii-din-transilvania-registre, svabii-banateni-genealogie, cum-afli-satul-de-origine
+related: find-ancestors-in-romania, rumaenische-weihnachtsbraeuche, kinder-in-deutschland-geboren-rumaenische-dokumente, rumaenische-nachnamen-bedeutung, sasii-din-transilvania-registre, svabii-banateni-genealogie, cum-afli-satul-de-origine
 terms: arhivele-nationale, registru-parohial, registru-de-stare-civila, nume-de-fata, sursa-primara
 ---
 Vielleicht kamen deine Eltern nach 2007 nach Deutschland, vielleicht lebt die Großmutter noch in einem Dorf im Banat, oder du kennst nur den Namen des Urgroßvaters. Egal, wo du anfängst: Der Weg zu den Vorfahren in Rumänien ist immer derselbe: **von den Menschen, die sich erinnern, zum Dorf, und vom Dorf zum Archiv mit seinen Registern.**

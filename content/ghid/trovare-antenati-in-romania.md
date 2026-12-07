@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: it
 cuvant: trovare antenati in romania
-related: find-ancestors-in-romania, figli-nati-in-italia-documenti-romeni, cognomi-romeni-significato, cum-afli-satul-de-origine, registrele-de-stare-civila, intrebari-pentru-bunici
+related: find-ancestors-in-romania, tradizioni-natalizie-romene, figli-nati-in-italia-documenti-romeni, cognomi-romeni-significato, cum-afli-satul-de-origine, registrele-de-stare-civila, intrebari-pentru-bunici
 terms: arhivele-nationale, registru-parohial, registru-de-stare-civila, nume-de-fata, sursa-primara
 ---
 Forse i tuoi genitori sono arrivati a Roma o a Torino dopo il 2002, forse la nonna vive ancora in un villaggio della Moldavia romena, o forse sai solo il nome del bisnonno. Qualunque sia il punto di partenza, la strada per trovare gli antenati in Romania è sempre la stessa: **dalle persone che ricordano, al villaggio, all'archivio che custodisce i registri del villaggio.**

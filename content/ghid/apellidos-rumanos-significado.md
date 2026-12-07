@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: es
 cuvant: apellidos rumanos significado
-related: romanian-surname-meanings, de-unde-vine-numele-tau-de-familie, buscar-antepasados-en-rumania, nume-schimbate-si-variante, porecle-si-nume-in-sat
+related: romanian-surname-meanings, tradiciones-navidenas-rumanas, de-unde-vine-numele-tau-de-familie, buscar-antepasados-en-rumania, nume-schimbate-si-variante, porecle-si-nume-in-sat
 terms: patronimic, porecla, prenume, nume-de-fata
 ---
 Si tu apellido termina en **-escu**, **-eanu** o **-aru**, casi seguro que viene de Rumanía. Muchos chicos nacidos en España de padres rumanos lo saben. Lo que se conoce menos es que la terminación de un apellido rumano suele contar algo concreto: de quién era hijo el primero que lo llevó, de qué región venía o a qué se dedicaba.

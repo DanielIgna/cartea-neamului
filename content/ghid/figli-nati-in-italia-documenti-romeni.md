@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: it
 cuvant: figlio nato in italia genitori romeni
-related: acte-romanesti-din-strainatate, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, trovare-antenati-in-romania, cognomi-romeni-significato
+related: acte-romanesti-din-strainatate, tradizioni-natalizie-romene, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, trovare-antenati-in-romania, cognomi-romeni-significato
 terms: act-de-nastere, extras-multilingv, apostila, stare-civila, registru-de-stare-civila
 ---
 In Italia vive la più grande comunità romena all'estero, e ogni anno nascono migliaia di bambini da genitori romeni. Per questi bambini ci sono due mondi di documenti: quelli italiani, che il comune rilascia subito, e quelli romeni, che arrivano solo se i genitori fanno un passo in più. Questa guida spiega quel passo, e perché conviene farlo presto.

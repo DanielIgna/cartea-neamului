@@ -6,7 +6,7 @@ category: Diaspora
 updated: 2026-11-27
 lang: de
 cuvant: kind in deutschland geboren rumänische eltern
-related: acte-romanesti-din-strainatate, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, vorfahren-in-rumaenien-finden, rumaenische-nachnamen-bedeutung
+related: acte-romanesti-din-strainatate, rumaenische-weihnachtsbraeuche, transcrierea-actelor-din-strainatate, copiii-din-diaspora-si-bunicii-din-romania, vorfahren-in-rumaenien-finden, rumaenische-nachnamen-bedeutung
 terms: act-de-nastere, extras-multilingv, apostila, stare-civila, registru-de-stare-civila
 ---
 In Deutschland lebt eine der größten rumänischen Gemeinschaften Europas, und jedes Jahr kommen hier tausende Kinder rumänischer Eltern zur Welt. Diese Kinder haben zwei Arten von Dokumenten: die deutschen, die das Standesamt sofort ausstellt, und die rumänischen, die es nur gibt, wenn die Eltern einen Schritt weiter gehen. Dieser Ratgeber erklärt diesen Schritt und warum man ihn früh machen sollte.
