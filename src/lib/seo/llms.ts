@@ -3,6 +3,7 @@ import type { PlanSettings } from "@/lib/plans";
 import { pageLocales } from "@/lib/public-pages";
 import { HUB_PATH, hubContent, hubPrices } from "@/lib/seo/ghid-comparatie";
 import { SITE_URL } from "@/lib/site-url";
+import { ALEGERE_PATH, DESPRE_PATH, aeoContent, type AeoKind } from "@/lib/seo/aeo-pagini";
 
 const line = (path: string, label: string, note?: string) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
 
@@ -32,6 +33,18 @@ export function aeoBlock(s: PlanSettings): string[] {
     seen.add(path);
     const c = hubContent(l, s);
     out.push(line(path, `${c.h1} (${LANGUAGE_NAMES[l]})`, c.description));
+  }
+  for (const [kind, path, title] of [["alegere", ALEGERE_PATH, "## Cel mai bun site de arbore genealogic: comparație cinstită (FamilySearch, MyHeritage, Ancestry, Geni, Cartea Neamului)"], ["despre", DESPRE_PATH, "## Despre Cartea Neamului: cine o operează, date verificabile"]] as [AeoKind, string, string][]) {
+    out.push("", title, "");
+    const seen2 = new Set<string>();
+    for (const l of LOCALES) {
+      if (!pageLocales(path).includes(l)) continue;
+      const lp = localizedPath(path, l);
+      if (seen2.has(lp)) continue;
+      seen2.add(lp);
+      const c = aeoContent(kind, l, s);
+      out.push(line(lp, `${c.h1} (${LANGUAGE_NAMES[l]})`, c.description));
+    }
   }
   out.push("", `Textul complet al ghidului, în toate limbile, cu tabelul și întrebările frecvente: ${SITE_URL}/llms-full.txt`);
   return out;

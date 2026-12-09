@@ -8,6 +8,7 @@ import { SITE_URL } from "@/lib/site-url";
 import { sitemapGroups } from "@/lib/continut/sitemap";
 import { publishedMap } from "@/lib/motor-seo/motor";
 import { aeoBlock } from "@/lib/seo/llms";
+import { ALEGERE_PATH, DESPRE_PATH, aeoMarkdown, type AeoKind } from "@/lib/seo/aeo-pagini";
 
 export const revalidate = 600;
 
@@ -34,6 +35,16 @@ async function build(): Promise<string> {
     if (seen.has(path)) continue;
     seen.add(path);
     out.push(`# ${LANGUAGE_NAMES[l]}`, "", hubMarkdown(l, s), "");
+  }
+  for (const [kind, path] of [["alegere", ALEGERE_PATH], ["despre", DESPRE_PATH]] as [AeoKind, string][]) {
+    const done = new Set<string>();
+    for (const l of LOCALES) {
+      if (!pageLocales(path).includes(l)) continue;
+      const lp = localizedPath(path, l);
+      if (done.has(lp)) continue;
+      done.add(lp);
+      out.push(`# ${LANGUAGE_NAMES[l]}`, "", aeoMarkdown(kind, l, s), "");
+    }
   }
   const guides = loadCollection("ghid");
   const langs = [...new Set(guides.map((g) => g.lang))].sort((a, b) => (a === "ro" ? -1 : b === "ro" ? 1 : a.localeCompare(b)));
