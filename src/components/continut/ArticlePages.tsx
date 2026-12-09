@@ -9,6 +9,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqItems, images } from "@/lib/continut/markdown";
 import Breadcrumbs from "@/components/continut/Breadcrumbs";
 import CtaArbore from "@/components/continut/CtaArbore";
+import LegaturiCluster from "@/components/continut/LegaturiCluster";
 import HubSearch from "@/components/continut/HubSearch";
 import Pager from "@/components/continut/Pager";
 import Prose from "@/components/continut/Prose";
@@ -304,6 +305,8 @@ export function EntryPage({ c, slug }: { c: Collection; slug: string }) {
       {c === "ghid" && e.slug !== "arbore-genealogic-online" && (
         <p className="card aeo-link"><Link href={localizedPath(HUB_PATH, e.lang === "en" ? "en-GB" : ZONE_LOCALE[e.lang])}>{hubNav(e.lang === "en" ? "en-GB" : ZONE_LOCALE[e.lang])}: {HUB_TAIL[e.lang]} →</Link></p>
       )}
+      {/* Glosarul (09.12.2026): legături spre un ghid de început, o unealtă și comparația cu prețurile. */}
+      {c === "glosar" && e.lang === "ro" && <LegaturiCluster kind="glosar" self={e.path} />}
       {/* Pentru cine citește din SUA sau Canada (și, curând, din Europa): pagina zonei lui și ghiduri potrivite. */}
       {c === "ghid" && <ZonaSugestii locale={ZONE_LOCALE[e.lang]} />}
       {e.cta ? (

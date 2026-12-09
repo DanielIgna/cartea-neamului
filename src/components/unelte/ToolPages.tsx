@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ORG } from "@/lib/seo/organizatie";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/continut/Breadcrumbs";
+import LegaturiCluster from "@/components/continut/LegaturiCluster";
 import CtaArbore from "@/components/continut/CtaArbore";
 import KinCalc from "@/components/unelte/KinCalc";
 import GenCalc from "@/components/unelte/GenCalc";
@@ -74,6 +75,7 @@ export function ToolsHub() {
         <div className="chips">{KIN_PAGES.map((p) => <Link key={p.slug} className="chip" href={kinPagePath(p)}>{p.name}</Link>)}</div>
       </div>
       <p className="muted small">Pentru proiectele de la școală, vezi și <Link href="/scoala">paginile pentru școli</Link>.</p>
+      <LegaturiCluster kind="unealta" />
       <CtaArbore src="unelte" />
     </section>
   );
