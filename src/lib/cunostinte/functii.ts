@@ -529,6 +529,15 @@ export const FUNCTIONS: Fn[] = [
     env: ["GSC_SERVICE_ACCOUNT_JSON", "INDEXNOW_KEY"],
   },
   {
+    key: "aeo-ghid-comparatie", name: "AEO: răspunsuri pentru motoarele AI (ghid și comparație, llms.txt)", area: "public", lifecycle: "live", risk: "scazut",
+    riskWhy: "Texte publice; prețurile vin doar din Admin → Planuri, deci nu pot ieși altele decât cele de la plată.",
+    what: "Daniel, 09.12.2026: pagina /arbore-genealogic-online în toate cele 19 limbi (răspuns scurt de citat, întrebări ca titluri H2, tabelul „arbore desenat de mână vs. Basic”, 9 întrebări frecvente), datele structurate WebApplication + OfferCatalog (Basic primul an, Basic din al doilea an, Familie, Premium, cartea PDF; lei, euro și dolari orientativ) + FAQPage, /llms.txt cu rezumatul și prețurile, /llms-full.txt cu textul paginii în toate limbile, robots.txt care permite numit GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended și ceilalți.",
+    engine: ["src/lib/seo/ghid-comparatie.ts", "src/lib/seo/ghid-comparatie-ro-en.ts", "src/lib/seo/ghid-comparatie-limbi.ts", "src/lib/seo/ghid-comparatie-nav.ts", "src/components/GhidComparatie.tsx", "src/app/robots.ts", "src/app/llms.txt/route.ts", "src/app/llms-full.txt/route.ts"],
+    pages: ["/arbore-genealogic-online"],
+    api: ["/llms.txt", "/llms-full.txt"],
+    tests: ["tests/aeo.test.ts"],
+  },
+  {
     key: "strateg-seo", name: "Strategul SEO și Google în ziua schimbării", area: "admin", lifecycle: "implementat", risk: "scazut",
     riskWhy: "Doar citește Search Console și scrie propuneri în Admin; nu publică nimic. Ambele automatizări sunt oprite până le pornește Daniel.",
     what: "Admin → SEO → Strateg (19.11.2026): din ultimele 28 de zile din Search Console arată ce secțiuni aduc clicuri și propune ce e de făcut: căutări aproape de prima pagină (locurile 4–20), titluri văzute dar neapăsate față de locul lor, căutări în scădere, teme noi fără pagină (grupate pe subiect, fără brand și fără limbaj religios apăsat) și rândurile nescrise din planul de cuvinte (mai sus ce e în sezon). Daniel apasă Accept / Nu acum / Făcut; la „Făcut” se păstrează cifrele, după 28 de zile se măsoară rezultatul și felurile de propuneri și secțiunile care au mers urcă data viitoare. Temele noi se scriu ca ciorne și se publică doar după aprobare. „Anunță Google în aceeași zi”: când se schimbă o pagină trimite sitemap.xml la Search Console în aceeași zi, verifică indexarea paginilor schimbate (după 3 zile, de cel mult 4 ori, 25 pe zi) și listează ce trebuie cerut de mână („Solicită indexarea”). Google nu are API de trimis pagini obișnuite; Bing și Yandex primesc prin IndexNow.",
