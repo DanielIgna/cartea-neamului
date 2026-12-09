@@ -5,6 +5,8 @@ import { DEFAULT_SETTINGS, planSettings } from "@/lib/plans";
 import { pageLocales } from "@/lib/public-pages";
 import { HUB_PATH, hubMarkdown } from "@/lib/seo/ghid-comparatie";
 import { SITE_URL } from "@/lib/site-url";
+import { sitemapGroups } from "@/lib/continut/sitemap";
+import { publishedMap } from "@/lib/motor-seo/motor";
 import { aeoBlock } from "@/lib/seo/llms";
 
 export const revalidate = 600;
@@ -39,6 +41,15 @@ async function build(): Promise<string> {
   for (const lang of langs) {
     out.push(`## Ghiduri: ${lang}`, "");
     for (const g of guides.filter((x) => x.lang === lang)) out.push(`- [${g.title}](${SITE_URL}${g.path}): ${g.description}`);
+    out.push("");
+  }
+  // Toate paginile din sitemap (cele bune de indexat), pe grupe: nume, localități, diaspora, unelte, cadouri, limbi… (Etapa 2 AEO).
+  const published = await publishedMap(db).catch(() => new Map<string, Date>());
+  out.push("# Toate paginile publice indexate, pe grupe", "");
+  for (const g of sitemapGroups(published)) {
+    if (!g.urls.length) continue;
+    out.push(`## ${g.label} (${g.urls.length})`, "");
+    for (const u of g.urls) out.push(`- ${SITE_URL}${u.path}`);
     out.push("");
   }
   return `${out.join("\n")}\n`;
