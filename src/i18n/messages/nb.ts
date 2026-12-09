@@ -4,6 +4,7 @@ import { nbGhidArbore } from "./ghid-arbore/altele";
 import { nbAsistent } from "./asistent/noi";
 import { nbAbonament } from "./abonament/altele";
 import { nbPreturi } from "./preturi/altele";
+import { nbPlataPlus } from "./plata-plus/altele";
 import { nbCodActivare } from "./cod-activare/altele";
 import { nbOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const nb: DeepPartial<Catalog> = {
   ...nbAsistent,
   ...nbAbonament,
   ...nbPreturi,
+  ...nbPlataPlus,
   ...nbCodActivare,
   ...nbOferte,
   UsageNotice: {

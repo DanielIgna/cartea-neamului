@@ -26,6 +26,7 @@ import { heGhidArbore } from "./ghid-arbore/altele";
 import { heAsistent } from "./asistent/altele";
 import { heAbonament } from "./abonament/altele";
 import { hePreturi } from "./preturi/altele";
+import { hePlataPlus } from "./plata-plus/altele";
 import { heCodActivare } from "./cod-activare/altele";
 import { heOferte } from "./oferte/altele";
 
@@ -102,6 +103,7 @@ export const he: Catalog = {
   ...heAsistent,
   ...heAbonament,
   ...hePreturi,
+  ...hePlataPlus,
   ...heCodActivare,
   ...heOferte,
   UsageNotice: {

@@ -25,6 +25,7 @@ import { enGBEmailuri } from "./emailuri/en-GB";
 import { enGBGhidArbore } from "./ghid-arbore/altele";
 import { enGBAbonament } from "./abonament/altele";
 import { enGBPreturi } from "./preturi/altele";
+import { enGBPlataPlus } from "./plata-plus/altele";
 import { enGBCodActivare } from "./cod-activare/altele";
 import { enGBOferte } from "./oferte/altele";
 import { enGBAsistent } from "./asistent/altele";
@@ -99,6 +100,7 @@ export const enGB: Catalog = {
   ...enGBAsistent,
   ...enGBAbonament,
   ...enGBPreturi,
+  ...enGBPlataPlus,
   ...enGBCodActivare,
   ...enGBOferte,
   UsageNotice: {

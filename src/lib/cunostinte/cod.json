@@ -61,6 +61,7 @@
   "drizzle/0059_pista_dovada.sql",
   "drizzle/0060_crm_raspuns_google.sql",
   "drizzle/0061_produse_noi_magazin.sql",
+  "drizzle/0062_parere.sql",
   "drizzle/meta/0000_snapshot.json",
   "drizzle/meta/0001_snapshot.json",
   "drizzle/meta/0002_snapshot.json",
@@ -225,6 +226,7 @@
   "src/app/(site)/admin/oameni/page.tsx",
   "src/app/(site)/admin/pachet-nunta/page.tsx",
   "src/app/(site)/admin/page.tsx",
+  "src/app/(site)/admin/parere/page.tsx",
   "src/app/(site)/admin/parteneri/[id]/kit/page.tsx",
   "src/app/(site)/admin/parteneri/[id]/page.tsx",
   "src/app/(site)/admin/parteneri/page.tsx",
@@ -340,6 +342,7 @@
   "src/app/(site)/pachet-nunta/m/[token]/tipar/page.tsx",
   "src/app/(site)/pachet-nunta/page.tsx",
   "src/app/(site)/page.tsx",
+  "src/app/(site)/parere/page.tsx",
   "src/app/(site)/parteneri/dezabonare/page.tsx",
   "src/app/(site)/parteneri/page.tsx",
   "src/app/(site)/parteneriate/page.tsx",
@@ -468,6 +471,7 @@
   "src/app/opengraph-image.alt.txt",
   "src/app/opengraph-image.png",
   "src/app/pachet-nunta-actions.ts",
+  "src/app/parere-actions.ts",
   "src/app/parteneri-actions.ts",
   "src/app/parteneri-crm-actions.ts",
   "src/app/pornire-actions.ts",
@@ -955,6 +959,8 @@
   "src/i18n/messages/pastrare/it.ts",
   "src/i18n/messages/pastrare/nl.ts",
   "src/i18n/messages/pastrare/ro.ts",
+  "src/i18n/messages/plata-plus/altele.ts",
+  "src/i18n/messages/plata-plus/ro.ts",
   "src/i18n/messages/preturi/altele.ts",
   "src/i18n/messages/preturi/ro.ts",
   "src/i18n/messages/probleme/de.ts",
@@ -1234,6 +1240,7 @@
   "src/lib/pachet-nunta-texte.ts",
   "src/lib/pachet-nunta.ts",
   "src/lib/page-metadata.ts",
+  "src/lib/parere.ts",
   "src/lib/parola-uitata.ts",
   "src/lib/parteneri-crm.ts",
   "src/lib/partners-shared.ts",
@@ -1434,6 +1441,7 @@
   "tests/oferta.test.ts",
   "tests/og-imagini.test.ts",
   "tests/pachet-nunta.test.ts",
+  "tests/parere.test.ts",
   "tests/parteneri-crm.test.ts",
   "tests/parteneri.test.ts",
   "tests/pastrare.test.ts",
@@ -1709,6 +1717,10 @@
   },
   {
    "path": "/admin/pachet-nunta",
+   "kind": "pagina"
+  },
+  {
+   "path": "/admin/parere",
    "kind": "pagina"
   },
   {
@@ -2356,6 +2368,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/parere",
+   "kind": "pagina"
+  },
+  {
    "path": "/parteneri",
    "kind": "pagina"
   },
@@ -2620,6 +2636,7 @@
   "tests/oferta.test.ts",
   "tests/og-imagini.test.ts",
   "tests/pachet-nunta.test.ts",
+  "tests/parere.test.ts",
   "tests/parteneri-crm.test.ts",
   "tests/parteneri.test.ts",
   "tests/pastrare.test.ts",
@@ -2668,5 +2685,5 @@
   "tests/vremuri.test.ts",
   "tests/zona.test.ts"
  ],
- "migrations": 61
+ "migrations": 62
 }
