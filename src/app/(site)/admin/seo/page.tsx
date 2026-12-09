@@ -18,7 +18,7 @@ import { IndexNowButton, SeoEngineForm, SeoSetupForm, StrategButtons, SubmitSite
 import { decideStrategIdea } from "@/app/admin-actions";
 import { KIND_LABEL, learnedSummary, strategState, type StoredIdea } from "@/lib/seo/strateg";
 import { googleState, stuck as googleStuck, waiting as googleWaiting } from "@/lib/seo/google-anunt";
-import { currentVersions, indexNowKey, indexNowState, pendingPaths } from "@/lib/seo/indexnow";
+import { currentVersions, indexNowKey, indexNowState, keyFileOk, pendingPaths } from "@/lib/seo/indexnow";
 import { STATUS_LABEL, publishedMap, engineSettings, engineStats, runBatch, syncQueue } from "@/lib/motor-seo/motor";
 import { MAX_SIMILARITY, MIN_FACTS, MIN_UNIQUE_WORDS } from "@/lib/motor-seo/calitate";
 import { automationSwitches } from "@/lib/autonomie";
@@ -770,14 +770,15 @@ async function SitemapTab({ gscOn }: { gscOn: boolean }) {
 /** IndexNow: anunță Bing și Yandex când se schimbă pagini (src/lib/seo/indexnow.ts). */
 async function IndexNowCard() {
   const key = indexNowKey();
-  const st = await indexNowState(db);
+  const [st, fileOk] = await Promise.all([indexNowState(db), keyFileOk()]);
   const pending = pendingPaths(currentVersions(await publishedMap(db)), st.sent, new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest" }).format(new Date()));
   return (
     <div className="card">
-      <h2 style={{ marginTop: 0 }}>IndexNow (Bing, Yandex și alții)</h2>
+      <h2 style={{ marginTop: 0 }}>IndexNow (Bing, ChatGPT Search, Copilot, Yandex)</h2>
       <p className="muted" style={{ marginTop: 0 }}>Când se schimbă o pagină, o anunțăm singuri motoarelor care folosesc IndexNow (Bing, Yandex, Seznam, Naver), o dată pe zi, din ceasul zilnic. Google nu folosește IndexNow: la Google rămân sitemap-ul și „De cerut indexare”.</p>
       {!key ? <p style={{ margin: 0 }}><Status ok={false} warn>oprit</Status> Lipsește cheia. În Vercel → Settings → Environment Variables adaugă <code>INDEXNOW_KEY</code> cu un șir de 32 de litere și cifre (de pildă dintr-un generator de parole, fără semne), apoi Redeploy.</p>
-        : <p style={{ margin: 0 }}><Status ok>pornit</Status> Fișierul cheii: <a href={`/${key}.txt`} target="_blank">{SITE_URL}/{key.slice(0, 4)}….txt</a> · {num(pending.length)} pagini de anunțat la următoarea trimitere.</p>}
+        : <p style={{ margin: 0 }}><Status ok>pornit</Status> Fișierul cheii: <a href={`/${key}.txt`} target="_blank">{SITE_URL}/{key.slice(0, 4)}….txt</a> · {num(pending.length)} pagini de anunțat la următoarea trimitere.{" "}
+          {fileOk ? <Status ok>fișierul cheii răspunde</Status> : <Status ok={false}>fișierul cheii nu răspunde: Bing respinge trimiterile până se repară</Status>}</p>}
       {st.log.length > 0 && (
         <div className="an-scroll" style={{ marginTop: 10 }}>
           <table className="an-table">

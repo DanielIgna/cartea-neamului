@@ -66,6 +66,10 @@ export function IndexNowButton() {
       <button className="btn" disabled={pending} onClick={() => start(async () => setMsg(await sendIndexNowNow()))}>
         {pending ? "Trimit…" : "Anunță acum paginile schimbate"}
       </button>
+      {/* Daniel, 09.12.2026: toate paginile din sitemap, în toate limbile, la Bing (ChatGPT Search, Copilot) și la ceilalți. */}
+      <button className="btn primary" disabled={pending} onClick={() => start(async () => setMsg(await sendIndexNowNow(true)))}>
+        {pending ? "Trimit…" : "Re-indexare instantanee Bing și AI (toate paginile)"}
+      </button>
       <span role="status" className={msg?.error ? "err" : "muted"}>{msg?.error ?? msg?.ok ?? ""}</span>
     </div>
   );

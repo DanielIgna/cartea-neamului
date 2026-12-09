@@ -43,15 +43,21 @@ describe("IndexNow", () => {
       insert: () => ({ values: (v: { value: unknown }) => ({ onConflictDoUpdate: () => { stored = v.value; return Promise.resolve(); } }) }),
     } as never;
     const bodies: { urlList: string[] }[] = [];
-    const fetcher = (async (_u: string, init: { body: string }) => { bodies.push(JSON.parse(init.body)); return new Response(null, { status: 202 }); }) as never;
+    const urls: string[] = [];
+    const fetcher = (async (u: string, init: { body: string }) => { urls.push(u); bodies.push(JSON.parse(init.body)); return new Response(null, { status: 202 }); }) as never;
     const now = new Date("2026-11-18T10:00:00Z");
     const first = await runIndexNow(db, { by: "test", fetcher, now });
     expect(first.state).toBe("trimis");
     expect(bodies[0].urlList.length).toBe(first.count);
     expect(bodies[0].urlList.every((u) => u.startsWith("https://carteaneamului.ro/"))).toBe(true);
     expect(await runIndexNow(db, { by: "test", fetcher, now })).toEqual({ state: "nimic-nou", count: 0 });
-    expect(bodies).toHaveLength(1);
+    // O trimitere = aceeași cerere la api.indexnow.org și direct la Bing (ChatGPT Search, Copilot).
+    expect(urls).toEqual(["https://api.indexnow.org/indexnow", "https://www.bing.com/indexnow"]);
     expect((stored as { log: { status: number }[] }).log[0].status).toBe(202);
+    // „Re-indexare instantanee Bing și AI”: toate paginile, chiar dacă au fost trimise azi.
+    const all = await runIndexNow(db, { by: "test", fetcher, now, all: true });
+    expect(all.state).toBe("trimis");
+    expect(all.count).toBe(first.count);
     if (old) process.env.INDEXNOW_KEY = old; else delete process.env.INDEXNOW_KEY;
   });
 

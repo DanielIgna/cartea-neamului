@@ -18,6 +18,8 @@ import { versionEntries } from "@/lib/seo/versiuni";
  */
 const KEY = "indexnow";
 export const INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow";
+/** Bing direct (Daniel, 09.12.2026): Bing alimentează ChatGPT Search și Copilot; aceeași cerere merge și la el, pe lângă api.indexnow.org. */
+export const BING_INDEXNOW_ENDPOINT = "https://www.bing.com/indexnow";
 /** Limita IndexNow pe o cerere. */
 export const MAX_URLS = 10_000;
 
@@ -69,20 +71,23 @@ export const indexNowBody = (key: string, paths: string[], site = SITE_URL) => {
 const todayRo = (now: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest" }).format(now);
 
 /** Trimite paginile schimbate la IndexNow și scrie jurnalul. Întoarce ce s-a întâmplat, pentru Admin și cron. */
-export async function runIndexNow(db: Pick<Db, "select" | "insert">, o: { by: string; published?: Map<string, Date>; now?: Date; fetcher?: typeof fetch } = { by: "ceas" }) {
+export async function runIndexNow(db: Pick<Db, "select" | "insert">, o: { by: string; published?: Map<string, Date>; now?: Date; fetcher?: typeof fetch; all?: boolean } = { by: "ceas" }) {
   const key = indexNowKey();
   if (!key) return { state: "fara-cheie" as const, count: 0 };
   const now = o.now ?? new Date();
   const today = todayRo(now);
   const st = await indexNowState(db);
   const versions = currentVersions(o.published);
-  const paths = pendingPaths(versions, st.sent, today);
+  // „Re-indexare instantanee Bing și AI” (Admin): toate paginile din sitemap, în toate limbile, chiar dacă n-au schimbări.
+  const paths = o.all ? [...versions.keys()].sort().slice(0, MAX_URLS) : pendingPaths(versions, st.sent, today);
   if (!paths.length) return { state: "nimic-nou" as const, count: 0 };
   let status: number | null = null, error: string | undefined;
   try {
-    const r = await (o.fetcher ?? fetch)(INDEXNOW_ENDPOINT, { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify(indexNowBody(key, paths)) });
+    const init = { method: "POST", headers: { "content-type": "application/json; charset=utf-8" }, body: JSON.stringify(indexNowBody(key, paths)) };
+    const [r, bing] = await Promise.all([(o.fetcher ?? fetch)(INDEXNOW_ENDPOINT, init), (o.fetcher ?? fetch)(BING_INDEXNOW_ENDPOINT, init).catch(() => null)]);
     status = r.status;
     if (!r.ok) error = `IndexNow a răspuns ${r.status}`;
+    else if (bing && !bing.ok) error = `Bing a răspuns ${bing.status}`;
   } catch (e) {
     error = e instanceof Error ? e.message : String(e);
   }
@@ -92,4 +97,16 @@ export async function runIndexNow(db: Pick<Db, "select" | "insert">, o: { by: st
   await db.insert(appSetting).values({ key: KEY, value, updatedBy: null, updatedAt: now })
     .onConflictDoUpdate({ target: appSetting.key, set: { value, updatedAt: now } });
   return error ? { state: "eroare" as const, count: paths.length, error } : { state: "trimis" as const, count: paths.length };
+}
+
+/** Verifică fișierul cheii (/<cheie>.txt) chiar pe site: fără el, Bing respinge trimiterile (403). */
+export async function keyFileOk(fetcher: typeof fetch = fetch): Promise<boolean> {
+  const key = indexNowKey();
+  if (!key) return false;
+  try {
+    const r = await fetcher(`${SITE_URL}/${key}.txt`, { cache: "no-store" });
+    return r.ok && (await r.text()).trim() === key;
+  } catch {
+    return false;
+  }
 }
