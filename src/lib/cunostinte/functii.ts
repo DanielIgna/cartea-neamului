@@ -538,6 +538,14 @@ export const FUNCTIONS: Fn[] = [
     tests: ["tests/aeo.test.ts"],
   },
   {
+    key: "aeo-comparatie-despre", name: "AEO etapa 3: comparația site-urilor de genealogie și pagina Despre", area: "public", lifecycle: "live", risk: "scazut",
+    riskWhy: "Texte publice; prețurile vin din Admin, despre ceilalți (FamilySearch, MyHeritage, Ancestry, Geni) doar fapte din paginile lor oficiale, fără prețurile lor.",
+    what: "Daniel, 09.12.2026 („fă tot ce poți”): /cel-mai-bun-site-arbore-genealogic (răspunsul la „care e cel mai bun site de arbore genealogic”, comparație cinstită, tabel, 8 întrebări frecvente) și /despre (operatorul PFA, CUI, Registrul Comerțului, Cluj-Napoca, 2026, contact, principii, cifre din conținut), în ro, en, it, es, de, fr. Organization completă (foundingDate, email, legalName, taxID, sameAs Facebook/TikTok/Instagram, knowsLanguage) + FAQPage; ambele în subsol, în /llms.txt și /llms-full.txt.",
+    engine: ["src/lib/seo/aeo-pagini.ts", "src/lib/seo/aeo-pagini-texte.ts", "src/components/PaginaAeo.tsx"],
+    pages: ["/cel-mai-bun-site-arbore-genealogic", "/despre"],
+    tests: ["tests/aeo-etapa3.test.ts"],
+  },
+  {
     key: "strateg-seo", name: "Strategul SEO și Google în ziua schimbării", area: "admin", lifecycle: "implementat", risk: "scazut",
     riskWhy: "Doar citește Search Console și scrie propuneri în Admin; nu publică nimic. Ambele automatizări sunt oprite până le pornește Daniel.",
     what: "Admin → SEO → Strateg (19.11.2026): din ultimele 28 de zile din Search Console arată ce secțiuni aduc clicuri și propune ce e de făcut: căutări aproape de prima pagină (locurile 4–20), titluri văzute dar neapăsate față de locul lor, căutări în scădere, teme noi fără pagină (grupate pe subiect, fără brand și fără limbaj religios apăsat) și rândurile nescrise din planul de cuvinte (mai sus ce e în sezon). Daniel apasă Accept / Nu acum / Făcut; la „Făcut” se păstrează cifrele, după 28 de zile se măsoară rezultatul și felurile de propuneri și secțiunile care au mers urcă data viitoare. Temele noi se scriu ca ciorne și se publică doar după aprobare. „Anunță Google în aceeași zi”: când se schimbă o pagină trimite sitemap.xml la Search Console în aceeași zi, verifică indexarea paginilor schimbate (după 3 zile, de cel mult 4 ori, 25 pe zi) și listează ce trebuie cerut de mână („Solicită indexarea”). Google nu are API de trimis pagini obișnuite; Bing și Yandex primesc prin IndexNow.",

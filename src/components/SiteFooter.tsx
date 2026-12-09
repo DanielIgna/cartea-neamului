@@ -8,7 +8,7 @@ import { SHOP_PATH, shopText } from "@/lib/invitatii-nunta";
 import { categoryText } from "@/lib/magazin-texte";
 import { localizedPath } from "@/i18n/locales";
 import { DESIGN_PATH } from "@/components/DesignBy";
-import { HUB_PATH, hubNav } from "@/lib/seo/ghid-comparatie-nav";
+import { HUB_PATH, aboutNav, aeo3Locale, chooseNav, hubNav } from "@/lib/seo/ghid-comparatie-nav";
 
 /** Subsolul tuturor paginilor (și al celor gata făcute pentru vizitatori): paginile legale, contact, istorie, Facebook, cine vinde. */
 export default async function SiteFooter({ signedIn }: { signedIn: boolean }) {
@@ -46,6 +46,9 @@ export default async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       {signedIn && <Link href="/datele-mele">{t("myData")}</Link>}
       <Link href="/parteneri">{tp("menu")}</Link>
       <Link href={localizedPath(HUB_PATH, locale)}>{hubNav(locale)}</Link>
+      {/* Etapa 3 AEO (09.12.2026): comparația site-urilor de genealogie și „Despre”, în limba vizitatorului sau în engleză. */}
+      <Link href={localizedPath("/cel-mai-bun-site-arbore-genealogic", aeo3Locale(locale))}>{chooseNav(locale)}</Link>
+      <Link href={localizedPath("/despre", aeo3Locale(locale))}>{aboutNav(locale)}</Link>
       <Link href="/resurse-genealogie">{tr("footer")}</Link>
       <Link href="/surse-publice">{ta("footer")}</Link>
       {giftSeason() && <Link href={GIFT_PATH}>{tg("footer")}</Link>}

@@ -47,6 +47,9 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   { path: "/pachet-nunta", label: "Mărturii de nuntă: cadou pentru nuntași", priority: 0.7, changeFrequency: "monthly" },
   // „Ghid și comparație” (Daniel, 09.12.2026, AEO): arbore online vs. desenat de mână, pași, pachete și prețuri, în toate limbile.
   { path: "/arbore-genealogic-online", label: "Arbore genealogic online sau de mână: ghid", priority: 0.8, changeFrequency: "monthly" },
+  // Etapa 3 AEO (Daniel, 09.12.2026): comparația cinstită a site-urilor de genealogie și „Despre”, în ro, en, it, es, de, fr.
+  { path: "/cel-mai-bun-site-arbore-genealogic", label: "Cel mai bun site de arbore genealogic", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/despre", label: "Despre Cartea Neamului", priority: 0.6, changeFrequency: "monthly" },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/surse-publice", label: "Unde îți cauți strămoșii gratuit (surse publice)", priority: 0.7, changeFrequency: "monthly", roOnly: true },
   { path: "/contact", label: "Contact", priority: 0.4, changeFrequency: "yearly" },
@@ -70,6 +73,9 @@ const NOT_YET_TRANSLATED: Record<string, readonly Locale[]> = {
   "/design-by-cartea-neamului": LOCALES.filter((l) => l !== "ro" && l !== "en-GB" && l !== "en-US"),
   // Scris în română, engleză, italiană, spaniolă, germană și franceză (02.12.2026); cartonașele au limba lor, aleasă de miri.
   "/pachet-nunta": LOCALES.filter((l) => !["ro", "en-GB", "en-US", "it", "es", "de", "fr"].includes(l)),
+  // Etapa 3 AEO: scrise în română, engleză, italiană, spaniolă, germană și franceză (09.12.2026).
+  "/cel-mai-bun-site-arbore-genealogic": LOCALES.filter((l) => !["ro", "en-GB", "en-US", "it", "es", "de", "fr"].includes(l)),
+  "/despre": LOCALES.filter((l) => !["ro", "en-GB", "en-US", "it", "es", "de", "fr"].includes(l)),
 };
 
 /** Limbile în care o pagină publică are text adevărat (româna mereu). */
