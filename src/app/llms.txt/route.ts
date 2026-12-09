@@ -1,17 +1,21 @@
 import { loadCollection } from "@/lib/continut/colectii";
 import { PUBLIC_PAGES } from "@/lib/public-pages";
 import { SITE_URL } from "@/lib/site-url";
+import { LANGUAGE_COUNT } from "@/i18n/locales";
+import { DEFAULT_SETTINGS, planSettings, type PlanSettings } from "@/lib/plans";
+import { aeoBlock } from "@/lib/seo/llms";
+import { db } from "@/db";
 
 /**
  * /llms.txt (07.12.2026): un rezumat scurt al site-ului și lista paginilor publice, în formatul llms.txt (titlu, o frază, liste de
  * linkuri). Îl citesc motoarele de căutare cu răspunsuri, care altfel ar trebui să ghicească ce e important din mii de pagini.
  * Conține doar paginile publice și ghidurile în română și engleză; nimic din arbori sau din conturi.
  */
-export const dynamic = "force-static";
+export const revalidate = 600;
 
 const line = (path: string, label: string, note?: string) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
 
-function buildLlmsTxt(): string {
+function buildLlmsTxt(s: PlanSettings): string {
   const guides = loadCollection("ghid");
   const byCategory = new Map<string, typeof guides>();
   for (const g of guides.filter((g) => g.lang === "ro")) {
@@ -22,9 +26,11 @@ function buildLlmsTxt(): string {
   const out: string[] = [
     "# Cartea Neamului",
     "",
-    "> Platformă românească pentru arborele genealogic al familiei: arborele se face împreună cu rudele, cu poze, înregistrări și povești, iar ghidurile gratuite explică de unde se cer actele vechi (registre parohiale, stare civilă, arhive), originea numelor de familie, satele de origine și actele românilor din diaspora. Site în 19 limbi.",
+    `> Platformă românească pentru arborele genealogic al familiei: arborele se face împreună cu rudele, cu poze, înregistrări și povești, iar ghidurile gratuite explică de unde se cer actele vechi (registre parohiale, stare civilă, arhive), originea numelor de familie, satele de origine și actele românilor din diaspora. Site în ${LANGUAGE_COUNT} limbi.`,
     "",
-    "Ghidurile se citesc fără cont. Arborele are 7 zile gratuite, apoi un abonament anual.",
+    `Ghidurile se citesc fără cont. Arborele are ${s.trialDays} zile gratuite, apoi un abonament anual.`,
+    "",
+    ...aeoBlock(s),
     "",
     "## Pagini principale",
     "",
@@ -69,6 +75,7 @@ function buildLlmsTxt(): string {
   return `${out.join("\n")}\n`;
 }
 
-export function GET() {
-  return new Response(buildLlmsTxt(), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+export async function GET() {
+  const s = await planSettings(db).catch(() => DEFAULT_SETTINGS);
+  return new Response(buildLlmsTxt(s), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
 }

@@ -102,6 +102,7 @@
   "scripts/test-incarcare.ts",
   "src/app/(public)/pub/[v]/accesorii-nunta/[slug]/page.tsx",
   "src/app/(public)/pub/[v]/accesorii-nunta/page.tsx",
+  "src/app/(public)/pub/[v]/arbore-genealogic-online/page.tsx",
   "src/app/(public)/pub/[v]/arbori-printabili/[slug]/page.tsx",
   "src/app/(public)/pub/[v]/arbori-printabili/page.tsx",
   "src/app/(public)/pub/[v]/cadou-de-sarbatori/page.tsx",
@@ -240,6 +241,7 @@
   "src/app/(site)/admin/seo/page.tsx",
   "src/app/(site)/admin/surse-publice/page.tsx",
   "src/app/(site)/admin/texte/page.tsx",
+  "src/app/(site)/arbore-genealogic-online/page.tsx",
   "src/app/(site)/arbore-nou/page.tsx",
   "src/app/(site)/arbore/[id]/asistent/page.tsx",
   "src/app/(site)/arbore/[id]/bun-venit/page.tsx",
@@ -456,6 +458,7 @@
   "src/app/lada-actions.ts",
   "src/app/limba-actions.ts",
   "src/app/linkuri-actions.ts",
+  "src/app/llms-full.txt/route.ts",
   "src/app/llms.txt/route.ts",
   "src/app/manifest.ts",
   "src/app/opengraph-image.alt.txt",
@@ -523,6 +526,7 @@
   "src/components/FanChart.tsx",
   "src/components/FirulVremii.tsx",
   "src/components/GedcomImport.tsx",
+  "src/components/GhidComparatie.tsx",
   "src/components/GhiduriNunta.tsx",
   "src/components/HomePlans.tsx",
   "src/components/InfoSource.tsx",
@@ -1272,10 +1276,16 @@
   "src/lib/seo/amprente.ts",
   "src/lib/seo/bugete.ts",
   "src/lib/seo/firimituri.ts",
+  "src/lib/seo/ghid-comparatie-limbi.ts",
+  "src/lib/seo/ghid-comparatie-nav.ts",
+  "src/lib/seo/ghid-comparatie-ro-en.ts",
+  "src/lib/seo/ghid-comparatie-tipuri.ts",
+  "src/lib/seo/ghid-comparatie.ts",
   "src/lib/seo/google-anunt.ts",
   "src/lib/seo/home-faq.ts",
   "src/lib/seo/indexnow.ts",
   "src/lib/seo/legaturi.ts",
+  "src/lib/seo/llms.ts",
   "src/lib/seo/oferta-digitala.ts",
   "src/lib/seo/organizatie.ts",
   "src/lib/seo/plan-indexare.ts",
@@ -1323,6 +1333,7 @@
   "tests/adam-hristos.test.ts",
   "tests/admin-people.test.ts",
   "tests/admin.test.ts",
+  "tests/aeo.test.ts",
   "tests/analiza.test.ts",
   "tests/ancestry.test.ts",
   "tests/anunt-pastrare.test.ts",
@@ -1978,6 +1989,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/arbore-genealogic-online",
+   "kind": "pagina"
+  },
+  {
    "path": "/arbore-nou",
    "kind": "pagina"
   },
@@ -2262,6 +2277,10 @@
    "kind": "pagina"
   },
   {
+   "path": "/llms-full.txt",
+   "kind": "api"
+  },
+  {
    "path": "/llms.txt",
    "kind": "api"
   },
@@ -2490,6 +2509,7 @@
   "tests/adam-hristos.test.ts",
   "tests/admin-people.test.ts",
   "tests/admin.test.ts",
+  "tests/aeo.test.ts",
   "tests/analiza.test.ts",
   "tests/ancestry.test.ts",
   "tests/anunt-pastrare.test.ts",

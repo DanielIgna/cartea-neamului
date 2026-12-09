@@ -1,10 +1,10 @@
 import { orgFull } from "@/lib/seo/organizatie";
 import type { Locale } from "@/i18n/locales";
 import type { PlanSettings } from "@/lib/plans";
-import { tierPrice } from "@/lib/plans";
+import { periodPrice, tierPrice } from "@/lib/plans";
 import { money } from "@/lib/plati";
 import { SITE_URL } from "@/lib/site-url";
-import { LANGUAGE_COUNT, limbiRo, localizedPath } from "@/i18n/locales";
+import { LANGUAGE_COUNT, LOCALES, limbiRo, localizedPath } from "@/i18n/locales";
 import { FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/contact";
 
 /**
@@ -63,6 +63,8 @@ export function homeJsonLd(locale: Locale, s: PlanSettings, description: string,
       const p = tierPrice(t, true, s);
       return { "@type": "Offer", name: names.tiers[t], price: String(lei ? p.lei : p.eur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock" };
     }),
+    // Basic din al doilea an (reînnoirea, AEO 09.12.2026): prețul real al anului următor, spus ce e.
+    ...(() => { const r = periodPrice("basic", "an", true, s, true); const b = tierPrice("basic", true, s); return r && r.lei < b.lei ? [{ "@type": "Offer", name: `${names.tiers.basic} (${lei ? "din al doilea an" : "from the second year"})`, price: String(lei ? r.lei : r.eur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock" }] : []; })(),
     { "@type": "Offer", name: names.book, price: String(lei ? s.bookLei : s.bookEur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock" },
   ] : undefined;
   return {
@@ -75,7 +77,7 @@ export function homeJsonLd(locale: Locale, s: PlanSettings, description: string,
       {
         "@type": "WebApplication", "@id": `${SITE_URL}/#app`, name: names.app, url: home, description,
         applicationCategory: "LifestyleApplication", operatingSystem: "Web, Android, iOS", browserRequirements: "Requires a modern web browser",
-        inLanguage: ["ro", "en-GB", "en-US", "fr", "es", "nl", "de", "it", "hu", "he"], publisher: { "@id": `${SITE_URL}/#organization` },
+        inLanguage: [...LOCALES], publisher: { "@id": `${SITE_URL}/#organization` },
         ...(offers ? { offers } : {}),
       },
       ...(faq.length ? [{

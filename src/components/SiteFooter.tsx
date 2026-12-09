@@ -8,6 +8,7 @@ import { SHOP_PATH, shopText } from "@/lib/invitatii-nunta";
 import { categoryText } from "@/lib/magazin-texte";
 import { localizedPath } from "@/i18n/locales";
 import { DESIGN_PATH } from "@/components/DesignBy";
+import { HUB_PATH, hubNav } from "@/lib/seo/ghid-comparatie-nav";
 
 /** Subsolul tuturor paginilor (și al celor gata făcute pentru vizitatori): paginile legale, contact, istorie, Facebook, cine vinde. */
 export default async function SiteFooter({ signedIn }: { signedIn: boolean }) {
@@ -44,6 +45,7 @@ export default async function SiteFooter({ signedIn }: { signedIn: boolean }) {
       <a href="/confidentialitate#cookie-uri">{t("cookies")}</a>
       {signedIn && <Link href="/datele-mele">{t("myData")}</Link>}
       <Link href="/parteneri">{tp("menu")}</Link>
+      <Link href={localizedPath(HUB_PATH, locale)}>{hubNav(locale)}</Link>
       <Link href="/resurse-genealogie">{tr("footer")}</Link>
       <Link href="/surse-publice">{ta("footer")}</Link>
       {giftSeason() && <Link href={GIFT_PATH}>{tg("footer")}</Link>}

@@ -10,9 +10,19 @@ import { PRIVATE_PREFIXES } from "@/lib/public-pages";
  */
 export const CRAWL_WASTE = ["/cauta?", "/*?src=", "/*&src=", "/*?utm_", "/*&utm_"];
 
+/**
+ * Roboții motoarelor cu răspunsuri (Daniel, 09.12.2026, AEO/GEO): primesc același acces ca toți, dar numit, ca nicio regulă
+ * implicită a lor să nu-i țină deoparte. Un robot cu grupul lui ignoră grupul „*”, deci părțile private se repetă aici.
+ */
+export const AI_BOTS = [
+  "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai", "PerplexityBot", "Perplexity-User",
+  "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "Meta-ExternalAgent", "DuckAssistBot", "MistralAI-User", "cohere-ai",
+];
+
 export default function robots(): MetadataRoute.Robots {
+  const disallow = [...PRIVATE_PREFIXES, ...CRAWL_WASTE];
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: [...PRIVATE_PREFIXES, ...CRAWL_WASTE] }],
+    rules: [{ userAgent: "*", allow: "/", disallow }, { userAgent: AI_BOTS, allow: "/", disallow }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

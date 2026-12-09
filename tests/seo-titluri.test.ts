@@ -58,9 +58,9 @@ describe("datele schema.org", () => {
     const en = homeLd("en-US")["@graph"] as Record<string, unknown>[];
     const app = en.find((x) => x["@type"] === "WebApplication") as { offers: { price: string; priceCurrency: string }[]; url: string };
     expect(app.url).toBe("https://carteaneamului.ro/en-us");
-    expect(app.offers.map((o) => o.price)).toEqual([DEFAULT_SETTINGS.priceEur, DEFAULT_SETTINGS.familieEur, DEFAULT_SETTINGS.premiumEur, DEFAULT_SETTINGS.bookEur].map(String));
+    expect(app.offers.map((o) => o.price)).toEqual([DEFAULT_SETTINGS.priceEur, DEFAULT_SETTINGS.familieEur, DEFAULT_SETTINGS.premiumEur, DEFAULT_SETTINGS.basicRenewEur, DEFAULT_SETTINGS.bookEur].map(String));
     expect(app.offers[0].priceCurrency).toBe("EUR");
-    expect((homeLd("ro")["@graph"] as Record<string, unknown>[]).find((x) => x["@type"] === "WebApplication")).toMatchObject({ offers: [{ priceCurrency: "RON" }, {}, {}, {}] });
+    expect((homeLd("ro")["@graph"] as Record<string, unknown>[]).find((x) => x["@type"] === "WebApplication")).toMatchObject({ offers: [{ priceCurrency: "RON" }, {}, {}, {}, {}] });
     expect(en.find((x) => x["@type"] === "FAQPage")).toBeTruthy();
     expect((homeLd("it")["@graph"] as Record<string, unknown>[]).some((x) => x["@type"] === "FAQPage")).toBe(false);
     // Cu vânzarea oprită: fără oferte și fără întrebarea despre preț.

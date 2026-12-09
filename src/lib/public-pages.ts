@@ -45,6 +45,8 @@ export const PUBLIC_PAGES: { path: string; label: string; priority: number; chan
   { path: "/studiouri-partenere/poze-de-absolvire-si-poza-clasei", label: "Poze de absolvire și poza clasei", priority: 0.5, changeFrequency: "monthly", roOnly: true },
   // Pachetul de nuntă, darul mirilor pentru invitați (Daniel, 02.12.2026): în română și engleză (vezi NOT_YET_TRANSLATED).
   { path: "/pachet-nunta", label: "Mărturii de nuntă: cadou pentru nuntași", priority: 0.7, changeFrequency: "monthly" },
+  // „Ghid și comparație” (Daniel, 09.12.2026, AEO): arbore online vs. desenat de mână, pași, pachete și prețuri, în toate limbile.
+  { path: "/arbore-genealogic-online", label: "Arbore genealogic online sau de mână: ghid", priority: 0.8, changeFrequency: "monthly" },
   { path: "/resurse-genealogie", label: "Resurse gratuite pentru genealogie", priority: 0.6, changeFrequency: "monthly" },
   { path: "/surse-publice", label: "Unde îți cauți strămoșii gratuit (surse publice)", priority: 0.7, changeFrequency: "monthly", roOnly: true },
   { path: "/contact", label: "Contact", priority: 0.4, changeFrequency: "yearly" },
