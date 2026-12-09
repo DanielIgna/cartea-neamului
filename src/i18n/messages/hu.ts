@@ -26,6 +26,7 @@ import { huGhidArbore } from "./ghid-arbore/altele";
 import { huAsistent } from "./asistent/altele";
 import { huAbonament } from "./abonament/altele";
 import { huPreturi } from "./preturi/altele";
+import { huPlataPlus } from "./plata-plus/altele";
 import { huCodActivare } from "./cod-activare/altele";
 import { huOferte } from "./oferte/altele";
 
@@ -98,6 +99,7 @@ export const hu: Catalog = {
   ...huAsistent,
   ...huAbonament,
   ...huPreturi,
+  ...huPlataPlus,
   ...huCodActivare,
   ...huOferte,
   UsageNotice: {

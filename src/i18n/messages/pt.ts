@@ -4,6 +4,7 @@ import { ptGhidArbore } from "./ghid-arbore/altele";
 import { ptAsistent } from "./asistent/noi";
 import { ptAbonament } from "./abonament/altele";
 import { ptPreturi } from "./preturi/altele";
+import { ptPlataPlus } from "./plata-plus/altele";
 import { ptCodActivare } from "./cod-activare/altele";
 import { ptOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const pt: DeepPartial<Catalog> = {
   ...ptAsistent,
   ...ptAbonament,
   ...ptPreturi,
+  ...ptPlataPlus,
   ...ptCodActivare,
   ...ptOferte,
   UsageNotice: {

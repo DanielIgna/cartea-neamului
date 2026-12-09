@@ -2837,3 +2837,10 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .aeo-table th[scope=row]{font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px}
 .aeo-table td:last-child{background:var(--ochre-soft)}
 .aeo-link{margin:0;padding:12px 16px;font-weight:600}
+
+/* /plata: „Ce primești” pentru Basic, înaintea planurilor (09.12.2026). */
+.plata-what { border-left: 4px solid var(--accent); }
+.plata-what h3 { margin: 12px 0 6px; font-size: 1rem; }
+.plata-what-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.plata-what-list li { padding-left: 26px; position: relative; line-height: 1.45; }
+.plata-what-list li::before { content: "✓"; position: absolute; left: 4px; top: 0; font-weight: 700; color: var(--good, #2f7d32); }

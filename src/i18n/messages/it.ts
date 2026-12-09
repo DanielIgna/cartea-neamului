@@ -26,6 +26,7 @@ import { itGhidArbore } from "./ghid-arbore/altele";
 import { itAsistent } from "./asistent/altele";
 import { itAbonament } from "./abonament/altele";
 import { itPreturi } from "./preturi/altele";
+import { itPlataPlus } from "./plata-plus/altele";
 import { itCodActivare } from "./cod-activare/altele";
 import { itOferte } from "./oferte/altele";
 
@@ -98,6 +99,7 @@ export const it: Catalog = {
   ...itAsistent,
   ...itAbonament,
   ...itPreturi,
+  ...itPlataPlus,
   ...itCodActivare,
   ...itOferte,
   UsageNotice: {

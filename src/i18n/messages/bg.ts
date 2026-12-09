@@ -4,6 +4,7 @@ import { bgGhidArbore } from "./ghid-arbore/altele";
 import { bgAsistent } from "./asistent/noi";
 import { bgAbonament } from "./abonament/altele";
 import { bgPreturi } from "./preturi/altele";
+import { bgPlataPlus } from "./plata-plus/altele";
 import { bgCodActivare } from "./cod-activare/altele";
 import { bgOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const bg: DeepPartial<Catalog> = {
   ...bgAsistent,
   ...bgAbonament,
   ...bgPreturi,
+  ...bgPlataPlus,
   ...bgCodActivare,
   ...bgOferte,
   UsageNotice: {

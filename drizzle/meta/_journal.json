@@ -428,6 +428,13 @@
       "when": 1795011000000,
       "tag": "0061_produse_noi_magazin",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1795012000000,
+      "tag": "0062_parere",
+      "breakpoints": true
     }
   ]
 }

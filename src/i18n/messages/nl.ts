@@ -26,6 +26,7 @@ import { nlGhidArbore } from "./ghid-arbore/altele";
 import { nlAsistent } from "./asistent/altele";
 import { nlAbonament } from "./abonament/altele";
 import { nlPreturi } from "./preturi/altele";
+import { nlPlataPlus } from "./plata-plus/altele";
 import { nlCodActivare } from "./cod-activare/altele";
 import { nlOferte } from "./oferte/altele";
 
@@ -98,6 +99,7 @@ export const nl: Catalog = {
   ...nlAsistent,
   ...nlAbonament,
   ...nlPreturi,
+  ...nlPlataPlus,
   ...nlCodActivare,
   ...nlOferte,
   UsageNotice: {

@@ -4,6 +4,7 @@ import { elGhidArbore } from "./ghid-arbore/altele";
 import { elAsistent } from "./asistent/noi";
 import { elAbonament } from "./abonament/altele";
 import { elPreturi } from "./preturi/altele";
+import { elPlataPlus } from "./plata-plus/altele";
 import { elCodActivare } from "./cod-activare/altele";
 import { elOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const el: DeepPartial<Catalog> = {
   ...elAsistent,
   ...elAbonament,
   ...elPreturi,
+  ...elPlataPlus,
   ...elCodActivare,
   ...elOferte,
   UsageNotice: {

@@ -500,6 +500,19 @@ export const FUNCTIONS: Fn[] = [
     tests: ["tests/asistent.test.ts"],
     human: "Daniel scrie în content/nume numele cele mai cerute din Admin → Asistentul arborelui.",
   },
+  {
+    key: "parere-neplatitori", name: "Părerea neplătitorilor", area: "bani", lifecycle: "live", risk: "scazut",
+    riskWhy: "Nu pleacă nimic singur: Daniel apasă „Trimite” la fiecare om, o singură dată; mesajul nu are prețuri sau reduceri. Formularul /parere cere legătura semnată.",
+    what: "Admin → Părerea neplătitorilor (09.12.2026): conturile reale care n-au plătit niciodată, cu mesajul personal gata scris spre formularul /parere (un motiv + câteva cuvinte, română sau engleză), trimis de pe site sau din emailul lui Daniel; sus, răspunsurile și câte sunt pe fiecare motiv.",
+    engine: ["src/lib/parere.ts", "src/app/parere-actions.ts"],
+    pages: ["/parere", "/admin/parere"],
+    tables: ["parere", "automation_mark"],
+    metric: { table: "parere", label: "răspunsuri primite" },
+    dashboard: "/admin/parere",
+    tests: ["tests/parere.test.ts"],
+    env: ["RESEND_API_KEY"],
+    human: "Daniel trimite cererile, citește răspunsurile și hotărăște ce se schimbă.",
+  },
   // Site public
   {
     key: "home", name: "Prima pagină", area: "public", lifecycle: "live", risk: "mediu", riskWhy: "Prima impresie; pozele familiilor doar cu acord.",

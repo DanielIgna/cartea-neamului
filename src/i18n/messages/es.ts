@@ -26,6 +26,7 @@ import { esGhidArbore } from "./ghid-arbore/altele";
 import { esAsistent } from "./asistent/altele";
 import { esAbonament } from "./abonament/altele";
 import { esPreturi } from "./preturi/altele";
+import { esPlataPlus } from "./plata-plus/altele";
 import { esCodActivare } from "./cod-activare/altele";
 import { esOferte } from "./oferte/altele";
 
@@ -98,6 +99,7 @@ export const es: Catalog = {
   ...esAsistent,
   ...esAbonament,
   ...esPreturi,
+  ...esPlataPlus,
   ...esCodActivare,
   ...esOferte,
   UsageNotice: {

@@ -34,6 +34,7 @@ import { roEmailuri } from "./emailuri/ro";
 import { roGhidArbore } from "./ghid-arbore/ro";
 import { roAbonament } from "./abonament/ro";
 import { roPreturi } from "./preturi/ro";
+import { roPlataPlus } from "./plata-plus/ro";
 import { roCodActivare } from "./cod-activare/ro";
 import { roOferte } from "./oferte/ro";
 import { roAsistent } from "./asistent/ro";
@@ -108,6 +109,7 @@ export const ro = {
   ...roAsistent,
   ...roAbonament,
   ...roPreturi,
+  ...roPlataPlus,
   ...roCodActivare,
   ...roOferte,
   UsageNotice: {

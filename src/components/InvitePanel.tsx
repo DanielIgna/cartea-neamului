@@ -44,6 +44,7 @@ export default function InvitePanel({ treeId, personId, personName, campaign, de
       </label>
       <button className="btn primary" disabled={pending}>{pending ? t("creating") : personId ? t("createFor", { name: personName ?? "" }) : t("create")}</button>
       {state && "error" in state && state.error && <p className="err">{state.error}</p>}
+      {state && "upsell" in state && state.upsell && <a className="btn primary" href="/plata#planuri">{state.upsell}</a>}
       {state && "link" in state && state.link && (
         <div className="linkbox">
           <input readOnly value={state.link} onFocus={(e) => e.currentTarget.select()} aria-label={t("linkLabel")} />

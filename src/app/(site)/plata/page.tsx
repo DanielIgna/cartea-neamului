@@ -41,7 +41,7 @@ export default async function PlataPage({ searchParams }: { searchParams: Promis
   // „Dăruiește acum” de pe /cadou-de-sarbatori: planul ales rămâne și după intrarea în cont, iar darul vine primul pe pagină.
   const dar = (TIERS as readonly string[]).includes(str("dar")) ? (str("dar") as Tier) : null;
   const me = await requireUser(dar ? `/plata?dar=${dar}` : "/plata");
-  const [t, tk, tg, ts, tpr, locale] = await Promise.all([getT("Plata"), getT("Keep"), getT("GiftPage"), getT("Sub"), getT("Preturi"), getLocale()]);
+  const [t, tk, tg, ts, tpr, tpp, locale] = await Promise.all([getT("Plata"), getT("Keep"), getT("GiftPage"), getT("Sub"), getT("Preturi"), getT("PlataPlus"), getLocale()]);
   const { access, settings: s, ownsTree } = await userAccess(db, me.id);
   const admin = isAdminUser(me);
   const open = s.on || admin;
@@ -243,6 +243,33 @@ export default async function PlataPage({ searchParams }: { searchParams: Promis
     </div>
   ) : null;
 
+  // „Ce primești”, sus, înaintea planurilor (Daniel, 09.12.2026: 56 de vizite pe /plata și nicio plată): Basic, prețul primului an
+  // și al reînnoirii din Admin, ce primește omul și de ce poate avea încredere (date ale lui, nimic șters, Stripe, oprire dintr-un clic).
+  // Doar celor fără un plan plătit în curs; de sărbători (1 decembrie – 7 ianuarie), și darul pentru o rudă.
+  const basicFirst = periodPrice("basic", "an", ownsTree, s, loyal)!;
+  const basicRenew = periodPrice("basic", "an", ownsTree, s, true)!;
+  const bFirst = money(lei ? basicFirst.lei : basicFirst.eur, locale).label;
+  const bRenew = money(lei ? basicRenew.lei : basicRenew.eur, locale).label;
+  const md = new Intl.DateTimeFormat("en-CA", { month: "2-digit", day: "2-digit", timeZone: "Europe/Bucharest" }).format(new Date()).replace("/", "-");
+  const holidays = md >= "12-01" || md <= "01-07";
+  const showWhat = open && !running && payAccess.kind !== "mereu" && !dar;
+  const whatCard = showWhat ? (
+    <div className="card plata-what" id="ce-primesti">
+      <h2 style={{ marginTop: 0 }}>{tpp("title")}</h2>
+      <p className="plan-price">{subsOn && bRenew !== bFirst ? tpp("price", { first: bFirst, renew: bRenew }) : tpp("priceOne", { first: bFirst })}</p>
+      <h3>{tpp("whatTitle")}</h3>
+      <ul className="plata-what-list">
+        {(["w1", "w2", "w3", "w4", "w5"] as const).map((k) => <li key={k}>{tpp(k)}</li>)}
+      </ul>
+      <p className="muted">{tpp("hand")}</p>
+      <div className="actions">
+        <a className="btn primary" href="#plan-basic">{tpp("choose")}</a>
+        <a className="btn" href="#planuri">{tpp("compare")}</a>
+      </div>
+      {holidays && <p className="muted" style={{ marginBottom: 0 }}>{tpp("gift")} <a href="#cadou">{tpp("giftLink")}</a></p>}
+    </div>
+  ) : null;
+
   // Alegerea perioadei, deasupra planurilor (doar cu abonamentele pornite).
   const saves = TIERS.map((x) => yearSaving(x, s, lei)).filter((n) => n > 0);
   const bestSave = saves.length ? Math.max(...saves) : 0;
@@ -305,6 +332,8 @@ export default async function PlataPage({ searchParams }: { searchParams: Promis
       </div>
 
       {subCard}
+
+      {whatCard}
 
       {dar && giftCard}
 
