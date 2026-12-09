@@ -1,4 +1,5 @@
-import type { Locale } from "@/i18n/locales";
+import { localizedPath, type Locale } from "@/i18n/locales";
+import { HUB_PATH, hubNav } from "@/lib/seo/ghid-comparatie-nav";
 import Link from "next/link";
 import SiteSearch from "@/components/continut/SiteSearch";
 import { BYLINE, ORG, pageCardUrl } from "@/lib/seo/organizatie";
@@ -156,6 +157,14 @@ const OG: Record<Exclude<GuideLang, "ro">, string> = { en: "en_US", it: "it_IT",
 const ZONE_LOCALE: Record<GuideLang, Locale> = { ro: "ro", en: "en-US", it: "it", es: "es", de: "de", fr: "fr", he: "he", pt: "pt", nl: "nl", hu: "hu", el: "el", sv: "sv", da: "da", nb: "nb", uk: "uk", sr: "sr", bg: "bg", tr: "tr" };
 
 const PUBLISHER = ORG;
+/** Coada legăturii spre „Ghid și comparație”, în limba ghidului. */
+const HUB_TAIL: Record<GuideLang, string> = {
+  ro: "pași, comparație și prețuri", en: "steps, comparison and prices", it: "passi, confronto e prezzi", es: "pasos, comparación y precios",
+  de: "Schritte, Vergleich und Preise", fr: "étapes, comparaison et prix", he: "שלבים, השוואה ומחירים", pt: "passos, comparação e preços",
+  nl: "stappen, vergelijking en prijzen", hu: "lépések, összehasonlítás és árak", el: "βήματα, σύγκριση και τιμές", sv: "steg, jämförelse och priser",
+  da: "trin, sammenligning og priser", nb: "steg, sammenligning og priser", uk: "кроки, порівняння і ціни", sr: "koraci, poređenje i cene",
+  bg: "стъпки, сравнение и цени", tr: "adımlar, karşılaştırma ve fiyatlar",
+};
 
 export function hubMetadata(c: Collection, page: number): Metadata {
   const h = HUB[c];
@@ -290,6 +299,10 @@ export function EntryPage({ c, slug }: { c: Collection; slug: string }) {
           <h2 style={{ marginTop: 0 }}>{c === "ghid" ? (L ? L.related : "Ghiduri înrudite") : "Ghiduri în care apare"}</h2>
           <ul className="hub-list">{relGuides.map((g) => <li key={g.path}><Link href={g.path}>{g.title}</Link> <span className="muted">{g.description}</span></li>)}</ul>
         </div>
+      )}
+      {/* AEO (09.12.2026): fiecare ghid trimite la comparația „arbore online vs. desenat de mână”, în limba ghidului. */}
+      {c === "ghid" && e.slug !== "arbore-genealogic-online" && (
+        <p className="card aeo-link"><Link href={localizedPath(HUB_PATH, e.lang === "en" ? "en-GB" : ZONE_LOCALE[e.lang])}>{hubNav(e.lang === "en" ? "en-GB" : ZONE_LOCALE[e.lang])}: {HUB_TAIL[e.lang]} →</Link></p>
       )}
       {/* Pentru cine citește din SUA sau Canada (și, curând, din Europa): pagina zonei lui și ghiduri potrivite. */}
       {c === "ghid" && <ZonaSugestii locale={ZONE_LOCALE[e.lang]} />}

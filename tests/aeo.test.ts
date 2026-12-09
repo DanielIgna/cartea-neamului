@@ -100,3 +100,18 @@ describe("robots.txt și llms.txt pentru motoarele AI", () => {
     expect(full.length).toBeGreaterThan(50_000);
   });
 });
+
+describe("Etapa 2: paginile deja indexate", () => {
+  it("orice Article primește speakable, și în @graph; restul rămâne la fel", async () => {
+    const { withSpeakable } = await import("@/components/JsonLd");
+    expect(withSpeakable({ "@type": "Article", headline: "x" })).toHaveProperty("speakable.cssSelector", ["h1", ".lead"]);
+    expect((withSpeakable({ "@graph": [{ "@type": "Article" }, { "@type": "FAQPage" }] }) as { "@graph": object[] })["@graph"][1]).not.toHaveProperty("speakable");
+    expect(withSpeakable({ "@type": "Article", speakable: 1 })).toHaveProperty("speakable", 1);
+  });
+  it("llms-full.txt listează paginile indexate pe grupe (nume, diaspora, ghiduri)", async () => {
+    const full = await (await llmsFull()).text();
+    expect(full).toContain("# Toate paginile publice indexate, pe grupe");
+    expect(full).toMatch(/carteaneamului\.ro\/nume\//);
+    expect(full).toMatch(/carteaneamului\.ro\/diaspora\//);
+  });
+});

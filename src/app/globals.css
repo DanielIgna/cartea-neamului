@@ -2836,3 +2836,4 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .aeo-table{min-width:560px}
 .aeo-table th[scope=row]{font-weight:600;color:var(--ink);text-transform:none;letter-spacing:0;font-size:14px}
 .aeo-table td:last-child{background:var(--ochre-soft)}
+.aeo-link{margin:0;padding:12px 16px;font-weight:600}
