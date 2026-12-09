@@ -54,7 +54,7 @@ const homeLd = (l: "ro" | "en-US" | "it", on = true) => {
 };
 
 describe("datele schema.org", () => {
-  it("prima pagină: limba paginii, oferte din Admin (doar cu vânzarea pornită) și FAQ doar în română și engleză", () => {
+  it("prima pagină: limba paginii, oferte din Admin (doar cu vânzarea pornită) și FAQ în toate limbile (celelalte: întrebările ghidului, 09.12.2026)", () => {
     const en = homeLd("en-US")["@graph"] as Record<string, unknown>[];
     const app = en.find((x) => x["@type"] === "WebApplication") as { offers: { price: string; priceCurrency: string }[]; url: string };
     expect(app.url).toBe("https://carteaneamului.ro/en-us");
@@ -62,7 +62,9 @@ describe("datele schema.org", () => {
     expect(app.offers[0].priceCurrency).toBe("EUR");
     expect((homeLd("ro")["@graph"] as Record<string, unknown>[]).find((x) => x["@type"] === "WebApplication")).toMatchObject({ offers: [{ priceCurrency: "RON" }, {}, {}, {}, {}] });
     expect(en.find((x) => x["@type"] === "FAQPage")).toBeTruthy();
-    expect((homeLd("it")["@graph"] as Record<string, unknown>[]).some((x) => x["@type"] === "FAQPage")).toBe(false);
+    expect((homeLd("it")["@graph"] as Record<string, unknown>[]).some((x) => x["@type"] === "FAQPage")).toBe(true);
+    expect(homeFaq("it", { ...DEFAULT_SETTINGS, on: true }).length).toBeGreaterThanOrEqual(10);
+    expect(homeFaq("it", { ...DEFAULT_SETTINGS, on: false })).toEqual([]);
     // Cu vânzarea oprită: fără oferte și fără întrebarea despre preț.
     const off = homeLd("ro", false)["@graph"] as Record<string, unknown>[];
     expect(off.find((x) => x["@type"] === "WebApplication")).not.toHaveProperty("offers");

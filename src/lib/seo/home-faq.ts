@@ -6,7 +6,8 @@ import { money } from "@/lib/plati";
 import { SITE_URL } from "@/lib/site-url";
 import { LANGUAGE_COUNT, LOCALES, limbiRo, localizedPath } from "@/i18n/locales";
 import { FACEBOOK_URL, INSTAGRAM_URL, TIKTOK_URL } from "@/lib/contact";
-import { hubPrices } from "@/lib/seo/ghid-comparatie";
+import { hubContent, hubPrices } from "@/lib/seo/ghid-comparatie";
+import { EXTRA_FAQ } from "@/lib/seo/ghid-comparatie-extra";
 
 /**
  * Întrebările frecvente de pe prima pagină (Daniel, 18.11.2026, SEO pentru SUA și Canada), în română și engleză: aceleași
@@ -20,9 +21,13 @@ export const faqLang = (l: Locale): FaqLang | null => (l === "ro" ? "ro" : l ===
 
 export const FAQ_TITLE: Record<FaqLang, string> = { ro: "Întrebări frecvente", en: "Frequently asked questions" };
 
+/** Titlul secțiunii de întrebări pe prima pagină, în limba paginii. */
+export const faqTitle = (locale: Locale, s: PlanSettings) => { const l = faqLang(locale); return l ? FAQ_TITLE[l] : hubContent(locale, s).faqTitle; };
+
 export function homeFaq(locale: Locale, s: PlanSettings): Faq[] {
   const lang = faqLang(locale);
-  if (!lang) return [];
+  // Celelalte limbi (09.12.2026, „full închis”): întrebările ghidului, traduse, cu prețurile din Admin.
+  if (!lang) return s.on ? hubContent(locale, s).faq : [];
   const lei = locale === "ro";
   const price = (t: "basic" | "familie" | "premium") => { const p = tierPrice(t, true, s); return money(lei ? p.lei : p.eur, locale).label; };
   const book = money(lei ? s.bookLei : s.bookEur, locale).label;
@@ -39,8 +44,7 @@ export function homeFaq(locale: Locale, s: PlanSettings): Faq[] {
       { q: "Cine vede arborele meu?", a: "Doar rudele pe care le inviți. Arborele nu e public și nu apare în Google, iar tu hotărăști cine poate adăuga sau schimba oameni." },
       { q: "De ce e mai bun un arbore genealogic digital decât unul desenat de mână?", a: `Un arbore desenat de mână îl face un singur om, se îngălbenește și are loc puțin. Pe Cartea Neamului scrie toată familia, din țară și din diaspora, corectezi dintr-un clic, adaugi poze, acte și voci și nu se pierde nimic.${s.on ? ` Basic costă ${h.basic} pe an în primul an, apoi ${h.renew} pe an, mai puțin decât o ramă bună.` : ""}` },
       ...(s.on ? [{ q: "Ce primești în Basic și ce oferă Familie și Premium?", a: `Basic: un arbore cu până la ${de(h.persons)} persoane, ${de(h.photos)} poze, ${de(h.audio)} înregistrări, ${de(h.docs)} acte, harta familiei, export GEDCOM și rude care văd arborele fără limită. Familie (${h.familie} pe an): ${h.famTrees} arbori, până la ${h.famWriters} oameni care scriu. Premium (${h.premium} pe an): până la ${h.preWriters} care scriu și ${h.preTrees} arbori.` }] : []),
-      { q: "Cum păstrez pozele vechi, actele și poveștile familiei?", a: "Fotografiezi pozele vechi și actele de stare civilă cu telefonul și le pui la profilul fiecărui om, cu anul și locul. Poveștile le scrii sau le înregistrezi cu vocea bunicilor. Totul stă privat, doar pentru rudele invitate, și se descarcă oricând." },
-      { q: "Pot dărui un arbore genealogic la nuntă sau la o aniversare?", a: "Da. Poți dărui un an Basic cuiva drag, cu un card de printat sau trimis pe WhatsApp, iar mirii pot oferi invitaților Pachetul de nuntă: fiecare familie de nuntași primește un cod pentru un an, pe un cartonaș cu QR pus pe masă." },
+      ...EXTRA_FAQ.ro,
       { q: "Cum păstrez glasul bunicilor?", a: "În Lada cu amintiri înregistrezi cu telefonul povești scurte și le pui la profilul omului. În fiecare duminică apare o întrebare nouă de la care poți porni." },
     ];
   }
@@ -52,8 +56,7 @@ export function homeFaq(locale: Locale, s: PlanSettings): Faq[] {
     { q: "Who can see my family tree?", a: "Only the relatives you invite. Your tree is not public and does not appear in Google, and you decide who can add or change people." },
     { q: "Why is a digital family tree better than a hand-drawn one?", a: `A hand-drawn tree is made by one person, fades and runs out of space. On Cartea Neamului the whole family writes, at home and abroad, you fix mistakes with one click, add photos, records and voices, and nothing gets lost.${s.on ? ` Basic costs ${h.basic} for the first year, then ${h.renew} a year, less than a good frame.` : ""}` },
     ...(s.on ? [{ q: "What does Basic include and what do Family and Premium add?", a: `Basic: one tree with up to ${h.persons} people, ${h.photos} photos, ${h.audio} voice recordings, ${h.docs} records, the family map, GEDCOM export and unlimited relatives who view. Family (${h.familie} a year): ${h.famTrees} trees and up to ${h.famWriters} people who write. Premium (${h.premium} a year): up to ${h.preWriters} writers and ${h.preTrees} trees.` }] : []),
-    { q: "How do I keep old photos, records and family stories?", a: "Photograph old pictures and civil records with your phone and add them to each person’s profile, with the year and place. Write the stories down or record them in your grandparents’ voices. Everything stays private, only for invited relatives, and can be downloaded at any time." },
-    { q: "Can I give a family tree as a wedding or anniversary gift?", a: "Yes. You can give someone a Basic year, with a card to print or send on WhatsApp, and a couple can give their guests the Wedding package: each guest family gets a code for one year on a card with a QR code placed on the table." },
+    ...EXTRA_FAQ.en,
     { q: "How do I preserve my grandparents’ voices?", a: "In the Memory Chest you record short stories on your phone and keep them on the person’s profile. Every Sunday a new question gives you a place to start." },
   ];
 }

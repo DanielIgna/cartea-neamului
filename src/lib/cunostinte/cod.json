@@ -1283,6 +1283,7 @@
   "src/lib/seo/amprente.ts",
   "src/lib/seo/bugete.ts",
   "src/lib/seo/firimituri.ts",
+  "src/lib/seo/ghid-comparatie-extra.ts",
   "src/lib/seo/ghid-comparatie-limbi.ts",
   "src/lib/seo/ghid-comparatie-nav.ts",
   "src/lib/seo/ghid-comparatie-ro-en.ts",

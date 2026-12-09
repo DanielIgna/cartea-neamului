@@ -10,6 +10,8 @@ import { ALEGERE_PATH, AEO_PAGE_LOCALES, DESPRE_PATH, SOCIALS, aeoContent, aeoJs
 import { config } from "@/middleware";
 import { homeFaq } from "@/lib/seo/home-faq";
 import { AI_BOTS } from "@/app/robots";
+import { LOCALES as ALL } from "@/i18n/locales";
+import { hubContent } from "@/lib/seo/ghid-comparatie";
 
 /** Etapa 3 AEO (Daniel, 09.12.2026): comparația site-urilor de genealogie și „Despre”, în ro, en, it, es, de, fr. */
 const s = DEFAULT_SETTINGS;
@@ -96,5 +98,19 @@ describe("paginile AEO din etapa 3", () => {
       expect(t).toContain(l === "ro" ? "56 lei" : "12 €");
     }
     for (const b of ["Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) expect(AI_BOTS).toContain(b);
+  });
+
+  it("toate limbile: întrebările ghidului și ale primei pagini au pozele/actele și cadoul (≥ 11), 30–75 de cuvinte", () => {
+    for (const l of ALL) {
+      const f = homeFaq(l, { ...s, on: true });
+      expect(f.length, l).toBeGreaterThanOrEqual(10);
+      const h = hubContent(l, s).faq;
+      expect(h.length, l).toBeGreaterThanOrEqual(11);
+      for (const x of h.slice(-2)) {
+        expect(x.q.trim().endsWith("?") || x.q.trim().endsWith(";"), `${l}: ${x.q}`).toBe(true);
+        expect(words(x.a), `${l}: ${x.q}`).toBeGreaterThanOrEqual(30);
+        expect(words(x.a), `${l}: ${x.q}`).toBeLessThanOrEqual(75);
+      }
+    }
   });
 });
