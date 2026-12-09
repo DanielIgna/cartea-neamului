@@ -11,7 +11,7 @@ import type { AuditPage } from "@/lib/seo-audit";
 export type LinkStat = { in: number; out: number; from: string[] };
 export type LinkData = { generated: string; pages: Record<string, LinkStat> };
 
-const LOCALE_PREFIX = /^\/(en|en-us|fr|es|nl|de|it|hu|he)(\/|$)/;
+const LOCALE_PREFIX = /^\/(en|en-us|fr|es|nl|de|it|hu|he|pt|el|sv|da|no|ua|sr|bg|tr)(\/|$)/;
 const SITE_HOSTS = ["carteaneamului.ro", "localhost"];
 
 /** Adresa internă curată (fără domeniu, ? sau #, fără / la final) sau null pentru legăturile spre alte site-uri și fișiere. */

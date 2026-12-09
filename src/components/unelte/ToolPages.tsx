@@ -133,6 +133,7 @@ export function ToolPage({ slug }: { slug: string }) {
       )}
       <Faq faq={t.faq} />
       <Guides slugs={GUIDES[t.slug] ?? []} />
+      <div className="no-print"><LegaturiCluster kind="unealta" /></div>
       <div className="no-print"><CtaArbore src={`unealta-${t.slug}`} title="Salvează-l ca arbore" text="Arborele online se completează împreună cu rudele: primele 7 zile sunt gratuite, fără card." /></div>
       <p className="muted small no-print" style={{ textAlign: "center" }}><Link href={TOOLS_HUB}>← Toate uneltele</Link></p>
     </section>
@@ -171,6 +172,7 @@ export function KinPageView({ slug }: { slug: string }) {
           <div className="chips">{related.map((r) => <Link key={r!.slug} className="chip" href={kinPagePath(r!)}>{r!.name}</Link>)}</div>
         </div>
       )}
+      <LegaturiCluster kind="unealta" />
       <CtaArbore src={`unealta-rudenie-${p.slug}`} />
     </section>
   );
