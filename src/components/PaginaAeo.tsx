@@ -9,6 +9,7 @@ import { dirOf, localizedPath } from "@/i18n/locales";
 import { DEFAULT_SETTINGS, PLANS_TAG, planSettings } from "@/lib/plans";
 import { HOME_LABEL, publicPageMetadata } from "@/lib/page-metadata";
 import { HUB_PATH, hubContent } from "@/lib/seo/ghid-comparatie";
+import { DESIGN_PATH } from "@/components/DesignBy";
 import { AEO3_UPDATED, aeoContent, aeoJsonLd, aeoPath, type AeoKind } from "@/lib/seo/aeo-pagini";
 
 const cachedPlans = unstable_cache(() => planSettings(db), ["plan-settings"], { tags: [PLANS_TAG], revalidate: 600 });
@@ -83,6 +84,8 @@ export default async function PaginaAeo({ kind }: { kind: AeoKind }) {
         <p className="aeo-link">
           <Link href={localizedPath(HUB_PATH, locale)}>{hub.nav} →</Link><br />
           <Link href={localizedPath(aeoPath(other), locale)}>{otherC.nav} →</Link>
+          {/* Pagina mărcii (Design by Cartea Neamului), legată din text, nu doar din subsol (raportul de legături, 09.12.2026). */}
+          {kind === "despre" && (locale === "ro" || locale === "en-GB" || locale === "en-US") && <><br /><Link href={localizedPath(DESIGN_PATH, locale)}>Design by Cartea Neamului →</Link></>}
         </p>
       </article>
       <div className="card cta-card">
