@@ -4,6 +4,7 @@ import { srGhidArbore } from "./ghid-arbore/altele";
 import { srAsistent } from "./asistent/noi";
 import { srAbonament } from "./abonament/altele";
 import { srPreturi } from "./preturi/altele";
+import { srPlataPlus } from "./plata-plus/altele";
 import { srCodActivare } from "./cod-activare/altele";
 import { srOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const sr: DeepPartial<Catalog> = {
   ...srAsistent,
   ...srAbonament,
   ...srPreturi,
+  ...srPlataPlus,
   ...srCodActivare,
   ...srOferte,
   UsageNotice: {

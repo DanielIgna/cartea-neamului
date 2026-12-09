@@ -4,6 +4,7 @@ import { daGhidArbore } from "./ghid-arbore/altele";
 import { daAsistent } from "./asistent/noi";
 import { daAbonament } from "./abonament/altele";
 import { daPreturi } from "./preturi/altele";
+import { daPlataPlus } from "./plata-plus/altele";
 import { daCodActivare } from "./cod-activare/altele";
 import { daOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const da: DeepPartial<Catalog> = {
   ...daAsistent,
   ...daAbonament,
   ...daPreturi,
+  ...daPlataPlus,
   ...daCodActivare,
   ...daOferte,
   UsageNotice: {

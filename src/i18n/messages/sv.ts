@@ -4,6 +4,7 @@ import { svGhidArbore } from "./ghid-arbore/altele";
 import { svAsistent } from "./asistent/noi";
 import { svAbonament } from "./abonament/altele";
 import { svPreturi } from "./preturi/altele";
+import { svPlataPlus } from "./plata-plus/altele";
 import { svCodActivare } from "./cod-activare/altele";
 import { svOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const sv: DeepPartial<Catalog> = {
   ...svAsistent,
   ...svAbonament,
   ...svPreturi,
+  ...svPlataPlus,
   ...svCodActivare,
   ...svOferte,
   UsageNotice: {

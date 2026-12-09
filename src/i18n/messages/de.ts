@@ -26,6 +26,7 @@ import { deGhidArbore } from "./ghid-arbore/altele";
 import { deAsistent } from "./asistent/altele";
 import { deAbonament } from "./abonament/altele";
 import { dePreturi } from "./preturi/altele";
+import { dePlataPlus } from "./plata-plus/altele";
 import { deCodActivare } from "./cod-activare/altele";
 import { deOferte } from "./oferte/altele";
 
@@ -98,6 +99,7 @@ export const de: Catalog = {
   ...deAsistent,
   ...deAbonament,
   ...dePreturi,
+  ...dePlataPlus,
   ...deCodActivare,
   ...deOferte,
   UsageNotice: {

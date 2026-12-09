@@ -4,6 +4,7 @@ import { ukGhidArbore } from "./ghid-arbore/altele";
 import { ukAsistent } from "./asistent/noi";
 import { ukAbonament } from "./abonament/altele";
 import { ukPreturi } from "./preturi/altele";
+import { ukPlataPlus } from "./plata-plus/altele";
 import { ukCodActivare } from "./cod-activare/altele";
 import { ukOferte } from "./oferte/altele";
 
@@ -77,6 +78,7 @@ export const uk: DeepPartial<Catalog> = {
   ...ukAsistent,
   ...ukAbonament,
   ...ukPreturi,
+  ...ukPlataPlus,
   ...ukCodActivare,
   ...ukOferte,
   UsageNotice: {

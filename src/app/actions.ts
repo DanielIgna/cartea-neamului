@@ -317,7 +317,10 @@ export async function createInviteLink(_: unknown, form: FormData) {
   if (!parsed.success) return { error: tr("inviteInvalid") };
   const me = await currentUser();
   if (!me || !can(await roleIn(db, parsed.data.treeId, me.id), "editor")) return { error: tr("inviteNotAllowed") };
-  if (parsed.data.role !== "viewer" && !(await canInviteWriters(db, me.id, parsed.data.treeId))) return { error: tr("inviteNeedsYear") };
+  // Ruda care să și scrie, în zilele gratuite sau cu plafonul plin: momentul firesc pentru plată (Daniel, 09.12.2026), așa că
+  // lângă mesaj apare butonul spre planuri, nu doar adresa /plata scrisă în text.
+  if (parsed.data.role !== "viewer" && !(await canInviteWriters(db, me.id, parsed.data.treeId)))
+    return { error: tr("inviteNeedsYear"), upsell: (await getT("PlataPlus"))("invitePlans") };
   const { token, expiresAt } = await createInvitation(db, { treeId: parsed.data.treeId, createdBy: me.id, role: parsed.data.role, personId: parsed.data.personId || null });
   // Linkul făcut din îndemnul „Invită-l pe … să completeze ramura lui” (src/lib/invita-ramura.ts), numărat în Admin → Creștere.
   if (form.get("via") === "ramura" && parsed.data.personId) await markBranchLink(db, parsed.data.treeId, parsed.data.personId).catch(() => undefined);

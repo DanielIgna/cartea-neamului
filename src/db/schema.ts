@@ -1414,3 +1414,14 @@ export const pista = pgTable("pista", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 }, (t) => [index("pista_tree_idx").on(t.treeId, t.status), index("pista_person_idx").on(t.personId)]);
+
+// Părerea celor care n-au plătit (Daniel, 09.12.2026): Admin → Părerea neplătitorilor le cere, dintr-un clic, de ce nu au continuat;
+// ei răspund pe /parere (fără cont, cu legătura semnată din email). Vezi src/lib/parere.ts.
+export const parere = pgTable("parere", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  reason: text("reason").notNull(), // pret / neclar / timp / lipsa / plata / gratuit / altceva
+  message: text("message"),
+  locale: text("locale"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+}, (t) => [index("parere_user_idx").on(t.userId, t.createdAt)]);
