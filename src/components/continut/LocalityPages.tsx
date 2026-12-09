@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/continut/Breadcrumbs";
 import { countyCrumbs, placeCrumbs } from "@/lib/seo/firimituri";
 import { GEN_CITIES, genCityPath } from "@/lib/genealogie-orase";
+import LegaturiCluster from "@/components/continut/LegaturiCluster";
 import CtaArbore, { CtaSus } from "@/components/continut/CtaArbore";
 import HubSearch from "@/components/continut/HubSearch";
 import { getEntry } from "@/lib/continut/colectii";
@@ -224,6 +225,7 @@ export async function SeatPage({ slug, seat }: { slug: string; seat: string }) {
       </article>
       {(await growthSettings(db)).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}&oras=${c.seatSlug}`} campaign="card-localitate"
         text={`Familia ta are rădăcini în ${c.seat}? Aici scrie unde găsești actele vechi:`} />}
+      <LegaturiCluster kind="localitate" />
       <CtaArbore src={`localitate-${c.slug}-${seat}`} />
       <p className="muted small" style={{ textAlign: "center" }}><Link href={countyPath(c)}>← Județul {c.name}</Link></p>
     </section>

@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { db } from "@/db";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/continut/Breadcrumbs";
+import LegaturiCluster from "@/components/continut/LegaturiCluster";
 import CtaArbore, { CtaSus } from "@/components/continut/CtaArbore";
 import HubSearch from "@/components/continut/HubSearch";
 import Pager from "@/components/continut/Pager";
@@ -180,6 +181,7 @@ export async function NamePage({ slug }: { slug: string }) {
       )}
       {growth.shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?nume=${n.slug}`} campaign="card-nume"
         text={`Știai de unde vine numele ${n.name}? Uite ce înseamnă și unde găsești actele familiei:`} />}
+      <LegaturiCluster kind="nume" />
       <CtaArbore src={`nume-${n.slug}`} title={`Începe arborele familiei ${n.name}`} text="Primele 7 zile sunt gratuite, fără card. Adaugi părinții și bunicii, iar rudele pot completa ce știu ele." />
       <p className="muted small" style={{ textAlign: "center" }}><Link href="/nume">← Toate numele de familie</Link></p>
     </section></UntranslatedSection>

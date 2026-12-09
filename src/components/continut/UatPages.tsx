@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import Breadcrumbs from "@/components/continut/Breadcrumbs";
 import { placeCrumbs } from "@/lib/seo/firimituri";
+import LegaturiCluster from "@/components/continut/LegaturiCluster";
 import CtaArbore, { CtaSus } from "@/components/continut/CtaArbore";
 import ShareCard from "@/components/continut/ShareCard";
 import { getEntry } from "@/lib/continut/colectii";
@@ -156,6 +157,7 @@ export async function UatPage({ countySlug, slug }: { countySlug: string; slug: 
       </article>
       {(await growthSettings(db)).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}`} campaign="card-localitate"
         text={`Familia ta are rădăcini în ${u.name}, județul ${c.name}? Aici scrie unde găsești actele vechi:`} />}
+      <LegaturiCluster kind="localitate" />
       <CtaArbore src={`localitate-${c.slug}-${slug}`} title={`Începe arborele familiei tale din ${u.name}`} />
       <p className="muted small" style={{ textAlign: "center" }}><Link href={countyPath(c)}>← Toate localitățile din județul {c.name}</Link></p>
     </section>
