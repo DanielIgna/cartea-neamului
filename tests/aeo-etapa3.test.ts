@@ -8,6 +8,8 @@ import { PUBLIC_PAGES, pageLocales } from "@/lib/public-pages";
 import { sitemapGroups } from "@/lib/continut/sitemap";
 import { ALEGERE_PATH, AEO_PAGE_LOCALES, DESPRE_PATH, SOCIALS, aeoContent, aeoJsonLd, type AeoKind } from "@/lib/seo/aeo-pagini";
 import { config } from "@/middleware";
+import { homeFaq } from "@/lib/seo/home-faq";
+import { AI_BOTS } from "@/app/robots";
 
 /** Etapa 3 AEO (Daniel, 09.12.2026): comparația site-urilor de genealogie și „Despre”, în ro, en, it, es, de, fr. */
 const s = DEFAULT_SETTINGS;
@@ -82,5 +84,17 @@ describe("paginile AEO din etapa 3", () => {
     for (const [, path] of KINDS) expect(a).toContain(`${path})`);
     expect(b).toContain("FamilySearch");
     expect(b).toContain("51278711");
+  });
+
+  it("Bing / ChatGPT Search: 10 întrebări pe prima pagină (ro, en), cu cadoul și actele, prețul real; roboții numiți", () => {
+    for (const l of ["ro", "en-GB"] as const) {
+      const f = homeFaq(l, { ...s, on: true });
+      expect(f.length, l).toBeGreaterThanOrEqual(10);
+      const t = JSON.stringify(f);
+      expect(t).not.toMatch(/\b55\b/);
+      expect(t).toMatch(l === "ro" ? /nuntă/ : /wedding/);
+      expect(t).toContain(l === "ro" ? "56 lei" : "12 €");
+    }
+    for (const b of ["Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended", "Applebot-Extended"]) expect(AI_BOTS).toContain(b);
   });
 });

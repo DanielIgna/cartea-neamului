@@ -210,10 +210,10 @@ export async function submitSitemapNow(): Promise<AdminFormState> {
 }
 
 /** Admin → SEO → Sitemap: anunță acum prin IndexNow paginile schimbate (Bing, Yandex); altfel se face singur, zilnic. */
-export async function sendIndexNowNow(): Promise<AdminFormState> {
+export async function sendIndexNowNow(all = false): Promise<AdminFormState> {
   const me = await admin();
   if (!me) return { error: "Nu ai voie aici." };
-  const r = await runIndexNow(db, { by: "admin", published: await publishedMap(db) });
+  const r = await runIndexNow(db, { by: all ? "admin (toate)" : "admin", published: await publishedMap(db), all });
   revalidatePath("/admin/seo");
   if (r.state === "fara-cheie") return { error: "Lipsește cheia INDEXNOW_KEY în Vercel." };
   if (r.state === "nimic-nou") return { ok: "Nicio pagină schimbată de la ultima trimitere." };

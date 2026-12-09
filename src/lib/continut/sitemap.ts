@@ -68,12 +68,14 @@ function collectionGroup(c: "ghid" | "glosar", label: string): SitemapGroup {
  * Paginile principale în celelalte limbi (/en/contact, /it, /he/termeni…), fiecare cu toate variantele ei (hreflang), plus
  * româna ca „x-default”. Ghidurile, glosarul, numele și localitățile sunt încă doar în română, așa că nu intră aici.
  */
+function pageAlternates(path: string): Record<string, string> {
+  const a: Record<string, string> = Object.fromEntries(pageLocales(path).map((l) => [l, localizedPath(path, l)]));
+  a["x-default"] = path;
+  return withRegionalHreflang(a);
+}
+
 function languagesGroup(): SitemapGroup {
-  const alt = (path: string) => {
-    const a: Record<string, string> = Object.fromEntries(pageLocales(path).map((l) => [l, localizedPath(path, l)]));
-    a["x-default"] = path;
-    return withRegionalHreflang(a);
-  };
+  const alt = pageAlternates;
   return {
     name: "limbi", label: "Paginile principale în celelalte limbi",
     urls: LOCALES.filter((l) => l !== "ro").flatMap((l) => TRANSLATED_PAGES.filter((p) => pageLocales(p.path).includes(l)).map((p): SitemapUrl => ({
@@ -125,7 +127,8 @@ export function sitemapGroups(published: Map<string, Date> = new Map(), shop: Si
 export function rawGroups(published: Map<string, Date> = new Map(), shop: SitemapUrl[] = []): SitemapGroup[] {
   return [
     // `shop`: modelele de invitații de nuntă publicate din Admin (src/lib/invitatii-nunta-sitemap.ts), citite din bază de rutele sitemap-ului.
-    { name: "pagini", label: "Paginile principale", urls: [...PUBLIC_PAGES.map((p) => ({ path: p.path, lastModified: LAST_MODIFIED[p.path] ?? PAGES_FALLBACK, changeFrequency: p.changeFrequency, priority: p.priority, ...(p.path === "/" ? { images: [LOGO_PNG] } : {}), ...studioSitemapMedia(p.path) })), ...shop] },
+    { name: "pagini", label: "Paginile principale", // Varianta românească a paginilor traduse primește și ea toate limbile (hreflang + x-default), ca grupul să fie complet (09.12.2026).
+    urls: [...PUBLIC_PAGES.map((p) => ({ path: p.path, lastModified: LAST_MODIFIED[p.path] ?? PAGES_FALLBACK, changeFrequency: p.changeFrequency, priority: p.priority, ...(pageLocales(p.path).length > 1 ? { alternates: pageAlternates(p.path) } : {}), ...(p.path === "/" ? { images: [LOGO_PNG] } : {}), ...studioSitemapMedia(p.path) })), ...shop] },
     collectionGroup("ghid", "Ghiduri"),
     collectionGroup("glosar", "Glosar"),
     {
