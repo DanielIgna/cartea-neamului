@@ -17,6 +17,7 @@ import { bg, da, de, el, es, fr, he, hu, it, nb, nl, pt, sr, sv, tr, uk } from "
  * pe card, 09.12.2026: „69 lei, apoi 56 lei/an”, fără un preț redus care nu există la plată). Nimic despre codurile de reducere.
  */
 import { HUB_PATH } from "./ghid-comparatie-nav";
+import { EXTRA_FAQ } from "./ghid-comparatie-extra";
 export { HUB_PATH };
 export const HUB_UPDATED = "2026-12-09";
 
@@ -48,7 +49,9 @@ export function hubPrices(locale: Locale, s: PlanSettings): HubP {
 
 /** Textul paginii în limba dată (engleza pentru en-GB și en-US). */
 export function hubContent(locale: Locale, s: PlanSettings): HubContent {
-  return (TEXTS[hubKey(locale)] ?? en)(hubPrices(locale, s));
+  const c = (TEXTS[hubKey(locale)] ?? en)(hubPrices(locale, s));
+  // Pozele și actele, cadoul de nuntă sau aniversare (09.12.2026), în toate limbile.
+  return { ...c, faq: [...c.faq, ...(EXTRA_FAQ[hubKey(locale)] ?? EXTRA_FAQ.en)] };
 }
 
 /** Adresa canonică a paginii într-o limbă. */

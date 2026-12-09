@@ -19,7 +19,7 @@ import { getLocale } from "@/i18n/server";
 import { LANGUAGE_COUNT, localizedPath } from "@/i18n/locales";
 import { PRODUCTS_PATH, shopPageText } from "@/lib/produse-texte";
 import { GIFT_PATH, giftSeason } from "@/lib/cadou-sarbatori";
-import { FAQ_TITLE, faqLang, homeFaq, homeJsonLd } from "@/lib/seo/home-faq";
+import { faqLang, faqTitle, homeFaq, homeJsonLd } from "@/lib/seo/home-faq";
 import ZonaSugestii from "@/components/ZonaSugestii";
 import FanChart from "@/components/FanChart";
 import TryTree from "@/components/TryTree";
@@ -347,11 +347,11 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
         </section>
       )}
 
-      {fl && faq.length > 0 && (
+      {faq.length > 0 && (
         <section className="lp-band lp-light lp-faq" aria-labelledby="lp-faq" id="intrebari">
           <div className="lp-in">
             <header className="lp-head">
-              <h2 id="lp-faq">{FAQ_TITLE[fl]}</h2>
+              <h2 id="lp-faq">{faqTitle(locale, s)}</h2>
               {ornament}
             </header>
             <div className="lp-faq-list">
