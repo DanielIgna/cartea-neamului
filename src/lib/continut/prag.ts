@@ -1,5 +1,6 @@
 import type { Surname } from "./nume";
 import { nameQuality } from "./nume-extra";
+import { SEO_FOCUS, localityFocusGate } from "./focus-seo";
 
 /**
  * Pragul de indexare (Daniel, 14.11.2026, „vreau să fie corect indexată”): o pagină intră în Google doar dacă are destul conținut
@@ -37,7 +38,9 @@ export function uatThin(u: { kind: string; pop: number; villages: unknown[] }): 
  * Ritmul (Daniel, 14.11.2026: „începe cu 50 de pagini pe zi”): municipiile și orașele intră în Google de la început; comunele
  * intră pe rând, prin motorul de publicare, ca Google să nu primească dintr-odată mii de pagini noi. Până atunci au noindex.
  */
-export function uatGate(u: { kind: string; pop: number; villages: unknown[] }, published?: (u: never) => boolean): string | null {
+export function uatGate(u: { kind: string; pop: number; villages: unknown[]; countySlug?: string; slug?: string }, published?: (u: never) => boolean, focus = SEO_FOCUS): string | null {
+  // Concentrarea din 10.12.2026 (src/lib/continut/focus-seo.ts): doar localitățile deja văzute în Google rămân indexate.
+  if (u.countySlug && u.slug) { const f = localityFocusGate(`/localitati/${u.countySlug}/${u.slug}`, focus); if (f) return f; }
   if (u.kind !== "c") return null;
   // Etapa 3 (17.11.2026): și comunele mici cu un singur sat intră în coadă; le publică motorul doar dacă trec controlul de
   // calitate (cuvinte unice, date proprii, asemănare cu vecinii), deci rămân noindex cât timp n-au destul text propriu.

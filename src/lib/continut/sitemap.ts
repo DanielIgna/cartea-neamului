@@ -9,6 +9,7 @@ import { LOGO_PNG } from "@/lib/seo/organizatie";
 import { NAMES_UPDATED, loadNames } from "@/lib/continut/nume";
 import { NAME_LANGS, NAME_TRANSLATIONS_UPDATED, intlIndexable, langsOf, nameLocales, namesIn, translationOf } from "@/lib/continut/nume-limbi";
 import { nameGate, uatGate } from "@/lib/continut/prag";
+import { localityFocusGate } from "@/lib/continut/focus-seo";
 import { UATS_UPDATED, loadUats, uatPath } from "@/lib/continut/uat";
 import { GEN_CITIES, GEN_HUB, GEN_MIN_WORDS, GEN_UPDATED, genCityPath, genWords } from "@/lib/genealogie-orase";
 import { GEN_REGIONS, REGIONS_UPDATED, genRegionPath } from "@/lib/genealogie-regiuni";
@@ -176,7 +177,7 @@ export function rawGroups(published: Map<string, Date> = new Map(), shop: Sitema
         { path: "/localitati", lastModified: COUNTIES_UPDATED, changeFrequency: "weekly", priority: 0.6 },
         ...loadCounties().flatMap((c): SitemapUrl[] => [
           { path: countyPath(c), lastModified: COUNTIES_UPDATED, changeFrequency: "monthly", priority: 0.5 },
-          ...(seatPath(c) ? [{ path: seatPath(c)!, lastModified: UATS_UPDATED, changeFrequency: "monthly" as const, priority: 0.4 }] : []),
+          ...(seatPath(c) && !localityFocusGate(seatPath(c)!) ? [{ path: seatPath(c)!, lastModified: UATS_UPDATED, changeFrequency: "monthly" as const, priority: 0.4 }] : []),
         ]),
         // Comunele, orașele și municipiile peste prag (src/lib/continut/prag.ts); reședințele sunt deja mai sus.
         ...loadUats().filter((u) => !uatGate(u, () => published.has(uatPath(u))) && uatPath(u) !== seatPath(loadCounties().find((c) => c.slug === u.countySlug)!))

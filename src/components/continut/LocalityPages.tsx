@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localityFocusGate } from "@/lib/continut/focus-seo";
 import SiteSearch from "@/components/continut/SiteSearch";
 import { getGenRegion, genRegionPath } from "@/lib/genealogie-regiuni";
 import { notFound } from "next/navigation";
@@ -84,7 +85,8 @@ export function countyMetadata(slug: string): Metadata {
 export function seatMetadata(slug: string, seat: string): Metadata {
   const c = getCounty(slug);
   if (!c || !c.seatSlug || c.seatSlug !== seat) notFound();
-  return publicPageMetadata({ path: seatPath(c)!, title: seatTitle(c), description: seatDesc(c), image: { url: `/api/card?judet=${c.slug}&oras=${c.seatSlug}`, alt: c.seat ?? c.name } });
+  const meta = publicPageMetadata({ path: seatPath(c)!, title: seatTitle(c), description: seatDesc(c), image: { url: `/api/card?judet=${c.slug}&oras=${c.seatSlug}`, alt: c.seat ?? c.name } });
+  return localityFocusGate(seatPath(c)!) ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
 function sourcesFor(c: County) {
