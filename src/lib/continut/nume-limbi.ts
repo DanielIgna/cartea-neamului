@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from "node:fs";
+import { SEO_FOCUS } from "./focus-seo";
 import path from "node:path";
 import { LOCALES, type Locale } from "@/i18n/locales";
 import { LANG_OF } from "@/lib/diaspora/tipuri";
@@ -52,7 +53,8 @@ export const nameLocales = (langs: readonly NameLang[]): Locale[] => LOCALES.fil
 /** Cuvintele textului propriu al unui nume tradus (sens, notă, poveste): sub prag, pagina rămâne deschisă, dar fără Google. */
 export const INTL_MIN_WORDS = 60;
 export const ownWords = (t: NameTranslation) => [t.meaning, t.note ?? "", ...(t.story ?? [])].join(" ").split(/\s+/).filter(Boolean).length;
-export const intlIndexable = (t: NameTranslation) => ownWords(t) >= INTL_MIN_WORDS;
+// Concentrarea din 10.12.2026 (src/lib/continut/focus-seo.ts): numele traduse stau deocamdată în afara indexului.
+export const intlIndexable = (t: NameTranslation, focus = SEO_FOCUS) => !focus && ownWords(t) >= INTL_MIN_WORDS;
 
 /** Data ultimei schimbări a traducerilor (pentru sitemap, ca rezervă la src/data/seo-versiuni.json). */
 export const NAME_TRANSLATIONS_UPDATED = new Date("2026-12-04T00:00:00Z");

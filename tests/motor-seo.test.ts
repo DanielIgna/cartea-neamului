@@ -80,7 +80,9 @@ describe("ritmul", () => {
 describe("paginile comunelor intră în Google doar publicate", () => {
   it("noindex până la publicare, apoi indexabilă; cele subțiri rămân afară", () => {
     const u = getUat("cluj", "sancraiu")!;
-    expect(uatGate(u)).toMatch(/coada/);
-    expect(uatGate(u, () => true)).toBeNull();
+    expect(uatGate(u, undefined, false)).toMatch(/coada/);
+    expect(uatGate(u, () => true, false)).toBeNull();
+    // Concentrarea din 10.12.2026: și publicată, rămâne afară dacă Google n-a arătat-o încă.
+    expect(uatGate(u, () => true)).toMatch(/concentrare/);
   });
 });

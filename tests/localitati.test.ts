@@ -1,3 +1,4 @@
+import { FOCUS_KEEP_LOCALITIES, SEO_FOCUS, localityFocusGate } from "@/lib/continut/focus-seo";
 import { describe, expect, it } from "vitest";
 import { loadCounties, countyPath, seatPath } from "@/lib/continut/localitati";
 import { countyMetadata, seatMetadata, localitiesHubMetadata } from "@/components/continut/LocalityPages";
@@ -35,11 +36,15 @@ describe("/localitati", () => {
   it("sitemap conține județele, reședințele și localitățile peste prag", () => {
     const g = sitemapGroups().find((x) => x.name === "localitati")!;
     const indexable = loadUats().filter((u) => !uatGate(u) && !cs.some((c) => c.slug === u.countySlug && c.seatSlug === u.slug)).length;
-    expect(g.urls).toHaveLength(1 + 42 + 41 + indexable);
+    const seats = cs.filter((c) => seatPath(c) && !localityFocusGate(seatPath(c)!)).length;
+    expect(g.urls).toHaveLength(1 + 42 + seats + indexable);
     expect(new Set(g.urls.map((u) => u.path)).size).toBe(g.urls.length);
     expect(g.urls.length).toBeLessThan(50_000);
     expect(g.urls.map((u) => u.path)).toContain(countyPath(cs[0]));
-    expect(g.urls.map((u) => u.path)).toContain(seatPath(cs.find((c) => c.seatSlug)!)!);
+    if (!SEO_FOCUS) expect(g.urls.map((u) => u.path)).toContain(seatPath(cs.find((c) => c.seatSlug)!)!);
+    // Concentrarea din 10.12.2026: în sitemap rămân doar localitățile pe care Google le-a arătat deja.
+    for (const u of g.urls) if (u.path.split("/").length === 4) expect(FOCUS_KEEP_LOCALITIES.has(u.path) || !SEO_FOCUS, u.path).toBe(true);
+    expect(g.urls.map((u) => u.path)).toContain("/localitati/suceava/milisauti");
   });
   it("legăturile spre nume trimit la pagini existente", () => {
     for (const c of cs) for (const n of (c as { names?: string[] }).names ?? []) expect(getName(n)).toBeTruthy();
@@ -78,9 +83,11 @@ describe("/localitati/<județ>/<localitate>", () => {
     expect(r.rank).toBeLessThanOrEqual(r.of);
   });
   it("municipiile și orașele intră de la început, comunele pe rând", () => {
-    for (const u of all) if (u.kind !== "c") expect(uatGate(u)).toBeNull();
-    expect(all.filter((u) => u.kind === "c" && !uatGate(u))).toHaveLength(0);
-    expect(all.filter((u) => u.kind === "c" && !uatGate(u, () => true)).length).toBeGreaterThan(2000);
+    for (const u of all) if (u.kind !== "c") expect(uatGate(u, undefined, false)).toBeNull();
+    expect(all.filter((u) => u.kind === "c" && !uatGate(u, undefined, false))).toHaveLength(0);
+    expect(all.filter((u) => u.kind === "c" && !uatGate(u, () => true, false)).length).toBeGreaterThan(2000);
+    // Concentrarea (10.12.2026): indexate doar cele din lista păstrată.
+    for (const u of all) if (!uatGate(u, () => true)) expect(FOCUS_KEEP_LOCALITIES.has(uatPath(u))).toBe(true);
   });
   it("pragul de calitate ține afară doar comunele mici cu un singur sat", () => {
     const gated = all.filter((u) => uatThin(u));

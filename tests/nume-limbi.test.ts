@@ -1,3 +1,4 @@
+import { SEO_FOCUS } from "@/lib/continut/focus-seo";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { getName, loadNames } from "@/lib/continut/nume";
@@ -49,11 +50,12 @@ describe("numele de familie în alte limbi", () => {
 
   it("sitemap: paginile în engleză, cu hreflang reciproc și x-default spre română", () => {
     const urls = sitemapGroups().find((g) => g.name === "nume")!.urls;
-    const en = urls.find((u) => u.path === "/en/nume/popescu")!;
     const ro = urls.find((u) => u.path === "/nume/popescu")!;
-    expect(en).toBeTruthy();
-    expect(en.alternates).toEqual(ro.alternates);
-    expect(en.alternates).toMatchObject({ ro: "/nume/popescu", en: "/en/nume/popescu", "x-default": "/nume/popescu" });
+    expect(ro.alternates).toMatchObject({ ro: "/nume/popescu", en: "/en/nume/popescu", "x-default": "/nume/popescu" });
+    // Concentrarea din 10.12.2026 (src/lib/continut/focus-seo.ts): numele traduse ies din sitemap; fără ea intră toate cele peste prag.
+    expect(urls.some((u) => u.path === "/en/nume/popescu")).toBe(!SEO_FOCUS);
+    expect(intlIndexable(loadTranslations("en").popescu, false)).toBe(true);
+    expect(intlIndexable(loadTranslations("en").popescu)).toBe(!SEO_FOCUS);
     expect(urls.some((u) => u.path === "/en/nume")).toBe(true);
     for (const u of urls.filter((x) => x.path.startsWith("/en/nume/"))) {
       const slug = u.path.split("/").pop()!;
