@@ -2844,3 +2844,5 @@ dialog.zoom::backdrop{background:#0d0906e6}
 .plata-what-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
 .plata-what-list li { padding-left: 26px; position: relative; line-height: 1.45; }
 .plata-what-list li::before { content: "✓"; position: absolute; left: 4px; top: 0; font-weight: 700; color: var(--good, #2f7d32); }
+/* „Nu am cont, vreau să încep” sus pe /intrare, pentru cine vine prima oară (14.12.2026). */
+.auth-new-top{align-self:flex-start;background:none;border:0;padding:0;margin:-4px 0 4px;font:inherit;font-weight:600;color:var(--accent,inherit);text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
