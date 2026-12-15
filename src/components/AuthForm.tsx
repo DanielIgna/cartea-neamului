@@ -217,6 +217,8 @@ export default function AuthForm({ next, startWithSignUp, google = false, oauthE
     <form onSubmit={submit} method="post" className="form">
       <h2 style={{ fontSize: 24 }}>{signUp ? t("signUpTitle") : t("signInTitle")}</h2>
       {signUp && <p className="muted" style={{ margin: 0 }}>{t("signUpTrial")}</p>}
+      {/* Cine vine prima oară (mai ales din Facebook/TikTok, pe telefon) vedea „fă-ți cont” abia sub formularul de intrare, sub ecran (analiza din 14.12.2026). */}
+      {!signUp && <button type="button" className="link-btn auth-new-top" onClick={() => { setSignUp(true); setError(""); }}>{t("wantAccount")} →</button>}
       {google && (
         <>
           {inApp ? <InAppNotice kind={inApp} /> : <button type="button" className="btn google-btn" disabled={pending} onClick={withGoogle}>
