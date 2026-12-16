@@ -4,7 +4,7 @@ import { GiftPageView } from "@/components/cadouri/GiftPages";
 import { GIFT_PAGES, giftPage, giftPath } from "@/lib/cadouri";
 import { publicPageMetadata } from "@/lib/page-metadata";
 
-export const revalidate = 600;
+export const revalidate = 86400;
 export const dynamicParams = false;
 export function generateStaticParams() {
   return GIFT_PAGES.map((p) => ({ slug: p.slug }));

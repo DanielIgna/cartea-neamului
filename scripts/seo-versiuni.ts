@@ -2,6 +2,8 @@
  * Scrie src/data/seo-versiuni.json: pentru fiecare adresă din sitemap, amprenta conținutului și ziua în care s-a schimbat ultima
  * dată. O pagină neschimbată își păstrează data; una schimbată (sau nouă) primește ziua de azi (ora României).
  * Rulare după orice schimbare de conținut public: npx tsx scripts/seo-versiuni.ts
+ * Cu --pastreaza-data: doar amprentele se reînnoiesc, datele rămân (pentru schimbări de cod care nu schimbă textul paginii, de pildă
+ * cât stă pagina în cache; altfel Google ar vedea sute de pagini „schimbate” fără motiv).
  * Prima dată, cu --seed: datele vin din ce se știa deja (data din ghid, data secțiunii, ultima schimbare din git a paginii).
  */
 import { execFileSync } from "node:child_process";
@@ -12,6 +14,7 @@ import { splitLocalePath } from "@/i18n/locales";
 
 const FILE = "src/data/seo-versiuni.json";
 const seed = process.argv.includes("--seed");
+const keepDates = process.argv.includes("--pastreaza-data");
 // Ziua în UTC: sitemap-ul nu are voie să arate o dată din viitor (între 00:00 la București și 00:00 UTC, data românească e încă „mâine”).
 const today = new Date().toISOString().slice(0, 10);
 
@@ -35,7 +38,7 @@ async function main() {
     const hash = prints.get(u.path)!;
     const prev = old[u.path];
     if (prev && prev.split(" ")[0] === hash) { next[u.path] = prev; continue; }
-    let date = today;
+    let date = keepDates && prev ? prev.split(" ")[1] : today;
     if (seed && !prev) {
       const own = u.group === "pagini" || u.group === "limbi" ? gitDate(splitLocalePath(u.path).path)
         : u.group.startsWith("diaspora-") ? gitDateOf("src/lib/diaspora") : null;

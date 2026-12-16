@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
-import robots, { AI_BOTS } from "@/app/robots";
+import robots, { AI_BOTS, AI_DB_ROUTES } from "@/app/robots";
 import { GET as llms } from "@/app/llms.txt/route";
 import { GET as llmsFull } from "@/app/llms-full.txt/route";
 import { LOCALES } from "@/i18n/locales";
@@ -85,7 +85,10 @@ describe("robots.txt și llms.txt pentru motoarele AI", () => {
     const ai = rules.find((x) => Array.isArray(x.userAgent))!;
     for (const b of ["GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Google-Extended"]) expect(AI_BOTS).toContain(b);
     expect(ai.allow).toBe("/");
-    expect(ai.disallow).toEqual(rules[0].disallow);
+    for (const p of rules[0].disallow) expect(ai.disallow).toContain(p);
+    // În plus (16.12.2026): /api/ și rutele care citesc baza; paginile publice din cache rămân deschise.
+    for (const p of AI_DB_ROUTES) expect(ai.disallow).toContain(p);
+    for (const p of ["/", "/ghid", "/nume", "/diaspora", "/llms.txt"]) expect(ai.disallow).not.toContain(p);
   });
 
   it("llms.txt are prețurile și ghidul în fiecare limbă; llms-full.txt are textul întreg", async () => {

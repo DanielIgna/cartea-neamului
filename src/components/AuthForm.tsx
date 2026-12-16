@@ -1,4 +1,5 @@
 "use client";
+import { revenimFor } from "@/lib/revenim";
 import { useEffect, useState } from "react";
 import { visitSource } from "@/components/SourceTracker";
 import Link from "next/link";
@@ -191,6 +192,8 @@ export default function AuthForm({ next, startWithSignUp, google = false, oauthE
         : code === "PASSWORD_TOO_LONG" ? t("longPassword")
         : code === "INVALID_EMAIL" ? t("badEmail")
         : res.error.status === 429 ? t("tooMany")
+        // Serverul sau baza de date nu răspunde: „Revenim în curând”, nu „ceva n-a mers” (16.12.2026).
+        : !res.error.status || res.error.status >= 500 ? revenimFor(document.documentElement.lang).text
         : t("failed"));
       // Căsuța „nu sunt robot” merge o singură dată: o pregătim pentru încă o încercare.
       (window as { turnstile?: { reset: () => void } }).turnstile?.reset();

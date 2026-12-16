@@ -7,7 +7,7 @@ import { sendMessage } from "@/app/actions";
 type Msg = { id: string; mine: boolean; body: string; at: string };
 const when = (iso: string, locale: string) => new Date(iso).toLocaleString(locale, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 
-/** Conversația: mesajele noi apar singure (reîmprospătare la 8 secunde cât pagina e deschisă). */
+/** Conversația: mesajele noi apar singure (reîmprospătare la 30 de secunde cât tabul e în față). */
 export default function ChatBox({ treeId, to, messages, canSend, reason }: { treeId: string; to: string; messages: Msg[]; canSend: boolean; reason: string | null }) {
   const router = useRouter();
   const t = useTranslations("Chat"), locale = useLocale();
@@ -16,9 +16,15 @@ export default function ChatBox({ treeId, to, messages, canSend, reason }: { tre
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { if (state && "ok" in state) { form.current?.reset(); router.refresh(); } }, [state]);
   useEffect(() => { end.current?.scrollIntoView({ block: "end" }); }, [messages.length]);
+  // La 30 de secunde (era 8, 16.12.2026: baza Neon să poată dormi), doar cât tabul e în față; la întoarcere, o dată pe loc.
   useEffect(() => {
-    const t = setInterval(() => { if (document.visibilityState === "visible") router.refresh(); }, 8000);
-    return () => clearInterval(t);
+    let t: ReturnType<typeof setInterval> | undefined;
+    const start = () => { if (!t) t = setInterval(() => router.refresh(), 30_000); };
+    const stop = () => { clearInterval(t); t = undefined; };
+    const onVis = () => { if (document.visibilityState === "visible") { router.refresh(); start(); } else stop(); };
+    if (document.visibilityState === "visible") start();
+    document.addEventListener("visibilitychange", onVis);
+    return () => { stop(); document.removeEventListener("visibilitychange", onVis); };
   }, [router]);
   return (
     <>

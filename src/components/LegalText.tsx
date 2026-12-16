@@ -1,3 +1,4 @@
+import { publicPlanSettings } from "@/lib/plan-cache";
 import { publicPageMetadata, webPageJsonLd } from "@/lib/page-metadata";
 import JsonLd from "@/components/JsonLd";
 import Link from "next/link";
@@ -8,7 +9,7 @@ import { getFormat, getLocale, getAppName, getT } from "@/i18n/server";
 import { roLegal } from "@/i18n/messages/legal/ro";
 import { BETA, MIN_AGE, operator } from "@/lib/legal";
 import { db } from "@/db";
-import { DEFAULT_SETTINGS, TIERS, planSettings } from "@/lib/plans";
+import { TIERS } from "@/lib/plans";
 import { contactPhone } from "@/lib/contact";
 import { DEFAULT_ARCHIVE, archiveSettings } from "@/lib/arhivare";
 
@@ -44,7 +45,7 @@ export default async function LegalText({ page, date }: { page: Page; date: Date
     sal: ext("https://anpc.ro/ce-este-sal/"),
   };
   // Prețurile din Termeni vin din Admin → Manager control, ca textul să spună mereu ce se cere la plată.
-  const ps = await planSettings(db).catch(() => DEFAULT_SETTINGS);
+  const ps = await publicPlanSettings();
   // Plafonul 0 înseamnă „fără limită”: îl scriem cu cuvântul din limba cititorului.
   const unlimited = (await getT("Plata", locale))("unlimited");
   const caps = Object.fromEntries((["trialPhotos", "trialAudio", "trialDocs", ...TIERS.flatMap((x) => (["Persons", "Photos", "Audio", "Docs", "Writers", "Trees"] as const).map((k) => `${x}${k}` as const))] as const)

@@ -45,6 +45,7 @@ export async function saveBundleSettingsAction(form: FormData) {
   await saveBundleSettings(db, s, me!.id);
   revalidatePath("/admin/pachet-nunta");
   revalidatePath("/pachet-nunta");
+  revalidatePath("/pub/[v]/pachet-nunta", "page");
   redirect("/admin/pachet-nunta?ok=1");
 }
 

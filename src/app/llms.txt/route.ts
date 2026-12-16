@@ -1,17 +1,17 @@
+import { publicPlanSettings } from "@/lib/plan-cache";
 import { loadCollection } from "@/lib/continut/colectii";
 import { PUBLIC_PAGES } from "@/lib/public-pages";
 import { SITE_URL } from "@/lib/site-url";
 import { LANGUAGE_COUNT } from "@/i18n/locales";
-import { DEFAULT_SETTINGS, planSettings, type PlanSettings } from "@/lib/plans";
+import type { PlanSettings } from "@/lib/plans";
 import { aeoBlock } from "@/lib/seo/llms";
-import { db } from "@/db";
 
 /**
  * /llms.txt (07.12.2026): un rezumat scurt al site-ului și lista paginilor publice, în formatul llms.txt (titlu, o frază, liste de
  * linkuri). Îl citesc motoarele de căutare cu răspunsuri, care altfel ar trebui să ghicească ce e important din mii de pagini.
  * Conține doar paginile publice și ghidurile în română și engleză; nimic din arbori sau din conturi.
  */
-export const revalidate = 600;
+export const revalidate = 86400;
 
 const line = (path: string, label: string, note?: string) => `- [${label}](${SITE_URL}${path})${note ? `: ${note}` : ""}`;
 
@@ -76,6 +76,6 @@ function buildLlmsTxt(s: PlanSettings): string {
 }
 
 export async function GET() {
-  const s = await planSettings(db).catch(() => DEFAULT_SETTINGS);
-  return new Response(buildLlmsTxt(s), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  const s = await publicPlanSettings();
+  return new Response(buildLlmsTxt(s), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600, s-maxage=86400" } });
 }

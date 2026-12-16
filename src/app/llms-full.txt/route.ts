@@ -1,7 +1,7 @@
+import { publicPlanSettings } from "@/lib/plan-cache";
 import { db } from "@/db";
 import { LANGUAGE_NAMES, LOCALES, localizedPath } from "@/i18n/locales";
 import { loadCollection } from "@/lib/continut/colectii";
-import { DEFAULT_SETTINGS, planSettings } from "@/lib/plans";
 import { pageLocales } from "@/lib/public-pages";
 import { HUB_PATH, hubMarkdown } from "@/lib/seo/ghid-comparatie";
 import { SITE_URL } from "@/lib/site-url";
@@ -10,7 +10,7 @@ import { publishedMap } from "@/lib/motor-seo/motor";
 import { aeoBlock } from "@/lib/seo/llms";
 import { ALEGERE_PATH, DESPRE_PATH, aeoMarkdown, type AeoKind } from "@/lib/seo/aeo-pagini";
 
-export const revalidate = 600;
+export const revalidate = 86400;
 
 /**
  * /llms-full.txt (Daniel, 09.12.2026, AEO): varianta lungă a lui /llms.txt, de citit dintr-o bucată de motoarele cu răspunsuri:
@@ -19,7 +19,7 @@ export const revalidate = 600;
  * Nimic din arbori sau din conturi.
  */
 async function build(): Promise<string> {
-  const s = await planSettings(db).catch(() => DEFAULT_SETTINGS);
+  const s = await publicPlanSettings();
   const out: string[] = [
     "# Cartea Neamului: textul complet pentru motoarele cu răspunsuri",
     "",
@@ -67,5 +67,5 @@ async function build(): Promise<string> {
 }
 
 export async function GET() {
-  return new Response(await build(), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+  return new Response(await build(), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600, s-maxage=86400" } });
 }

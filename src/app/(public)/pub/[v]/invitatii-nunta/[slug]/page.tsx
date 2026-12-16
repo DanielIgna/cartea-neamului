@@ -9,7 +9,7 @@ import { shopOpen, shopPaymentsReady } from "@/lib/invitatii-nunta-server";
 import { publishedModel, sameRegion } from "@/lib/invitatii-nunta-produse";
 import { readVariant } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ v: string; slug: string }> };

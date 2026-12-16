@@ -24,7 +24,7 @@ export function parseVariant(key: string): PublicVariant | null {
   return { locale: locale as Locale, theme: theme as PublicVariant["theme"], cookieSeen: seen === "1" };
 }
 
-/** Toate variantele (fiecare limbă × 3 teme × anunț închis sau nu), reîmprospătate din 10 în 10 minute. */
+/** Toate variantele (fiecare limbă × 3 teme × anunț închis sau nu), reîmprospătate o dată pe zi (salvările din Admin le refac pe loc). */
 export const ALL_VARIANTS = LOCALES.flatMap((locale) => THEMES.flatMap((theme) => [false, true].map((cookieSeen) => variantKey({ locale, theme, cookieSeen }))));
 
 /**

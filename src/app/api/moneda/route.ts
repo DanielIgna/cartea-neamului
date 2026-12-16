@@ -15,6 +15,7 @@ export async function GET(req: NextRequest) {
   const cur = isLocale(l) ? currencyFor(l, req.headers.get("x-vercel-ip-country"), s) : "eur";
   const local = cur !== "eur" && cur !== "ron";
   return NextResponse.json(local ? { cur, rate: rateOf(cur, s) } : { cur: null }, {
-    headers: { "Cache-Control": "private, max-age=3600", Vary: "x-vercel-ip-country" },
+    // 6 ore și în CDN-ul Vercel, separat pentru fiecare țară (Vary), ca funcția să ruleze rar (16.12.2026, baza Neon să doarmă).
+    headers: { "Cache-Control": "public, max-age=3600, s-maxage=21600", Vary: "x-vercel-ip-country" },
   });
 }

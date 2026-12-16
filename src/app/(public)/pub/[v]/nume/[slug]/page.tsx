@@ -3,8 +3,8 @@ import { NamePage, nameMetadata } from "@/components/continut/NamePages";
 import { loadNames } from "@/lib/continut/nume";
 import { readVariant, sectionStaticParams } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-// Cifrele anonime din platformă se reîmprospătează din 10 în 10 minute.
-export const revalidate = 600;
+// Cifrele anonime din platformă se reîmprospătează o dată pe zi.
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ v: string; slug: string }> };

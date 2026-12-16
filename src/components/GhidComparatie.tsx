@@ -1,16 +1,15 @@
 import Link from "next/link";
-import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
-import { db } from "@/db";
+import { publicPlanSettings } from "@/lib/plan-cache";
 import Breadcrumbs from "@/components/continut/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { getLocale } from "@/i18n/server";
 import { dirOf, localizedPath } from "@/i18n/locales";
-import { DEFAULT_SETTINGS, PLANS_TAG, planSettings } from "@/lib/plans";
+import { DEFAULT_SETTINGS } from "@/lib/plans";
 import { HOME_LABEL, publicPageMetadata } from "@/lib/page-metadata";
 import { HUB_PATH, HUB_UPDATED, hubContent, hubJsonLd } from "@/lib/seo/ghid-comparatie";
 
-const cachedPlans = unstable_cache(() => planSettings(db), ["plan-settings"], { tags: [PLANS_TAG], revalidate: 600 });
+const cachedPlans = publicPlanSettings;
 const settings = () => cachedPlans().catch(() => DEFAULT_SETTINGS);
 
 export async function ghidComparatieMetadata(): Promise<Metadata> {
