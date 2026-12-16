@@ -22,6 +22,9 @@ export async function toggleGrowth(form: FormData): Promise<void> {
   s[key] = form.get("on") === "1";
   await saveGrowthSettings(db, s, me.id);
   revalidatePath("/admin/crestere");
+  // Cardurile de distribuit apar pe paginile publice de nume și localități, care stau o zi în cache.
+  revalidatePath("/pub/[v]", "layout");
+  revalidatePath("/", "layout");
 }
 
 /** Bifa din calendarul de conținut: făcut, sărit sau înapoi la „de făcut”. */

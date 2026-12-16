@@ -3,7 +3,7 @@ import { EntryPage, entryMetadata } from "@/components/continut/ArticlePages";
 import { loadCollection } from "@/lib/continut/colectii";
 import { readVariant, sectionStaticParams } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 // Celelalte variante (altă limbă sau temă) se fac la prima cerere și rămân apoi în cache.
 export const dynamicParams = true;
 

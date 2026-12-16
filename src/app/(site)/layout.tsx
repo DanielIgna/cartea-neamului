@@ -62,7 +62,8 @@ export { rootMetadata as generateMetadata, viewport } from "@/lib/root-metadata"
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   preloadCriticalFonts();
-  const me = await currentUser();
+  // Baza nu răspunde: cadrul se face ca pentru un vizitator, iar pagina însăși arată „Revenim în curând” (error.tsx).
+  const me = await currentUser().catch(() => null);
   // Pe „Mesaje”: mesajele necitite plus cererile care îmi așteaptă răspunsul („Din aceleași locuri” și intrări în arbore).
   // Totul deodată, nu pe rând: fiecare întrebare la baza de date costă un drum dus-întors.
   const [unread, mine, usage, prefs, replies, news] = await Promise.all([

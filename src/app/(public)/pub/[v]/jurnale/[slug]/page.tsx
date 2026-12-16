@@ -3,7 +3,7 @@ import { CategoryProduct } from "@/components/MagazinPagini";
 import { categoryProductMetadata } from "@/lib/invitatii-nunta-meta";
 import { readVariant } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ v: string; slug: string }> };

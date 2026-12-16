@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import IstorieArticle, { istorieMetadata } from "@/components/continut/IstorieArticle";
 import { readVariant, type VariantParams } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 
 const SLUG = "crize";
 

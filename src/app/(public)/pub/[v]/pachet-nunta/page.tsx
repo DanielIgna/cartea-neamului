@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import PachetNuntaPage, { generateMetadata as siteMetadata } from "@/app/(site)/pachet-nunta/page";
 import { readVariant, type VariantParams } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 
 export async function generateMetadata(props: VariantParams): Promise<Metadata> {
   await readVariant(props);

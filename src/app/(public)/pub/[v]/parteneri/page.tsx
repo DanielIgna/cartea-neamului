@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { webPageJsonLd } from "@/lib/page-metadata";
 import { getT } from "@/i18n/server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 
 export async function generateMetadata(props: VariantParams): Promise<Metadata> {
   await readVariant(props);

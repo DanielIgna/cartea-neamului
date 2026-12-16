@@ -19,10 +19,17 @@ export const AI_BOTS = [
   "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot", "Meta-ExternalAgent", "DuckAssistBot", "MistralAI-User", "cohere-ai",
 ];
 
+/**
+ * Pentru roboții AI, în plus (Daniel, 16.12.2026, ca baza Neon să poată dormi): /api/ și paginile care citesc baza la fiecare
+ * deschidere (căutarea, linkurile de invitație și de cod, formularele). Paginile publice din cache rămân deschise.
+ */
+export const AI_DB_ROUTES = ["/api/", "/cauta", "/i/", "/activare", "/arhiva", "/invitat", "/invitatii", "/parere", "/problema", "/securitate", "/scoala/fisa/", "/card/"];
+
 export default function robots(): MetadataRoute.Robots {
   const disallow = [...PRIVATE_PREFIXES, ...CRAWL_WASTE];
+  const aiDisallow = [...new Set([...disallow, ...AI_DB_ROUTES])];
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow }, { userAgent: AI_BOTS, allow: "/", disallow }],
+    rules: [{ userAgent: "*", allow: "/", disallow }, { userAgent: AI_BOTS, allow: "/", disallow: aiDisallow }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

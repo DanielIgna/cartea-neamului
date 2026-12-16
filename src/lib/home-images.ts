@@ -103,8 +103,19 @@ function defaultActive(slot: HomeSlot): string[] {
 }
 
 export async function homeImages(db: Pick<Db, "select">): Promise<Record<HomeSlot, HomeImage[]>> {
-  const st = await homeImagesState(db);
-  return Object.fromEntries(HOME_SLOTS.map((s) => [s.id, activeImages(s.id, st[s.id])])) as Record<HomeSlot, HomeImage[]>;
+  return imagesOf(await homeImagesState(db));
+}
+const imagesOf = (st: HomeImagesState) =>
+  Object.fromEntries(HOME_SLOTS.map((s) => [s.id, activeImages(s.id, st[s.id])])) as Record<HomeSlot, HomeImage[]>;
+/** Pozele de pornire (fără nimic ales în Admin). */
+export const defaultHomeImages = () => imagesOf({});
+/**
+ * Ca homeImages, dar o bază care nu răspunde dă eroare în loc de pozele de pornire: prima pagină le ține o zi în cache și
+ * nu trebuie să rămână o zi cu pozele de pornire doar pentru că baza a lipsit o clipă.
+ */
+export async function homeImagesOrThrow(db: Pick<Db, "select">): Promise<Record<HomeSlot, HomeImage[]>> {
+  const [row] = await db.select({ value: appSetting.value }).from(appSetting).where(eq(appSetting.key, KEY));
+  return imagesOf(parseHomeState(row?.value));
 }
 
 /** Alege pozele de pe pagină ale unui loc (doar dintre cele existente; la locurile simple, doar una). */

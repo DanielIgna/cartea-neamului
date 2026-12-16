@@ -44,6 +44,8 @@ export async function savePlanLimits(_: AdminFormState, form: FormData): Promise
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Verifică cifrele." };
   const saved = await savePlanSettings(db, parsed.data, me.id);
   revalidatePath("/", "layout");
+  // Paginile publice stau o zi în cache (16.12.2026): le refacem pe loc, în toate variantele (limbă × temă).
+  revalidatePath("/pub/[v]", "layout");
   return { ok: saved.on ? "Am salvat. Plățile sunt pornite în site." : "Am salvat. Plățile rămân oprite: nu e oprit nimeni." };
 }
 
@@ -297,6 +299,8 @@ export async function saveArchiveRules(_: AdminFormState, form: FormData): Promi
   if (!parsed.success) return { error: "Scrie ani întregi: originalele 1–10, arhiva 1–30." };
   const saved = await saveArchiveSettings(db, parsed.data, me.id);
   revalidatePath("/", "layout");
+  // Paginile publice stau o zi în cache (16.12.2026): le refacem pe loc, în toate variantele (limbă × temă).
+  revalidatePath("/pub/[v]", "layout");
   return { ok: saved.on ? "Am salvat. Regulile arhivei sunt pornite pentru conturile făcute de azi încolo." : "Am salvat. Regulile arhivei sunt oprite: nu se mută și nu se micșorează nimic." };
 }
 

@@ -25,27 +25,30 @@ const Body = z.object({
   img: z.string().max(60).nullish(),
 });
 const none = () => new Response(null, { status: 204 });
+/** Cookie-ul de sesiune better-auth (cu sau fără prefixul __Secure-), ca în middleware.ts. */
+const hasSession = (cookie: string | null) => !!cookie && /(?:^|;\s*)(?:__Secure-)?[\w.-]*session_token=/.test(cookie);
 
 /**
  * O pagină deschisă, trimisă de src/components/VisitBeacon.tsx, numărată anonim (src/lib/vizite.ts). Adminii și contul de probă
  * nu se numără, ca să nu umfle cifrele. Răspunsul e mereu gol.
  */
 export async function POST(req: Request) {
+  const h = req.headers;
+  // Roboții (și centrele de date) primesc 204 înainte de orice: fără sesiune, fără bază de date (16.12.2026, Neon să doarmă).
+  if (looksAutomated({ ua: h.get("user-agent"), lang: h.get("accept-language"), country: h.get("x-vercel-ip-country"), city: h.get("x-vercel-ip-city") })) return none();
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return none();
-  const me = await currentUser().catch(() => null);
+  // Sesiunea se citește doar dacă browserul are cookie-ul ei; un vizitator fără cont nu atinge tabelele de conturi.
+  const me = hasSession(h.get("cookie")) ? await currentUser().catch(() => null) : null;
   if (me && (isDemo(me.email) || isAdminUser(me))) return none();
-  const h = req.headers;
   const d = parsed.data;
   if (d.img) {
-    const auto = looksAutomated({ ua: h.get("user-agent"), lang: h.get("accept-language"), country: h.get("x-vercel-ip-country"), city: h.get("x-vercel-ip-city") });
-    if (/^[a-z0-9-]{2,60}$/.test(d.img) && !auto) await recordConversion(db, "imagine", { headers: h, label: d.img, page: d.path });
+    if (/^[a-z0-9-]{2,60}$/.test(d.img)) await recordConversion(db, "imagine", { headers: h, label: d.img, page: d.path });
     return none();
   }
   if (d.cta) {
     const target = ctaTarget(d.cta) ?? (/^[a-z0-9-]{2,40}$/.test(d.cta) ? d.cta : null);
-    const auto = looksAutomated({ ua: h.get("user-agent"), lang: h.get("accept-language"), country: h.get("x-vercel-ip-country"), city: h.get("x-vercel-ip-city") });
-    if (target && !auto) await recordConversion(db, "cta", { headers: h, label: target, page: d.path });
+    if (target) await recordConversion(db, "cta", { headers: h, label: target, page: d.path });
     return none();
   }
   try {

@@ -3,7 +3,7 @@ import { DiasporaPage, diasporaMetadata } from "@/components/diaspora/DiasporaPa
 import { entries } from "@/lib/diaspora";
 import { readVariant, sectionStaticParams } from "@/lib/public-variant-server";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 type Props = { params: Promise<{ v: string; a: string; b: string }> };

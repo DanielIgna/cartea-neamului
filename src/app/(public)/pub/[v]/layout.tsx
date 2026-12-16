@@ -34,7 +34,7 @@ import { readVariant, variantParams, type VariantParams } from "@/lib/public-var
 
 export { viewport } from "@/lib/root-metadata";
 export const dynamic = "force-static";
-export const revalidate = 600;
+export const revalidate = 86400;
 export const generateStaticParams = variantParams;
 // Altă variantă decât cele 54 nu există: readVariant() dă 404 (iar middleware.ts nu trimite decât la ele). Nu „false” aici,
 // ca paginile din secțiuni (ghiduri, glosar…) să se poată face la prima cerere în celelalte variante (Next ia „false” de

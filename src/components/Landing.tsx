@@ -8,10 +8,11 @@ import { whatsappUrl } from "@/lib/contact";
 import { getAppName, getT } from "@/i18n/server";
 import Image from "next/image";
 import { db } from "@/db";
+import { publicPlanSettings } from "@/lib/plan-cache";
 import { sql } from "drizzle-orm";
-import { HOME_IMAGES_TAG, homeImages, type HomeImage } from "@/lib/home-images";
+import { HOME_IMAGES_TAG, defaultHomeImages, homeImagesOrThrow, type HomeImage } from "@/lib/home-images";
 import BannerSlides from "@/components/BannerSlides";
-import { DEFAULT_SETTINGS, PLANS_TAG, planSettings, tierPrice } from "@/lib/plans";
+import { DEFAULT_SETTINGS, tierPrice } from "@/lib/plans";
 import HomePlans from "@/components/HomePlans";
 import { homePlanCards } from "@/lib/home-plans";
 import { money } from "@/lib/plati";
@@ -62,10 +63,13 @@ const Photo = ({ img, sizes, alt = "", quality, priority = false, className }: {
 );
 const GENS = [["gen1", "50% 30%"], ["gen2", "50% 40%"], ["gen3", "50% 35%"], ["gen4", "50% 45%"]] as const;
 
-/** Pozele alese în Admin se schimbă rar: le ținem în cache 10 minute, iar orice salvare golește cache-ul pe loc. */
-const cachedHomeImages = unstable_cache(() => homeImages(db), ["home-images"], { tags: [HOME_IMAGES_TAG], revalidate: 600 });
-/** Prețurile și plafoanele planurilor, din Admin → Manager control: în cache 10 minute, golit pe loc la salvare. */
-const cachedPlans = unstable_cache(() => planSettings(db), ["plan-settings"], { tags: [PLANS_TAG], revalidate: 600 });
+/** Pozele alese în Admin se schimbă rar: le ținem în cache o zi, iar orice salvare golește cache-ul pe loc. */
+const cachedHomeImagesRaw = unstable_cache(() => homeImagesOrThrow(db), ["home-images"], { tags: [HOME_IMAGES_TAG], revalidate: 86_400 });
+let lastImages: Awaited<ReturnType<typeof homeImagesOrThrow>> | null = null;
+/** Dacă baza nu răspunde: ultimele poze bune de pe serverul acesta, altfel pozele de pornire. */
+const cachedHomeImages = () => cachedHomeImagesRaw().then((v) => (lastImages = v), () => lastImages ?? defaultHomeImages());
+/** Prețurile și plafoanele planurilor, din Admin → Manager control (src/lib/plan-cache.ts: 6 ore, golit pe loc la salvare). */
+const cachedPlans = publicPlanSettings;
 
 /** Huburile și cele 6 ghiduri de pornire din „Începe de aici”. */
 /** Pozele studioului partener de pe prima pagină: fațada, sala cu cele trei uși, puntea de comandă. */
@@ -94,7 +98,7 @@ const PROOF_MIN = 10;
 const cachedProof = unstable_cache(async () => {
   const r = await db.execute(sql`select count(*)::int as c from tree where created_at > now() - interval '30 days'`);
   return Number((r.rows?.[0] as { c?: number } | undefined)?.c ?? 0);
-}, ["home-proof"], { revalidate: 3600 });
+}, ["home-proof"], { revalidate: 86_400 });
 
 export default async function Landing({ deleted }: { deleted: boolean }) {
   const [tsub, tpr] = await Promise.all([getT("Sub"), getT("Preturi")]);

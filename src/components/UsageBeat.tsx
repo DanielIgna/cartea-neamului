@@ -4,14 +4,15 @@ import { usePathname } from "next/navigation";
 
 /**
  * Măsoară cât stă omul, activ, în fiecare parte a site-ului: doar cât timp pagina e în față și omul a mișcat ceva (a apăsat,
- * a scris, a derulat) în ultimele două minute. Trimite la un minut, când schimbă pagina și când pleacă. Apare doar la cei care
+ * a scris, a derulat) în ultimele două minute. Trimite la 5 minute, când schimbă pagina și când pleacă (sau ascunde tabul). Apare doar la cei care
  * au spus „Bine” la anunț. Pagina arborelui spune singură cum e desenat arborele: `data-sectiune` și `data-sectiune-cale` pe
  * <html>, plus evenimentul „cn:sectiune” când omul schimbă desenul.
  *
  * Când pagina se închide, bătaia pleacă pe loc, dar browserul n-o duce mereu la capăt. De aceea rămâne și aici, cel mult o oră,
  * și se trimite din nou la intrarea următoare; fiecare bătaie are un id, iar serverul o numără o singură dată.
  */
-const TICK = 5, SEND_EVERY = 60, IDLE_MS = 120_000;
+// Trimite la 5 minute (era 1 minut; 16.12.2026, ca baza Neon să poată dormi); timpul se numără la fel, doar pleacă mai rar.
+const TICK = 5, SEND_EVERY = 300, IDLE_MS = 120_000;
 const KEEP_MS = 3_600_000, MAX_KEPT = 20;
 
 type Current = { path: string; hint: string | undefined; seconds: number; view: boolean };
@@ -82,13 +83,21 @@ export default function UsageBeat({ userId }: { userId: string }) {
       c.hint = next;
       c.view = true;
     };
-    const onVisibility = () => { if (document.visibilityState === "hidden") send.current(true); else flush(); };
+    const onVisibility = () => {
+      if (document.visibilityState === "hidden") { stopTimer(); send.current(true); }
+      else { startTimer(); flush(); }
+    };
     const onLeave = () => send.current(true);
     const onShow = (e: PageTransitionEvent) => { if (e.persisted) flush(); };
-    const timer = window.setInterval(() => {
-      if (document.visibilityState === "visible" && Date.now() - lastInput < IDLE_MS) cur.current.seconds += TICK;
+    // Ceasul merge doar cât tabul e în față (la ascundere, ce s-a strâns pleacă o dată, în onVisibility).
+    let timer: number | undefined;
+    const tick = () => {
+      if (Date.now() - lastInput < IDLE_MS) cur.current.seconds += TICK;
       if (cur.current.seconds >= SEND_EVERY) send.current();
-    }, TICK * 1000);
+    };
+    const startTimer = () => { if (timer === undefined) timer = window.setInterval(tick, TICK * 1000); };
+    const stopTimer = () => { window.clearInterval(timer); timer = undefined; };
+    if (document.visibilityState === "visible") startTimer();
     const inputs = ["pointerdown", "keydown", "scroll", "touchstart", "wheel"] as const;
     for (const e of inputs) window.addEventListener(e, active, { passive: true });
     window.addEventListener("cn:sectiune", onHint);
@@ -97,7 +106,7 @@ export default function UsageBeat({ userId }: { userId: string }) {
     window.addEventListener("pageshow", onShow);
     flush();
     return () => {
-      window.clearInterval(timer);
+      stopTimer();
       for (const e of inputs) window.removeEventListener(e, active);
       window.removeEventListener("cn:sectiune", onHint);
       document.removeEventListener("visibilitychange", onVisibility);

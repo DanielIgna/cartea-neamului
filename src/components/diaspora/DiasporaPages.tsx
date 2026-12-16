@@ -17,13 +17,12 @@ import { regionsOf, regionIndexable } from "@/lib/diaspora/america";
 import { UI, XUI } from "@/lib/diaspora/ui";
 import { autoFaq } from "@/lib/diaspora/faq-auto";
 import { EXTRA, VERIFIED_ON } from "@/lib/diaspora/extins";
-import { unstable_cache } from "next/cache";
 import { getName, type Surname } from "@/lib/continut/nume";
 import { isNameLang, translationOf, type NameLang } from "@/lib/continut/nume-limbi";
 import { NAME_UI } from "@/lib/continut/nume-limbi-ui";
 import { EndingsBlock } from "@/components/continut/NamePagesIntl";
-import { db } from "@/db";
-import { DEFAULT_SETTINGS, PLANS_TAG, planSettings, tierPrice, yearPrice, type PlanSettings } from "@/lib/plans";
+import { publicPlanSettings } from "@/lib/plan-cache";
+import { DEFAULT_SETTINGS, tierPrice, yearPrice, type PlanSettings } from "@/lib/plans";
 import { giftThemeOf } from "@/lib/diaspora/teme-cadou";
 import { COUNTRY_CURRENCY, money } from "@/lib/plati";
 import { getEntry as getGuide } from "@/lib/continut/colectii";
@@ -42,7 +41,7 @@ function hrefOf(e: Entry, locale: Locale) {
 const entryOf = (path: string) => entries().find((e) => e.path === path) ?? draftEntries().find((e) => e.path === path)!;
 
 /** Prețurile din Admin → Manager control: în cache 10 minute, golit la salvare (ca pe prima pagină). */
-const cachedPlans = unstable_cache(() => planSettings(db), ["plan-settings"], { tags: [PLANS_TAG], revalidate: 600 });
+const cachedPlans = publicPlanSettings;
 
 /** Eticheta de sursă a paginii (?src=diaspora-<țară sau oraș>), ca să se vadă în Admin de unde vin conturile. */
 export function diasporaSrc(e: Entry): string {
