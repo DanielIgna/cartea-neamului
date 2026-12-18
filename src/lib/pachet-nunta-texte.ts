@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/locales";
+import { limbiRo, type Locale } from "@/i18n/locales";
 import { DE, ES, FR, IT } from "./pachet-nunta-texte-limbi";
 
 /**
@@ -142,7 +142,7 @@ const RO: BundleTexts = {
     ["Cum tipărim cartonașele?", "Apăsați „Tipărește cartonașele”, apoi „Salvează ca PDF”. Sunt 8 cartonașe pe o foaie A4, cu linii de tăiere."],
     ["Primim factură?", "Da, Stripe trimite chitanța și factura pe email. Vânzătorul este un PFA neplătitor de TVA."],
     ["Poate fi pachetul mărturia de nuntă?", "Da. Mulți miri îl dau în locul mărturiilor clasice sau lângă o mărturie mică, de pus pe masă. Cartonașul cu QR stă lângă meniu, iar codul ajunge la fiecare familie de nuntași, nu la fiecare persoană."],
-    ["E un cadou potrivit și pentru nuntașii din diaspora?", "Da. Codul se activează de oriunde, iar site-ul e în 19 limbi. Pentru cine nu ajunge la nuntă, trimiteți codul pe WhatsApp, direct din linkul vostru."],
+    ["E un cadou potrivit și pentru nuntașii din diaspora?", `Da. Codul se activează de oriunde, iar site-ul e în ${limbiRo()}. Pentru cine nu ajunge la nuntă, trimiteți codul pe WhatsApp, direct din linkul vostru.`],
     ["Cât costă față de mărturiile obișnuite?", "Prețul fiecărui pachet e scris mai sus. Pentru invitați e un preț special, mult sub prețul obișnuit al planului Basic. Nu aveți cutii, transport sau stoc: tipăriți cartonașele când vreți."],
   ],
   stripeName: "Pachet de nuntă Cartea Neamului: {n} de coduri Basic pe 1 an",

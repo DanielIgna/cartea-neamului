@@ -6,8 +6,8 @@ import type { Locale } from "@/i18n/locales";
  */
 const ro = {
   menu: "Magazin",
-  metaTitle: "Produse și servicii: invitații de nuntă, cartea familiei, cadouri",
-  metaDescription: "Tot ce oferă Cartea Neamului: invitații de nuntă cu motive populare (fără cont), arborele familiei cu planurile Basic, Familie și Premium, cartea familiei în PDF, un an dăruit și Păstrarea.",
+  metaTitle: "Produse și servicii: arborele familiei, cartea familiei, cadouri, nunți",
+  metaDescription: "Tot ce oferă Cartea Neamului: arborele familiei cu planurile Basic, Familie și Premium, cartea familiei în PDF, un an dăruit, Păstrarea și invitații de nuntă cu motive populare (fără cont).",
   title: "Produse și servicii",
   lead: "Pentru familie, pentru nuntă și pentru cei dragi. Unele se cumpără fără cont, altele țin de arborele familiei tale.",
   noAccount: "Fără cont",
@@ -38,8 +38,8 @@ export type ShopPageText = typeof ro;
 
 const enGB: ShopPageText = {
   menu: "Shop",
-  metaTitle: "Products and services: wedding invitations, family book, gifts",
-  metaDescription: "Everything Cartea Neamului offers: Romanian folk wedding invitations (no account needed), the family tree with Basic, Family and Premium plans, the family book as a PDF, a gifted year and Keeping.",
+  metaTitle: "Products and services: family tree, family book, gifts, weddings",
+  metaDescription: "Everything Cartea Neamului offers: the family tree with Basic, Family and Premium plans, the family book as a PDF, a gifted year, Keeping and Romanian folk wedding invitations (no account needed).",
   title: "Products and services",
   lead: "For your family, your wedding and the people you love. Some need no account; others belong to your family tree.",
   noAccount: "No account",
@@ -69,7 +69,7 @@ const enGB: ShopPageText = {
 
 const fr: ShopPageText = {
   menu: "Boutique",
-  metaTitle: "Produits et services\u00a0: faire-part de mariage, livre de famille, cadeaux",
+  metaTitle: "Produits et services\u00a0: arbre familial, livre de famille, cadeaux, mariage",
   metaDescription: "Tout ce que propose Cartea Neamului\u00a0: faire-part de mariage aux motifs populaires roumains (sans compte), l’arbre familial avec les formules Basic, Famille et Premium, le livre de famille en PDF, une année offerte et la Conservation.",
   title: "Produits et services",
   lead: "Pour la famille, pour le mariage et pour vos proches. Certains s’achètent sans compte, d’autres vont avec votre arbre familial.",
@@ -100,7 +100,7 @@ const fr: ShopPageText = {
 
 const es: ShopPageText = {
   menu: "Tienda",
-  metaTitle: "Productos y servicios: invitaciones de boda, libro familiar, regalos",
+  metaTitle: "Productos y servicios: árbol familiar, libro familiar, regalos, bodas",
   metaDescription: "Todo lo que ofrece Cartea Neamului: invitaciones de boda con motivos populares rumanos (sin cuenta), el árbol familiar con los planes Basic, Familia y Premium, el libro familiar en PDF, un año de regalo y la Conservación.",
   title: "Productos y servicios",
   lead: "Para la familia, para la boda y para los seres queridos. Algunos se compran sin cuenta; otros van con tu árbol familiar.",
@@ -131,7 +131,7 @@ const es: ShopPageText = {
 
 const nl: ShopPageText = {
   menu: "Winkel",
-  metaTitle: "Producten en diensten: trouwkaarten, familieboek, cadeaus",
+  metaTitle: "Producten en diensten: stamboom, familieboek, cadeaus, trouwkaarten",
   metaDescription: "Alles wat Cartea Neamului biedt: trouwkaarten met Roemeense volksmotieven (zonder account), de stamboom met de abonnementen Basic, Familie en Premium, het familieboek als PDF, een geschonken jaar en Bewaren.",
   title: "Producten en diensten",
   lead: "Voor de familie, voor de bruiloft en voor je dierbaren. Sommige koop je zonder account, andere horen bij je stamboom.",
@@ -162,7 +162,7 @@ const nl: ShopPageText = {
 
 const de: ShopPageText = {
   menu: "Shop",
-  metaTitle: "Produkte und Leistungen: Hochzeitseinladungen, Familienbuch, Geschenke",
+  metaTitle: "Produkte und Leistungen: Stammbaum, Familienbuch, Geschenke, Hochzeit",
   metaDescription: "Alles, was Cartea Neamului anbietet: Hochzeitseinladungen mit rumänischen Volksmotiven (ohne Konto), der Stammbaum mit den Tarifen Basic, Familie und Premium, das Familienbuch als PDF, ein geschenktes Jahr und das Bewahren.",
   title: "Produkte und Leistungen",
   lead: "Für die Familie, für die Hochzeit und für Ihre Lieben. Manches kaufen Sie ohne Konto, anderes gehört zu Ihrem Stammbaum.",
@@ -193,7 +193,7 @@ const de: ShopPageText = {
 
 const it: ShopPageText = {
   menu: "Negozio",
-  metaTitle: "Prodotti e servizi: inviti di nozze, libro di famiglia, regali",
+  metaTitle: "Prodotti e servizi: albero di famiglia, libro di famiglia, regali, nozze",
   metaDescription: "Tutto ciò che offre Cartea Neamului: inviti di nozze con motivi popolari romeni (senza account), l’albero genealogico con i piani Basic, Famiglia e Premium, il libro di famiglia in PDF, un anno in regalo e la Conservazione.",
   title: "Prodotti e servizi",
   lead: "Per la famiglia, per le nozze e per le persone care. Alcuni si comprano senza account, altri vanno con il tuo albero di famiglia.",
@@ -224,7 +224,7 @@ const it: ShopPageText = {
 
 const hu: ShopPageText = {
   menu: "Bolt",
-  metaTitle: "Termékek és szolgáltatások: esküvői meghívók, családkönyv, ajándékok",
+  metaTitle: "Termékek és szolgáltatások: családfa, családkönyv, ajándékok, esküvő",
   metaDescription: "Minden, amit a Cartea Neamului kínál: román népi motívumos esküvői meghívók (fiók nélkül), a családfa Basic, Család és Prémium csomaggal, a családkönyv PDF-ben, egy ajándékba adott év és a Megőrzés.",
   title: "Termékek és szolgáltatások",
   lead: "A családnak, az esküvőre és a szeretteidnek. Némelyik fiók nélkül is megvehető, mások a családfádhoz tartoznak.",
@@ -255,7 +255,7 @@ const hu: ShopPageText = {
 
 const he: ShopPageText = {
   menu: "חנות",
-  metaTitle: "מוצרים ושירותים: הזמנות לחתונה, ספר המשפחה, מתנות",
+  metaTitle: "מוצרים ושירותים: עץ המשפחה, ספר המשפחה, מתנות, חתונה",
   metaDescription: "כל מה ש-Cartea Neamului מציעה: הזמנות לחתונה עם מוטיבים עממיים רומניים (בלי חשבון), עץ המשפחה עם המסלולים Basic, משפחה ופרימיום, ספר המשפחה ב-PDF, שנה במתנה ושימור.",
   title: "מוצרים ושירותים",
   lead: "למשפחה, לחתונה ולאהובים. חלק נקנים בלי חשבון, וחלק שייכים לעץ המשפחה שלך.",
@@ -286,7 +286,7 @@ const he: ShopPageText = {
 
 const pt: ShopPageText = {
   menu: "Loja",
-  metaTitle: "Produtos e serviços: convites de casamento, livro da família, presentes",
+  metaTitle: "Produtos e serviços: árvore genealógica, livro da família, presentes, casamento",
   metaDescription: "Tudo o que a Cartea Neamului oferece: convites de casamento com motivos populares romenos (sem conta), a árvore genealógica com os planos Basic, Família e Premium, o livro da família em PDF, um ano oferecido e a Conservação.",
   title: "Produtos e serviços",
   lead: "Para a família, para o casamento e para quem gostas. Alguns compram-se sem conta; outros fazem parte da tua árvore genealógica.",
@@ -317,7 +317,7 @@ const pt: ShopPageText = {
 
 const el: ShopPageText = {
   menu: "Κατάστημα",
-  metaTitle: "Προϊόντα και υπηρεσίες: προσκλήσεις γάμου, βιβλίο οικογένειας, δώρα",
+  metaTitle: "Προϊόντα και υπηρεσίες: οικογενειακό δέντρο, βιβλίο οικογένειας, δώρα, γάμος",
   metaDescription: "Όλα όσα προσφέρει το Cartea Neamului: προσκλήσεις γάμου με ρουμανικά λαϊκά μοτίβα (χωρίς λογαριασμό), το γενεαλογικό δέντρο με τα πακέτα Basic, Οικογένεια και Premium, το βιβλίο της οικογένειας σε PDF, ένας χρόνος δώρο και η Διατήρηση.",
   title: "Προϊόντα και υπηρεσίες",
   lead: "Για την οικογένεια, για τον γάμο και για τους αγαπημένους σας. Κάποια αγοράζονται χωρίς λογαριασμό, άλλα ανήκουν στο οικογενειακό σας δέντρο.",
@@ -348,7 +348,7 @@ const el: ShopPageText = {
 
 const sv: ShopPageText = {
   menu: "Butik",
-  metaTitle: "Produkter och tjänster: bröllopsinbjudningar, familjebok, presenter",
+  metaTitle: "Produkter och tjänster: släktträd, familjebok, presenter, bröllop",
   metaDescription: "Allt som Cartea Neamului erbjuder: bröllopsinbjudningar med rumänska folkmotiv (utan konto), släktträdet med planerna Basic, Familj och Premium, familjeboken som PDF, ett år i present och Bevarande.",
   title: "Produkter och tjänster",
   lead: "För familjen, för bröllopet och för dina nära. Vissa köper du utan konto, andra hör till ditt släktträd.",
@@ -379,7 +379,7 @@ const sv: ShopPageText = {
 
 const da: ShopPageText = {
   menu: "Butik",
-  metaTitle: "Produkter og tjenester: bryllupsinvitationer, familiebog, gaver",
+  metaTitle: "Produkter og tjenester: stamtræ, familiebog, gaver, bryllup",
   metaDescription: "Alt det, Cartea Neamului tilbyder: bryllupsinvitationer med rumænske folkemotiver (uden konto), stamtræet med planerne Basic, Familie og Premium, familiebogen som PDF, et år i gave og Bevaring.",
   title: "Produkter og tjenester",
   lead: "Til familien, til brylluppet og til dine kære. Nogle køber du uden konto, andre hører til dit stamtræ.",
@@ -410,7 +410,7 @@ const da: ShopPageText = {
 
 const nb: ShopPageText = {
   menu: "Butikk",
-  metaTitle: "Produkter og tjenester: bryllupsinvitasjoner, familiebok, gaver",
+  metaTitle: "Produkter og tjenester: slektstre, familiebok, gaver, bryllup",
   metaDescription: "Alt Cartea Neamului tilbyr: bryllupsinvitasjoner med rumenske folkemotiver (uten konto), slektstreet med planene Basic, Familie og Premium, familieboken som PDF, et år i gave og Bevaring.",
   title: "Produkter og tjenester",
   lead: "Til familien, til bryllupet og til dine kjære. Noen kjøper du uten konto, andre hører til slektstreet ditt.",
@@ -441,7 +441,7 @@ const nb: ShopPageText = {
 
 const uk: ShopPageText = {
   menu: "Магазин",
-  metaTitle: "Товари й послуги: весільні запрошення, книга родини, подарунки",
+  metaTitle: "Товари й послуги: родовід, книга родини, подарунки, весілля",
   metaDescription: "Усе, що пропонує Cartea Neamului: весільні запрошення з румунськими народними мотивами (без акаунта), родинне дерево з планами Basic, Родина і Преміум, книга родини в PDF, рік у подарунок і Збереження.",
   title: "Товари й послуги",
   lead: "Для родини, для весілля і для близьких. Дещо купується без акаунта, а дещо належить до вашого родинного дерева.",
@@ -472,7 +472,7 @@ const uk: ShopPageText = {
 
 const sr: ShopPageText = {
   menu: "Prodavnica",
-  metaTitle: "Proizvodi i usluge: pozivnice za venčanje, knjiga porodice, pokloni",
+  metaTitle: "Proizvodi i usluge: porodično stablo, knjiga porodice, pokloni, venčanje",
   metaDescription: "Sve što nudi Cartea Neamului: pozivnice za venčanje sa rumunskim narodnim motivima (bez naloga), porodično stablo sa planovima Basic, Porodica i Premium, knjiga porodice u PDF-u, godina na poklon i Čuvanje.",
   title: "Proizvodi i usluge",
   lead: "Za porodicu, za venčanje i za drage ljude. Neke kupujete bez naloga, a neke idu uz vaše porodično stablo.",
@@ -503,7 +503,7 @@ const sr: ShopPageText = {
 
 const bg: ShopPageText = {
   menu: "Магазин",
-  metaTitle: "Продукти и услуги: сватбени покани, семейна книга, подаръци",
+  metaTitle: "Продукти и услуги: родословно дърво, семейна книга, подаръци, сватба",
   metaDescription: "Всичко, което предлага Cartea Neamului: сватбени покани с румънски народни мотиви (без профил), родословното дърво с плановете Basic, Семейство и Премиум, семейната книга в PDF, година подарък и Съхранение.",
   title: "Продукти и услуги",
   lead: "За семейството, за сватбата и за любимите хора. Някои се купуват без профил, други са към вашето родословно дърво.",
@@ -534,7 +534,7 @@ const bg: ShopPageText = {
 
 const tr: ShopPageText = {
   menu: "Mağaza",
-  metaTitle: "Ürünler ve hizmetler: düğün davetiyeleri, aile kitabı, hediyeler",
+  metaTitle: "Ürünler ve hizmetler: soy ağacı, aile kitabı, hediyeler, düğün",
   metaDescription: "Cartea Neamului’nun sunduğu her şey: Rumen halk motifli düğün davetiyeleri (hesapsız), Basic, Aile ve Premium planlarıyla soy ağacı, PDF aile kitabı, hediye bir yıl ve Saklama.",
   title: "Ürünler ve hizmetler",
   lead: "Aile için, düğün için ve sevdikleriniz için. Bazıları hesap olmadan alınır, bazıları soy ağacınıza aittir.",
