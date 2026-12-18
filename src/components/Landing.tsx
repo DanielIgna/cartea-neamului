@@ -19,7 +19,7 @@ import { money } from "@/lib/plati";
 import { getLocale } from "@/i18n/server";
 import { LANGUAGE_COUNT, localizedPath } from "@/i18n/locales";
 import { PRODUCTS_PATH, shopPageText } from "@/lib/produse-texte";
-import { GIFT_PATH, giftSeason } from "@/lib/cadou-sarbatori";
+import { GIFT_PATH, LAST_MINUTE_PATH, giftSeason, lastMinuteSeason } from "@/lib/cadou-sarbatori";
 import { faqLang, faqTitle, homeFaq, homeJsonLd } from "@/lib/seo/home-faq";
 import ZonaSugestii from "@/components/ZonaSugestii";
 import FanChart from "@/components/FanChart";
@@ -110,6 +110,8 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
   // Desenele și legătura despre Marea Unire, doar în zilele dinaintea lui 1 Decembrie (vezi src/lib/sezon-unire.ts).
   const unire = locale === "ro" && inUnireSeason();
   const lei = locale === "ro";
+  // Banda darului de Crăciun: doar cât vânzarea e pornită, până pe 6 ianuarie.
+  const giftBand = sales && giftSeason();
   const english = locale === "en-GB" || locale === "en-US";
   const b = (c: React.ReactNode) => <b>{c}</b>;
   const em = (c: React.ReactNode) => <em>{c}</em>;
@@ -148,12 +150,18 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
     <div className="lp" data-preturi>
       <JsonLd data={jsonLd} />
       {/* Banda discretă pentru darul de Crăciun (Daniel, 2026-11-13): doar cât vânzarea e pornită, până pe 6 ianuarie. */}
-      {sales && giftSeason() && (
+      {/* 20–24 decembrie, pe română: aceeași bandă duce la darul de ultim moment, primit pe loc (analiza CSO, 18.12.2026). */}
+      {giftBand && (lei && lastMinuteSeason() ? (
+        <p className="lp-gift-band">
+          <span>Cadou de ultim moment pentru părinți și bunici: un an în Cartea Neamului, primit pe loc, fără curier.</span>{" "}
+          <Link href={LAST_MINUTE_PATH}>Vezi darul<span aria-hidden="true"> →</span></Link>
+        </p>
+      ) : (
         <p className="lp-gift-band">
           <span>{tg("band", { price: money(lei ? tierPrice("basic", true, s).lei : tierPrice("basic", true, s).eur, locale).label })}</span>{" "}
           <Link href={GIFT_PATH}>{tg("bandLink")}<span aria-hidden="true"> →</span></Link>
         </p>
-      )}
+      ))}
       {/* Marea Unire (26.11 – 1.12 ora 20 în fiecare an, doar pe română): legătura spre seria despre 1918 și strămoșii care puteau fi la Alba Iulia. */}
       {unire && (
         <p className="lp-gift-band">
@@ -161,11 +169,14 @@ export default async function Landing({ deleted }: { deleted: boolean }) {
           <Link href="/ghid/delegati-alba-iulia-1918">Află cum cauți delegații și citește seria despre Marea Unire<span aria-hidden="true"> →</span></Link>
         </p>
       )}
-      {/* Magazinul (Daniel, 27.11.2026): invitațiile de nuntă fără cont și restul produselor, pe telefon și pe calculator. */}
-      <p className="lp-gift-band lp-shop-band">
-        <span>{shopPageText(locale).homeBand}</span>{" "}
-        <Link href={localizedPath(PRODUCTS_PATH, locale)}>{shopPageText(locale).homeLink}<span aria-hidden="true"> →</span></Link>
-      </p>
+      {/* Magazinul (Daniel, 27.11.2026): invitațiile de nuntă fără cont și restul produselor. Un singur banner sus (analiza CSO,
+          18.12.2026): cât se arată banda de Crăciun sau cea despre 1 Decembrie, banda magazinului stă deoparte. */}
+      {!giftBand && !unire && (
+        <p className="lp-gift-band lp-shop-band">
+          <span>{shopPageText(locale).homeBand}</span>{" "}
+          <Link href={localizedPath(PRODUCTS_PATH, locale)}>{shopPageText(locale).homeLink}<span aria-hidden="true"> →</span></Link>
+        </p>
+      )}
       {deleted && <p className="notice lp-in" role="status">{t("deleted")}</p>}
       {/* Butonul rotund de WhatsApp, în colț, pentru cine vrea să ne scrie (Daniel, 11 noiembrie 2026). */}
       <a className="wa-float" href={whatsappUrl(tc("waGreeting"))} target="_blank" rel="noopener noreferrer" aria-label={tc("waFloat")} title={tc("waFloat")}>

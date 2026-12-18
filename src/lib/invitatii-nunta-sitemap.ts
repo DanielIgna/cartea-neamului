@@ -1,7 +1,7 @@
 import type { Db } from "@/db";
-import { LOCALES, localizedPath, withRegionalHreflang } from "@/i18n/locales";
+import { LOCALES, localizedPath, splitLocalePath, withRegionalHreflang } from "@/i18n/locales";
 import type { SitemapUrl } from "@/lib/continut/sitemap";
-import { CATEGORY_KEYS, modelLocales, modelPath, type ShopModel } from "./invitatii-nunta";
+import { CATEGORY_KEYS, SHOP_CATEGORIES, modelLocales, modelPath, type ShopModel } from "./invitatii-nunta";
 import { publishedModels } from "./invitatii-nunta-produse";
 import { shopOpen } from "./invitatii-nunta-server";
 import { momentPath } from "./catalog/momente";
@@ -43,3 +43,25 @@ export async function shopSitemap(db: Db): Promise<SitemapUrl[]> {
   }
   return out;
 }
+
+/**
+ * Listele categoriilor din magazin (/arbori-printabili, /pentru-copii, /accesorii-nunta, /jurnale) care acum au „noindex”: categoria
+ * e oprită din Admin sau nu are încă niciun produs publicat (aceeași regulă ca în categoryHubMetadata). Nu intră în sitemap, în
+ * nicio limbă (analiza CSO, 18.12.2026: 36 de adrese noindex erau listate). Dacă baza nu se poate citi, nu ascunde nimic.
+ */
+export async function hiddenShopHubs(db: Db): Promise<Set<string>> {
+  const hidden = new Set<string>();
+  try {
+    for (const c of CATEGORY_KEYS) {
+      if (c === "invitatie") continue;
+      const visible = (await shopOpen(db, c)) && (await publishedModels(db, c)).length > 0;
+      if (!visible) hidden.add(SHOP_CATEGORIES[c].path);
+    }
+  } catch (e) {
+    console.error("sitemap hub-uri", e instanceof Error ? e.name : "Error");
+  }
+  return hidden;
+}
+
+/** Adresa (cu sau fără prefixul limbii) e lista unei categorii ascunse? */
+export const isHiddenHub = (hidden: Set<string>, url: string) => hidden.has(splitLocalePath(url).path);

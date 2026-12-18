@@ -78,11 +78,12 @@ export default async function Produse({ locale, models, s, more = {} }: {
     const year = (k: "basic" | "familie" | "premium") => fmt(tierPrice(k, true, s));
     // Darul se poate face pe oricare plan (Basic, Familie, Premium), pe un an.
     const tiers = fill(t.plansPrices, { basic: year("basic"), familie: year("familie"), premium: year("premium") });
-    items.push(
+    // Arborele și ce ține de el vin primele (analiza CSO, 18.12.2026); magazinul (invitații, accesorii…) după ele.
+    items.unshift(
       { key: "carte", title: t.bookTitle, text: t.bookText, price: fmt({ lei: s.bookLei, eur: s.bookEur }), href: "/plata", cta: t.see, noAccount: false, img: art("carte") },
       { key: "cadou", title: t.giftTitle, text: t.giftText, price: fill(t.from, { price: fmt(tierPrice("basic", true, s)) }), extra: tiers, href: "/cadou-de-sarbatori", cta: t.see, noAccount: false, img: art("cadou") },
     );
-    if (s.keepLei > 0) items.push({ key: "pastrare", title: t.keepTitle, text: t.keepText, price: fill(t.perYear, { price: fmt({ lei: s.keepLei, eur: s.keepEur }) }), href: "/plata", cta: t.see, noAccount: false, img: art("pastrare") });
+    if (s.keepLei > 0) items.splice(2, 0, { key: "pastrare", title: t.keepTitle, text: t.keepText, price: fill(t.perYear, { price: fmt({ lei: s.keepLei, eur: s.keepEur }) }), href: "/plata", cta: t.see, noAccount: false, img: art("pastrare") });
   }
   const own = canonicalUrl(localizedPath(PRODUCTS_PATH, locale));
   const ld = {
@@ -109,6 +110,17 @@ export default async function Produse({ locale, models, s, more = {} }: {
             {MOMENTS.map((m) => <Link key={m.slug} className="btn" href={momentPath(m)}>{m.name}</Link>)}
           </p>
         </nav>
+      )}
+      {/* Planurile arborelui familiei, primele pe pagină (analiza CSO, 18.12.2026). */}
+      {cards && (
+        <section className="card prod-plans" aria-labelledby="prod-plans" id="planuri">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="prod-plans-img" src="/produse/arbore.webp" width={1600} height={800} alt="" loading="lazy" decoding="async" />
+          <span className="pill">{t.withAccount}</span>
+          <h2 id="prod-plans">{t.plansTitle}</h2>
+          <p className="muted">{t.plansText}</p>
+          <HomePlans plans={cards.plans} periods={cards.periods} {...cards.props} />
+        </section>
       )}
       <ul className="prod-grid">
         {items.map((it) => (
@@ -141,16 +153,6 @@ export default async function Produse({ locale, models, s, more = {} }: {
           </li>
         ))}
       </ul>
-      {cards && (
-        <section className="card prod-plans" aria-labelledby="prod-plans" id="planuri">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="prod-plans-img" src="/produse/arbore.webp" width={1600} height={800} alt="" loading="lazy" decoding="async" />
-          <span className="pill">{t.withAccount}</span>
-          <h2 id="prod-plans">{t.plansTitle}</h2>
-          <p className="muted">{t.plansText}</p>
-          <HomePlans plans={cards.plans} periods={cards.periods} {...cards.props} />
-        </section>
-      )}
     </section>
   );
 }

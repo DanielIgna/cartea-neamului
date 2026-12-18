@@ -14,6 +14,17 @@ export function giftSeason(now = new Date()): boolean {
   return m === 11 || m === 12 || (m === 1 && d <= 6);
 }
 
+/**
+ * Zilele de ultim moment (20–24 decembrie, ora României): pe română, banda de Crăciun de pe prima pagină duce direct la
+ * /cadouri/cadou-de-ultim-moment (analiza CSO, 18.12.2026), pentru cine caută darul în ultima clipă.
+ */
+export const LAST_MINUTE_PATH = "/cadouri/cadou-de-ultim-moment";
+export function lastMinuteSeason(now = new Date()): boolean {
+  const [m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Bucharest", month: "numeric", day: "numeric" })
+    .formatToParts(now).filter((p) => p.type === "month" || p.type === "day").map((p) => Number(p.value));
+  return m === 12 && d >= 20 && d <= 24;
+}
+
 export const FAQ_KEYS = [1, 2, 3, 4] as const;
 
 /** Datele structurate ale paginii: WebPage, firul de navigare (Prima pagină › Cadou) și întrebările frecvente (FAQPage). */
