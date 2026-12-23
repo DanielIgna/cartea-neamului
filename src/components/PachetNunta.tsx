@@ -30,7 +30,7 @@ export default function PachetNunta({ locale, settings, open, error, partner, de
     sku: "pachet-nunta", brand: { "@type": "Brand", name: "Cartea Neamului" },
     offers: BUNDLE_SIZES.map((n) => {
       const p = bundlePrice(settings, n, locale);
-      return { "@type": "Offer", name: t.codes.replace("{n}", String(n)), price: p.value, priceCurrency: p.currency.toUpperCase(), availability: "https://schema.org/InStock", url: canonicalUrl(own(BUNDLE_PATH)), ...digitalOfferExtras(p.currency.toUpperCase()) };
+      return { "@type": "Offer", name: t.codes.replace("{n}", String(n)), price: p.value.toFixed(2), priceCurrency: p.currency.toUpperCase(), availability: "https://schema.org/InStock", url: canonicalUrl(own(BUNDLE_PATH)), ...digitalOfferExtras(p.currency.toUpperCase()) };
     }),
   }, {
     "@type": "FAQPage", mainEntity: t.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
