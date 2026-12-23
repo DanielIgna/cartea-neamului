@@ -12,6 +12,8 @@ import { money } from "@/lib/plati";
 import { PRODUCTS_PATH, shopPageText } from "@/lib/produse-texte";
 import { SITE_URL } from "@/lib/site-url";
 import { MOMENTS, momentPath } from "@/lib/catalog/momente";
+import { digitalOfferExtras } from "@/lib/seo/oferta-digitala";
+import { offerNames } from "@/lib/seo/ghid-comparatie";
 
 type Item = { key: string; title: string; text: string; price?: string; extra?: string; names?: string[]; href: string; cta: string; noAccount: boolean; img?: { src: string; width: number; height: number } };
 
@@ -86,12 +88,36 @@ export default async function Produse({ locale, models, s, more = {} }: {
     if (s.keepLei > 0) items.splice(2, 0, { key: "pastrare", title: t.keepTitle, text: t.keepText, price: fill(t.perYear, { price: fmt({ lei: s.keepLei, eur: s.keepEur }) }), href: "/plata", cta: t.see, noAccount: false, img: art("pastrare") });
   }
   const own = canonicalUrl(localizedPath(PRODUCTS_PATH, locale));
+  /**
+   * Produsele arborelui pentru Google Merchant Center (Daniel, 23.12.2026): planurile Basic, Familie, Premium, cartea în PDF și
+   * Păstrarea, fiecare cu poza reală de pe această pagină, livrare digitală gratuită și fără retur. Prețul e cel de acum din Admin.
+   */
+  const cur = lei ? "RON" : "EUR";
+  const on = offerNames(locale);
+  const productLd = (sku: string, name: string, description: string, image: string, v: { lei: number; eur: number }) => ({
+    "@type": "Product", "@id": `${own}#${sku}`, name, description, image: [`${SITE_URL}${image}`], sku: `cartea-neamului-${sku}`,
+    brand: { "@type": "Brand", name: "Cartea Neamului" },
+    offers: {
+      "@type": "Offer", url: own, price: (lei ? v.lei : v.eur).toFixed(2), priceCurrency: cur,
+      availability: "https://schema.org/InStock", itemCondition: "https://schema.org/NewCondition",
+      seller: { "@type": "Organization", name: "Cartea Neamului", url: SITE_URL },
+      ...digitalOfferExtras(cur),
+    },
+  });
+  const planProducts = s.on ? [
+    productLd("basic", on.basic, t.plansText, "/produse/arbore.webp", tierPrice("basic", true, s)),
+    productLd("familie", on.familie, t.plansText, "/produse/arbore.webp", tierPrice("familie", true, s)),
+    productLd("premium", on.premium, t.plansText, "/produse/arbore.webp", tierPrice("premium", true, s)),
+    productLd("carte-pdf", t.bookTitle, t.bookText, "/produse/carte.webp", { lei: s.bookLei, eur: s.bookEur }),
+    ...(s.keepLei > 0 ? [productLd("pastrare", t.keepTitle, t.keepText, "/produse/pastrare.webp", { lei: s.keepLei, eur: s.keepEur })] : []),
+  ] : [];
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "CollectionPage", "@id": `${own}#page`, url: own, name: t.metaTitle, description: t.metaDescription, inLanguage: locale, isPartOf: { "@type": "WebSite", name: "Cartea Neamului", url: SITE_URL } },
       { "@type": "BreadcrumbList", itemListElement: [{ name: HOME_LABEL[locale], path: "/" }, { name: t.title, path: PRODUCTS_PATH }].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: canonicalUrl(localizedPath(x.path, locale)) })) },
       ...(all.length ? [{ "@type": "ItemList", itemListElement: all.map((m, i) => ({ "@type": "ListItem", position: i + 1, url: canonicalUrl(localizedPath(modelPath(m), locale)) })) }] : []),
+      ...planProducts,
     ],
   };
   return (
