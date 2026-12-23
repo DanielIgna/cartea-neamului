@@ -42,18 +42,19 @@ export const GROWTH_LABELS: Record<keyof GrowthSettings, { label: string; what: 
 };
 
 export async function growthSettings(db: Pick<Db, "select">): Promise<GrowthSettings> {
-  try {
-    const [r] = await db.select({ value: appSetting.value }).from(appSetting).where(sql`${appSetting.key} = ${GROWTH_KEY}`);
-    const v = (r?.value ?? {}) as Partial<GrowthSettings>;
-    return {
-      askNews: typeof v.askNews === "boolean" ? v.askNews : GROWTH_DEFAULTS.askNews,
-      shareInvite: typeof v.shareInvite === "boolean" ? v.shareInvite : GROWTH_DEFAULTS.shareInvite,
-      shareCards: typeof v.shareCards === "boolean" ? v.shareCards : GROWTH_DEFAULTS.shareCards,
-    };
-  } catch {
-    return GROWTH_DEFAULTS;
-  }
+  return growthSettingsOrThrow(db).catch(() => GROWTH_DEFAULTS);
 }
+/** Ca growthSettings, dar o bază care nu răspunde dă eroare (pentru cache-ul de o zi al paginilor publice, src/lib/cache-public.ts). */
+export async function growthSettingsOrThrow(db: Pick<Db, "select">): Promise<GrowthSettings> {
+  const [r] = await db.select({ value: appSetting.value }).from(appSetting).where(sql`${appSetting.key} = ${GROWTH_KEY}`);
+  const v = (r?.value ?? {}) as Partial<GrowthSettings>;
+  return {
+    askNews: typeof v.askNews === "boolean" ? v.askNews : GROWTH_DEFAULTS.askNews,
+    shareInvite: typeof v.shareInvite === "boolean" ? v.shareInvite : GROWTH_DEFAULTS.shareInvite,
+    shareCards: typeof v.shareCards === "boolean" ? v.shareCards : GROWTH_DEFAULTS.shareCards,
+  };
+}
+export const GROWTH_TAG = "crestere";
 export async function saveGrowthSettings(db: Pick<Db, "insert">, value: GrowthSettings, by: string | null, now = new Date()) {
   await db.insert(appSetting).values({ key: GROWTH_KEY, value, updatedBy: by, updatedAt: now })
     .onConflictDoUpdate({ target: appSetting.key, set: { value, updatedBy: by, updatedAt: now } });

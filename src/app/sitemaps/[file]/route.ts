@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { hiddenShopHubs, isHiddenHub, shopSitemap } from "@/lib/invitatii-nunta-sitemap";
 
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = 86400;
 export const dynamicParams = false;
 
 export function generateStaticParams() {

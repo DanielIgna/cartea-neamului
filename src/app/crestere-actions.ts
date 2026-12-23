@@ -1,10 +1,10 @@
 "use server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
 import { db } from "@/db";
 import { currentUser } from "@/lib/access";
 import { adminReady } from "@/lib/admin-access";
 import { markCalendar, type CalStatus } from "@/lib/calendar-continut";
-import { GROWTH_DEFAULTS, growthSettings, saveGrowthSettings, type GrowthSettings } from "@/lib/crestere";
+import { GROWTH_DEFAULTS, GROWTH_TAG, growthSettings, saveGrowthSettings, type GrowthSettings } from "@/lib/crestere";
 import { recomputeHealth } from "@/lib/sanatate-afacere";
 
 async function admin() {
@@ -21,6 +21,7 @@ export async function toggleGrowth(form: FormData): Promise<void> {
   const s = await growthSettings(db);
   s[key] = form.get("on") === "1";
   await saveGrowthSettings(db, s, me.id);
+  revalidateTag(GROWTH_TAG);
   revalidatePath("/admin/crestere");
   // Cardurile de distribuit apar pe paginile publice de nume și localități, care stau o zi în cache.
   revalidatePath("/pub/[v]", "layout");

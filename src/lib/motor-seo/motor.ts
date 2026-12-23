@@ -1,3 +1,4 @@
+import { revalidateTag } from "next/cache";
 import { and, asc, desc, eq, inArray, isNull, lt, or, sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { appSetting, seoQueue } from "@/db/schema";
@@ -107,6 +108,11 @@ export async function runBatch(db: Db, o: { limit: number; dryRun?: boolean; now
         ...await db.select().from(seoQueue).where(and(eq(seoQueue.kind, "localitate"), eq(seoQueue.status, "asteptare"))).orderBy(desc(seoQueue.priority)).limit(o.limit),
         ...await db.select().from(seoQueue).where(and(eq(seoQueue.kind, "localitate"), eq(seoQueue.status, "publicat"), isNull(seoQueue.generatedAt))).orderBy(desc(seoQueue.priority)).limit(o.limit),
       ];
+  const items = await batchItems(db, pick, o, now);
+  if (!o.dryRun && items.length) { try { revalidateTag(PUBLISHED_TAG); } catch { /* în afara unei cereri Next */ } }
+  return items;
+}
+async function batchItems(db: Db, pick: (typeof seoQueue.$inferSelect)[], o: { dryRun?: boolean; fetcher?: typeof fetch }, now: Date): Promise<BatchItem[]> {
   return (await pool(pick, 6, async (row): Promise<BatchItem | null> => {
     const u = uatOfPath(row.path);
     const c = u ? getCounty(u.countySlug) : null;
@@ -129,6 +135,8 @@ export async function runBatch(db: Db, o: { limit: number; dryRun?: boolean; now
     return { path: row.path, name: u.name, county: c.name, kind: u.kind, status, quality, facts, wiki: data.wiki?.title ?? null, wikiError: data.wikiError };
   })).filter((x): x is BatchItem => !!x);
 }
+/** Cache-ul de o zi al paginilor publice cu comunele publicate (src/lib/cache-public.ts); se golește după un lot nou. */
+export const PUBLISHED_TAG = "seo-publicat";
 
 /* ------------------------------ Ce citesc paginile și sitemap-ul ------------------------------ */
 
@@ -136,13 +144,22 @@ let pubMemo: { at: number; map: Map<string, Date> } | null = null;
 /** Comunele publicate (adresa → data ultimei schimbări), ținute 10 minute; fără bază, nimic (deci noindex, ca înainte). */
 export async function publishedMap(db: Pick<Db, "select">, now = Date.now()): Promise<Map<string, Date>> {
   if (pubMemo && now - pubMemo.at < 600_000) return pubMemo.map;
-  const map = new Map<string, Date>();
-  try {
-    const r = await db.select({ path: seoQueue.path, lastmod: seoQueue.lastmod }).from(seoQueue).where(and(eq(seoQueue.lang, "ro"), eq(seoQueue.status, "publicat")));
-    for (const x of r) map.set(x.path, x.lastmod ?? new Date(0));
-  } catch { /* fără bază (la publicare, în teste): nimic */ }
+  let map = new Map<string, Date>();
+  try { map = await publishedMapOrThrow(db); } catch { /* fără bază (la publicare, în teste): nimic */ }
   pubMemo = { at: now, map };
   return map;
+}
+/** Comunele publicate, citite acum; o bază care nu răspunde dă eroare (pentru cache-ul de o zi, src/lib/cache-public.ts). */
+export async function publishedMapOrThrow(db: Pick<Db, "select">): Promise<Map<string, Date>> {
+  const map = new Map<string, Date>();
+  const r = await db.select({ path: seoQueue.path, lastmod: seoQueue.lastmod }).from(seoQueue).where(and(eq(seoQueue.lang, "ro"), eq(seoQueue.status, "publicat")));
+  for (const x of r) map.set(x.path, x.lastmod ?? new Date(0));
+  return map;
+}
+/** Datele unei pagini, citite acum; eroare dacă baza nu răspunde. */
+export async function pageDataOrThrow(db: Pick<Db, "select">, path: string): Promise<PageData | null> {
+  const [r] = await db.select({ data: seoQueue.data }).from(seoQueue).where(and(eq(seoQueue.path, path), eq(seoQueue.lang, "ro"))).limit(1);
+  return (r?.data as PageData | null) ?? null;
 }
 
 const dataMemo = new Map<string, { at: number; data: PageData | null }>();

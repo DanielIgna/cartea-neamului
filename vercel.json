@@ -6,23 +6,23 @@
   "crons": [
     {
       "path": "/api/cron/autonomie",
-      "schedule": "15 5 * * *"
+      "schedule": "8 5 * * *"
     },
     {
       "path": "/api/cron/crm",
-      "schedule": "0 8 * * 1-5"
+      "schedule": "15 5 * * 1-5"
     },
     {
       "path": "/api/cron/crm-dimineata",
-      "schedule": "0 6 * * *"
+      "schedule": "5 5 * * *"
     },
     {
       "path": "/api/cron/abonamente",
-      "schedule": "0 7 * * *"
+      "schedule": "12 5 * * *"
     },
     {
       "path": "/api/cron/catalog",
-      "schedule": "30 1 * * *"
+      "schedule": "0 5 * * *"
     }
   ]
 }

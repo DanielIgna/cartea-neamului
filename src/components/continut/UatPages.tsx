@@ -15,8 +15,6 @@ import { uatGate } from "@/lib/continut/prag";
 import {
   KIND_NAME, countySeatUat, direction, distanceKm, getUat, loadUats, nearestTown, neighbours, rankInCounty, uatPath, uatsOf, type Uat,
 } from "@/lib/continut/uat";
-import { areaPublicStat } from "@/lib/continut/localitati-statistici";
-import { pageData, publishedMap } from "@/lib/motor-seo/motor";
 import { hasFacts, wikiAttribution, wikiLines } from "@/lib/motor-seo/wikipedia";
 import { plainPlace } from "@/lib/place-key";
 import { canonicalUrl, publicPageMetadata } from "@/lib/page-metadata";
@@ -24,7 +22,7 @@ import { countOf, km, uatDescription, uatIntro, uatSameName, uatTitle, villageWh
 export { countOf };
 import { SITE_URL } from "@/lib/site-url";
 import { db } from "@/db";
-import { growthSettings } from "@/lib/crestere";
+import { publicAreaStatCached, publicGrowthSettings, publicPageData, publicPublishedMap } from "@/lib/cache-public";
 
 /**
  * Paginile comunelor, orașelor și municipiilor (/localitati/<județ>/<localitate>), cu datele fiecăreia: satele, populația din
@@ -39,7 +37,7 @@ export async function uatMetadata(countySlug: string, slug: string): Promise<Met
   if (!c || !u) notFound();
   const meta = publicPageMetadata({ path: uatPath(u), title: uatTitle(u, c), description: uatDescription(u, c), image: { url: `/api/card?judet=${c.slug}`, alt: `${u.name}, județul ${c.name}` } });
   // Comunele intră în Google când le publică motorul (src/lib/motor-seo); până atunci noindex.
-  const published = await publishedMap(db);
+  const published = await publicPublishedMap();
   return uatGate(u, () => published.has(uatPath(u))) ? { ...meta, robots: { index: false, follow: true } } : meta;
 }
 
@@ -47,7 +45,7 @@ export async function uatMetadata(countySlug: string, slug: string): Promise<Met
 export async function UatDetails({ u, c }: { u: Uat; c: County }) {
   const near = neighbours(u, 8);
   const same = uatSameName(u);
-  const stat = await areaPublicStat(db, u.area);
+  const stat = await publicAreaStatCached(u.area);
   const k = KIND_NAME[u.kind];
   return (
     <>
@@ -94,7 +92,7 @@ export async function UatPage({ countySlug, slug }: { countySlug: string; slug: 
   const path = uatPath(u);
   const k = KIND_NAME[u.kind];
   const groups = [...new Set(c.regions.map((r) => REGIONS[r].group))].map((g) => REGION_SOURCES[g]);
-  const data = await pageData(db, path);
+  const data = await publicPageData(path);
   const wiki = data?.wiki && hasFacts(data.wiki) ? { ...wikiLines(u, data.wiki), attr: wikiAttribution(data.wiki) } : null;
   const guideSlugs = [...new Set([...(wiki?.guides ?? []).map((g) => g.replace("/ghid/", "")), ...groups.flatMap((g) => g.guides)])].slice(0, 5);
   const guides = guideSlugs.map((g) => getEntry("ghid", g)).filter((g) => !!g);
@@ -155,7 +153,7 @@ export async function UatPage({ countySlug, slug }: { countySlug: string; slug: 
           </>
         )}
       </article>
-      {(await growthSettings(db)).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}`} campaign="card-localitate"
+      {(await publicGrowthSettings()).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}`} campaign="card-localitate"
         text={`Familia ta are rădăcini în ${u.name}, județul ${c.name}? Aici scrie unde găsești actele vechi:`} />}
       <LegaturiCluster kind="localitate" />
       <CtaArbore src={`localitate-${c.slug}-${slug}`} title={`Începe arborele familiei tale din ${u.name}`} />

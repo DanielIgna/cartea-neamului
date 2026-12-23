@@ -19,7 +19,7 @@ import { canonicalUrl, publicPageMetadata } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/site-url";
 import { db } from "@/db";
 import ShareCard from "@/components/continut/ShareCard";
-import { growthSettings } from "@/lib/crestere";
+import { publicGrowthSettings } from "@/lib/cache-public";
 import { CountyUatList, UatDetails, UatPage, uatMetadata } from "@/components/continut/UatPages";
 import { getUat } from "@/lib/continut/uat";
 
@@ -183,7 +183,7 @@ export async function CountyPage({ slug }: { slug: string }) {
           <p style={{ marginBottom: 0 }}><Link href={seatPath(c)!}>{c.seat}: unde cauți actele strămoșilor</Link></p>
         </div>
       )}
-      {(await growthSettings(db)).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}`} campaign="card-localitate"
+      {(await publicGrowthSettings()).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}`} campaign="card-localitate"
         text={`Familia ta are rădăcini în ${isCapital(c) ? "București" : `județul ${c.name}`}? Aici scrie unde găsești actele vechi:`} />}
       <CtaArbore src={`judet-${c.slug}`} />
       <p className="muted small" style={{ textAlign: "center" }}><Link href="/localitati">← Toate județele</Link></p>
@@ -225,7 +225,7 @@ export async function SeatPage({ slug, seat }: { slug: string; seat: string }) {
         {getUat(c.slug, seat) && <UatDetails u={getUat(c.slug, seat)!} c={c} />}
         <Common c={c} place={c.seat} />
       </article>
-      {(await growthSettings(db)).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}&oras=${c.seatSlug}`} campaign="card-localitate"
+      {(await publicGrowthSettings()).shareCards && <ShareCard url={canonicalUrl(path)} image={`/api/card?judet=${c.slug}&oras=${c.seatSlug}`} campaign="card-localitate"
         text={`Familia ta are rădăcini în ${c.seat}? Aici scrie unde găsești actele vechi:`} />}
       <LegaturiCluster kind="localitate" />
       <CtaArbore src={`localitate-${c.slug}-${seat}`} />

@@ -13,6 +13,7 @@
 import { sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { catalogEvent } from "@/db/schema";
+import { enqueue, queueReady } from "@/lib/coada-analiza";
 import { localDayHour, looksAutomated, refHostOf, sourceOf, visitorOf } from "@/lib/vizite";
 import { clientIp } from "@/lib/securitate";
 import { plainText } from "./momente";
@@ -61,10 +62,12 @@ export async function recordCatalogEvents(db: Db, events: EventInput[], ctx: Eve
     const visitor = await visitorOf(db, day, { ip: clientIp(h), ua, host: h.get("host") });
     const source = sourceOf(refHostOf(ctx.ref ?? null, h.get("host")), ctx.utmSource ?? null);
     const country = h.get("x-vercel-ip-country")?.slice(0, 2) ?? null;
-    await db.insert(catalogEvent).values(list.map((e) => ({
+    const rows = list.map((e) => ({
       day, visitor, type: e.type, itemRef: e.ref ?? null, placement: cleanPlacement(e.placement), query: e.query ?? null, results: e.results ?? null,
       amount: e.amount ?? null, currency: e.currency?.slice(0, 3) ?? null, source, locale: ctx.locale?.slice(0, 5) ?? null, country, logged: ctx.logged,
-    })));
+    }));
+    // Cu bucket: în coadă, intră în bază noaptea (src/lib/coada-analiza.ts), ca să nu trezească baza; altfel direct.
+    if (!(queueReady() && await enqueue("catalog", day, visitor, rows))) await db.insert(catalogEvent).values(rows);
     return list.length;
   } catch (e) {
     console.error("catalog eveniment", e instanceof Error ? e.name : "Error");
