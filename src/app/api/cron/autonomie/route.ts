@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { runLoop } from "@/lib/autonomie";
+import { importAnalytics } from "@/lib/coada-import";
 import { sweepRewards } from "@/lib/invitatii";
 import { sql } from "drizzle-orm";
 import { seoQueue } from "@/db/schema";
@@ -32,11 +33,13 @@ export const maxDuration = 300;
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET?.trim();
   if (!secret || req.headers.get("authorization") !== `Bearer ${secret}`) return new Response("nu", { status: 401 });
+  // Vizitele de ieri, din coadă, intră în bază înaintea buclei (Analiză, raportul de dimineață).
+  const analytics = await importAnalytics(db);
   const { stats, ran } = await runLoop(db, "ceas");
   // Invitațiile care încă așteaptă dovada (email confirmat + o rudă în arbore): dacă au primit-o între timp, se dau zilele.
   const invites = await sweepRewards(db).catch((e) => { console.error("invitatii: verificarea zilnică", e); return null; });
   const seo = await weeklySeo().catch((e) => { console.error("raport seo săptămânal", e); return null; });
   // IndexNow: paginile schimbate de ieri încoace, anunțate Bing și Yandex (doar dacă e pusă cheia INDEXNOW_KEY).
   const indexNow = await runIndexNow(db, { by: "ceas", published: await publishedMap(db) }).catch((e) => { console.error("indexnow", e); return null; });
-  return Response.json({ ok: true, stats, invites, seo, indexNow, ran: ran.map((r) => ({ key: r.key, status: r.status })) });
+  return Response.json({ ok: true, analytics, stats, invites, seo, indexNow, ran: ran.map((r) => ({ key: r.key, status: r.status })) });
 }

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
-import { S3Client, PutObjectCommand, GetObjectCommand, HeadBucketCommand, DeleteObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client, PutObjectCommand, GetObjectCommand, HeadBucketCommand, DeleteObjectCommand, ListObjectsV2Command } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 
 /** Bucket-ul privat din neon.ts pentru poze și documente scanate. */
@@ -16,6 +16,9 @@ const s3Configured = () => Boolean(env("ENDPOINT_URL_S3") && env("ACCESS_KEY_ID"
 /** Fără chei S3, pe calculatorul de dezvoltare fișierele stau în ./.data/files (niciodată pe Vercel). */
 export const localStorageMode = () => !s3Configured() && !process.env.VERCEL && process.env.NODE_ENV !== "test";
 const localPath = (key: string) => path.join(process.cwd(), ".data", "files", key);
+
+/** Bucket S3 adevărat (nu folderul local de dezvoltare): pentru coada vizitelor (src/lib/coada-analiza.ts). */
+export const objectStoreReady = () => s3Configured() && process.env.NODE_ENV !== "test";
 
 export function storageConfigured() {
   return s3Configured() || localStorageMode();
@@ -90,6 +93,18 @@ export async function deleteObjects(keys: (string | null | undefined)[]) {
     }));
   }
   return { deleted, failed };
+}
+
+/** Cheile din bucket-ul obișnuit care încep cu `prefix`, cel mult `max` (în ordinea numelui). Doar pentru S3, nu și local. */
+export async function listKeys(prefix: string, max = 1000): Promise<string[]> {
+  const out: string[] = [];
+  let token: string | undefined;
+  do {
+    const r = await s3().send(new ListObjectsV2Command({ Bucket: BUCKET, Prefix: prefix, ContinuationToken: token, MaxKeys: Math.min(1000, max - out.length) }));
+    for (const o of r.Contents ?? []) if (o.Key) out.push(o.Key);
+    token = r.IsTruncated ? r.NextContinuationToken : undefined;
+  } while (token && out.length < max);
+  return out;
 }
 
 /** Link temporar (implicit 10 minute) către un obiect privat, fără să expunem cheile. */

@@ -3,6 +3,7 @@ import { lt, sql } from "drizzle-orm";
 import type { Db } from "@/db";
 import { pageView, visitSalt } from "@/db/schema";
 import { slugOf } from "./sursa-shared";
+import { enqueue, queueReady, queuedSaltOf } from "./coada-analiza";
 
 /**
  * Vizitele, numărate anonim, pentru Admin → Analiză (cerut de Daniel pe 13.11.2026).
@@ -110,6 +111,8 @@ export function localDayHour(d = new Date()) {
 let saltCache: { day: string; salt: string } | null = null;
 /** Sarea zilei: făcută o singură dată pe zi, la întâmplare; cele mai vechi de azi se șterg. */
 async function saltOf(db: Db, day: string) {
+  // Cu bucket: sarea stă în Object Storage (src/lib/coada-analiza.ts), ca vizitele să nu trezească baza.
+  if (queueReady()) return queuedSaltOf(day);
   if (saltCache?.day === day) return saltCache.salt;
   await db.insert(visitSalt).values({ day, salt: randomBytes(24).toString("hex") }).onConflictDoNothing();
   const r = await db.execute(sql`select salt from visit_salt where day = ${day}`);
@@ -156,7 +159,7 @@ export async function recordVisit(db: Db, v: Visit, ctx: {
   const { day, hour } = localDayHour(now);
   const visitor = await visitorOf(db, day, ctx);
   const refHost = refHostOf(v.ref, ctx.host);
-  await db.insert(pageView).values({
+  const row = {
     day, hour, visitor, path,
     // ?src= (linkurile din Admin → Linkuri cu sursă) rămâne exact cum e, ca fiecare link să-și aibă click-urile lui.
     source: slugOf(v.src) ?? sourceOf(refHost, v.utmSource ?? null),
@@ -169,7 +172,10 @@ export async function recordVisit(db: Db, v: Visit, ctx: {
     city: ctx.country ? cityOf(ctx.city) : null,
     lang: v.lang && /^[a-z]{2}(-[A-Z]{2})?$/.test(v.lang) ? v.lang : null,
     logged: ctx.logged,
-  });
+  };
+  // Cu bucket: în coadă, intră în bază noaptea (src/lib/coada-analiza.ts); altfel (sau dacă nu merge) direct.
+  if (queueReady() && await enqueue("vizita", day, visitor, [row])) return true;
+  await db.insert(pageView).values(row);
   return true;
 }
 

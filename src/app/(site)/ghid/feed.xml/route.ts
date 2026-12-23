@@ -1,7 +1,7 @@
 import { guideFeedXml } from "@/lib/continut/rss";
 
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 /** Fluxul RSS al ghidurilor, anunțat în <head> pe /ghid. */
 export function GET() {

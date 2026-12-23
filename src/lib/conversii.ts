@@ -4,6 +4,7 @@ import type { Db } from "@/db";
 import { conversion } from "@/db/schema";
 import { clientIp } from "./securitate";
 import { deviceOf, localDayHour, normalizePath, visitorOf } from "./vizite";
+import { enqueue, queueReady, queuedVisitsOf, type QueuedConversion } from "./coada-analiza";
 
 /**
  * Conversiile, cu sursa lor (Daniel, 14.11.2026: „vreau date precise: cine intră, cum intră, ce conținut atrage”).
@@ -47,15 +48,48 @@ export async function attributionOf(db: Db, h: Headers): Promise<Attribution> {
   try {
     const { day } = localDayHour();
     const visitor = await visitorOf(db, day, { ip: clientIp(h), ua: h.get("user-agent"), host: h.get("host") });
-    const r = await db.execute(sql`select at, path, source, medium, campaign, referrer, device, country from page_view
-      where day = ${day} and visitor = ${visitor} order by at desc limit 300`);
-    const s = sessionStartOf((r.rows ?? []) as ViewRow[]);
-    if (!s) return { ...UNKNOWN, device: deviceOf(h.get("user-agent") ?? "", null), country: countryOf(h) };
-    return { source: s.source, medium: s.medium, campaign: s.campaign, referrer: s.referrer, landing: s.path, device: s.device, country: s.country, attributed: true };
+    return await attributionFor(db, day, visitor, { device: deviceOf(h.get("user-agent") ?? "", null), country: countryOf(h) });
   } catch (e) {
     console.error("conversie: sursa nu s-a putut afla", e);
     return UNKNOWN;
   }
+}
+
+/** Sursa vizitei de acum a unui vizitator: din vizitele zilei din bază, plus cele care așteaptă încă în coadă (23.12.2026). */
+async function attributionFor(db: Db, day: string, visitor: string, fallback: { device: string | null; country: string | null }): Promise<Attribution> {
+  const [r, queued] = await Promise.all([
+    db.execute(sql`select at, path, source, medium, campaign, referrer, device, country from page_view
+      where day = ${day} and visitor = ${visitor} order by at desc limit 300`),
+    queuedVisitsOf(day, visitor).catch(() => []),
+  ]);
+  const views = [...((r.rows ?? []) as ViewRow[]), ...queued].sort((a, b) => new Date(b.at).getTime() - new Date(a.at).getTime());
+  const s = sessionStartOf(views);
+  if (!s) return { ...UNKNOWN, device: fallback.device as Attribution["device"], country: fallback.country };
+  return { source: s.source, medium: s.medium, campaign: s.campaign, referrer: s.referrer, landing: s.path, device: s.device, country: s.country, attributed: true };
+}
+
+/**
+ * Clicurile din browser (butoane de început, desene) puse în coadă: la import, fiecare își află sursa din vizitele zilei, deja
+ * mutate în bază, și se scrie ca o conversie obișnuită.
+ */
+export async function recordQueuedConversions(db: Db, rows: QueuedConversion[]) {
+  for (const c of rows) {
+    const attr = await attributionFor(db, c.day, c.visitor, { device: c.device, country: c.country }).catch(() => UNKNOWN);
+    await db.insert(conversion).values({
+      day: c.day, kind: c.kind, label: short(c.label, 60), page: c.page ? normalizePath(c.page) : null,
+      landing: attr.landing, source: attr.source, medium: attr.medium, campaign: attr.campaign, referrer: attr.referrer,
+      device: attr.device, country: attr.country, amount: null, currency: null, attributed: attr.attributed,
+      ...((c as { at?: Date }).at ? { at: (c as { at?: Date }).at } : {}),
+    }).catch((e) => console.error("conversie din coadă", e));
+  }
+}
+
+/** Un clic din browser pus în coadă în loc să trezească baza; false = nu s-a putut, se scrie direct. */
+export async function queueBrowserConversion(db: Db, kind: "cta" | "imagine", h: Headers, label: string, page: string): Promise<boolean> {
+  if (!queueReady()) return false;
+  const { day } = localDayHour();
+  const visitor = await visitorOf(db, day, { ip: clientIp(h), ua: h.get("user-agent"), host: h.get("host") });
+  return enqueue("conversie", day, visitor, [{ day, visitor, kind, label, page, device: deviceOf(h.get("user-agent") ?? "", null), country: countryOf(h) }]);
 }
 
 const countryOf = (h: Headers) => { const c = h.get("x-vercel-ip-country"); return c && /^[A-Z]{2}$/.test(c) ? c : null; };

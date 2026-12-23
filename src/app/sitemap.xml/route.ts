@@ -4,7 +4,7 @@ import { db } from "@/db";
 import { shopSitemap } from "@/lib/invitatii-nunta-sitemap";
 
 export const dynamic = "force-static";
-export const revalidate = 3600;
+export const revalidate = 86400;
 
 /** Harta site-ului pentru Google (vezi src/lib/continut/sitemap.ts), cu comunele publicate de motorul SEO. */
 export async function GET() {
