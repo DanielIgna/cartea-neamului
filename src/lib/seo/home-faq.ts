@@ -1,4 +1,5 @@
 import { orgFull } from "@/lib/seo/organizatie";
+import { digitalOfferExtras } from "@/lib/seo/oferta-digitala";
 import type { Locale } from "@/i18n/locales";
 import type { PlanSettings } from "@/lib/plans";
 import { periodPrice, tierPrice } from "@/lib/plans";
@@ -76,11 +77,11 @@ export function homeJsonLd(locale: Locale, s: PlanSettings, description: string,
   const offers = s.on ? [
     ...(["basic", "familie", "premium"] as const).map((t) => {
       const p = tierPrice(t, true, s);
-      return { "@type": "Offer", name: names.tiers[t], price: String(lei ? p.lei : p.eur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock" };
+      return { "@type": "Offer", name: names.tiers[t], price: String(lei ? p.lei : p.eur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock", ...digitalOfferExtras(cur) };
     }),
     // Basic din al doilea an (reînnoirea, AEO 09.12.2026): prețul real al anului următor, spus ce e.
-    ...(() => { const r = periodPrice("basic", "an", true, s, true); const b = tierPrice("basic", true, s); return r && r.lei < b.lei ? [{ "@type": "Offer", name: `${names.tiers.basic} (${lei ? "din al doilea an" : "from the second year"})`, price: String(lei ? r.lei : r.eur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock" }] : []; })(),
-    { "@type": "Offer", name: names.book, price: String(lei ? s.bookLei : s.bookEur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock" },
+    ...(() => { const r = periodPrice("basic", "an", true, s, true); const b = tierPrice("basic", true, s); return r && r.lei < b.lei ? [{ "@type": "Offer", name: `${names.tiers.basic} (${lei ? "din al doilea an" : "from the second year"})`, price: String(lei ? r.lei : r.eur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock", ...digitalOfferExtras(cur) }] : []; })(),
+    { "@type": "Offer", name: names.book, price: String(lei ? s.bookLei : s.bookEur), priceCurrency: cur, url: `${home}#preturi`, availability: "https://schema.org/InStock", ...digitalOfferExtras(cur) },
   ] : undefined;
   return {
     "@context": "https://schema.org",
@@ -91,7 +92,7 @@ export function homeJsonLd(locale: Locale, s: PlanSettings, description: string,
       orgFull([FACEBOOK_URL, TIKTOK_URL, INSTAGRAM_URL]),
       {
         "@type": "WebApplication", "@id": `${SITE_URL}/#app`, name: names.app, url: home, description,
-        applicationCategory: "LifestyleApplication", operatingSystem: "Web, Android, iOS", browserRequirements: "Requires a modern web browser",
+        image: `${SITE_URL}/produse/arbore.webp`, applicationCategory: "LifestyleApplication", operatingSystem: "Web, Android, iOS", browserRequirements: "Requires a modern web browser",
         inLanguage: [...LOCALES], publisher: { "@id": `${SITE_URL}/#organization` },
         ...(offers ? { offers } : {}),
       },
